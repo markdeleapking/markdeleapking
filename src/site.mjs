@@ -15,7 +15,7 @@ export const SITE = {
   email: '',
 };
 
-export const BIO_SHORT = 'I have led engineering organizations, and I still build. At GE Digital I ran a global engineering organization. At Google I worked on engineering productivity for privacy, safety and security. At CloudVerg, the company I founded in 2014 and returned to in 2023, I design, build and run more than a dozen live products, using AI agents as my engineering team and holding them to the standards I held my human teams to.';
+export const BIO_SHORT = 'I have led engineering organizations, and I still build. At GE Digital I ran a global engineering organization. At Google I joined engineering productivity for privacy, safety and security. At CloudVerg, the company I founded in 2014 and returned to in 2023, I design, build and run more than a dozen live products, using AI agents as my engineering team and holding them to the standards I held my human teams to.';
 
 export const LONG_BIO = [
   'I have spent my career making engineering organizations deliver: as the technology head of a clinical-stage biopharmaceutical company, as the founder of CloudVerg from 2014, as a Senior Director at GE Digital (now part of GE Vernova) leading engineering teams across North America, Europe and Asia, and at Google on engineering productivity for privacy, safety and security.',
@@ -114,6 +114,7 @@ export const SKILLS_CORE = ['Engineering leadership', 'Platform engineering', 'S
 export const SKILLS_TOOLS = ['TypeScript', 'Node.js', 'Next.js', 'React', 'PostgreSQL', 'Redis', 'Kafka', 'Cloudflare Workers', 'Docker', 'Linux', 'WireGuard', 'OpenTofu/Terraform', 'Playwright', 'Stripe Billing', 'CI/CD', 'Observability', 'Incident management', 'FinOps', 'WCAG 2.2', 'SOC 2 and ISO 27001 readiness'];
 
 export const WRITING = [
+  ['Running AI agents like an engineering team: five lessons', 'https://www.linkedin.com/feed/update/urn:li:activity:7531591622619369472/'],
   ['Do We Even Need SOC 2?', 'https://www.linkedin.com/pulse/do-we-even-need-soc-2-building-coprsetr-free-map-through-mark-king-ru63c/'],
   ['Three Suppliers, Nobody Accountable', 'https://www.linkedin.com/pulse/three-suppliers-nobody-accountable-why-cloudverg-one-team-mark-king-acjvc/'],
   ['Your Business Already Lost This Money', 'https://www.linkedin.com/pulse/your-business-already-lost-money-why-i-built-cost-recovery-mark-king-9fimc/'],

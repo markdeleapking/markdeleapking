@@ -22,7 +22,7 @@ A full-time leadership role where platform, reliability, security and AI meet:
 Never: sales, marketing, HR, recruiting or communications roles (no history supports them).
 
 ## Short bio (about 60 words; home hero and LinkedIn opening)
-I have led engineering organizations, and I still build. At GE Digital I ran a global engineering organization. At Google I worked on engineering productivity for privacy, safety and security. Since 2023 I have designed, built and run more than a dozen live products at CloudVerg, using AI agents as my engineering team and holding them to the standards I held my human teams to.
+I have led engineering organizations, and I still build. At GE Digital I ran a global engineering organization. At Google I joined engineering productivity for privacy, safety and security. Since 2023 I have designed, built and run more than a dozen live products at CloudVerg, using AI agents as my engineering team and holding them to the standards I held my human teams to.
 
 ## Long bio (about page, LinkedIn About)
 I have spent my career making engineering organizations deliver: first as the founder of a software consultancy, then as the technology head of a clinical-stage biopharmaceutical company, then as a Senior Director at GE Digital leading engineering teams across North America, Europe and Asia, and at Google on engineering productivity for privacy, safety and security.
@@ -89,6 +89,7 @@ TypeScript, Node.js, Next.js, React, PostgreSQL, Redis, Kafka, Cloudflare Worker
 - Cost is a feature.
 
 ## Writing
+- "Running AI agents like an engineering team: five lessons" (LinkedIn post, 2026-11-25) https://www.linkedin.com/feed/update/urn:li:activity:7531591622619369472/
 - "Do We Even Need SOC 2?" https://www.linkedin.com/pulse/do-we-even-need-soc-2-building-coprsetr-free-map-through-mark-king-ru63c/
 - "Three Suppliers, Nobody Accountable" https://www.linkedin.com/pulse/three-suppliers-nobody-accountable-why-cloudverg-one-team-mark-king-acjvc/
 - "Your Business Already Lost This Money" https://www.linkedin.com/pulse/your-business-already-lost-money-why-i-built-cost-recovery-mark-king-9fimc/
