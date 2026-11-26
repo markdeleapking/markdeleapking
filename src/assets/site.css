@@ -276,9 +276,6 @@ main{display:block;padding-bottom:3rem;overflow-x:clip}
 .print-only{display:none}
 .onpage{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;margin-top:1.25rem;margin-bottom:.5rem}.onpage ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}.onpage a{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .8rem;border:1px solid var(--line);border-radius:999px;color:var(--text);text-decoration:none;font-weight:600;font-size:.92rem}.onpage a:hover{border-color:var(--link)}
 html{scroll-padding-top:1rem}section[id]{scroll-margin-top:1rem}
-/* Below-the-fold home sections skip rendering until they near the viewport (Baseline content-visibility). auto keeps their remembered size so the scrollbar does not jump; find-in-page and anchors still work. */
-.is-home main>section.sec{content-visibility:auto;contain-intrinsic-size:auto 1400px}
-@media print{.is-home main>section.sec{content-visibility:visible}}
 @media print{.onpage{display:none!important}}
 @media (prefers-contrast:more){
 :root{--muted:#e6e8f2;--line:#8b90a8;--link:#c8c2ff;--glow:transparent}
