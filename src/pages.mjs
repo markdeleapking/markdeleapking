@@ -115,7 +115,7 @@ ${sec('07', 'contact', 'What I am looking for', `<div class="looking"><div><p cl
 
 export function rangePage() {
   const body = `<div class="wrap page-head hero-band"><p class="eyebrow">Disciplines and proof</p><h1>Range</h1><span class="rule" aria-hidden="true"></span><p class="lede">${esc(RANGE_INTRO)}</p></div>
-<div class="wrap block">${rangeCards(true)}<p class="actions">${btn('/work/', 'See the case studies')}${btn('/resume/', 'View resume', 'secondary')}</p></div>`;
+<div class="wrap block">${rangeCards(true)}<p class="actions">${btn('/work/', 'See the case studies')}${btn('/resume/', 'View resume', 'secondary')}${btn('/contact/', 'Send a message', 'secondary')}</p></div>`;
   return {
     path: '/range/', title: 'Range | Mark DeLeap King',
     description: 'Every discipline Mark DeLeap King has run, with proof: engineering leadership, AI, reliability, security, product, program delivery, IT, growth and more.',
@@ -162,7 +162,7 @@ ${s.img ? `<figure class="phone">${img(`${s.img}-mobile-420.webp`, 420, PHONE_H[
 <section><h2>What it shows about how I lead</h2>${s.leads.map((p) => `<p>${esc(p)}</p>`).join('')}</section>
 ${s.stack ? `<section><h2>Stack</h2><p class="muted">${esc(s.stack)}</p></section>` : ''}
 <nav class="pager" aria-label="More case studies"><a href="/work/${prev.slug}/"><span>Previous</span>${esc(prev.title)}</a><a href="/work/${next.slug}/"><span>Next</span>${esc(next.title)}</a></nav>
-<p class="actions">${btn('/resume/', 'View resume')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}</p>
+<p class="actions">${btn('/contact/', 'Talk to me about a role')}${btn('/resume/', 'View resume', 'secondary')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}</p>
 </article>`;
 }
 
@@ -211,7 +211,7 @@ export function about() {
 <div class="wrap about">
 <figure class="portrait"><img src="${asset('img/mark-480.webp')}" srcset="${asset('img/mark-240.webp')} 240w, ${asset('img/mark-480.webp')} 480w" sizes="(min-width: 48rem) 15rem, 12rem" width="480" height="480" alt="Mark DeLeap King" decoding="async"></figure>
 <div class="about-text">${LONG_BIO.map((p) => `<p>${esc(p)}</p>`).join('')}
-<p class="actions">${btn('/resume/', 'View resume')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${SITE.email ? btn('mailto:' + esc(SITE.email), 'Email', 'secondary') : ''}</p></div>
+<p class="actions">${btn('/resume/', 'View resume')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/contact/', 'Send a message', 'secondary')}${SITE.email ? btn('mailto:' + esc(SITE.email), 'Email', 'secondary') : ''}</p></div>
 </div>
 <section class="wrap block"><h2>What I bring</h2><ul class="bring">${BRING.map(([h, t]) => `<li><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></section>
 <section class="wrap block"><h2>What I am looking for</h2><p>${esc(LOOKING_FOR.lead)}</p><ul class="plain">${LOOKING_FOR.roles.map((r) => `<li>${esc(r)}</li>`).join('')}</ul><p>${esc(LOOKING_FOR.close)}</p><p class="muted">${esc(LOOKING_FOR.where)}</p></section>

@@ -352,6 +352,17 @@ console.log('dates: case studies show an updated date that matches Article dateM
   console.log('contrast: prefers-contrast:more strengthens muted text, borders and gradient text');
 }
 
+// Every page a reader can finish on offers a way to reach out (the contact form), not only LinkedIn.
+{
+  const finish = ['index.html', 'about/index.html', 'range/index.html', ...readdirSync(join(DIST, 'work')).filter((d) => existsSync(join(DIST, 'work', d, 'index.html'))).map((d) => `work/${d}/index.html`)];
+  for (const pg of finish) {
+    const h = readFileSync(join(DIST, pg), 'utf8');
+    const main = (h.match(/<main[\s\S]*?<\/main>/) || [''])[0];
+    if (!/class="btn[^"]*" href="\/contact\/"/.test(main)) bad(`${pg}: no contact button in the page body`);
+  }
+  console.log(`cta: ${finish.length} pages end with a contact button`);
+}
+
 // security.txt (RFC 9116): required fields present and Expires within a year.
 {
   const f = join(DIST, '.well-known', 'security.txt');
