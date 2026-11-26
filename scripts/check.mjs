@@ -270,6 +270,13 @@ console.log('dates: case studies show an updated date that matches Article dateM
   console.log('speculation: rules exclude /api and files');
 }
 
+// Typography: balanced headings and pretty body text (Baseline text-wrap), so titles never end on a lonely word.
+{
+  const css = readdirSync(join(DIST, 'assets')).filter((f) => f.endsWith('.css')).map((f) => readFileSync(join(DIST, 'assets', f), 'utf8')).join('');
+  if (!/h1,h2,h3[^{]*\{text-wrap:balance\}/.test(css) || !/\.lede,p,li\{text-wrap:pretty\}/.test(css)) bad('css: text-wrap balance/pretty rules missing');
+  console.log('type: text-wrap balance on headings, pretty on body');
+}
+
 // security.txt (RFC 9116): required fields present and Expires within a year.
 {
   const f = join(DIST, '.well-known', 'security.txt');

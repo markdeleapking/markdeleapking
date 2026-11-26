@@ -6,6 +6,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--text);font:1.0625rem/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-wrap:break-word}
 h1,h2,h3{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:800;line-height:1.04;margin:0;letter-spacing:-.035em}
+h1,h2,h3,h4,.tier-h h3,.gb h4{text-wrap:balance}
+.lede,p,li{text-wrap:pretty}
 h1{font-size:clamp(2.7rem,12.5vw,6rem);letter-spacing:-.05em;line-height:.95}
 h2{font-size:clamp(1.9rem,6.5vw,3.5rem)}
 h3{font-size:1.2rem;letter-spacing:-.02em;line-height:1.2}
