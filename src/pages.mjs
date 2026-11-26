@@ -34,7 +34,7 @@ const GLANCE = [['GE Digital', ' (now part of GE Vernova)', 'Senior Director, En
 
 const hostOf = (u) => u.replace(/^https:\/\//, '').replace(/\/$/, '');
 const initials = (n) => n.replace(/[^A-Za-z]/g, '').slice(0, 2);
-const links = (g, m, visit = 'Visit') => `<p class="gl"><a class="vis" href="${g.url}" rel="noopener" target="_blank">${visit}<span class="sr"> ${esc(g.name)} (opens the live site)</span></a>${m.slug ? `<a href="/work/${m.slug}/">Case study<span class="sr"> for ${esc(g.name)}</span></a>` : ''}</p>`;
+const links = (g, m, visit = 'Visit') => `<p class="gl"><a class="vis" href="${g.url}" rel="noopener" target="_blank">${visit}<span class="sr"> ${esc(g.name)} (opens the live site in a new tab)</span></a>${m.slug ? `<a href="/work/${m.slug}/">Case study<span class="sr"> for ${esc(g.name)}</span></a>` : ''}</p>`;
 const bullets = (g) => (g.bullets.length ? `<ul class="gbul">${g.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : '');
 function visual(g, m, i = 0) {
   if (m.img) return frame(img(m.img, 640, m.h || 400, `${g.name} ${g.tier === 1 && g.name !== 'CloudVerg' ? 'product page' : 'home page'}`), 'gframe');
@@ -46,7 +46,7 @@ function showcase() {
   const [company, ...verg] = tierOf(1);
   const cm = GALLERY_META.CloudVerg;
   const a1200 = asset(`img/${cm.img}`), a640 = asset('img/gal-cloudverg-640.webp');
-  const feature = `<article class="feature"><div class="f-img">${frame(`<img src="${a1200}" srcset="${a640} 640w, ${a1200} 1200w" sizes="(min-width: 56rem) 34rem, calc(100vw - 4rem)" width="1200" height="750" alt="CloudVerg home page" loading="lazy" decoding="async">`)}</div><div class="f-b"><span class="tag">The company</span><h4>${esc(company.name)}</h4><p class="f-line">${esc(company.line)}</p><p class="gl"><a class="btn btn-primary" href="${company.url}" rel="noopener" target="_blank">Visit ${esc(company.name)}<span class="sr"> (opens the live site)</span></a></p></div></article>`;
+  const feature = `<article class="feature"><div class="f-img">${frame(`<img src="${a1200}" srcset="${a640} 640w, ${a1200} 1200w" sizes="(min-width: 56rem) 34rem, calc(100vw - 4rem)" width="1200" height="750" alt="CloudVerg home page" loading="lazy" decoding="async">`)}</div><div class="f-b"><span class="tag">The company</span><h4>${esc(company.name)}</h4><p class="f-line">${esc(company.line)}</p><p class="gl"><a class="btn btn-primary" href="${company.url}" rel="noopener" target="_blank">Visit ${esc(company.name)}<span class="sr"> (opens the live site in a new tab)</span></a></p></div></article>`;
   const vcards = verg.map((g) => { const m = GALLERY_META[g.name]; return `<li class="vcard">${visual(g, m)}<div class="gb"><h4>${esc(g.name)}</h4><p>${esc(g.line)}</p>${bullets(g)}<p class="gl"><a class="vis" href="${g.url}" rel="noopener">Product page<span class="sr"> for ${esc(g.name)}</span></a></p></div></li>`; }).join('');
   const t2 = tierOf(2).map((g, i) => `<li class="gcard wide">${visual(g, GALLERY_META[g.name], i)}<div class="gb"><h4>${esc(g.name)}</h4><p>${esc(g.line)}</p>${bullets(g)}${links(g, GALLERY_META[g.name])}</div></li>`).join('');
   const t3 = tierOf(3).map((g, i) => gcard(g, i)).join('');

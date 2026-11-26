@@ -363,6 +363,20 @@ console.log('dates: case studies show an updated date that matches Article dateM
   console.log(`cta: ${finish.length} pages end with a contact button`);
 }
 
+// Links that open a new tab say so to screen readers (WCAG technique G201), and keep rel=noopener.
+{
+  let n = 0;
+  for (const f of files.filter((x) => x.endsWith('.html'))) {
+    const h = readFileSync(f, 'utf8');
+    for (const [a] of h.matchAll(/<a [^>]*target="_blank"[^>]*>[\s\S]*?<\/a>/g)) {
+      n++;
+      if (!/rel="[^"]*noopener/.test(a)) bad(`${rel(f)}: new-tab link without rel=noopener`);
+      if (!/<span class="sr">[^<]*new tab[^<]*<\/span>/.test(a)) bad(`${rel(f)}: new-tab link does not announce it: ${a.replace(/<[^>]+>/g, '').slice(0, 40)}`);
+    }
+  }
+  console.log(`newtab: ${n} new-tab links announce themselves`);
+}
+
 // security.txt (RFC 9116): required fields present and Expires within a year.
 {
   const f = join(DIST, '.well-known', 'security.txt');
