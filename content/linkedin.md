@@ -31,7 +31,7 @@ What I am looking for: a full-time leadership role in engineering, platform and 
 Case studies and resume: https://markdeleapking.com
 
 ## Experience (titles and dates as shown)
-1. Founder and Principal Engineer, CloudVerg (company page with logo), Full-time, Jul 2023 to Present. Description opens "Returned full time to the company I founded in 2014." then seven bullets (12+ live products; AI-native process; platform and SRE; FinOps for AI, more than 70%; security; payments; accessibility) and "Case studies: https://markdeleapking.com/work/".
+1. Founder and Principal Engineer, CloudVerg (company page with logo), Full-time, Jul 2023 to Present. Description opens "Returned full time to the company I founded in 2014. CloudVerg is founder-led: ..." then the same four bullets as the resume (portfolio with Verg first; AI-native team; platform and pager with the 70 percent line; security and money paths) and "Products and case studies: https://markdeleapking.com/work/".
 2. Senior Engineering Leader (L7), Engineering Productivity for Privacy, Safety and Security, Google, Dec 2022 to Jun 2023. Two bullets: "Joined to lead engineering productivity for privacy, safety and security teams: tooling standards, build health and release discipline for code that handles sensitive user data." and "Position eliminated in Google's January 2023 company-wide layoff of about 12,000 people."
 3. Senior Director, Engineering, GE Digital (now part of GE Vernova), GE, Jan 2019 to Dec 2022. Lead line plus five bullets (cloud migration, SRE and platform functions, budget, delivery governance, developing managers).
 4. Founder and Principal Consultant, CloudVerg, Apr 2014 to Dec 2018. "Founded CloudVerg in 2014. Architecture, delivery leadership and program recovery for enterprise clients, until I joined GE Digital in 2019. I returned to CloudVerg full time in 2023."
@@ -45,3 +45,9 @@ Case studies and resume: https://markdeleapking.com
 - Skills added 2026-11-25: Engineering Management, Platform Engineering, Program Management, Generative AI, Large Language Models (LLM), AI Agents, Machine Learning, Distributed Systems, DevOps, Cloud Security, Software Architecture, IT Management, Identity and Access Management (IAM), Product Strategy, Incident Management, Process Improvement Projects, Operations Management, Search Engine Optimization (SEO) (existing: Product Management, Data, Infrastructure, ITIL, Site Reliability Engineering, Security, Servant Leadership, Situational Leadership, Artificial Intelligence (AI), Leadership, Software Development, Amazon Web Services (AWS), Cloud Applications, Cloud Computing).
 - Recommendations: none. Education: one entry (Department of Technology). Patent entry says "BEING filed".
 - CloudVerg company page: new logo, founded 2014.
+
+## Posts
+- 2026-11-25: "In 2023 I went back to building..." five lessons on running AI agents like an engineering team, links /work/ai-native-engineering/, says he is looking for his next engineering leadership role. https://www.linkedin.com/feed/update/urn:li:activity:7531591622619369472/
+
+## Gotcha
+- Adding a new position silently replaces the headline with "<title> at <company>". After adding any role, reopen Edit intro and restore the headline above.
