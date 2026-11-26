@@ -301,6 +301,19 @@ console.log('dates: case studies show an updated date that matches Article dateM
   console.log('form: autofill and phone keyboard hints set');
 }
 
+// Link previews: every indexable top-level page has its own Open Graph image, and it exists.
+{
+  const seen = new Map();
+  for (const pg of ['index.html', 'work/index.html', 'range/index.html', 'resume/index.html', 'about/index.html', 'contact/index.html']) {
+    const h = readFileSync(join(DIST, pg), 'utf8');
+    const og = (h.match(/<meta property="og:image" content="https:\/\/markdeleapking\.com([^"]+)"/) || [])[1];
+    if (!og || !existsSync(join(DIST, og))) { bad(`${pg}: og:image missing or not on disk (${og})`); continue; }
+    if (seen.has(og)) bad(`${pg}: shares og:image ${og} with ${seen.get(og)}`);
+    seen.set(og, pg);
+  }
+  console.log(`og: ${seen.size} top-level pages with distinct preview images`);
+}
+
 // security.txt (RFC 9116): required fields present and Expires within a year.
 {
   const f = join(DIST, '.well-known', 'security.txt');

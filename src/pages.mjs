@@ -119,7 +119,7 @@ export function rangePage() {
   return {
     path: '/range/', title: 'Range | Mark DeLeap King',
     description: 'Every discipline Mark DeLeap King has run, with proof: engineering leadership, AI, reliability, security, product, program delivery, IT, growth and more.',
-    current: '/range/', og: 'og/generic.png', body,
+    current: '/range/', og: 'og/range.png', body,
     ld: [breadcrumbLd([['Home', '/'], ['Range', '/range/']])],
   };
 }
@@ -132,7 +132,7 @@ export function workIndex() {
   return {
     path: '/work/', title: 'Work: case studies | Mark DeLeap King',
     description: 'Case studies by Mark DeLeap King: AI-native engineering, running a platform solo, the Verg console, OneLifeVibe, PersonalAgent, ERPSav and more.',
-    current: '/work/', body,
+    current: '/work/', og: 'og/work.png', body,
     ld: [breadcrumbLd([['Home', '/'], ['Work', '/work/']])],
   };
 }
@@ -200,7 +200,7 @@ export function resume() {
 </article>`;
   return {
     path: '/resume/', title: 'Resume | Mark DeLeap King', description: 'Resume of Mark DeLeap King: engineering leader for platform, reliability, security and AI. CloudVerg, Google, GE Digital, Agennix. Download as PDF.',
-    current: '/resume/', bodyClass: 'is-resume', body,
+    current: '/resume/', og: 'og/resume.png', bodyClass: 'is-resume', body,
     ld: [breadcrumbLd([['Home', '/'], ['Resume', '/resume/']])],
   };
 }
@@ -222,7 +222,7 @@ export function about() {
   return {
     path: '/about/', title: 'About Mark DeLeap King | Engineering leader and founder of CloudVerg',
     description: 'About Mark DeLeap King: global engineering leadership at GE Digital and Google, then founder of CloudVerg, building and running live products with AI agents as the engineering team.',
-    current: '/about/', og: 'og/home.png', body,
+    current: '/about/', og: 'og/about.png', body,
     ld: [profilePageLd(`${SITE.url}/about/`, 'About Mark DeLeap King', LONG_BIO[0]), breadcrumbLd([['Home', '/'], ['About', '/about/']])],
   };
 }
@@ -249,7 +249,7 @@ ${SITE.email ? `<li><h2>Email</h2><p>${mail()}</p></li>` : ''}
 </ul></aside></div>`;
   return {
     path: '/contact/', title: 'Contact Mark DeLeap King', description: 'Contact Mark DeLeap King with a message form, by LinkedIn message or through the CloudVerg contact page.',
-    current: '/contact/', body, ld: [breadcrumbLd([['Home', '/'], ['Contact', '/contact/']])],
+    current: '/contact/', og: 'og/contact.png', body, ld: [breadcrumbLd([['Home', '/'], ['Contact', '/contact/']])],
   };
 }
 

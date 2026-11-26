@@ -20,6 +20,11 @@ p{margin:0;color:#c9ccdc;max-width:980px}.f{font:26px ui-monospace,Menlo,monospa
 const jobs = [
   ['home', card('Engineering leader', 'Mark DeLeap King', 'Platform, reliability, security and AI. Founder of CloudVerg. Previously Google and GE Digital.')],
   ['generic', card('Case study', 'Mark DeLeap King', 'How I design, build and run production platforms, and lead the engineering behind them.')],
+  ['range', card('Range', 'Every discipline, with proof', 'Engineering, AI, SRE, security, product, program, infrastructure, architecture, budgets and more. Mark DeLeap King.', 92)],
+  ['resume', card('Resume', 'Mark DeLeap King', 'Engineering leader for platform, reliability, security and AI. GE Digital, Google, Founder of CloudVerg. Download the PDF.')],
+  ['about', card('About', 'Mark DeLeap King', 'I have led engineering organizations, and I still build. Founder of CloudVerg since 2014.')],
+  ['work', card('Case studies', 'Products I designed, built and run', 'The Verg platform, ERPSav, Coprsetr, OneLifeVibe, PersonalAgent and how I run engineering with AI agents.', 84)],
+  ['contact', card('Contact', 'Send me a message', 'Recruiters and hiring leaders welcome. Mark DeLeap King, engineering leader for platform, reliability, security and AI.', 96)],
 ];
 for (const st of STUDIES) jobs.push([`case-${st.slug}`, card(st.tag, st.title.replace(/&/g, '&amp;'), 'Mark DeLeap King. ' + st.kicker.slice(0, 150).replace(/&/g, '&amp;'), 68)]);
 const browser = await chromium.launch({ channel: 'chromium' });
