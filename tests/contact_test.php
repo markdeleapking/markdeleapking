@@ -1,0 +1,87 @@
+<?php
+declare(strict_types=1);
+// Plain PHP CLI test for api/contact.php. Run: php tests/contact_test.php
+define('MDK_TEST', true);
+require __DIR__ . '/../api/contact.php';
+
+$pass = 0; $fail = 0;
+function check(string $name, bool $ok): void { global $pass, $fail; if ($ok) { $pass++; echo "  ok   $name\n"; } else { $fail++; echo "  FAIL $name\n"; } }
+function lines(string $dir): int { $f = $dir . '/messages.jsonl'; return is_file($f) ? count(file($f, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES)) : 0; }
+function fresh(): array {
+    $dir = sys_get_temp_dir() . '/mdk-test-' . bin2hex(random_bytes(4));
+    return [$dir, ['data' => $dir, 'notify_to' => '', 'mail_from' => '', 'smtp_host' => '', 'smtp_port' => 587, 'smtp_user' => '', 'smtp_pass' => '', 'per_hour' => 5, 'per_day' => 20]];
+}
+$good = ['name' => 'Ada Recruiter', 'email' => 'ada@example.com', 'company' => 'Example Co', 'topic' => 'role', 'message' => "Hello,\nwe have a role.", 'website' => ''];
+$ctx = ['method' => 'POST', 'ip' => '203.0.113.7', 'ua' => 'test', 'now' => 1700000000];
+
+[$dir, $cfg] = fresh();
+[$s, $to] = mdk_handle($good, $ctx, $cfg);
+check('valid post redirects to sent', $s === 303 && $to === '/contact/sent/');
+check('valid post is stored', lines($dir) === 1);
+$row = json_decode(file(  $dir . '/messages.jsonl')[0], true);
+check('stored row has the fields', $row['name'] === 'Ada Recruiter' && $row['email'] === 'ada@example.com' && $row['topic'] === 'role' && $row['ip'] === '203.0.113.7' && $row['message'] === "Hello,\nwe have a role." && isset($row['time'], $row['user_agent']));
+
+$bad = [
+    'missing name' => ['name' => ''] + $good,
+    'missing email' => ['email' => ''] + $good,
+    'missing message' => ['message' => '  '] + $good,
+    'bad email' => ['email' => 'not-an-email'] + $good,
+    'CRLF in name' => ['name' => "Ada\r\nBcc: x@example.com"] + $good,
+    'LF in email' => ['email' => "ada@example.com\nBcc: x@example.com"] + $good,
+    'CRLF in company' => ['company' => "Co\r\nX: y"] + $good,
+    'oversize message' => ['message' => str_repeat('a', 4001)] + $good,
+    'oversize name' => ['name' => str_repeat('n', 121)] + $good,
+    'bad topic' => ['topic' => 'spam'] + $good,
+    'array field' => ['name' => ['a']] + $good,
+];
+foreach ($bad as $label => $post) {
+    [$d, $c] = fresh();
+    [$s, $to] = mdk_handle($post, $ctx, $c);
+    check("$label goes to error", $s === 303 && $to === '/contact/error/');
+    check("$label stores nothing", lines($d) === 0);
+}
+
+[$d, $c] = fresh();
+[$s, $to] = mdk_handle(['website' => 'http://spam.example'] + $good, $ctx, $c);
+check('honeypot goes to sent', $s === 303 && $to === '/contact/sent/');
+check('honeypot stores nothing', lines($d) === 0);
+
+[$s] = mdk_handle($good, ['method' => 'GET'] + $ctx, $c);
+check('GET is 405', $s === 405);
+
+// Rate limit: 5 per hour from one address, a different address is unaffected, and the window slides.
+[$d, $c] = fresh();
+$res = [];
+for ($i = 1; $i <= 6; $i++) $res[] = mdk_handle($good, $ctx, $c)[1];
+check('first five are sent', array_slice($res, 0, 5) === array_fill(0, 5, '/contact/sent/'));
+check('sixth in an hour is refused', $res[5] === '/contact/error/');
+check('refused message is not stored', lines($d) === 5);
+check('another address still works', mdk_handle($good, ['ip' => '198.51.100.9'] + $ctx, $c)[1] === '/contact/sent/');
+check('allowed again after an hour', mdk_handle($good, ['now' => $ctx['now'] + 3700] + $ctx, $c)[1] === '/contact/sent/');
+// Daily cap of 20.
+[$d, $c] = fresh();
+$n = 0; $t = $ctx['now'];
+for ($i = 0; $i < 24; $i++) { $t += 1000; if (mdk_handle($good, ['now' => $t] + $ctx, $c)[1] === '/contact/sent/') $n++; }
+check('daily cap holds at 20', $n === 20 && lines($d) === 20);
+
+// Notification message: headers cannot be injected, Reply-To is the validated sender, subject is ASCII-safe.
+$cfgm = ['mail_from' => 'site@example.com', 'notify_to' => 'me@example.com'];
+$m = mdk_build_message($cfgm, ['name' => "Zo\u{eb} O'Neil", 'email' => 'zoe@example.com', 'company' => '', 'topic' => 'speaking', 'message' => "Line one\n.dot line"], 1700000000);
+[$head, $body] = explode("\r\n\r\n", $m, 2);
+check('mail has Reply-To of the sender', str_contains($head, "Reply-To: <zoe@example.com>"));
+check('mail subject is ASCII-safe', (bool) preg_match('/^Subject: [\x20-\x7E\r\n]+$/m', $head) && str_contains($head, '=?UTF-8?'));
+check('mail is plain text', str_contains($head, 'Content-Type: text/plain; charset=UTF-8') && !str_contains($m, '<html'));
+check('mail dot-stuffs lines', str_contains($body, "\r\n..dot line"));
+
+// Without SMTP settings notify does nothing and does not throw.
+mdk_notify($cfg, $row, 1700000000);
+check('notify without SMTP settings is silent', true);
+
+// A data directory that cannot be written goes to error.
+[$s, $to] = mdk_handle($good, $ctx, ['data' => '/proc/nonexistent/mdk'] + $cfg);
+check('unwritable data dir goes to error', $s === 303 && $to === '/contact/error/');
+
+foreach (glob(sys_get_temp_dir() . '/mdk-test-*') ?: [] as $d) { foreach (glob($d . '/*') ?: [] as $f) @unlink($f); @rmdir($d); }
+
+echo "\n$pass passed, $fail failed\n";
+exit($fail ? 1 : 0);

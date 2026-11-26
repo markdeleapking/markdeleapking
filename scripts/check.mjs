@@ -121,14 +121,30 @@ if (weight > 650 * 1024) bad('home page over 650 KB');
 for (const p of ['404.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'favicon.svg', 'og/home.png', 'og/generic.png', 'og/case-verg-console.png', 'Mark-DeLeap-King-Resume.pdf']) if (!existsSync(join(DIST, p))) bad(`missing ${p}`);
 const robots = readFileSync(join(DIST, 'robots.txt'), 'utf8');
 if (/Disallow:\s*\S/.test(robots)) bad('robots.txt disallows something');
+const isIndexable = (f) => !f.endsWith('404.html') && !/<meta name="robots" content="noindex">/.test(readFileSync(f, 'utf8'));
 const sm = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
-for (const f of htmls.filter((x) => !x.endsWith('404.html'))) { const u = 'https://markdeleapking.com' + rel(f).replace(/index\.html$/, ''); if (!sm.includes(`<loc>${u}</loc>`)) bad(`sitemap lacks ${u}`); }
+for (const f of htmls.filter(isIndexable)) { const u = 'https://markdeleapking.com' + rel(f).replace(/index\.html$/, ''); if (!sm.includes(`<loc>${u}</loc>`)) bad(`sitemap lacks ${u}`); }
 const llms = readFileSync(join(DIST, 'llms.txt'), 'utf8');
-for (const f of htmls.filter((x) => !x.endsWith('404.html'))) { const u = 'https://markdeleapking.com' + rel(f).replace(/index\.html$/, ''); if (!llms.includes(`(${u})`)) bad(`llms.txt lacks ${u}`); }
+for (const f of htmls.filter(isIndexable)) { const u = 'https://markdeleapking.com' + rel(f).replace(/index\.html$/, ''); if (!llms.includes(`(${u})`)) bad(`llms.txt lacks ${u}`); }
 const src = readFileSync(join(dirname(DIST), 'build.mjs'), 'utf8');
 if (!/^export const CONTACT_EMAIL = '';/m.test(src)) console.log("note: CONTACT_EMAIL is not empty in build.mjs");
 const emailPublic = /mailto:/.test(htmls.map((f) => readFileSync(f, 'utf8')).join(''));
 if (emailPublic && /CONTACT_EMAIL = ''/.test(src)) bad('mailto rendered while CONTACT_EMAIL is empty');
+// 5c. Contact form: a real POST form, the handler present, result pages noindex, and no other PHP.
+const contactHtml = readFileSync(join(DIST, 'contact', 'index.html'), 'utf8');
+const formTag = (contactHtml.match(/<form\b[^>]*>/) || [''])[0];
+if (!/method="post"/.test(formTag) || !/action="\/api\/contact\.php"/.test(formTag)) bad('/contact/ lacks a form with method=post and action=/api/contact.php');
+for (const n of ['name', 'email', 'company', 'topic', 'message', 'website']) if (!new RegExp(`name="${n}"`).test(contactHtml)) bad(`/contact/ form lacks field ${n}`);
+if (!existsSync(join(DIST, 'api', 'contact.php'))) bad('dist/api/contact.php missing');
+for (const p of ['contact/sent', 'contact/error']) {
+  const f = join(DIST, p, 'index.html');
+  if (!existsSync(f)) bad(`/${p}/ missing`); else if (!/<meta name="robots" content="noindex">/.test(readFileSync(f, 'utf8'))) bad(`/${p}/ lacks noindex`);
+  if (sm.includes(`/${p}/`) || llms.includes(`/${p}/`)) bad(`/${p}/ is listed in the sitemap or llms.txt`);
+}
+const php = files.filter((f) => f.endsWith('.php')).map(rel);
+if (php.length !== 1 || php[0] !== '/api/contact.php') bad(`unexpected php files in dist: ${php.join(', ')}`);
+console.log(`contact: form ok, php files in dist: ${php.join(', ')}, result pages noindex and unlisted`);
+
 console.log(`files: ${files.length} in dist`);
 
 console.log(fail ? `\n${fail} problem(s)` : '\nALL CHECKS PASSED');

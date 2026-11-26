@@ -50,6 +50,10 @@ for (const p of pages) {
   writeFileSync(file, render(p));
 }
 
+// Contact form handler (PHP, reviewed separately). The only .php file in the site.
+mkdirSync(join(OUT, 'api'), { recursive: true });
+cpSync(join(ROOT, 'api/contact.php'), join(OUT, 'api/contact.php'));
+
 const today = new Date().toISOString().slice(0, 10);
 const indexable = pages.filter((p) => !p.noindex);
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((p) => `<url><loc>${SITE.url}${p.path}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);

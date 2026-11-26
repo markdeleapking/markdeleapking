@@ -1,0 +1,249 @@
+<?php
+declare(strict_types=1);
+// Contact form handler for markdeleapking.com.
+// POST only. Always answers 303 to /contact/sent/ or /contact/error/ (405 for other methods), never echoes input.
+// Order of work: validate, rate limit, persist to a JSON lines file, then best-effort email.
+// Config comes from the environment, or from /etc/markdeleapking/contact.env (KEY=VALUE lines). No secrets live in the repo.
+//   MDK_DATA_DIR   where messages.jsonl and the rate file live (default /var/lib/markdeleapking)
+//   MDK_NOTIFY_TO  address that receives the notification
+//   MDK_MAIL_FROM  From address of the notification
+//   MDK_SMTP_HOST, MDK_SMTP_PORT, MDK_SMTP_USER, MDK_SMTP_PASS  submission server (STARTTLS, verified certificate)
+
+const MDK_TOPICS = ['role' => 'A role', 'introduction' => 'An introduction', 'speaking' => 'Speaking or writing', 'other' => 'Something else'];
+const MDK_SENT = '/contact/sent/';
+const MDK_ERROR = '/contact/error/';
+const MDK_ENV_FILE = '/etc/markdeleapking/contact.env';
+
+/** Settings from the environment, falling back to the env file. */
+function mdk_config(?string $file = null): array {
+    $file ??= MDK_ENV_FILE;
+    $fromFile = [];
+    if (is_readable($file)) {
+        foreach (file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $line) {
+            if ($line[0] === '#' || !str_contains($line, '=')) continue;
+            [$k, $v] = explode('=', $line, 2);
+            $fromFile[trim($k)] = trim($v, " \t\"'");
+        }
+    }
+    $get = function (string $k, string $default = '') use ($fromFile): string {
+        $v = getenv($k);
+        if ($v !== false && $v !== '') return $v;
+        return $fromFile[$k] ?? $default;
+    };
+    return [
+        'data' => rtrim($get('MDK_DATA_DIR', '/var/lib/markdeleapking'), '/'),
+        'notify_to' => $get('MDK_NOTIFY_TO'),
+        'mail_from' => $get('MDK_MAIL_FROM'),
+        'smtp_host' => $get('MDK_SMTP_HOST'),
+        'smtp_port' => (int) $get('MDK_SMTP_PORT', '587'),
+        'smtp_user' => $get('MDK_SMTP_USER'),
+        'smtp_pass' => $get('MDK_SMTP_PASS'),
+        'per_hour' => 5,
+        'per_day' => 20,
+    ];
+}
+
+/** One posted field as a clean string, or null when it is missing, not text or too long. Newlines allowed only when $multiline. */
+function mdk_field(array $post, string $name, int $max, bool $multiline = false): ?string {
+    $v = $post[$name] ?? '';
+    if (!is_string($v)) return null;
+    if (!$multiline && preg_match('/[\r\n]/', $v)) return null; // header injection
+    $v = str_replace(["\r\n", "\r"], "\n", $v);
+    $v = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/', '', $v) ?? '';
+    $v = trim($v);
+    if (!mb_check_encoding($v, 'UTF-8') || mb_strlen($v, 'UTF-8') > $max) return null;
+    return $v;
+}
+
+/** Counts this attempt against the client's hourly and daily limits. Returns false when over a limit or when the store cannot be used. */
+function mdk_rate_ok(string $dir, string $ip, int $perHour, int $perDay, int $now): bool {
+    $path = $dir . '/ratelimit.json';
+    $fp = @fopen($path, 'c+');
+    if (!$fp) return false;
+    @chmod($path, 0640);
+    try {
+        if (!flock($fp, LOCK_EX)) return false;
+        $raw = stream_get_contents($fp);
+        $all = is_string($raw) && $raw !== '' ? json_decode($raw, true) : [];
+        if (!is_array($all)) $all = [];
+        foreach ($all as $k => $list) { // forget anything older than a day
+            $all[$k] = array_values(array_filter(is_array($list) ? $list : [], fn($t) => is_int($t) && $t > $now - 86400));
+            if (!$all[$k]) unset($all[$k]);
+        }
+        $mine = $all[$ip] ?? [];
+        $lastHour = count(array_filter($mine, fn($t) => $t > $now - 3600));
+        if ($lastHour >= $perHour || count($mine) >= $perDay) return false;
+        $mine[] = $now;
+        $all[$ip] = $mine;
+        ftruncate($fp, 0);
+        rewind($fp);
+        $ok = fwrite($fp, json_encode($all)) !== false;
+        fflush($fp);
+        return $ok;
+    } finally {
+        fclose($fp);
+    }
+}
+
+/** Appends one JSON line to messages.jsonl under an exclusive lock. */
+function mdk_store(string $dir, array $row): bool {
+    $path = $dir . '/messages.jsonl';
+    $fp = @fopen($path, 'ab');
+    if (!$fp) return false;
+    try {
+        if (!flock($fp, LOCK_EX)) return false;
+        $line = json_encode($row, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
+        if ($line === false) return false;
+        $line .= "\n";
+        $written = fwrite($fp, $line);
+        fflush($fp);
+        @chmod($path, 0640);
+        return $written === strlen($line);
+    } finally {
+        fclose($fp);
+    }
+}
+
+function mdk_hdr(string $v): string {
+    return trim(preg_replace('/[\r\n\x00]+/', ' ', $v) ?? '');
+}
+
+/** The complete notification message (headers and quoted-printable body), ready for SMTP DATA. */
+function mdk_build_message(array $cfg, array $row, int $now): string {
+    $subject = mdk_hdr('[markdeleapking.com] ' . (MDK_TOPICS[$row['topic']] ?? 'Message') . ': ' . $row['name']);
+    $subject = mb_encode_mimeheader($subject, 'UTF-8', 'B', "\r\n");
+    $text = "New message from the contact form.\n\n"
+        . 'Name: ' . $row['name'] . "\n"
+        . 'Email: ' . $row['email'] . "\n"
+        . 'Company: ' . ($row['company'] !== '' ? $row['company'] : '-') . "\n"
+        . 'About: ' . (MDK_TOPICS[$row['topic']] ?? $row['topic']) . "\n\n"
+        . $row['message'] . "\n";
+    $h = [
+        'Date: ' . gmdate('D, d M Y H:i:s', $now) . ' +0000',
+        'From: "markdeleapking.com" <' . mdk_hdr($cfg['mail_from']) . '>',
+        'To: <' . mdk_hdr($cfg['notify_to']) . '>',
+        'Reply-To: <' . mdk_hdr($row['email']) . '>',
+        'Subject: ' . $subject,
+        'Message-ID: <' . bin2hex(random_bytes(12)) . '@markdeleapking.com>',
+        'MIME-Version: 1.0',
+        'Content-Type: text/plain; charset=UTF-8',
+        'Content-Transfer-Encoding: quoted-printable',
+        'Auto-Submitted: auto-generated',
+    ];
+    $body = quoted_printable_encode(str_replace("\n", "\r\n", $text));
+    $body = preg_replace('/^\./m', '..', $body) ?? $body; // dot-stuffing
+    return implode("\r\n", $h) . "\r\n\r\n" . $body . "\r\n";
+}
+
+/** Sends one plain-text message over SMTP with STARTTLS and a verified certificate. Throws on any failure. */
+function mdk_smtp_send(array $cfg, string $message): void {
+    $host = $cfg['smtp_host'];
+    $ctx = stream_context_create(['ssl' => ['peer_name' => $host, 'verify_peer' => true, 'verify_peer_name' => true, 'SNI_enabled' => true]]);
+    $fp = @stream_socket_client('tcp://' . $host . ':' . $cfg['smtp_port'], $errno, $err, 10, STREAM_CLIENT_CONNECT, $ctx);
+    if (!$fp) throw new RuntimeException('smtp connect failed: ' . $err);
+    stream_set_timeout($fp, 10);
+    $deadline = microtime(true) + 10;
+    $read = function () use ($fp, $deadline): array {
+        $all = '';
+        while (($l = fgets($fp, 1024)) !== false) {
+            $all .= $l;
+            if (strlen($l) < 4 || $l[3] === ' ') break;
+            if (microtime(true) > $deadline) throw new RuntimeException('smtp timeout');
+        }
+        return [(int) substr($all, 0, 3), $all];
+    };
+    $cmd = function (string $c, array $ok) use ($fp, $read): void {
+        fwrite($fp, $c . "\r\n");
+        [$code] = $read();
+        if (!in_array($code, $ok, true)) throw new RuntimeException('smtp ' . explode(' ', $c)[0] . ' -> ' . $code);
+    };
+    try {
+        [$code] = $read();
+        if ($code !== 220) throw new RuntimeException('smtp greeting ' . $code);
+        $cmd('EHLO markdeleapking.com', [250]);
+        $cmd('STARTTLS', [220]);
+        if (stream_socket_enable_crypto($fp, true, STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT | STREAM_CRYPTO_METHOD_TLSv1_3_CLIENT) !== true) throw new RuntimeException('tls failed');
+        $cmd('EHLO markdeleapking.com', [250]);
+        $cmd('AUTH LOGIN', [334]);
+        $cmd(base64_encode($cfg['smtp_user']), [334]);
+        $cmd(base64_encode($cfg['smtp_pass']), [235]);
+        $cmd('MAIL FROM:<' . mdk_hdr($cfg['mail_from']) . '>', [250]);
+        $cmd('RCPT TO:<' . mdk_hdr($cfg['notify_to']) . '>', [250, 251]);
+        $cmd('DATA', [354]);
+        $cmd($message . '.', [250]);
+        $cmd('QUIT', [221]);
+    } finally {
+        fclose($fp);
+    }
+}
+
+/** Best effort: a failure is logged and never loses or blocks the message. */
+function mdk_notify(array $cfg, array $row, int $now): void {
+    foreach (['smtp_host', 'smtp_user', 'smtp_pass', 'notify_to', 'mail_from'] as $k) if ($cfg[$k] === '') return; // not configured: the stored line is the record
+    if (!filter_var($cfg['notify_to'], FILTER_VALIDATE_EMAIL) || !filter_var($cfg['mail_from'], FILTER_VALIDATE_EMAIL)) return;
+    try {
+        mdk_smtp_send($cfg, mdk_build_message($cfg, $row, $now));
+    } catch (Throwable $e) {
+        error_log('markdeleapking contact: mail not sent: ' . $e->getMessage());
+    }
+}
+
+/**
+ * The whole request as a function: returns [HTTP status, Location]. 405 has no Location.
+ * $ctx: method, ip, ua, and optionally now (tests).
+ */
+function mdk_handle(array $post, array $ctx, array $cfg): array {
+    if (($ctx['method'] ?? '') !== 'POST') return [405, ''];
+    $now = $ctx['now'] ?? time();
+
+    // Honeypot: look successful, do nothing.
+    $trap = $post['website'] ?? '';
+    if (!is_string($trap) || $trap !== '') return [303, MDK_SENT];
+
+    $name = mdk_field($post, 'name', 120);
+    $email = mdk_field($post, 'email', 200);
+    $company = mdk_field($post, 'company', 160);
+    $message = mdk_field($post, 'message', 4000, true);
+    $topic = $post['topic'] ?? '';
+    if ($name === null || $email === null || $company === null || $message === null) return [303, MDK_ERROR];
+    if ($name === '' || $message === '' || $email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) return [303, MDK_ERROR];
+    if (!is_string($topic) || !array_key_exists($topic, MDK_TOPICS)) return [303, MDK_ERROR];
+
+    $dir = $cfg['data'];
+    if (!is_dir($dir) && !@mkdir($dir, 0750, true) && !is_dir($dir)) return [303, MDK_ERROR];
+    $ip = (string) ($ctx['ip'] ?? '');
+    if (!mdk_rate_ok($dir, $ip, $cfg['per_hour'], $cfg['per_day'], $now)) return [303, MDK_ERROR];
+
+    $row = [
+        'time' => gmdate('c', $now), 'ip' => $ip, 'name' => $name, 'email' => $email, 'company' => $company,
+        'topic' => $topic, 'message' => $message, 'user_agent' => mb_substr(preg_replace('/[\x00-\x1F\x7F]/', '', (string) ($ctx['ua'] ?? '')) ?? '', 0, 300, 'UTF-8'),
+    ];
+    if (!mdk_store($dir, $row)) return [303, MDK_ERROR];
+
+    mdk_notify($cfg, $row, $now);
+    return [303, MDK_SENT];
+}
+
+if (!defined('MDK_TEST')) {
+    ini_set('display_errors', '0');
+    ini_set('log_errors', '1');
+    $go = function (int $status, string $to = ''): never {
+        http_response_code($status);
+        header('Cache-Control: no-store');
+        if ($status === 405) header('Allow: POST');
+        if ($to !== '') header('Location: ' . $to);
+        exit;
+    };
+    set_exception_handler(function (Throwable $e) use ($go): void {
+        error_log('markdeleapking contact: ' . $e->getMessage());
+        $go(303, MDK_ERROR);
+    });
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') $go(405);
+    if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 16384) $go(303, MDK_ERROR);
+    [$status, $to] = mdk_handle($_POST, [
+        'method' => 'POST',
+        'ip' => (string) ($_SERVER['REMOTE_ADDR'] ?? ''),
+        'ua' => (string) ($_SERVER['HTTP_USER_AGENT'] ?? ''),
+    ], mdk_config());
+    $go($status, $to);
+}

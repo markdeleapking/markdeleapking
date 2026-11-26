@@ -49,9 +49,9 @@ function showcase() {
   const vcards = verg.map((g) => { const m = GALLERY_META[g.name]; return `<li class="vcard">${visual(g, m)}<div class="gb"><h4>${esc(g.name)}</h4><p>${esc(g.line)}</p>${bullets(g)}<p class="gl"><a class="vis" href="${g.url}" rel="noopener">Product page<span class="sr"> for ${esc(g.name)}</span></a></p></div></li>`; }).join('');
   const t2 = tierOf(2).map((g, i) => `<li class="gcard wide">${visual(g, GALLERY_META[g.name], i)}<div class="gb"><h4>${esc(g.name)}</h4><p>${esc(g.line)}</p>${bullets(g)}${links(g, GALLERY_META[g.name])}</div></li>`).join('');
   const t3 = tierOf(3).map((g, i) => gcard(g, i)).join('');
-  return `<div class="tier tier-1" id="tier-1"><header class="tier-h"><span class="tier-n mono" aria-hidden="true">Tier 1</span><h3>CloudVerg and the Verg platform</h3><p>The company I run, and the seven products I built on it for teams that run their own machines.</p></header>${feature}<ul class="verg">${vcards}</ul><p class="tier-note">All seven run in one console. <a class="vis" href="https://console.cloudverg.com" rel="noopener">Open the console</a><span class="sep" aria-hidden="true">/</span><a href="/work/verg-console/">Read the Verg case study</a></p></div>
-<div class="tier tier-2" id="tier-2"><header class="tier-h"><span class="tier-n mono" aria-hidden="true">Tier 2</span><h3>Business software</h3></header><ul class="biz">${t2}</ul></div>
-<div class="tier tier-3" id="tier-3"><header class="tier-h"><span class="tier-n mono" aria-hidden="true">Tier 3</span><h3>Community platforms</h3><p>OneLifeVibe is the network and sign-on that connects them, with PersonalAgent beside it.</p></header><ul class="gallery">${t3}</ul></div>`;
+  return `<div class="tier tier-1" id="tier-1"><header class="tier-h"><span class="tier-n mono">The company and its platform</span><h3>CloudVerg and the Verg platform</h3><p>The company I run, and the seven products I built on it for teams that run their own machines.</p></header>${feature}<ul class="verg">${vcards}</ul><p class="tier-note">All seven run in one console. <a class="vis" href="https://console.cloudverg.com" rel="noopener">Open the console</a><span class="sep" aria-hidden="true">/</span><a href="/work/verg-console/">Read the Verg case study</a></p></div>
+<div class="tier tier-2" id="tier-2"><header class="tier-h"><h3>Business software</h3></header><ul class="biz">${t2}</ul></div>
+<div class="tier tier-3" id="tier-3"><header class="tier-h"><h3>Community platforms</h3><p>OneLifeVibe is the network and sign-on that connects them, with PersonalAgent beside it.</p></header><ul class="gallery">${t3}</ul></div>`;
 }
 
 function rangeCards(detail = false) {
@@ -68,7 +68,7 @@ export function home() {
 <span class="rule" aria-hidden="true"></span>
 <p class="hero-line">I have led engineering organizations, and I still build.</p>
 <p class="hero-sub">${esc(SITE.titleLine)}</p>
-<p class="actions">${btn('/resume/', 'View resume')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${SITE.email ? btn('mailto:' + esc(SITE.email), 'Email', 'secondary') : ''}</p>
+<p class="actions">${btn('/resume/', 'View resume')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/contact/', 'Send a message', 'secondary')}${SITE.email ? btn('mailto:' + esc(SITE.email), 'Email', 'secondary') : ''}</p>
 <ul class="chips">${CHIPS.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
 </div>
 <figure class="hero-photo"><div class="ring"><img src="${asset('img/mark-480.webp')}" srcset="${asset('img/mark-240.webp')} 240w, ${asset('img/mark-480.webp')} 480w" sizes="(min-width: 48rem) 22rem, 70vw" width="480" height="480" alt="Mark DeLeap King" decoding="async"></div></figure>
@@ -102,7 +102,7 @@ ${diagram({ id: 'pl', title: 'The platform underneath the products', desc: 'Peop
 <section class="wrap strip" aria-label="How I work"><h2 class="sr">How I work</h2><ul>${PRINCIPLES.map(([h, t]) => `<li><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></section>
 ${sec('06', 'experience', 'Experience', `<ol class="timeline">${EXPERIENCE.map((e) => `<li><p class="when">${esc(e.dates)}</p><div class="tl-b"><h3>${esc(e.short || e.role)}</h3><p class="org">${esc(e.org)}</p><p>${esc(e.line)}</p></div></li>`).join('')}</ol><p class="more-link"><a href="/resume/">Full resume</a></p>`)}
 ${sec('07', 'contact', 'What I am looking for', `<div class="looking"><div><p class="big">${esc(LOOKING_FOR.lead)}</p><ul class="plain">${roles}</ul><p>${esc(LOOKING_FOR.close)}</p><p class="muted">${esc(LOOKING_FOR.where)}</p></div>
-<div class="cta"><p class="mono-l">Say hello</p><p>The quickest way to reach me is a message on LinkedIn.</p><p class="actions">${btn(SITE.linkedin, 'LinkedIn')}${btn('/resume/', 'View resume', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}<p><a href="/contact/">Other ways to reach me</a></p></div></div>`)}
+<div class="cta"><p class="mono-l">Say hello</p><p>The quickest way to reach me is a message on LinkedIn.</p><p class="actions">${btn(SITE.linkedin, 'LinkedIn')}${btn('/contact/', 'Send a message', 'secondary')}${btn('/resume/', 'View resume', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</div></div>`)}
 <section class="wrap writing" aria-labelledby="writing-h"><h2 id="writing-h">Writing</h2><ul>${WRITING.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}<li>Book: <a href="${SITE.book}"><em>Perceptions &amp; Realities</em></a> (2025)</li></ul></section>`;
   return {
     path: '/', title: 'Mark DeLeap King | Engineering leader: platform, reliability, security and AI',
@@ -226,15 +226,41 @@ export function about() {
 
 // ---------- Contact ----------
 export function contact() {
+  const f = (id, label, control, hint = '') => `<div class="field"><label for="${id}">${label}</label>${control}${hint ? `<p class="hint" id="${id}-h">${hint}</p>` : ''}</div>`;
+  const form = `<form class="cform" method="post" action="/api/contact.php" accept-charset="UTF-8">
+<p class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
+${f('c-name', 'Name <span class="req">(required)</span>', '<input id="c-name" name="name" type="text" required maxlength="120" autocomplete="name" aria-describedby="c-name-h">', 'Your full name.')}
+${f('c-email', 'Email <span class="req">(required)</span>', '<input id="c-email" name="email" type="email" required maxlength="200" autocomplete="email" inputmode="email" aria-describedby="c-email-h">', 'I use it only to reply.')}
+${f('c-company', 'Company <span class="opt">(optional)</span>', '<input id="c-company" name="company" type="text" maxlength="160" autocomplete="organization">')}
+${f('c-topic', 'What is this about?', '<select id="c-topic" name="topic"><option value="role">A role</option><option value="introduction">An introduction</option><option value="speaking">Speaking or writing</option><option value="other">Something else</option></select>')}
+${f('c-message', 'Message <span class="req">(required)</span>', '<textarea id="c-message" name="message" required rows="7" maxlength="4000" aria-describedby="c-message-h"></textarea>', 'Up to 4000 characters.')}
+<p class="actions"><button class="btn btn-primary" type="submit">Send message</button></p>
+<p class="muted">Your message goes straight to me.</p>
+</form>`;
   const body = `<div class="wrap page-head hero-band"><p class="eyebrow">Say hello</p><h1>Contact</h1><span class="rule" aria-hidden="true"></span><p class="lede">Recruiters and hiring leaders are welcome. A short note about the role and the company is plenty.</p></div>
-<div class="wrap block"><ul class="routes">
+<div class="wrap block contact-grid"><section class="cform-wrap" aria-labelledby="form-h"><h2 id="form-h">Send a message</h2>${form}</section>
+<aside class="routes-col" aria-label="Other ways to reach me"><ul class="routes">
 <li><h2>LinkedIn</h2><p>The quickest route. Send a message on LinkedIn.</p><p>${btn(SITE.linkedin, 'Message me on LinkedIn')}</p></li>
 <li><h2>CloudVerg</h2><p>For work with my company, use the CloudVerg contact page.</p><p>${btn(SITE.companyContact, 'CloudVerg contact page', 'secondary')}</p></li>
 ${SITE.email ? `<li><h2>Email</h2><p>${mail()}</p></li>` : ''}
-</ul></div>`;
+</ul></aside></div>`;
   return {
-    path: '/contact/', title: 'Contact Mark DeLeap King', description: 'Contact Mark DeLeap King by LinkedIn message or through the CloudVerg contact page.',
+    path: '/contact/', title: 'Contact Mark DeLeap King', description: 'Contact Mark DeLeap King with a message form, by LinkedIn message or through the CloudVerg contact page.',
     current: '/contact/', body, ld: [breadcrumbLd([['Home', '/'], ['Contact', '/contact/']])],
+  };
+}
+
+export function contactSent() {
+  return {
+    path: '/contact/sent/', title: 'Message sent | Mark DeLeap King', description: 'Your message was sent to Mark DeLeap King.', noindex: true, current: '/contact/',
+    body: `<div class="wrap page-head hero-band"><p class="eyebrow">Message sent</p><h1>Thank you</h1><span class="rule" aria-hidden="true"></span><p class="lede">Thank you. I read every message and reply within two working days.</p><p class="actions">${btn('/', 'Home')}${btn('/work/', 'Case studies', 'secondary')}${btn('/resume/', 'Resume', 'secondary')}</p></div>`,
+  };
+}
+
+export function contactError() {
+  return {
+    path: '/contact/error/', title: 'Message not sent | Mark DeLeap King', description: 'Your message could not be sent. Try again or use LinkedIn.', noindex: true, current: '/contact/',
+    body: `<div class="wrap page-head hero-band"><p class="eyebrow">Message not sent</p><h1>That did not go through</h1><span class="rule" aria-hidden="true"></span><p class="lede">Your message could not be sent. A required field may have been empty or invalid, or too many messages came from your connection in a short time.</p><p>Please go back and try again in a little while, or message me on LinkedIn.</p><p class="actions">${btn('/contact/', 'Back to the form')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}</p></div>`,
   };
 }
 
@@ -245,4 +271,4 @@ export function notFound() {
   };
 }
 
-export const allPages = () => [home(), workIndex(), rangePage(), ...casePages(), resume(), about(), contact(), notFound()];
+export const allPages = () => [home(), workIndex(), rangePage(), ...casePages(), resume(), about(), contact(), contactSent(), contactError(), notFound()];
