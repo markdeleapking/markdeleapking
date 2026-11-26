@@ -1,12 +1,13 @@
 # Range: every discipline, with proof
 
 Source of truth for the "Range" section and /range/ page. Each row: discipline, one line of what I do, proof (things that are live or were shipped).
-Rules: same as profile.md. No headcounts, no member/user counts, no dollar figures, no em dashes, nothing internal. Do not add rows or proofs.
+Rules: same as profile.md. No headcounts, no member/user counts, no dollar figures, no em dashes, nothing internal. Do not add rows or proofs unless the owner directs it (2026-11-26: owner asked to highlight board, advisory, seniority and capital, so the executive row was added from facts in profile.md).
 
 Intro line: "The disciplines I have led or built, and where to see the proof."
 
 | Discipline | What I do | Proof |
 |---|---|---|
+| Executive leadership, board and advisory | Sit on the senior leadership team and put strategy, risk and investment cases plainly to executives, boards and auditors. | Senior Vice President, Technology on the senior leadership team of Agennix AG, publicly listed from 2009, with technology budgets, risk and compliance held to board, auditor and regulator scrutiny. Senior Director at GE Digital. Founded two companies: Sceptre, profitable for seven years, and CloudVerg, self-funded and first an advisory practice for enterprise leaders. |
 | Engineering leadership | Build and lead engineering organizations, set standards, grow managers and principal engineers. | Global engineering organization at GE Digital across three continents. Engineering productivity at Google. Founder of CloudVerg. |
 | AI and agents | Ship AI products that survive production, and run AI agents as an engineering team. | PersonalAgent (agent with its own sandboxed browser). MCP gateway in the official MCP registry. Planner and worker agent process behind every CloudVerg release. /work/ai-native-engineering/ |
 | Applied machine learning and LLM applications | Apply models where they earn their place: tool calling, retrieval, on-device models, content safety, voice. | Aisenatus (simulated senators debate with live sources). StoryChoose (stories read aloud with a voice per character). On-device AI writing help on HelpBLESS. Content safety across member sites. |
@@ -22,7 +23,7 @@ Intro line: "The disciplines I have led or built, and where to see the proof."
 | Operations and process | Turn tribal knowledge into written, repeatable process. | Six Sigma. Delivery governance and change control at GE Digital. Incident playbooks, deploy locks and a support desk at CloudVerg. |
 | Marketing and growth | Build the machinery that brings people in: positioning, search, content, paid campaigns, lifecycle email, attribution. | Positioning and launch for every CloudVerg product. Programmatic SEO content engine, AI search readiness (llms.txt, structured data), paid search campaigns, a twice-weekly newsletter, first-touch attribution. |
 | Mobile and web apps | Mobile-first products that install like apps. | PersonalAgent as an installable PWA. Browser extensions. Every product tested on phones first, to WCAG 2.2 AA. |
-| Budget, finance and FinOps | Own the budget, the vendors and the unit economics. | One of the division's larger operating budgets at GE Digital across hosting, cloud and platform operations. Vendor management at Agennix AG. Pricing models, Stripe Billing and PayPal with money computed by deterministic rules. AI gateway with hard ceilings that cut AI spend by more than 70 percent. |
+| Budget, capital and FinOps | Own the budget, capital allocation, the vendors and the unit economics. | One of the division's larger operating budgets at GE Digital across hosting, cloud and platform operations. Vendor management at Agennix AG. Pricing models, Stripe Billing and PayPal with money computed by deterministic rules. AI gateway with hard ceilings that cut AI spend by more than 70 percent. |
 | Content and communication | Explain hard things plainly to executives, customers and engineers, in writing and on screen. | Author of "Perceptions & Realities" (2025). Articles on SOC 2, managed services and cost recovery. Guides, product copy and explainer films for CloudVerg products. |
 
 ## Live products for the gallery
