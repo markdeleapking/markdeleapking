@@ -314,6 +314,24 @@ console.log('dates: case studies show an updated date that matches Article dateM
   console.log(`og: ${seen.size} top-level pages with distinct preview images`);
 }
 
+// Sitemap lastmod comes from content/page-dates.json (changes only with content), and ProfilePage agrees.
+{
+  const dates = JSON.parse(readFileSync(join(DIST, '..', 'content', 'page-dates.json'), 'utf8'));
+  const sm = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
+  for (const [, loc, mod] of sm.matchAll(/<loc>https:\/\/markdeleapking\.com([^<]*)<\/loc><lastmod>([^<]+)<\/lastmod>/g)) {
+    if (!dates[loc] || dates[loc].modified !== mod) bad(`sitemap: ${loc} lastmod ${mod} differs from page-dates.json`);
+  }
+  for (const [pg, path] of [['index.html', '/'], ['about/index.html', '/about/']]) {
+    const m = (readFileSync(join(DIST, pg), 'utf8').match(/"@type":"ProfilePage"[^<]*?"dateModified":"([^"]+)"/) || [])[1];
+    if (m !== dates[path]?.modified) bad(`${pg}: ProfilePage dateModified ${m} differs from page date ${dates[path]?.modified}`);
+  }
+  for (const slug of readdirSync(join(DIST, 'work')).filter((d) => existsSync(join(DIST, 'work', d, 'index.html')))) {
+    const vis = (readFileSync(join(DIST, 'work', slug, 'index.html'), 'utf8').match(/Updated <time datetime="([^"]+)">/) || [])[1];
+    if (dates[`/work/${slug}/`] && dates[`/work/${slug}/`].modified < vis) bad(`sitemap: /work/${slug}/ lastmod older than its visible updated date`);
+  }
+  console.log(`dates: sitemap lastmod and ProfilePage follow content changes (${new Set(Object.values(dates).map((d) => d.modified)).size} distinct dates)`);
+}
+
 // security.txt (RFC 9116): required fields present and Expires within a year.
 {
   const f = join(DIST, '.well-known', 'security.txt');

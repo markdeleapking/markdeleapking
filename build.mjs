@@ -51,13 +51,36 @@ for (const p of pages) {
   writeFileSync(file, render(p));
 }
 
+// Honest per-page dates: a page's date moves only when the visible text of its <main> changes.
+// content/page-dates.json is refreshed by the build and committed. The sitemap and ProfilePage dateModified use it.
+const PAGE_DATES_FILE = join(ROOT, 'content/page-dates.json');
+const pageDates = existsSync(PAGE_DATES_FILE) ? JSON.parse(readFileSync(PAGE_DATES_FILE, 'utf8')) : {};
+{
+  const { createHash } = await import('node:crypto');
+  const stamp = new Date().toISOString().slice(0, 10);
+  let dirty = false;
+  for (const p of pages.filter((x) => !x.noindex)) {
+    const file = p.path.endsWith('.html') ? join(OUT, p.path) : join(OUT, p.path, 'index.html');
+    const html = readFileSync(file, 'utf8');
+    const main = (html.match(/<main[\s\S]*?<\/main>/) || [html])[0];
+    const text = main.replace(/<[^>]+>/g, ' ').replace(/Updated [A-Z][a-z]+ \d{4}/g, '').replace(/\s+/g, ' ').trim();
+    const hash = createHash('sha256').update(text).digest('hex').slice(0, 16);
+    const old = pageDates[p.path];
+    if (!old || old.hash !== hash) { const slug = (p.path.match(/^\/work\/([^/]+)\/$/) || [])[1]; pageDates[p.path] = { hash, modified: old ? stamp : (slug && caseDates(slug) ? caseDates(slug).modified : '2026-11-25') }; dirty = true; }
+    // ProfilePage dateModified follows the page's real content date.
+    const fixed = html.replace(/"dateModified":"\d{4}-\d{2}-\d{2}"(?=,"mainEntity")/, `"dateModified":"${pageDates[p.path].modified}"`);
+    if (fixed !== html) writeFileSync(file, fixed);
+  }
+  if (dirty) writeFileSync(PAGE_DATES_FILE, JSON.stringify(pageDates, null, 1) + '\n');
+}
+
 // Contact form handler (PHP, reviewed separately). The only .php file in the site.
 mkdirSync(join(OUT, 'api'), { recursive: true });
 cpSync(join(ROOT, 'api/contact.php'), join(OUT, 'api/contact.php'));
 
 const today = new Date().toISOString().slice(0, 10);
 const indexable = pages.filter((p) => !p.noindex);
-writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((p) => `<url><loc>${SITE.url}${p.path}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((p) => `<url><loc>${SITE.url}${p.path}</loc><lastmod>${pageDates[p.path]?.modified || today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 
 // Every crawler is welcome, AI crawlers included.
 // IndexNow key file (Bing and other IndexNow engines); the key is public by design.
