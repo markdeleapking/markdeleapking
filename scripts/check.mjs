@@ -70,7 +70,7 @@ console.log(`json-ld: ${ld} blocks parsed`);
 
 // 4. Banned strings in everything text-like.
 const textFiles = files.filter((f) => ['.html', '.xml', '.txt', '.svg', '.css'].includes(extname(f)));
-const rules = [['em dash', /—/], ['en dash', /–/], ['Kubernetes', /Kubernetes/i], ['14-person', /14-person/i], ['pilot tenants', /pilot tenants/i], ['GTM engineering', /GTM engineering/i], ['250 (team size)', /\b250\b/], ['$370', /\$370/], ['$100', /\$100/], ['only employee', /only employee/i], ['backups', /backups/i], ['Savitribai', /Savitribai/i], ['IPv4 address', /\b(?:\d{1,3}\.){3}\d{1,3}\b/], ['hostname/internal', /(?:contabo|hetzner|tailscale|\.internal\b|ssh )/i], ['personal email', /@(?:gmail|outlook|hotmail)\./i]];
+const rules = [['em dash', /—/], ['en dash', /–/], ['Kubernetes', /Kubernetes/i], ['14-person', /14-person/i], ['pilot tenants', /pilot tenants/i], ['GTM engineering', /GTM engineering/i], ['250 (team size)', /\b250\b/], ['$370', /\$370/], ['$100', /\$100/], ['only employee', /only employee/i], ['backups', /backups/i], ['Savitribai', /Savitribai/i], ['Bay Area', /Bay Area|San Francisco/i], ['IPv4 address', /\b(?:\d{1,3}\.){3}\d{1,3}\b/], ['hostname/internal', /(?:contabo|hetzner|tailscale|\.internal\b|ssh )/i], ['personal email', /@(?:gmail|outlook|hotmail)\./i]];
 for (const [name, re] of rules) {
   const hit = textFiles.filter((f) => re.test(readFileSync(f, 'utf8')));
   console.log(`grep ${name}: ${hit.length ? 'FOUND in ' + hit.map(rel).join(', ') : 'none'}`);

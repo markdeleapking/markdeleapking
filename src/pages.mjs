@@ -50,7 +50,7 @@ export function home() {
   const roles = LOOKING_FOR.roles.map((r) => `<li>${esc(r)}</li>`).join('');
   const body = `<section class="hero wrap" aria-labelledby="top">
 <div class="hero-text stagger">
-<p class="eyebrow"><span class="num" aria-hidden="true">01</span> ${esc(SITE.location)}</p>
+<p class="eyebrow"><span class="num" aria-hidden="true">01</span> Open to roles across the United States</p>
 <h1 id="top">${SITE.name}</h1>
 <span class="rule" aria-hidden="true"></span>
 <p class="hero-line">I lead engineering organizations, and I still build.</p>
@@ -172,7 +172,7 @@ export function resume() {
 <header class="r-head">
 <h1>${SITE.name}</h1>
 <p class="r-title">Engineering leader for platform, reliability, security and AI</p>
-<p class="r-contact">${SITE.location} | markdeleapking.com | <a href="${SITE.linkedin}">${SITE.linkedinShort}</a></p>
+<p class="r-contact">United States, open to relocation | markdeleapking.com | <a href="${SITE.linkedin}">${SITE.linkedinShort}</a></p>
 <p class="actions no-print"><a class="btn btn-primary" href="${SITE.pdf}" download>Download PDF</a>${btn(SITE.linkedin, 'LinkedIn', 'secondary')}</p>
 </header>
 <section><h2>Summary</h2><p>${esc(BIO_SHORT)}</p><p>${esc(LOOKING_FOR.where)}</p></section>
@@ -189,7 +189,7 @@ export function resume() {
 
 // ---------- About ----------
 export function about() {
-  const body = `<div class="wrap page-head hero-band"><p class="eyebrow">${esc(SITE.location)}</p><h1>About Mark DeLeap King</h1><span class="rule" aria-hidden="true"></span><p class="lede">${esc(SITE.titleLine)}</p></div>
+  const body = `<div class="wrap page-head hero-band"><p class="eyebrow">About</p><h1>About Mark DeLeap King</h1><span class="rule" aria-hidden="true"></span><p class="lede">${esc(SITE.titleLine)}</p></div>
 <div class="wrap about">
 <figure class="portrait"><img src="${asset('img/mark-480.webp')}" srcset="${asset('img/mark-240.webp')} 240w, ${asset('img/mark-480.webp')} 480w" sizes="(min-width: 48rem) 15rem, 12rem" width="480" height="480" alt="Mark DeLeap King" decoding="async"></figure>
 <div class="about-text">${LONG_BIO.map((p) => `<p>${esc(p)}</p>`).join('')}

@@ -5,7 +5,7 @@ export const SITE = {
   altName: 'Mark King',
   titleLine: 'Engineering leader for platform, reliability, security and AI. Founder of CloudVerg. Previously Google and GE Digital.',
   jobTitle: 'Founder and Principal Engineer',
-  location: 'San Francisco Bay Area, California',
+  location: 'United States',
   linkedin: 'https://www.linkedin.com/in/markdeleap/',
   linkedinShort: 'linkedin.com/in/markdeleap',
   company: 'https://cloudverg.com',
@@ -33,7 +33,7 @@ export const LOOKING_FOR = {
     'Technology leadership for a startup or growth company, including IT and enterprise systems',
   ],
   close: 'I am most useful to a company that wants to ship faster and safer with AI agents in the loop, without losing control of cost, security or quality. I am comfortable leading a team of five or a global organization, and I stay hands-on in both.',
-  where: 'Open to on-site, hybrid, remote and relocation.',
+  where: 'Open to roles anywhere in the United States: on-site, hybrid or remote.',
 };
 
 export const BRING = [
@@ -54,7 +54,7 @@ export const PRINCIPLES = [
 
 export const EXPERIENCE = [
   {
-    org: 'CloudVerg', role: 'Founder and Principal Engineer', dates: '2023 to present', place: 'San Francisco Bay Area, CA',
+    org: 'CloudVerg', role: 'Founder and Principal Engineer', dates: '2023 to present', place: '',
     line: 'Designed, built and run more than a dozen live products and the infrastructure under them, with AI agents as the engineering team.',
     intro: 'Software company. I design, build and operate every product and the infrastructure underneath, working with AI agents as the engineering team.',
     bullets: [
