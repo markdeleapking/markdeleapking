@@ -62,6 +62,12 @@ writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\
 // IndexNow key file (Bing and other IndexNow engines); the key is public by design.
 const INDEXNOW_KEY = '769a5f81b9289998ba930914c480a771';
 writeFileSync(join(OUT, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY);
+// security.txt (RFC 9116): how to report a security problem with this site. Expires must stay within a year; the build refreshes it.
+mkdirSync(join(OUT, '.well-known'), { recursive: true });
+{
+  const exp = new Date(Date.now() + 300 * 86400000).toISOString().replace(/\.\d{3}Z$/, '.000Z');
+  writeFileSync(join(OUT, '.well-known', 'security.txt'), `Contact: ${SITE.url}/contact/\nExpires: ${exp}\nPreferred-Languages: en\nCanonical: ${SITE.url}/.well-known/security.txt\nPolicy: ${SITE.url}/contact/\n`);
+}
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
 
 const pg = (path) => pages.find((p) => p.path === path);

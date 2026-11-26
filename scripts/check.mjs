@@ -145,6 +145,20 @@ const php = files.filter((f) => f.endsWith('.php')).map(rel);
 if (php.length !== 1 || php[0] !== '/api/contact.php') bad(`unexpected php files in dist: ${php.join(', ')}`);
 console.log(`contact: form ok, php files in dist: ${php.join(', ')}, result pages noindex and unlisted`);
 
+// security.txt (RFC 9116): required fields present and Expires within a year.
+{
+  const f = join(DIST, '.well-known', 'security.txt');
+  if (!existsSync(f)) bad('/.well-known/security.txt missing');
+  else {
+    const t = readFileSync(f, 'utf8');
+    const exp = (t.match(/^Expires: (.+)$/m) || [])[1];
+    const days = exp ? (Date.parse(exp) - Date.now()) / 86400000 : -1;
+    if (!/^Contact: https:\/\//m.test(t)) bad('security.txt: no https Contact');
+    if (!(days > 30 && days < 366)) bad(`security.txt: Expires not between 30 and 365 days out (${exp})`);
+    console.log(`security.txt: ok, expires in ${Math.round(days)} days`);
+  }
+}
+
 console.log(`files: ${files.length} in dist`);
 
 console.log(fail ? `\n${fail} problem(s)` : '\nALL CHECKS PASSED');
