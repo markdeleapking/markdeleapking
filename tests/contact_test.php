@@ -95,6 +95,17 @@ check('queue subject is one line', !preg_match('/[\r\n]/', $q['mail']['subject']
 check('missing queue dir still stores and goes to sent', $s === 303 && $to === '/contact/sent/' && lines($qd2) === 1);
 foreach (glob($box . '/*') ?: [] as $f) @unlink($f); @rmdir($box);
 
+// Cross-site posts are refused; same-site and header-less posts still work.
+[$od, $oc] = fresh();
+[$s, $to] = mdk_handle($good, ['origin' => 'https://evil.example'] + $ctx, $oc);
+check('post from another origin goes to error and stores nothing', $s === 303 && $to === '/contact/error/' && lines($od) === 0);
+[$s, $to] = mdk_handle($good, ['fetch_site' => 'cross-site'] + $ctx, $oc);
+check('Sec-Fetch-Site cross-site goes to error', $s === 303 && $to === '/contact/error/' && lines($od) === 0);
+[$s, $to] = mdk_handle($good, ['origin' => 'https://markdeleapking.com', 'fetch_site' => 'same-origin'] + $ctx, $oc);
+check('same-origin post is accepted', $s === 303 && $to === '/contact/sent/' && lines($od) === 1);
+[$s, $to] = mdk_handle($good, ['ip' => '198.51.100.9'] + $ctx, $oc);
+check('post without Origin headers is still accepted', $s === 303 && $to === '/contact/sent/' && lines($od) === 2);
+
 // The production PHP has no mbstring extension: the handler must not call it.
 check('handler does not use mbstring', !preg_match('/\\bmb_\\w+\\s*\\(/', (string) file_get_contents(__DIR__ . '/../api/contact.php')));
 

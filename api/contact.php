@@ -15,6 +15,7 @@ const MDK_TOPICS = ['role' => 'A role', 'introduction' => 'An introduction', 'sp
 const MDK_SENT = '/contact/sent/';
 const MDK_ERROR = '/contact/error/';
 const MDK_ENV_FILE = '/etc/markdeleapking/contact.env';
+const MDK_ORIGINS = ['https://markdeleapking.com', 'https://www.markdeleapking.com'];
 
 /** Settings from the environment, falling back to the env file. */
 function mdk_config(?string $file = null): array {
@@ -241,6 +242,13 @@ function mdk_handle(array $post, array $ctx, array $cfg): array {
     if (($ctx['method'] ?? '') !== 'POST') return [405, ''];
     $now = $ctx['now'] ?? time();
 
+    // Cross-site posts: browsers send Origin (or Sec-Fetch-Site) on form posts. Refuse ones from other sites.
+    // A missing header (curl, some privacy tools) is allowed; rate limits and validation still apply.
+    $origin = (string) ($ctx['origin'] ?? '');
+    $site = (string) ($ctx['fetch_site'] ?? '');
+    if ($origin !== '' && $origin !== 'null' && !in_array($origin, MDK_ORIGINS, true)) return [303, MDK_ERROR];
+    if ($site !== '' && !in_array($site, ['same-origin', 'none'], true)) return [303, MDK_ERROR];
+
     // Honeypot: look successful, do nothing.
     $trap = $post['website'] ?? '';
     if (!is_string($trap) || $trap !== '') return [303, MDK_SENT];
@@ -289,6 +297,8 @@ if (!defined('MDK_TEST')) {
         'method' => 'POST',
         'ip' => (string) ($_SERVER['REMOTE_ADDR'] ?? ''),
         'ua' => (string) ($_SERVER['HTTP_USER_AGENT'] ?? ''),
+        'origin' => (string) ($_SERVER['HTTP_ORIGIN'] ?? ''),
+        'fetch_site' => (string) ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? ''),
     ], mdk_config());
     $go($status, $to);
 }
