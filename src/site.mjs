@@ -19,9 +19,9 @@ export const SITE = {
 export const BIO_SHORT = 'I have led technology end to end: product, programs, engineering, IT, security and operations, and I still build. At GE Digital I ran a global engineering organization, its cloud migration programs and its delivery governance. At Google I worked on engineering productivity for privacy, safety and security. Earlier I headed technology and enterprise systems for a clinical-stage biopharmaceutical company. At CloudVerg, the company I founded in 2014 and returned to in 2023, I take products from idea to live checkout: product, pricing, platform, security, growth and support, with AI agents as my engineering team.';
 
 export const LONG_BIO = [
-  'I have spent my career making engineering organizations deliver: as the technology head of a clinical-stage biopharmaceutical company, as the founder of CloudVerg from 2014, as a Senior Director at GE Digital (now part of GE Vernova) leading engineering teams across North America, Europe and Asia, and at Google on engineering productivity for privacy, safety and security.',
-  'In 2023 I returned to CloudVerg full time and went back to building. It is my company, and it is also my proof of how software gets built now. I run more than a dozen live products on it: a single sign-on network with an MCP gateway for AI assistants, an AI agent that works in its own sandboxed browser, a multi-tenant cost recovery ERP, a networking and security console, and a group of community sites. CloudVerg is founder-led. The engineering team is a set of AI agents that I direct the way I directed human teams: a written brief for every task, a planner model that reviews what worker models produce, tests and tenant-isolation checks that must pass, small releases with health checks and one-command rollback, and hard spending caps on every model.',
-  'That is the work I want to do next with a team, at a startup or a large company: lead platform, reliability, security or AI engineering, and help the team adopt AI agents in a way that is fast, safe and measurable.',
+  'I have spent my career leading technology end to end: product, programs, engineering, IT, security and operations. I headed technology and enterprise systems for a clinical-stage biopharmaceutical company, founded CloudVerg in 2014, ran a global engineering organization with its cloud migration programs, budget and delivery governance as a Senior Director at GE Digital (now part of GE Vernova), and worked on engineering productivity for privacy, safety and security at Google.',
+  'In 2023 I returned to CloudVerg full time. There I take products from idea to live checkout: product and pricing, programs and delivery, platform and security, growth and customer support. It runs more than a dozen live products, among them the Verg console for networking, security, monitoring and compliance evidence, ERPSav for cost recovery, Coprsetr for compliance and trust, and OneLifeVibe with PersonalAgent. CloudVerg is founder-led, with AI agents as the engineering team: a written brief for every task, review of everything they produce, tests that must pass, small releases with one-command rollback, and a hard spending cap on every model.',
+  'That is the work I want to do next with a team, at a startup, a growth company or an enterprise: lead technology, product and programs, IT, security and operations, or AI, and help the organization adopt AI agents in a way that is fast, safe and measurable.',
 ];
 
 export const LOOKING_FOR = {
@@ -38,10 +38,12 @@ export const LOOKING_FOR = {
 };
 
 export const BRING = [
-  ['Leadership at any size', 'From a founding team to global teams: budgets, vendors and delivery governance in regulated industries (industrial, life sciences).'],
-  ['Hands-on depth today', 'I write the architecture, review the diffs and carry the pager for everything I run.'],
-  ['AI engineering that survives production', 'Agents, MCP, tool calling, cost control, human approval for anything risky, and rules that keep money calculations deterministic.'],
-  ['Security and privacy by habit', 'OIDC and OAuth, passkeys and two-step sign-in, tenant isolation tested on every release, zero-trust access to admin surfaces.'],
+  ['Product', 'Finding the problem, pricing it, shipping it and measuring it, from idea to live checkout.'],
+  ['Programs and delivery', 'Cross-team programs run to a date, with governance, traceability and change control that auditors accept.'],
+  ['IT and operations', 'Enterprise systems, vendors, budgets, incident response and written, repeatable process.'],
+  ['Security and reliability', 'Identity, zero trust, tenant isolation tested on every release, SRE practice and on-call.'],
+  ['AI that survives production', 'Agents and LLM applications with cost control, human approval for anything risky, and money computed by rules, not models.'],
+  ['Leadership at any size', 'From a small founding team to a global organization, and hands-on in both.'],
 ];
 
 export const PRINCIPLES = [
@@ -57,9 +59,9 @@ export const EXPERIENCE = [
   {
     org: 'CloudVerg', role: 'Founder and Principal Engineer', dates: 'Jul 2023 to present', place: '',
     line: 'Designed, built and run a portfolio of live products and the infrastructure under them, with AI agents as the engineering team.',
-    intro: 'Software company. I design, build and operate every product and the infrastructure underneath, working with AI agents as the engineering team.',
+    intro: 'Founder-led software company. I own every product end to end, from product and pricing to platform, security and support, with AI agents as the engineering team.',
     bullets: [
-      "Design, build and operate a portfolio of live products, including the Verg console (mesh networking, security, AI and infrastructure as code), ERPSav (multi-tenant cost recovery software), OneLifeVibe (single sign-on and an MCP gateway for AI assistants) and PersonalAgent (an AI agent in a sandboxed browser that a person can watch and take over).",
+      "Take products from idea to live checkout, including the Verg console (mesh networking, security, AI and infrastructure as code), ERPSav (multi-tenant cost recovery software), OneLifeVibe (single sign-on and an MCP gateway for AI assistants) and PersonalAgent (an AI agent in a sandboxed browser that a person can watch and take over).",
       "Run engineering as an AI-native team: a planning model writes briefs and reviews the work of cheaper worker models; every change is tested, shipped in small batches and verified in production.",
       "Operate the platform and carry the pager: Linux VMs on a WireGuard mesh, PostgreSQL, Redis, Kafka, Cloudflare, uptime monitors and a public status page, guarded deploys with one-command rollback. One AI gateway with a ceiling per product cut AI spend by more than 70 percent with no feature switched off.",
       "Security and money paths: OpenID Connect and OAuth 2.0, passkeys, tenant isolation tests on every deploy, zero-trust admin access; Stripe and PayPal with every amount computed by tested deterministic rules.",
