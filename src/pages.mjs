@@ -191,7 +191,7 @@ export function resume() {
 <h1>${SITE.name}</h1>
 <p class="r-title">Engineering leader for platform, reliability, security and AI</p>
 <p class="r-contact">United States | markdeleapking.com | <a href="${SITE.linkedin}">${SITE.linkedinShort}</a></p>
-<p class="actions no-print"><a class="btn btn-primary" href="${SITE.pdf}" download>Download PDF</a>${btn(SITE.linkedin, 'LinkedIn', 'secondary')}</p>
+<p class="actions no-print"><a class="btn btn-primary" href="${SITE.pdf}" download>Download PDF</a>${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/mark-deleap-king.vcf', 'Save contact card', 'secondary', ' download type="text/vcard"')}</p>
 </header>
 <section><h2>Summary</h2><p>${esc(BIO_SHORT)}</p><p>${esc(LOOKING_FOR.where)}</p></section>
 <section><h2>Experience</h2>${jobs}</section>
@@ -243,7 +243,7 @@ ${f('c-message', 'Message <span class="req">(required)</span>', '<textarea id="c
   const body = `<div class="wrap page-head hero-band"><p class="eyebrow">Say hello</p><h1>Contact</h1><span class="rule" aria-hidden="true"></span><p class="lede">Recruiters and hiring leaders are welcome. A short note about the role and the company is plenty.</p></div>
 <div class="wrap block contact-grid"><section class="cform-wrap" aria-labelledby="form-h"><h2 id="form-h">Send a message</h2>${form}</section>
 <aside class="routes-col" aria-label="Other ways to reach me"><ul class="routes">
-<li><h2>LinkedIn</h2><p>The quickest route. Send a message on LinkedIn.</p><p>${btn(SITE.linkedin, 'Message me on LinkedIn')}</p></li>
+<li><h2>LinkedIn</h2><p>The quickest route. Send a message on LinkedIn.</p><p>${btn(SITE.linkedin, 'Message me on LinkedIn')}</p><p class="muted">Or <a href="/mark-deleap-king.vcf" download type="text/vcard">save my contact card</a> to your phone or address book.</p></li>
 <li><h2>CloudVerg</h2><p>For work with my company, use the CloudVerg contact page.</p><p>${btn(SITE.companyContact, 'CloudVerg contact page', 'secondary')}</p></li>
 ${SITE.email ? `<li><h2>Email</h2><p>${mail()}</p></li>` : ''}
 </ul></aside></div>`;

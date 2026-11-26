@@ -220,6 +220,20 @@ console.log('dates: case studies show an updated date that matches Article dateM
   console.log('manifest: icons 192, 512, maskable and apple-touch-icon present');
 }
 
+// Contact card: valid vCard 3.0 with CRLF lines and the fields a recruiter needs; linked from contact and resume.
+{
+  const v = readFileSync(join(DIST, 'mark-deleap-king.vcf'), 'utf8');
+  const lines = v.split('\r\n');
+  if (!v.endsWith('\r\n') || /[^\r]\n/.test(v)) bad('vcf: lines must end with CRLF');
+  for (const need of ['BEGIN:VCARD', 'VERSION:3.0', 'FN:Mark DeLeap King', 'N:King;Mark;DeLeap;;', 'END:VCARD']) if (!lines.includes(need)) bad(`vcf: missing ${need}`);
+  if (!lines.some((l) => l.startsWith('URL:https://markdeleapking.com/'))) bad('vcf: no site URL');
+  if (lines.some((l) => Buffer.byteLength(l) > 75)) bad('vcf: a line exceeds 75 octets (not folded)');
+  const unfolded = v.replace(/\r\n /g, '');
+  if (!unfolded.includes('NOTE:Message me at https://markdeleapking.com/contact/')) bad('vcf: NOTE did not unfold correctly');
+  for (const pg of ['contact/index.html', 'resume/index.html']) if (!readFileSync(join(DIST, pg), 'utf8').includes('href="/mark-deleap-king.vcf"')) bad(`${pg}: no contact card link`);
+  console.log('vcard: valid 3.0, linked from contact and resume');
+}
+
 // security.txt (RFC 9116): required fields present and Expires within a year.
 {
   const f = join(DIST, '.well-known', 'security.txt');

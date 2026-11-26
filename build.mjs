@@ -75,6 +75,26 @@ writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify({
   ],
 }, null, 1) + '\n');
 
+// Contact card (vCard 3.0, the version every phone address book reads). CRLF line endings per RFC 6350/2426.
+{
+  const esc = (v) => String(v).replace(/\\/g, '\\\\').replace(/,/g, '\\,').replace(/;/g, '\\;');
+  const lines = [
+    'BEGIN:VCARD', 'VERSION:3.0',
+    'N:King;Mark;DeLeap;;', `FN:${SITE.name}`,
+    `TITLE:${esc('Engineering leader for platform, reliability, security and AI')}`,
+    'ORG:CloudVerg',
+    `URL:${SITE.url}/`,
+    `X-SOCIALPROFILE;TYPE=linkedin:${SITE.linkedin}`,
+    `NOTE:${esc(`Message me at ${SITE.url}/contact/ or on LinkedIn. Resume: ${SITE.url}/resume/`)}`,
+    ...(SITE.email ? [`EMAIL;TYPE=INTERNET:${SITE.email}`] : []),
+    `REV:${new Date().toISOString().slice(0, 10)}`,
+    'END:VCARD',
+  ];
+  // Fold lines longer than 75 octets: CRLF then one space (RFC 2426 / RFC 6350 section 3.2).
+  const fold = (l) => { const out = []; let cur = ''; for (const ch of l) { const lim = out.length ? 74 : 75; if (Buffer.byteLength(cur + ch) > lim) { out.push(cur); cur = ''; } cur += ch; } out.push(cur); return out.map((x, i) => (i ? ' ' + x : x)).join('\r\n'); };
+  writeFileSync(join(OUT, 'mark-deleap-king.vcf'), lines.map(fold).join('\r\n') + '\r\n');
+}
+
 // security.txt (RFC 9116): how to report a security problem with this site. Expires must stay within a year; the build refreshes it.
 mkdirSync(join(OUT, '.well-known'), { recursive: true });
 {
