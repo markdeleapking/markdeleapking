@@ -1,0 +1,90 @@
+// Static build for markdeleapking.com. No dependencies. Usage: node build.mjs  (writes dist/)
+import { createHash } from 'node:crypto';
+import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from 'node:fs';
+import { dirname, join, extname, basename } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { SITE, BIO_SHORT, LOOKING_FOR } from './src/site.mjs';
+import { A, render } from './src/layout.mjs';
+import { allPages } from './src/pages.mjs';
+import { STUDIES, ORDER } from './src/work.mjs';
+
+// The one place to set a public contact address. Leave empty until the owner chooses one:
+// when non-empty it renders a mailto link on home, about and contact, and adds email to the JSON-LD.
+export const CONTACT_EMAIL = '';
+SITE.email = CONTACT_EMAIL;
+
+const ROOT = dirname(fileURLToPath(import.meta.url));
+const OUT = join(ROOT, 'dist');
+rmSync(OUT, { recursive: true, force: true });
+mkdirSync(join(OUT, 'assets'), { recursive: true });
+
+const hash = (b) => createHash('sha256').update(b).digest('hex').slice(0, 10);
+const minCss = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '').replace(/\s*([{};,>])\s*/g, '$1').replace(/;}/g, '}').replace(/\(\s+/g, '(').replace(/\s+\)/g, ')');
+
+// Stylesheet and images get content-hashed names so they can be cached for a year.
+const css = minCss(readFileSync(join(ROOT, 'src/assets/site.css'), 'utf8'));
+const cssName = `/assets/site.${hash(css)}.css`;
+writeFileSync(join(OUT, cssName), css);
+A['site.css'] = cssName;
+for (const f of readdirSync(join(ROOT, 'src/assets/img'))) {
+  const buf = readFileSync(join(ROOT, 'src/assets/img', f));
+  const name = `/assets/${basename(f, extname(f))}.${hash(buf)}${extname(f)}`;
+  writeFileSync(join(OUT, name), buf);
+  A[`img/${f}`] = name;
+}
+// Open Graph images are fixed URLs: other sites cache them by address.
+mkdirSync(join(OUT, 'og'), { recursive: true });
+for (const f of readdirSync(join(ROOT, 'src/assets/og'))) {
+  cpSync(join(ROOT, 'src/assets/og', f), join(OUT, 'og', f));
+  A[`og/${f}`] = `/og/${f}`;
+}
+writeFileSync(join(OUT, 'favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b5563"/><text x="32" y="43" text-anchor="middle" font-family="Georgia,serif" font-size="32" font-weight="700" fill="#fff">MK</text></svg>\n`);
+
+const pages = allPages();
+const seen = new Set();
+for (const p of pages) {
+  if (seen.has(p.path)) throw new Error(`duplicate path ${p.path}`);
+  seen.add(p.path);
+  const file = p.path.endsWith('.html') ? join(OUT, p.path) : join(OUT, p.path, 'index.html');
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, render(p));
+}
+
+const today = new Date().toISOString().slice(0, 10);
+const indexable = pages.filter((p) => !p.noindex);
+writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((p) => `<url><loc>${SITE.url}${p.path}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+
+// Every crawler is welcome, AI crawlers included.
+writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
+
+const pg = (path) => pages.find((p) => p.path === path);
+const line = (path) => `- [${pg(path).title.replace(/ \| Mark DeLeap King$/, '')}](${SITE.url}${path}): ${pg(path).description}`;
+const llms = `# ${SITE.name}
+
+> ${SITE.titleLine} Based in the ${SITE.location}.
+
+${BIO_SHORT}
+
+## Target roles
+
+${LOOKING_FOR.roles.map((r) => `- ${r}`).join('\n')}
+
+${LOOKING_FOR.close} ${LOOKING_FOR.where}
+
+## Pages
+
+${['/', '/resume/', '/about/', '/work/', '/contact/'].map(line).join('\n')}
+
+## Case studies
+
+${ORDER.map((s) => line(`/work/${s}/`)).join('\n')}
+
+## Elsewhere
+
+- [LinkedIn](${SITE.linkedin}): Profile and messages.
+- [CloudVerg](${SITE.company}): The software company I founded and run.
+- [Perceptions & Realities](${SITE.book}): My book (2025).
+${SITE.email ? `\n## Contact\n\n- Email: ${SITE.email}\n` : ''}`;
+writeFileSync(join(OUT, 'llms.txt'), llms);
+
+console.log(`built ${pages.length} pages, css ${css.length} B, ${STUDIES.length} case studies`);

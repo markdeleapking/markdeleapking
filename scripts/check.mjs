@@ -1,0 +1,111 @@
+// Checks the built site in dist/. Run after: node build.mjs && node scripts/resume-pdf.mjs
+import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { join, dirname, extname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const DIST = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
+let fail = 0;
+const bad = (m) => { fail++; console.log(`FAIL ${m}`); };
+const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
+const files = walk(DIST);
+const htmls = files.filter((f) => f.endsWith('.html'));
+const rel = (f) => f.slice(DIST.length);
+
+// 1. Internal links and assets resolve.
+let links = 0;
+const resolve = (from, ref) => {
+  const u = ref.split('#')[0].split('?')[0];
+  if (!u) return true;
+  let p = u.startsWith('/') ? join(DIST, u) : join(dirname(from), u);
+  if (u.endsWith('/')) p = join(p, 'index.html');
+  return existsSync(p) && statSync(p).isFile();
+};
+for (const f of htmls) {
+  const h = readFileSync(f, 'utf8');
+  for (const m of h.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+    const ref = m[1];
+    if (/^(https?:|mailto:|tel:|#)/.test(ref)) continue;
+    links++;
+    if (!resolve(f, ref)) bad(`${rel(f)}: broken internal link ${ref}`);
+  }
+  for (const m of h.matchAll(/\ssrcset="([^"]+)"/g)) for (const part of m[1].split(',')) {
+    const ref = part.trim().split(/\s+/)[0]; links++;
+    if (!resolve(f, ref)) bad(`${rel(f)}: broken srcset ${ref}`);
+  }
+}
+console.log(`links: ${links} internal references checked across ${htmls.length} pages`);
+
+// 2. Per-page structure.
+const titles = new Set(), descs = new Set();
+for (const f of htmls) {
+  const h = readFileSync(f, 'utf8'); const r = rel(f);
+  const h1 = (h.match(/<h1[\s>]/g) || []).length;
+  if (h1 !== 1) bad(`${r}: ${h1} h1 elements`);
+  const t = (h.match(/<title>([^<]+)<\/title>/) || [])[1];
+  const d = (h.match(/<meta name="description" content="([^"]+)"/) || [])[1];
+  if (!t) bad(`${r}: no title`); else { if (titles.has(t)) bad(`${r}: duplicate title`); titles.add(t); }
+  if (!d) bad(`${r}: no meta description`); else { if (descs.has(d)) bad(`${r}: duplicate description`); descs.add(d); if (d.length > 200) bad(`${r}: description ${d.length} chars`); }
+  if (!/<link rel="canonical" href="https:\/\/markdeleapking\.com\/[^"]*">/.test(h)) bad(`${r}: no canonical`);
+  if (!/<meta property="og:image" content="https:\/\/markdeleapking\.com\//.test(h) || !/name="twitter:card"/.test(h)) bad(`${r}: missing social tags`);
+  for (const m of h.matchAll(/<img\b[^>]*>/g)) if (!/ width="\d+"/.test(m[0]) || !/ height="\d+"/.test(m[0]) || !/ alt="/.test(m[0])) bad(`${r}: img without width, height or alt`);
+  if (!/<main\b/.test(h) || !/<header\b/.test(h) || !/<footer\b/.test(h) || !/<nav\b/.test(h)) bad(`${r}: missing landmark`);
+  if (statSync(f).size > 60 * 1024) bad(`${r}: html over 60 KB`);
+}
+console.log(`pages: ${htmls.length} checked for one h1, title, description, canonical, social tags, image sizes, landmarks`);
+
+// 3. JSON-LD parses, and the required types are present.
+let ld = 0; const types = {};
+for (const f of htmls) {
+  const h = readFileSync(f, 'utf8');
+  for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try { const o = JSON.parse(m[1]); ld++; (types[rel(f)] ||= []).push(o['@type']); } catch (e) { bad(`${rel(f)}: JSON-LD does not parse (${e.message})`); }
+  }
+}
+const need = { '/index.html': ['ProfilePage', 'WebSite'], '/about/index.html': ['ProfilePage'] };
+for (const [p, ts] of Object.entries(need)) for (const t of ts) if (!(types[p] || []).includes(t)) bad(`${p}: missing JSON-LD ${t}`);
+for (const [p, ts] of Object.entries(types)) if (p.startsWith('/work/') && p !== '/work/index.html' && !(ts.includes('Article') && ts.includes('BreadcrumbList'))) bad(`${p}: case study needs Article and BreadcrumbList`);
+const home = JSON.parse(readFileSync(join(DIST, 'index.html'), 'utf8').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+const person = home.mainEntity;
+if (person.name !== 'Mark DeLeap King' || person.alternateName !== 'Mark King' || person.jobTitle !== 'Founder and Principal Engineer' || person.worksFor.url !== 'https://cloudverg.com' || person.alumniOf.name !== 'Savitribai Phule Pune University' || person.sameAs.length !== 3) bad('home Person fields differ from the brief');
+console.log(`json-ld: ${ld} blocks parsed`);
+
+// 4. Banned strings in everything text-like.
+const textFiles = files.filter((f) => ['.html', '.xml', '.txt', '.svg', '.css'].includes(extname(f)));
+const rules = [['em dash', /—/], ['en dash', /–/], ['Kubernetes', /Kubernetes/i], ['14-person', /14-person/i], ['pilot tenants', /pilot tenants/i], ['GTM engineering', /GTM engineering/i], ['250 (team size)', /\b250\b/], ['IPv4 address', /\b(?:\d{1,3}\.){3}\d{1,3}\b/], ['hostname/internal', /(?:contabo|hetzner|tailscale|\.internal\b|ssh )/i], ['personal email', /@(?:gmail|outlook|hotmail)\./i]];
+for (const [name, re] of rules) {
+  const hit = textFiles.filter((f) => re.test(readFileSync(f, 'utf8')));
+  console.log(`grep ${name}: ${hit.length ? 'FOUND in ' + hit.map(rel).join(', ') : 'none'}`);
+  if (hit.length) fail++;
+}
+
+// 5. No external resources in link/script/img (own-origin canonical and sameAs links are not resources).
+let ext = 0;
+for (const f of htmls) {
+  const h = readFileSync(f, 'utf8');
+  for (const m of h.matchAll(/<(link|script|img|source|iframe|video|audio)\b[^>]*>/g)) {
+    const tag = m[0];
+    const isResource = m[1] !== 'link' || /rel="(?:stylesheet|icon|preload|modulepreload|manifest|apple-touch-icon|prefetch)"/.test(tag);
+    if (!isResource) continue;
+    const u = (tag.match(/\s(?:href|src)="([^"]+)"/) || [])[1];
+    if (u && /^(https?:)?\/\//.test(u)) { ext++; bad(`${rel(f)}: external resource ${u}`); }
+  }
+  if (/@import|url\(\s*["']?https?:/.test(h)) bad(`${rel(f)}: external url in html`);
+}
+for (const f of files.filter((x) => x.endsWith('.css'))) if (/url\(\s*["']?(?:https?:)?\/\//.test(readFileSync(f, 'utf8'))) bad(`${rel(f)}: external url in css`);
+console.log(`external resources: ${ext}`);
+
+// 6. Required files and the contact constant.
+for (const p of ['404.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'favicon.svg', 'og/home.png', 'og/generic.png', 'Mark-DeLeap-King-Resume.pdf']) if (!existsSync(join(DIST, p))) bad(`missing ${p}`);
+const robots = readFileSync(join(DIST, 'robots.txt'), 'utf8');
+if (/Disallow:\s*\S/.test(robots)) bad('robots.txt disallows something');
+const sm = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
+for (const f of htmls.filter((x) => !x.endsWith('404.html'))) { const u = 'https://markdeleapking.com' + rel(f).replace(/index\.html$/, ''); if (!sm.includes(`<loc>${u}</loc>`)) bad(`sitemap lacks ${u}`); }
+const llms = readFileSync(join(DIST, 'llms.txt'), 'utf8');
+for (const f of htmls.filter((x) => !x.endsWith('404.html'))) { const u = 'https://markdeleapking.com' + rel(f).replace(/index\.html$/, ''); if (!llms.includes(`(${u})`)) bad(`llms.txt lacks ${u}`); }
+const src = readFileSync(join(dirname(DIST), 'build.mjs'), 'utf8');
+if (!/^export const CONTACT_EMAIL = '';/m.test(src)) console.log("note: CONTACT_EMAIL is not empty in build.mjs");
+const emailPublic = /mailto:/.test(htmls.map((f) => readFileSync(f, 'utf8')).join(''));
+if (emailPublic && /CONTACT_EMAIL = ''/.test(src)) bad('mailto rendered while CONTACT_EMAIL is empty');
+console.log(`files: ${files.length} in dist`);
+
+console.log(fail ? `\n${fail} problem(s)` : '\nALL CHECKS PASSED');
+process.exit(fail ? 1 : 0);

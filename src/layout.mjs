@@ -1,0 +1,100 @@
+import { esc } from './util.mjs';
+import { SITE, KNOWS_ABOUT } from './site.mjs';
+
+// Filled by build.mjs: logical asset name -> hashed public URL.
+export const A = {};
+export const asset = (n) => { if (!A[n]) throw new Error(`unknown asset ${n}`); return A[n]; };
+
+const NAV = [['/work/', 'Work'], ['/resume/', 'Resume'], ['/about/', 'About'], ['/contact/', 'Contact']];
+
+export function personLd() {
+  const p = {
+    '@type': 'Person',
+    '@id': `${SITE.url}/#person`,
+    name: SITE.name,
+    alternateName: SITE.altName,
+    url: `${SITE.url}/`,
+    image: `${SITE.url}${asset('img/mark-480.webp')}`,
+    jobTitle: SITE.jobTitle,
+    description: SITE.titleLine,
+    worksFor: { '@type': 'Organization', name: 'CloudVerg', url: SITE.company },
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'Savitribai Phule Pune University' },
+    knowsAbout: KNOWS_ABOUT,
+    homeLocation: { '@type': 'Place', name: SITE.location },
+    sameAs: [SITE.linkedin, SITE.company, SITE.book],
+  };
+  if (SITE.email) p.email = SITE.email;
+  return p;
+}
+
+export function profilePageLd(url, name, desc) {
+  return { '@context': 'https://schema.org', '@type': 'ProfilePage', '@id': `${url}#profile`, url, name, description: desc, mainEntity: personLd() };
+}
+
+export const websiteLd = () => ({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: `${SITE.url}/`, name: SITE.name, description: SITE.titleLine, publisher: { '@id': `${SITE.url}/#person` }, inLanguage: 'en' });
+
+export function breadcrumbLd(items) {
+  return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE.url}${path}` })) };
+}
+
+const ldTag = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
+
+/** page: { path, title, description, body, og, ld: [objects], current, type } */
+export function render(page) {
+  const url = `${SITE.url}${page.path === '/404.html' ? '/' : page.path}`;
+  const og = `${SITE.url}${asset(page.og || 'og/generic.png')}`;
+  const robots = page.noindex ? '<meta name="robots" content="noindex">' : '';
+  const nav = NAV.map(([h, t]) => `<li><a href="${h}"${page.current === h ? ' aria-current="page"' : ''}>${t}</a></li>`).join('');
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(page.title)}</title>
+<meta name="description" content="${esc(page.description)}">
+<link rel="canonical" href="${url}">
+${robots}<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101416" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="${page.type || 'website'}">
+<meta property="og:site_name" content="${SITE.name}">
+<meta property="og:title" content="${esc(page.title)}">
+<meta property="og:description" content="${esc(page.description)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(page.title)}">
+<meta name="twitter:description" content="${esc(page.description)}">
+<meta name="twitter:image" content="${og}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="${asset('site.css')}">
+${(page.ld || []).map(ldTag).join('\n')}
+</head>
+<body${page.bodyClass ? ` class="${page.bodyClass}"` : ''}>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<div class="wrap head-in">
+<a class="brand" href="/">${SITE.name}</a>
+<nav aria-label="Main"><ul>${nav}</ul></nav>
+</div>
+</header>
+<main id="main">
+${page.body}
+</main>
+<footer class="site-foot">
+<div class="wrap foot-in">
+<p><strong>${SITE.name}</strong><br>Engineering leader for platform, reliability, security and AI.</p>
+<ul>
+<li><a href="${SITE.linkedin}" rel="me">LinkedIn</a></li>
+<li><a href="${SITE.company}" rel="me">CloudVerg</a></li>
+<li><a href="/resume/">Resume</a></li>
+<li><a href="/llms.txt">llms.txt</a></li>
+</ul>
+</div>
+</footer>
+</body>
+</html>
+`;
+}
