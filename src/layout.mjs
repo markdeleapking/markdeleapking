@@ -1,5 +1,5 @@
 import { esc } from './util.mjs';
-import { SITE, KNOWS_ABOUT } from './site.mjs';
+import { SITE, KNOWS_ABOUT, SKILLS_CORE } from './site.mjs';
 
 // Filled by build.mjs: logical asset name -> hashed public URL.
 export const A = {};
@@ -19,6 +19,14 @@ export function personLd() {
     worksFor: { '@type': 'Organization', name: 'CloudVerg', url: SITE.company },
     alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'SPPU University' }, { '@type': 'Organization', name: 'GE Digital' }, { '@type': 'Organization', name: 'Google' }],
     knowsAbout: KNOWS_ABOUT,
+    // The occupation as a standard code, so search engines and AI agents can match the profile to executive roles.
+    hasOccupation: {
+      '@type': 'Occupation',
+      name: 'Technology executive',
+      description: 'Product, programs, engineering, IT, security, AI and operations. Board and advisory.',
+      occupationalCategory: { '@type': 'CategoryCode', codeValue: '11-3021.00', name: 'Computer and Information Systems Managers', inCodeSet: { '@type': 'CategoryCodeSet', name: 'O*NET-SOC', url: 'https://www.onetcenter.org/taxonomy.html' } },
+      skills: SKILLS_CORE.join(', '),
+    },
     // Credentials exactly as the resume lists them (src/site.mjs EDUCATION); no dates or IDs are claimed.
     hasCredential: [
       { '@type': 'EducationalOccupationalCredential', name: "Master's degree in Computer Management", credentialCategory: 'degree', recognizedBy: { '@type': 'CollegeOrUniversity', name: 'SPPU University' } },

@@ -290,6 +290,10 @@ console.log('dates: case studies show an updated date that matches Article dateM
     if (!resume.includes(key) || (issuer && !resume.includes(issuer.split(' ')[0]))) bad(`person: credential "${c.name}" (${issuer}) not on the resume`);
   }
   console.log(`person: ${creds.length} credentials, all on the resume`);
+  const occ = ld?.mainEntity?.hasOccupation;
+  if (occ?.['@type'] !== 'Occupation' || !/^\d{2}-\d{4}\.\d{2}$/.test(occ?.occupationalCategory?.codeValue || '') || occ?.occupationalCategory?.inCodeSet?.name !== 'O*NET-SOC') bad('person: hasOccupation with an O*NET-SOC code is missing');
+  else if (!occ.skills || !home.includes(occ.skills.split(', ')[0])) bad('person: occupation skills do not match the visible skills');
+  else console.log(`person: occupation ${occ.name} (${occ.occupationalCategory.codeValue})`);
 }
 
 // Contact form: phone keyboards and autofill behave (no capitalised or autocorrected email, Next key between fields).
