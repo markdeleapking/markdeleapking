@@ -186,6 +186,16 @@ console.log('profilepage: dateCreated and dateModified present on home and about
   console.log('print: case studies carry a print-only source line');
 }
 
+// Case studies: visible updated date matches Article dateModified, and dates are sane.
+for (const slug of readdirSync(join(DIST, 'work')).filter((d) => existsSync(join(DIST, 'work', d, 'index.html')))) {
+  const h = readFileSync(join(DIST, 'work', slug, 'index.html'), 'utf8');
+  const art = [...h.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)].map((m) => JSON.parse(m[1])).find((o) => o['@type'] === 'Article');
+  const vis = (h.match(/Updated <time datetime="(\d{4}-\d{2}-\d{2})">/) || [])[1];
+  if (!art || !art.datePublished || !art.dateModified || art.dateModified < art.datePublished) bad(`work/${slug}: Article dates missing or reversed`);
+  else if (vis !== art.dateModified) bad(`work/${slug}: visible updated date ${vis} differs from dateModified ${art.dateModified}`);
+}
+console.log('dates: case studies show an updated date that matches Article dateModified');
+
 // security.txt (RFC 9116): required fields present and Expires within a year.
 {
   const f = join(DIST, '.well-known', 'security.txt');

@@ -4,6 +4,7 @@ import { STUDIES, ORDER, FEATURED } from './work.mjs';
 import { diagram } from './diagram.mjs';
 import { asset, profilePageLd, websiteLd, breadcrumbLd } from './layout.mjs';
 import { RANGE, RANGE_INTRO, tierOf, GALLERY_META } from './range.mjs';
+import { caseDates, monthYear } from './dates.mjs';
 
 const study = (slug) => STUDIES.find((s) => s.slug === slug);
 const mail = () => (SITE.email ? `<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>` : '');
@@ -150,6 +151,7 @@ function caseBody(s, idx) {
 <span class="rule" aria-hidden="true"></span>
 <p class="lede">${esc(s.kicker)}</p>
 ${s.live ? `<p class="muted">Live: <a href="${s.live[1]}">${esc(s.live[0])}</a></p>` : ''}
+<p class="muted case-meta">Updated <time datetime="${caseDates(s.slug).modified}">${monthYear(caseDates(s.slug).modified)}</time> · ${Math.max(1, Math.ceil([s.problem, s.built, s.decisions, s.leads].flat(2).join(' ').split(/\s+/).filter(Boolean).length / 200))} min read</p>
 </header>
 ${s.img ? desktopShot(s) : ''}
 <section><h2>The problem</h2>${s.problem.map((p) => `<p>${esc(p)}</p>`).join('')}</section>
@@ -173,7 +175,7 @@ export function casePages() {
       body: caseBody(s, idx), study: s,
       ld: [{
         '@context': 'https://schema.org', '@type': 'Article', '@id': `${url}#article`, headline: s.title, description: s.desc, url,
-        mainEntityOfPage: url, inLanguage: 'en', image: `${SITE.url}${asset(`og/case-${s.slug}.png`)}`,
+        mainEntityOfPage: url, inLanguage: 'en', datePublished: caseDates(s.slug).published, dateModified: caseDates(s.slug).modified, image: `${SITE.url}${asset(`og/case-${s.slug}.png`)}`,
         author: { '@id': `${SITE.url}/#person`, '@type': 'Person', name: SITE.name, url: `${SITE.url}/` },
         publisher: { '@type': 'Person', name: SITE.name, '@id': `${SITE.url}/#person` },
       }, breadcrumbLd([['Home', '/'], ['Work', '/work/'], [s.title, `/work/${s.slug}/`]])],
