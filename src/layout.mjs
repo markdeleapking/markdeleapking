@@ -70,6 +70,7 @@ ${robots}<meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="Mark DeLeap King: case studies" href="/feed.xml">
 <link rel="stylesheet" href="${asset('site.css')}">
 ${(page.ld || []).map(ldTag).join('\n')}
 </head>

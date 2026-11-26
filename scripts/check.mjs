@@ -244,6 +244,24 @@ console.log('dates: case studies show an updated date that matches Article dateM
   console.log(`404: ${links.length} suggested pages, all resolve`);
 }
 
+// Atom feed: well-formed enough to parse, one entry per case study, entry dates match the pages.
+{
+  const f = readFileSync(join(DIST, 'feed.xml'), 'utf8');
+  const entries = [...f.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map((m) => m[1]);
+  const slugs = readdirSync(join(DIST, 'work')).filter((d) => existsSync(join(DIST, 'work', d, 'index.html')));
+  if (!f.startsWith('<?xml') || !f.includes('xmlns="http://www.w3.org/2005/Atom"') || !/<link rel="self"/.test(f)) bad('feed: missing Atom basics');
+  if (entries.length !== slugs.length) bad(`feed: ${entries.length} entries for ${slugs.length} case studies`);
+  for (const e of entries) {
+    const slug = (e.match(/<id>https:\/\/markdeleapking\.com\/work\/([^/]+)\/<\/id>/) || [])[1];
+    const upd = (e.match(/<updated>(\d{4}-\d{2}-\d{2})T/) || [])[1];
+    const page = slug && existsSync(join(DIST, 'work', slug, 'index.html')) ? readFileSync(join(DIST, 'work', slug, 'index.html'), 'utf8') : '';
+    if (!page.includes(`Updated <time datetime="${upd}">`)) bad(`feed: ${slug} updated ${upd} does not match its page`);
+  }
+  if (/[^\x09\x0A\x0D\x20-\uFFFF]/.test(f) || /&(?!amp;|lt;|gt;|quot;|#)/.test(f)) bad('feed: unescaped characters');
+  if (!readFileSync(join(DIST, 'index.html'), 'utf8').includes('type="application/atom+xml"')) bad('home: no feed link');
+  console.log(`feed: ${entries.length} entries, dates match pages`);
+}
+
 // security.txt (RFC 9116): required fields present and Expires within a year.
 {
   const f = join(DIST, '.well-known', 'security.txt');

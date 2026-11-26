@@ -7,6 +7,7 @@ import { SITE, BIO_SHORT, LOOKING_FOR, EXPERIENCE } from './src/site.mjs';
 import { A, render } from './src/layout.mjs';
 import { allPages } from './src/pages.mjs';
 import { STUDIES, ORDER } from './src/work.mjs';
+import { caseDates } from './src/dates.mjs';
 
 // The one place to set a public contact address. Leave empty until the owner chooses one:
 // when non-empty it renders a mailto link on home, about and contact, and adds email to the JSON-LD.
@@ -95,6 +96,19 @@ writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify({
   writeFileSync(join(OUT, 'mark-deleap-king.vcf'), lines.map(fold).join('\r\n') + '\r\n');
 }
 
+// Atom feed of case studies (RFC 4287): updated per study only when its content changes (see src/dates.mjs).
+{
+  const x = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const ordered = ORDER.map((slug) => STUDIES.find((st) => st.slug === slug)).filter(Boolean);
+  const stamp = (d) => `${d}T00:00:00Z`;
+  const newest = ordered.map((st) => caseDates(st.slug).modified).sort().at(-1);
+  const entries = ordered.map((st) => {
+    const d = caseDates(st.slug);
+    return `<entry><title>${x(st.title)}</title><link rel="alternate" type="text/html" href="${SITE.url}/work/${st.slug}/"/><id>${SITE.url}/work/${st.slug}/</id><published>${stamp(d.published)}</published><updated>${stamp(d.modified)}</updated><summary>${x(st.kicker)}</summary><category term="${x(st.tag)}"/></entry>`;
+  }).join('\n');
+  writeFileSync(join(OUT, 'feed.xml'), `<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>${x(SITE.name)}: case studies</title><subtitle>${x(SITE.titleLine)}</subtitle><link rel="self" type="application/atom+xml" href="${SITE.url}/feed.xml"/><link rel="alternate" type="text/html" href="${SITE.url}/work/"/><id>${SITE.url}/feed.xml</id><updated>${stamp(newest)}</updated><author><name>${x(SITE.name)}</name><uri>${SITE.url}/</uri></author>\n${entries}\n</feed>\n`);
+}
+
 // security.txt (RFC 9116): how to report a security problem with this site. Expires must stay within a year; the build refreshes it.
 mkdirSync(join(OUT, '.well-known'), { recursive: true });
 {
@@ -134,7 +148,13 @@ ${ORDER.map((s) => line(`/work/${s}/`)).join('\n')}
 - [LinkedIn](${SITE.linkedin}): Profile and messages.
 - [CloudVerg](${SITE.company}): The software company I founded and run.
 - [Perceptions & Realities](${SITE.book}): My book (2025).
-${SITE.email ? `\n## Contact\n\n- Email: ${SITE.email}\n` : ''}`;
+${SITE.email ? `\n## Contact\n\n- Email: ${SITE.email}\n` : ''}
+
+## Feeds
+
+- [Case studies feed (Atom)](${SITE.url}/feed.xml): new and updated case studies
+- [Contact card (vCard)](${SITE.url}/mark-deleap-king.vcf)
+`;
 writeFileSync(join(OUT, 'llms.txt'), llms);
 
 console.log(`built ${pages.length} pages, css ${css.length} B, ${STUDIES.length} case studies`);
