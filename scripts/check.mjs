@@ -343,6 +343,15 @@ console.log('dates: case studies show an updated date that matches Article dateM
   console.log(`llms-full: ${(full.length / 1024).toFixed(0)} KB covering every sitemap page`);
 }
 
+// High-contrast preference: muted text and borders strengthen, gradient text turns solid.
+{
+  const css = readdirSync(join(DIST, 'assets')).filter((f) => f.endsWith('.css')).map((f) => readFileSync(join(DIST, 'assets', f), 'utf8')).join('');
+  const at = css.indexOf('@media (prefers-contrast:more)');
+  const block = at < 0 ? '' : css.slice(at, at + 700);
+  if (!/--muted:/.test(block) || !/\.num\{background:none/.test(block)) bad('css: prefers-contrast:more block missing or incomplete');
+  console.log('contrast: prefers-contrast:more strengthens muted text, borders and gradient text');
+}
+
 // security.txt (RFC 9116): required fields present and Expires within a year.
 {
   const f = join(DIST, '.well-known', 'security.txt');
