@@ -46,6 +46,14 @@ function mdk_config(?string $file = null): array {
     ];
 }
 
+// The server's PHP has no mbstring, so UTF-8 work is done with PCRE's /u mode.
+function mdk_utf8(string $v): bool { return preg_match('//u', $v) === 1; }
+function mdk_len(string $v): int { $n = preg_match_all('/./su', $v); return $n === false ? PHP_INT_MAX : $n; }
+function mdk_cut(string $v, int $max): string {
+    if (!mdk_utf8($v)) $v = preg_replace('/[^\x20-\x7E]/', '', $v) ?? '';
+    return preg_match('/^.{0,' . $max . '}/su', $v, $m) ? $m[0] : '';
+}
+
 /** One posted field as a clean string, or null when it is missing, not text or too long. Newlines allowed only when $multiline. */
 function mdk_field(array $post, string $name, int $max, bool $multiline = false): ?string {
     $v = $post[$name] ?? '';
@@ -54,7 +62,7 @@ function mdk_field(array $post, string $name, int $max, bool $multiline = false)
     $v = str_replace(["\r\n", "\r"], "\n", $v);
     $v = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/', '', $v) ?? '';
     $v = trim($v);
-    if (!mb_check_encoding($v, 'UTF-8') || mb_strlen($v, 'UTF-8') > $max) return null;
+    if (!mdk_utf8($v) || mdk_len($v) > $max) return null;
     return $v;
 }
 
@@ -114,7 +122,7 @@ function mdk_hdr(string $v): string {
 /** The complete notification message (headers and quoted-printable body), ready for SMTP DATA. */
 function mdk_build_message(array $cfg, array $row, int $now): string {
     $subject = mdk_hdr('[markdeleapking.com] ' . (MDK_TOPICS[$row['topic']] ?? 'Message') . ': ' . $row['name']);
-    $subject = mb_encode_mimeheader($subject, 'UTF-8', 'B', "\r\n");
+    if (preg_match('/[^\x20-\x7E]/', $subject)) $subject = '=?UTF-8?B?' . base64_encode(mdk_cut($subject, 60)) . '?='; // one short encoded word
     $text = "New message from the contact form.\n\n"
         . 'Name: ' . $row['name'] . "\n"
         . 'Email: ' . $row['email'] . "\n"
@@ -253,7 +261,7 @@ function mdk_handle(array $post, array $ctx, array $cfg): array {
 
     $row = [
         'time' => gmdate('c', $now), 'ip' => $ip, 'name' => $name, 'email' => $email, 'company' => $company,
-        'topic' => $topic, 'message' => $message, 'user_agent' => mb_substr(preg_replace('/[\x00-\x1F\x7F]/', '', (string) ($ctx['ua'] ?? '')) ?? '', 0, 300, 'UTF-8'),
+        'topic' => $topic, 'message' => $message, 'user_agent' => mdk_cut(preg_replace('/[\x00-\x1F\x7F]/', '', (string) ($ctx['ua'] ?? '')) ?? '', 300),
     ];
     if (!mdk_store($dir, $row)) return [303, MDK_ERROR];
 

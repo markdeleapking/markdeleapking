@@ -95,6 +95,9 @@ check('queue subject is one line', !preg_match('/[\r\n]/', $q['mail']['subject']
 check('missing queue dir still stores and goes to sent', $s === 303 && $to === '/contact/sent/' && lines($qd2) === 1);
 foreach (glob($box . '/*') ?: [] as $f) @unlink($f); @rmdir($box);
 
+// The production PHP has no mbstring extension: the handler must not call it.
+check('handler does not use mbstring', !preg_match('/\\bmb_\\w+\\s*\\(/', (string) file_get_contents(__DIR__ . '/../api/contact.php')));
+
 // A data directory that cannot be written goes to error.
 [$s, $to] = mdk_handle($good, $ctx, ['data' => '/proc/nonexistent/mdk'] + $cfg);
 check('unwritable data dir goes to error', $s === 303 && $to === '/contact/error/');
