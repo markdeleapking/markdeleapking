@@ -109,6 +109,15 @@ writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify({
   writeFileSync(join(OUT, 'feed.xml'), `<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>${x(SITE.name)}: case studies</title><subtitle>${x(SITE.titleLine)}</subtitle><link rel="self" type="application/atom+xml" href="${SITE.url}/feed.xml"/><link rel="alternate" type="text/html" href="${SITE.url}/work/"/><id>${SITE.url}/feed.xml</id><updated>${stamp(newest)}</updated><author><name>${x(SITE.name)}</name><uri>${SITE.url}/</uri></author>\n${entries}\n</feed>\n`);
 }
 
+// Speculation rules (delivered by the Speculation-Rules response header, so no inline script and no CSP change):
+// prerender same-origin pages when the visitor shows intent (hover or pointer down). Files and the form endpoint are excluded.
+writeFileSync(join(OUT, 'speculation.json'), JSON.stringify({
+  prerender: [{
+    where: { and: [{ href_matches: '/*' }, { not: { href_matches: ['/api/*', '/*.pdf', '/*.vcf', '/*.xml', '/*.webmanifest', '/*.png', '/*.txt'] } }] },
+    eagerness: 'moderate',
+  }],
+}) + '\n');
+
 // security.txt (RFC 9116): how to report a security problem with this site. Expires must stay within a year; the build refreshes it.
 mkdirSync(join(OUT, '.well-known'), { recursive: true });
 {

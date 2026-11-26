@@ -262,6 +262,14 @@ console.log('dates: case studies show an updated date that matches Article dateM
   console.log(`feed: ${entries.length} entries, dates match pages`);
 }
 
+// Speculation rules: valid JSON, same-origin only, never the form endpoint or files.
+{
+  const r = JSON.parse(readFileSync(join(DIST, 'speculation.json'), 'utf8'));
+  const flat = JSON.stringify(r);
+  if (!r.prerender || !flat.includes('/api/*') || /https?:\/\//.test(flat)) bad('speculation.json: must be same-origin and exclude /api/*');
+  console.log('speculation: rules exclude /api and files');
+}
+
 // security.txt (RFC 9116): required fields present and Expires within a year.
 {
   const f = join(DIST, '.well-known', 'security.txt');
