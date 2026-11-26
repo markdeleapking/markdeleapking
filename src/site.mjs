@@ -68,7 +68,7 @@ export const EXPERIENCE = [
     org: 'Google', role: 'Senior Engineering Leader (L7), Engineering Productivity for Privacy, Safety and Security', short: 'Senior Engineering Leader (L7)', dates: 'Dec 2022 to Jun 2023', place: '',
     line: 'Engineering productivity for privacy, safety and security teams: tooling standards, build health and release discipline.',
     bullets: [
-      "Joined to lead engineering productivity for privacy, safety and security teams: tooling standards, build health and release discipline for code that handles sensitive user data.",
+      "Led engineering productivity for privacy, safety and security teams: tooling standards, build health and release discipline for code that handles sensitive user data.",
     ],
   },
   {

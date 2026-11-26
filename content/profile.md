@@ -48,7 +48,7 @@ Software company. I design, build and operate every product and the infrastructu
 - Security and money paths: OpenID Connect and OAuth 2.0, passkeys, tenant isolation tests on every deploy, zero-trust admin access; Stripe and PayPal with every amount computed by tested deterministic rules.
 
 ### Google · Senior Engineering Leader (L7), Engineering Productivity for Privacy, Safety and Security · Dec 2022 to Jun 2023
-- Joined to lead engineering productivity for privacy, safety and security teams: tooling standards, build health and release discipline for code that handles sensitive user data.
+- Led engineering productivity for privacy, safety and security teams: tooling standards, build health and release discipline for code that handles sensitive user data.
 
 ### GE Digital (now part of GE Vernova) · Senior Director, Engineering · Jan 2019 to Dec 2022 · San Ramon, CA
 - Led a global engineering organization delivering digital platforms for industrial customers, with delivery centers in North America, Europe and Asia.
