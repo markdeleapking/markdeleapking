@@ -16,16 +16,18 @@ no claim that is not listed here. Nothing internal (IPs, hostnames, admin paths,
 - Company: https://cloudverg.com
 - Photo: ~/Projects/github-showcase/assets/avatar.png
 
-## What I am looking for (shown on the site; owner applies across engineering, IT, SRE, program and product, so no level titles and no "target roles" line on the resume)
-A full-time leadership role where platform, reliability, security and AI meet:
-- Engineering leadership: platform, infrastructure, SRE, security and privacy engineering
-- AI: engineering, platform and product for agents and LLM applications
-- Technical program and product leadership for platform, security and AI products
-- Technology leadership for a startup or growth company, including IT and enterprise systems
-Never: sales, marketing, HR, recruiting or communications roles (no history supports them).
+## What I am looking for (live text: src/site.mjs LOOKING_FOR; owner applies across technology, IT, SRE, security, program, product, marketing and AI, so no level titles and no "target roles" line on the resume)
+A full-time executive or senior leadership role in technology, and selected board and advisory roles:
+- Technology leadership: CTO, CIO or head of technology, including IT and enterprise systems
+- Product and program leadership
+- Security, reliability and operations
+- AI: strategy, platform and product for agents and LLM applications
+- Engineering leadership: platform and infrastructure organizations
+- Board and advisory: technology, security and AI advisor to boards, founders and investors
+Growth and marketing are shown as a discipline (SEO, content, lifecycle email, paid search at CloudVerg); never claim sales, HR, recruiting or communications roles.
 
-## Short bio (about 60 words; home hero and LinkedIn opening)
-I have led engineering organizations, and I still build. At GE Digital I ran a global engineering organization. At Google I joined engineering productivity for privacy, safety and security. Since 2023 I have designed, built and run more than a dozen live products at CloudVerg, using AI agents as my engineering team and holding them to the standards I held my human teams to.
+## Short bio (live text: src/site.mjs BIO_SHORT, home hero and LinkedIn opening)
+For more than 20 years I have led technology end to end: product, programs, engineering, IT, security and operations, and I still build. Senior Vice President, Technology at a publicly listed biopharmaceutical company; founded two companies; advised enterprise leaders through my own practice; global engineering organization at GE Digital; engineering productivity for privacy, safety and security at Google; CloudVerg since 2023 with AI agents as the engineering team.
 
 ## Long bio (2026-11-26: rewritten in src/site.mjs LONG_BIO to lead with cross-functional technology leadership; that is the current text) (about page, LinkedIn About)
 I have spent my career making engineering organizations deliver: first as the founder of a software consultancy, then as the technology head of a clinical-stage biopharmaceutical company, then as a Senior Director at GE Digital leading engineering teams across North America, Europe and Asia, and at Google on engineering productivity for privacy, safety and security.
@@ -101,6 +103,6 @@ TypeScript, Node.js, Next.js, React, PostgreSQL, Redis, Kafka, Cloudflare Worker
 - the Google layoff, "position eliminated" or anything about how a role ended (owner 2026-11-26) (these were in old resumes and do not match what is live)
 - any team-size or headcount number for any employer (owner 2026-11-25: no "250", it scares off startups)
 - "14-person contractor portfolio", "6 pilot tenants", "94 percent on time", "AWS, Kubernetes" for CloudVerg
-- any sales, HR, marketing, communications, recruiting or ML-research experience
+- any sales, HR, communications, recruiting or ML-research role (growth and marketing work at CloudVerg is fine as a discipline)
 - "Patent:" as if granted; "year over year" results at Google (the role lasted seven months)
 - phrases like "supporting GTM engineering and data activation"
