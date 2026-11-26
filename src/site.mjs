@@ -13,6 +13,7 @@ export const SITE = {
   pdf: '/Mark-DeLeap-King-Resume.pdf',
   // Set CONTACT_EMAIL in build.mjs; this object receives it as SITE.email.
   email: '',
+  phone: '(408) 444-5708', // printed on the resume PDF only
 };
 
 export const BIO_SHORT = 'I have led engineering organizations, and I still build. At GE Digital I ran a global engineering organization. At Google I joined engineering productivity for privacy, safety and security. At CloudVerg, the company I founded in 2014 and returned to in 2023, I design, build and run more than a dozen live products, using AI agents as my engineering team and holding them to the standards I held my human teams to.';
@@ -68,7 +69,6 @@ export const EXPERIENCE = [
     line: 'Engineering productivity for privacy, safety and security teams: tooling standards, build health and release discipline.',
     bullets: [
       "Joined to lead engineering productivity for privacy, safety and security teams: tooling standards, build health and release discipline for code that handles sensitive user data.",
-      "Position eliminated in Google's January 2023 company-wide layoff of about 12,000 people.",
     ],
   },
   {

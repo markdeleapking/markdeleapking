@@ -7,6 +7,7 @@ no claim that is not listed here. Nothing internal (IPs, hostnames, admin paths,
 ## Identity
 - Name everywhere: **Mark DeLeap King** (never just "Mark King": that name is shared with thousands of people and cannot be found).
 - Title line: **Engineering leader for platform, reliability, security and AI. Founder of CloudVerg. Previously Google and GE Digital.**
+- Contact (owner 2026-11-26): email samarth.mark@outlook.com on the site, resume and contact card; phone (408) 444-5708 only in the resume PDF and contact card.
 - Location: never name a city or metro (owner 2026-11-25: he applies with locations across the USA). Say "United States" and "open to roles anywhere in the United States: on-site, hybrid or remote".
 - Site: https://markdeleapking.com
 - LinkedIn: https://www.linkedin.com/in/markdeleap/
@@ -48,7 +49,6 @@ Software company. I design, build and operate every product and the infrastructu
 
 ### Google · Senior Engineering Leader (L7), Engineering Productivity for Privacy, Safety and Security · Dec 2022 to Jun 2023
 - Joined to lead engineering productivity for privacy, safety and security teams: tooling standards, build health and release discipline for code that handles sensitive user data.
-- Position eliminated in Google's January 2023 company-wide layoff of about 12,000 people.
 
 ### GE Digital (now part of GE Vernova) · Senior Director, Engineering · Jan 2019 to Dec 2022 · San Ramon, CA
 - Led a global engineering organization delivering digital platforms for industrial customers, with delivery centers in North America, Europe and Asia.
@@ -94,7 +94,8 @@ TypeScript, Node.js, Next.js, React, PostgreSQL, Redis, Kafka, Cloudflare Worker
 - "Three Suppliers, Nobody Accountable" https://www.linkedin.com/pulse/three-suppliers-nobody-accountable-why-cloudverg-one-team-mark-king-acjvc/
 - "Your Business Already Lost This Money" https://www.linkedin.com/pulse/your-business-already-lost-money-why-i-built-cost-recovery-mark-king-9fimc/
 
-## Never write (these were in old resumes and do not match what is live)
+## Never write
+- the Google layoff, "position eliminated" or anything about how a role ended (owner 2026-11-26) (these were in old resumes and do not match what is live)
 - any team-size or headcount number for any employer (owner 2026-11-25: no "250", it scares off startups)
 - "14-person contractor portfolio", "6 pilot tenants", "94 percent on time", "AWS, Kubernetes" for CloudVerg
 - any sales, HR, marketing, communications, recruiting or ML-research experience

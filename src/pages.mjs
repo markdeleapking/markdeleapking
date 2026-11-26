@@ -192,7 +192,7 @@ export function resume() {
 <header class="r-head">
 <h1>${SITE.name}</h1>
 <p class="r-title">Engineering leader for platform, reliability, security and AI</p>
-<p class="r-contact">United States | markdeleapking.com | <a href="${SITE.linkedin}">${SITE.linkedinShort}</a></p>
+<p class="r-contact">United States | <a href="mailto:${SITE.email}">${SITE.email}</a><span class="print-only-inline"> | ${SITE.phone}</span> | markdeleapking.com | <a href="${SITE.linkedin}">${SITE.linkedinShort}</a></p>
 <p class="actions no-print"><a class="btn btn-primary" href="${SITE.pdf}" download>Download PDF</a>${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/mark-deleap-king.vcf', 'Save contact card', 'secondary', ' download type="text/vcard"')}</p>
 </header>
 <section><h2>Summary</h2><p>${esc(BIO_SHORT)}</p><p>${esc(LOOKING_FOR.where)}</p></section>

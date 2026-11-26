@@ -11,7 +11,8 @@ import { caseDates } from './src/dates.mjs';
 
 // The one place to set a public contact address. Leave empty until the owner chooses one:
 // when non-empty it renders a mailto link on home, about and contact, and adds email to the JSON-LD.
-export const CONTACT_EMAIL = '';
+export const CONTACT_EMAIL = 'samarth.mark@outlook.com';
+export const CONTACT_PHONE = '(408) 444-5708'; // resume PDF and contact card only, not on web pages
 SITE.email = CONTACT_EMAIL;
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -111,6 +112,7 @@ writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify({
     `X-SOCIALPROFILE;TYPE=linkedin:${SITE.linkedin}`,
     `NOTE:${esc(`Message me at ${SITE.url}/contact/ or on LinkedIn. Resume: ${SITE.url}/resume/`)}`,
     ...(SITE.email ? [`EMAIL;TYPE=INTERNET:${SITE.email}`] : []),
+    `TEL;TYPE=CELL,VOICE:${CONTACT_PHONE.replace(/[^\d+]/g, '').replace(/^(\d{10})$/, '+1$1')}`,
     `REV:${new Date().toISOString().slice(0, 10)}`,
     'END:VCARD',
   ];

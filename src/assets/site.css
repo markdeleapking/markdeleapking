@@ -274,6 +274,8 @@ main{display:block;padding-bottom:3rem;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 @media (forced-colors:active){.btn{border:2px solid ButtonText}.dg-box{stroke:CanvasText}.num{color:CanvasText;background:none}}
 .print-only{display:none}
+.print-only-inline{display:none}
+@media print{.print-only-inline{display:inline!important}}
 .onpage{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;margin-top:1.25rem;margin-bottom:.5rem}.onpage ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}.onpage a{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .8rem;border:1px solid var(--line);border-radius:999px;color:var(--text);text-decoration:none;font-weight:600;font-size:.92rem}.onpage a:hover{border-color:var(--link)}
 html{scroll-padding-top:1rem}section[id]{scroll-margin-top:1rem}
 @media print{.onpage{display:none!important}}
