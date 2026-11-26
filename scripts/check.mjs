@@ -196,6 +196,17 @@ for (const slug of readdirSync(join(DIST, 'work')).filter((d) => existsSync(join
 }
 console.log('dates: case studies show an updated date that matches Article dateModified');
 
+// Above-the-fold hero must never start invisible: an opacity-0 start delays Largest Contentful Paint.
+{
+  const css = readdirSync(join(DIST, 'assets')).filter((f) => f.endsWith('.css')).map((f) => readFileSync(join(DIST, 'assets', f), 'utf8')).join('');
+  const fadeFrames = [...css.matchAll(/@keyframes ([\w-]+)\{from\{[^}]*opacity:0/g)].map((m) => m[1]);
+  for (const sel of ['.stagger>\\*', '.hero-photo']) {
+    const rule = (css.match(new RegExp(sel + '\\{animation:([\\w-]+)')) || [])[1];
+    if (rule && fadeFrames.includes(rule)) bad(`${sel.replace(/\\\\/g, '')} starts at opacity 0 (animation ${rule}): delays LCP`);
+  }
+  console.log('lcp: hero animations do not start invisible');
+}
+
 // security.txt (RFC 9116): required fields present and Expires within a year.
 {
   const f = join(DIST, '.well-known', 'security.txt');
