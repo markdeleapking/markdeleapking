@@ -164,6 +164,17 @@ for (const pg of ['index.html', 'about/index.html']) {
 }
 console.log('profilepage: dateCreated and dateModified present on home and about');
 
+// The Verg case study must name every Verg product the home page shows.
+{
+  const home = readFileSync(join(DIST, 'index.html'), 'utf8');
+  const verg = readFileSync(join(DIST, 'work', 'verg-console', 'index.html'), 'utf8');
+  const names = [...new Set(home.match(/Verg[A-Z][a-z]+/g) || [])];
+  const missing = names.filter((n) => !verg.includes(n));
+  if (missing.length) bad(`verg case study does not mention: ${missing.join(', ')}`);
+  if (/\bFive products\b/i.test(verg)) bad('verg case study still says five products');
+  console.log(`verg: case study covers ${names.length} products shown on home`);
+}
+
 // security.txt (RFC 9116): required fields present and Expires within a year.
 {
   const f = join(DIST, '.well-known', 'security.txt');

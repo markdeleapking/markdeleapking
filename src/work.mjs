@@ -87,8 +87,8 @@ export const STUDIES = [
   {
     slug: 'verg-console',
     title: 'Verg: networking, security and monitoring in one console',
-    kicker: 'Five products on one platform for teams that run their own machines: a WireGuard mesh, zero-trust policy, monitoring, data-lane planning and cloud blueprints.',
-    desc: 'Case study of the Verg console: VergMesh, VergShield, VergMind, VergRail and VergForge, tested on a real kernel with network namespaces and validated with OpenTofu.',
+    kicker: 'Seven products on one platform for teams that run their own machines: a WireGuard mesh, zero-trust policy, monitoring, server health, data-lane planning, cloud blueprints and compliance evidence.',
+    desc: 'Case study of the Verg console: VergMesh, VergShield, VergMind, VergVitals, VergRail, VergForge and VergProof, tested on a real kernel with network namespaces and validated with OpenTofu.',
     tag: 'Platform',
     live: ['console.cloudverg.com', 'https://console.cloudverg.com'],
     img: null,
@@ -100,8 +100,10 @@ export const STUDIES = [
       ['VergMesh.', 'WireGuard mesh networks. An agent on every machine fetches a plan and applies it. Machines behind NAT dial out, and a device can join by a link or a QR code with its keys made in the browser.'],
       ['VergShield.', 'Zero-trust policy for the mesh. Policies have tests and a simulator, start in watch mode before they enforce, time-limited access grants expire on their own, and a posture score shows what is exposed. An enforced policy that causes trouble can be rolled back.'],
       ['VergMind.', 'Monitoring that learns what normal looks like, opens an incident when it changes and explains it in plain words. It has service level objectives, check-ins for scheduled jobs, checks that run from inside a private network, maintenance windows, a public status page and a weekly summary.'],
+      ['VergVitals.', 'Server health read by the agent already on each machine: disk, memory, load and failed services, with a disk forecast in plain words days before a disk fills, waiting security updates and restarts in one list, and an export for Prometheus and Grafana.'],
       ['VergRail.', 'Plans and measures lanes for moving large data between storage and the GPUs that need it. The agents measure latency, path MTU and throughput, and the plan uses what the path really does rather than a datasheet.'],
       ['VergForge.', 'Blueprints that stand up a cloud network with a gateway already joined to the mesh. It picks an address range that cannot collide, enforces guardrails (allowed clouds and regions, a monthly budget, required tags), prices the result and hands over OpenTofu you can read and run.'],
+      ['VergProof.', 'Compliance evidence read from what is really running, mapped to SOC 2, ISO 27001, PCI DSS, HIPAA and the CIS Controls. Questionnaire answers are written from the same facts, and access reviews end in an evidence pack an auditor can check.'],
     ],
     diagram: {
       title: 'How the console and the agents fit together',
