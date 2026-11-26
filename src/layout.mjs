@@ -94,7 +94,7 @@ ${page.body}
 </main>
 <footer class="site-foot">
 <div class="wrap foot-in">
-<p><strong>${SITE.name}</strong><br>Engineering leader for platform, reliability, security and AI.</p>
+<p><strong>${SITE.name}</strong><br>Technology leader across product, programs, engineering, IT, security, AI and operations.</p>
 <ul>
 <li><a href="${SITE.linkedin}" rel="me">LinkedIn</a></li>
 <li><a href="${SITE.company}" rel="me">CloudVerg</a></li>

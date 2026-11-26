@@ -6,7 +6,7 @@ no claim that is not listed here. Nothing internal (IPs, hostnames, admin paths,
 
 ## Identity
 - Name everywhere: **Mark DeLeap King** (never just "Mark King": that name is shared with thousands of people and cannot be found).
-- Title line: **Engineering leader for platform, reliability, security and AI. Founder of CloudVerg. Previously Google and GE Digital.**
+- Title line: **Technology leader across product, programs, engineering, IT, security, AI and operations. Founder of CloudVerg. Previously Google and GE Digital.** (owner 2026-11-26: the profile must not read as engineering-only; lead with technology leadership across functions)
 - Contact (owner 2026-11-26): email samarth.mark@outlook.com on the site, resume and contact card; phone (408) 444-5708 only in the resume PDF and contact card.
 - Location: never name a city or metro (owner 2026-11-25: he applies with locations across the USA). Say "United States" and "open to roles anywhere in the United States: on-site, hybrid or remote".
 - Site: https://markdeleapking.com

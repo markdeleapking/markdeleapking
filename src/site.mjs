@@ -2,7 +2,7 @@
 export const SITE = {
   url: 'https://markdeleapking.com',
   name: 'Mark DeLeap King',
-  titleLine: 'Engineering leader for platform, reliability, security and AI. Founder of CloudVerg. Previously Google and GE Digital.',
+  titleLine: 'Technology leader across product, programs, engineering, IT, security, AI and operations. Founder of CloudVerg. Previously Google and GE Digital.',
   jobTitle: 'Founder, CloudVerg',
   location: 'United States',
   linkedin: 'https://www.linkedin.com/in/markdeleap/',
@@ -16,7 +16,7 @@ export const SITE = {
   phone: '(408) 444-5708', // printed on the resume PDF only
 };
 
-export const BIO_SHORT = 'I have led engineering organizations, and I still build. At GE Digital I ran a global engineering organization. At Google I joined engineering productivity for privacy, safety and security. At CloudVerg, the company I founded in 2014 and returned to in 2023, I design, build and run more than a dozen live products, using AI agents as my engineering team and holding them to the standards I held my human teams to.';
+export const BIO_SHORT = 'I have led technology end to end: product, programs, engineering, IT, security and operations, and I still build. At GE Digital I ran a global engineering organization, its cloud migration programs and its delivery governance. At Google I worked on engineering productivity for privacy, safety and security. Earlier I headed technology and enterprise systems for a clinical-stage biopharmaceutical company. At CloudVerg, the company I founded in 2014 and returned to in 2023, I take products from idea to live checkout: product, pricing, platform, security, growth and support, with AI agents as my engineering team.';
 
 export const LONG_BIO = [
   'I have spent my career making engineering organizations deliver: as the technology head of a clinical-stage biopharmaceutical company, as the founder of CloudVerg from 2014, as a Senior Director at GE Digital (now part of GE Vernova) leading engineering teams across North America, Europe and Asia, and at Google on engineering productivity for privacy, safety and security.',
@@ -25,12 +25,13 @@ export const LONG_BIO = [
 ];
 
 export const LOOKING_FOR = {
-  lead: 'A full-time leadership role where platform, reliability, security and AI meet. The work I do well:',
+  lead: 'A full-time leadership role in technology. The work I do well:',
   roles: [
-    'Engineering leadership: platform, infrastructure, SRE, security and privacy engineering',
-    'AI: engineering, platform and product for agents and LLM applications',
-    'Technical program and product leadership for platform, security and AI products',
-    'Technology leadership for a startup or growth company, including IT and enterprise systems',
+    'Technology leadership: CTO, CIO or head of technology at a startup or growth company, including IT and enterprise systems',
+    'Product and program leadership: product management, technical programs and delivery for platform, security and AI products',
+    'Security, reliability and operations: security and privacy, SRE, infrastructure and IT operations',
+    'AI: strategy, platform and product for agents and LLM applications',
+    'Engineering leadership: platform and infrastructure organizations',
   ],
   close: 'I am most useful to a company that wants to ship faster and safer with AI agents in the loop, without losing control of cost, security or quality. I am comfortable leading a small founding team or a global organization, and I stay hands-on in both.',
   where: 'Open to roles anywhere in the United States: on-site, hybrid or remote.',
@@ -110,7 +111,7 @@ export const EDUCATION = [
   'Six Sigma (Caterpillar)',
 ];
 
-export const SKILLS_CORE = ['Engineering leadership', 'Platform engineering', 'Site reliability engineering', 'Security and privacy engineering', 'AI agents and LLM applications', 'Model Context Protocol (MCP)', 'Cloud architecture', 'Multi-tenant SaaS', 'Identity (OIDC, OAuth 2.0, passkeys)', 'Program and delivery management'];
+export const SKILLS_CORE = ['Technology leadership', 'Product management', 'Program and delivery management', 'IT and enterprise systems', 'Security and privacy', 'Site reliability and operations', 'AI strategy, agents and LLM applications', 'Engineering leadership', 'Cloud and platform architecture', 'Budgets, vendors and governance', 'Customer and stakeholder management', 'Growth: SEO, content and lifecycle email'];
 export const SKILLS_TOOLS = ['TypeScript', 'Node.js', 'Next.js', 'React', 'PostgreSQL', 'Redis', 'Kafka', 'Cloudflare Workers', 'Docker', 'Linux', 'WireGuard', 'OpenTofu/Terraform', 'Playwright', 'Stripe Billing', 'CI/CD', 'Observability', 'Incident management', 'FinOps', 'WCAG 2.2', 'SOC 2 and ISO 27001 readiness'];
 
 export const WRITING = [
@@ -120,4 +121,4 @@ export const WRITING = [
   ['Your Business Already Lost This Money', 'https://www.linkedin.com/pulse/your-business-already-lost-money-why-i-built-cost-recovery-mark-king-9fimc/'],
 ];
 
-export const KNOWS_ABOUT = ['Engineering leadership', 'Platform engineering', 'Site reliability engineering', 'Security and privacy engineering', 'AI agents', 'Large language model applications', 'Model Context Protocol', 'Cloud architecture', 'Multi-tenant SaaS', 'OpenID Connect', 'OAuth 2.0', 'Passkeys', 'WireGuard', 'PostgreSQL', 'Cloudflare', 'FinOps'];
+export const KNOWS_ABOUT = ['Technology leadership', 'Product management', 'Program management', 'IT management', 'Operations management', 'Security and privacy', 'Engineering leadership', 'Platform engineering', 'Site reliability engineering', 'Security and privacy engineering', 'AI agents', 'Large language model applications', 'Model Context Protocol', 'Cloud architecture', 'Multi-tenant SaaS', 'OpenID Connect', 'OAuth 2.0', 'Passkeys', 'WireGuard', 'PostgreSQL', 'Cloudflare', 'FinOps'];
