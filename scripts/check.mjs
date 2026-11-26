@@ -398,6 +398,15 @@ console.log('dates: case studies show an updated date that matches Article dateM
   console.log(`range: ${rows} disciplines on home, proof for each on /range/`);
 }
 
+// Rendering work: below-the-fold home sections use content-visibility:auto, never the hero or the career strip.
+{
+  const css = readdirSync(join(DIST, 'assets')).filter((f) => f.endsWith('.css')).map((f) => readFileSync(join(DIST, 'assets', f), 'utf8')).join('');
+  if (!/\.is-home main>section\.sec\{content-visibility:auto;contain-intrinsic-size:auto \d+px\}/.test(css)) bad('css: content-visibility rule for home sections missing');
+  const home = readFileSync(join(DIST, 'index.html'), 'utf8');
+  if (/<section class="[^"]*\bsec\b[^"]*"[^>]*aria-labelledby="top"/.test(home) || /class="wrap glance[^"]*\bsec\b/.test(home)) bad('home: hero or glance would be skipped by content-visibility');
+  console.log('render: below-the-fold home sections skip offscreen rendering');
+}
+
 // security.txt (RFC 9116): required fields present and Expires within a year.
 {
   const f = join(DIST, '.well-known', 'security.txt');
