@@ -8,17 +8,17 @@ Rules: content/profile.md. Verify live after every deploy.
 - All sitemap pages and home outbound links 200. CSP script-src 'none', HSTS, no third-party requests.
 
 ## Queue (highest value first; source in brackets)
-1. security.txt per RFC 9116 (a security leader's site should have one) [rfc-editor.org/rfc/rfc9116]
-2. vCard download on /contact/ and the resume page so a recruiter can save the contact in one tap [RFC 6350]
-3. Portrait as LCP: fetchpriority="high" and explicit sizes; measure LCP before/after [web.dev/articles/fetch-priority, web.dev/articles/lcp]
-4. Lighthouse mobile run on home, /work/verg-console/, /resume/; fix anything under 100 in a11y/best practices/SEO and under 95 perf [developer.chrome.com/docs/lighthouse]
-5. Atom feed of case studies with <link rel="alternate">, listed in llms.txt [RFC 4287]
-6. Forced-colors (Windows high contrast) support: gradient text and borders visible under forced-colors: active [developer.mozilla.org forced-colors]
-7. ProfilePage JSON-LD: add dateCreated/dateModified and an image per Google's profile page guidance [developers.google.com/search/docs/appearance/structured-data/profile-page]
-8. Case studies: visible "Updated <month year>" and reading time; Article dateModified [Google article structured data]
-9. Print stylesheet for case studies (hiring panels print) [MDN @media print]
-10. Web app manifest + PNG icons so the site saves cleanly to a phone home screen [web.dev/learn/pwa/web-app-manifest]
-11. 404 page: suggest the three most useful pages plus contact [NN/g 404 guidance]
-12. Speculation Rules for instant next-page loads, only if it can ship without weakening the CSP [developer.chrome.com/docs/web-platform/prerender-pages]
+1. vCard download on /contact/ and the resume page so a recruiter can save the contact in one tap [RFC 6350]
+2. Portrait as LCP: fetchpriority="high" and explicit sizes; measure LCP before/after [web.dev/articles/fetch-priority, web.dev/articles/lcp]
+3. Lighthouse mobile run on home, /work/verg-console/, /resume/; fix anything under 100 in a11y/best practices/SEO and under 95 perf [developer.chrome.com/docs/lighthouse]
+4. Atom feed of case studies with <link rel="alternate">, listed in llms.txt [RFC 4287]
+5. Forced-colors (Windows high contrast) support: gradient text and borders visible under forced-colors: active [developer.mozilla.org forced-colors]
+6. ProfilePage JSON-LD: add dateCreated/dateModified and an image per Google's profile page guidance [developers.google.com/search/docs/appearance/structured-data/profile-page]
+7. Case studies: visible "Updated <month year>" and reading time; Article dateModified [Google article structured data]
+8. Print stylesheet for case studies (hiring panels print) [MDN @media print]
+9. Web app manifest + PNG icons so the site saves cleanly to a phone home screen [web.dev/learn/pwa/web-app-manifest]
+10. 404 page: suggest the three most useful pages plus contact [NN/g 404 guidance]
+11. Speculation Rules for instant next-page loads, only if it can ship without weakening the CSP [developer.chrome.com/docs/web-platform/prerender-pages]
 
 ## Shipped
+- 2026-11-25 tick 1: /.well-known/security.txt (RFC 9116: Contact, Expires refreshed by every build, Canonical, Policy) plus a check that fails if Expires leaves the 30 to 365 day window. Verified live: 200 text/plain with Contact and Expires. [rfc-editor.org/rfc/rfc9116]
