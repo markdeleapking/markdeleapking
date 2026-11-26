@@ -106,6 +106,20 @@ check('same-origin post is accepted', $s === 303 && $to === '/contact/sent/' && 
 [$s, $to] = mdk_handle($good, ['ip' => '198.51.100.9'] + $ctx, $oc);
 check('post without Origin headers is still accepted', $s === 303 && $to === '/contact/sent/' && lines($od) === 2);
 
+// Retention: network details scrubbed after 30 days, messages deleted after a year, recent ones untouched.
+[$rd, $rc] = fresh();
+mkdir($rd, 0750, true);
+$mk = fn($days) => json_encode(['time' => gmdate('c', 1700000000 - $days * 86400), 'ip' => '203.0.113.5', 'name' => "n$days", 'email' => 'a@example.com', 'company' => '', 'topic' => 'role', 'message' => 'm', 'user_agent' => 'ua']);
+file_put_contents($rd . '/messages.jsonl', implode("\n", [$mk(400), $mk(45), $mk(2), 'not json']) . "\n");
+[$kept, $scrubbed, $deleted] = mdk_prune($rd, 1700000000);
+$rows = array_map(fn($l) => json_decode($l, true), file($rd . '/messages.jsonl', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES));
+check('retention: message older than a year is deleted', $deleted === 1 && !in_array('n400', array_column(array_filter($rows), 'name'), true));
+check('retention: 45-day-old message keeps its text but loses ip and user agent', $scrubbed === 1 && ($rows[0]['name'] ?? '') === 'n45' && $rows[0]['ip'] === '' && $rows[0]['user_agent'] === '' && $rows[0]['email'] === 'a@example.com');
+check('retention: recent message untouched', ($rows[1]['name'] ?? '') === 'n2' && $rows[1]['ip'] === '203.0.113.5');
+check('retention: unreadable line is never lost', in_array('not json', file($rd . '/messages.jsonl', FILE_IGNORE_NEW_LINES), true) && $kept === 3);
+[$k2, $s2, $d2] = mdk_prune($rd, 1700000000);
+check('retention: second pass changes nothing', $s2 === 0 && $d2 === 0);
+
 // The production PHP has no mbstring extension: the handler must not call it.
 check('handler does not use mbstring', !preg_match('/\\bmb_\\w+\\s*\\(/', (string) file_get_contents(__DIR__ . '/../api/contact.php')));
 

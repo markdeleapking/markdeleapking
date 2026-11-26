@@ -116,6 +116,35 @@ function mdk_store(string $dir, array $row): bool {
     }
 }
 
+/**
+ * Data minimisation: drop the network details (ip, user agent) from messages older than 30 days and
+ * delete messages older than a year. Runs under the same lock as writes. Returns [kept, scrubbed, deleted].
+ */
+function mdk_prune(string $dir, int $now, int $scrubDays = 30, int $keepDays = 365): array {
+    $path = $dir . '/messages.jsonl';
+    if (!is_file($path)) return [0, 0, 0];
+    $fp = @fopen($path, 'c+');
+    if (!$fp) return [0, 0, 0];
+    try {
+        if (!flock($fp, LOCK_EX)) return [0, 0, 0];
+        $out = []; $scrubbed = 0; $deleted = 0;
+        while (($line = fgets($fp)) !== false) {
+            $line = trim($line);
+            if ($line === '') continue;
+            $row = json_decode($line, true);
+            if (!is_array($row)) { $out[] = $line; continue; } // never lose a line we cannot read
+            $t = strtotime((string) ($row['time'] ?? '')) ?: $now;
+            if ($t < $now - $keepDays * 86400) { $deleted++; continue; }
+            if ($t < $now - $scrubDays * 86400 && (($row['ip'] ?? '') !== '' || ($row['user_agent'] ?? '') !== '')) { $row['ip'] = ''; $row['user_agent'] = ''; $scrubbed++; }
+            $out[] = json_encode($row, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
+        }
+        if ($scrubbed || $deleted) { ftruncate($fp, 0); rewind($fp); fwrite($fp, $out ? implode("\n", $out) . "\n" : ''); fflush($fp); }
+        return [count($out), $scrubbed, $deleted];
+    } finally {
+        fclose($fp);
+    }
+}
+
 function mdk_hdr(string $v): string {
     return trim(preg_replace('/[\r\n\x00]+/', ' ', $v) ?? '');
 }
@@ -272,6 +301,7 @@ function mdk_handle(array $post, array $ctx, array $cfg): array {
         'topic' => $topic, 'message' => $message, 'user_agent' => mdk_cut(preg_replace('/[\x00-\x1F\x7F]/', '', (string) ($ctx['ua'] ?? '')) ?? '', 300),
     ];
     if (!mdk_store($dir, $row)) return [303, MDK_ERROR];
+    mdk_prune($dir, $now); // cheap at this volume: one pass over the file per stored message
 
     mdk_notify($cfg, $row, $now);
     return [303, MDK_SENT];
