@@ -332,6 +332,17 @@ console.log('dates: case studies show an updated date that matches Article dateM
   console.log(`dates: sitemap lastmod and ProfilePage follow content changes (${new Set(Object.values(dates).map((d) => d.modified)).size} distinct dates)`);
 }
 
+// llms-full.txt: every indexable page present, with its h1, no HTML left, linked from llms.txt.
+{
+  const full = readFileSync(join(DIST, 'llms-full.txt'), 'utf8');
+  const sm = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
+  for (const [, loc] of sm.matchAll(/<loc>([^<]+)<\/loc>/g)) if (!full.includes(`## Page: ${loc}\n`)) bad(`llms-full: missing ${loc}`);
+  if (/<[a-z][^>]*>/i.test(full)) bad('llms-full: HTML tags left in the text');
+  if (!full.includes('## Mark DeLeap King') || !full.includes('VergProof')) bad('llms-full: expected content missing');
+  if (!readFileSync(join(DIST, 'llms.txt'), 'utf8').includes('/llms-full.txt')) bad('llms.txt: no link to llms-full.txt');
+  console.log(`llms-full: ${(full.length / 1024).toFixed(0)} KB covering every sitemap page`);
+}
+
 // security.txt (RFC 9116): required fields present and Expires within a year.
 {
   const f = join(DIST, '.well-known', 'security.txt');

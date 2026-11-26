@@ -185,8 +185,28 @@ ${SITE.email ? `\n## Contact\n\n- Email: ${SITE.email}\n` : ''}
 ## Feeds
 
 - [Case studies feed (Atom)](${SITE.url}/feed.xml): new and updated case studies
+- [Full text (llms-full.txt)](${SITE.url}/llms-full.txt): every public page as plain Markdown in one file
 - [Contact card (vCard)](${SITE.url}/mark-deleap-king.vcf)
 `;
 writeFileSync(join(OUT, 'llms.txt'), llms);
+
+// llms-full.txt (llmstxt.org): the visible text of every indexable page as Markdown, generated from the built HTML.
+{
+  const ent = (t) => t.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+  const md = (html) => {
+    let m = (html.match(/<main[\s\S]*?<\/main>/) || [''])[0];
+    m = m.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<figure[\s\S]*?<\/figure>/g, '').replace(/<(nav|form)[\s\S]*?<\/\1>/g, '').replace(/<p class="print-only[^"]*">[\s\S]*?<\/p>/g, '').replace(/<span class="num"[^>]*>[\s\S]*?<\/span>/g, '');
+    m = m.replace(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g, (_, h, t) => { const txt = t.replace(/<[^>]+>/g, '').trim(); const url = h.startsWith('/') ? SITE.url + h : h; return txt ? ` [${txt}](${url}) ` : ''; });
+    m = m.replace(/<h([1-4])[^>]*>([\s\S]*?)<\/h\1>/g, (_, n, t) => `\n\n${'#'.repeat(+n + 1)} ${t.replace(/<[^>]+>/g, '').trim()}\n\n`);
+    m = m.replace(/<li[^>]*>/g, '\n- ').replace(/<\/(p|div|section|header|article|ul|ol|blockquote)>/g, '\n\n').replace(/<br\s*\/?>/g, '\n');
+    m = ent(m.replace(/<[^>]+>/g, ' '));
+    return m.split('\n').map((l) => l.replace(/[ \t]+/g, ' ').trim()).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  };
+  const parts = pages.filter((p) => !p.noindex).map((p) => {
+    const file = p.path.endsWith('.html') ? join(OUT, p.path) : join(OUT, p.path, 'index.html');
+    return `## Page: ${SITE.url}${p.path}\n\n${md(readFileSync(file, 'utf8'))}`;
+  });
+  writeFileSync(join(OUT, 'llms-full.txt'), `# ${SITE.name}: full text\n\n> Every public page of ${SITE.url} as plain text, generated from the site. The short guide is ${SITE.url}/llms.txt.\n\n${parts.join('\n\n---\n\n')}\n`);
+}
 
 console.log(`built ${pages.length} pages, css ${css.length} B, ${STUDIES.length} case studies`);
