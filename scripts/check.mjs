@@ -388,6 +388,16 @@ console.log('dates: case studies show an updated date that matches Article dateM
   console.log(`onpage: ${ids.length} jump links, all targets exist`);
 }
 
+// Range: full proof lives on /range/ (all 17 rows); home shows the compact list and links there.
+{
+  const home = readFileSync(join(DIST, 'index.html'), 'utf8'), range = readFileSync(join(DIST, 'range', 'index.html'), 'utf8');
+  const rows = (range.match(/class="rcard"/g) || []).length, proofs = (range.match(/class="proof"/g) || []).length;
+  if (rows < 14 || proofs !== rows) bad(`range: ${rows} disciplines but ${proofs} proofs on /range/`);
+  if ((home.match(/class="rcard"/g) || []).length !== rows) bad('home: range list does not show every discipline');
+  if (!home.includes('href="/range/">See the proof for every discipline</a>')) bad('home: no link to the proof on /range/');
+  console.log(`range: ${rows} disciplines on home, proof for each on /range/`);
+}
+
 // security.txt (RFC 9116): required fields present and Expires within a year.
 {
   const f = join(DIST, '.well-known', 'security.txt');

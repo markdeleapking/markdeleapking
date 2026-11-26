@@ -57,7 +57,8 @@ function showcase() {
 
 function rangeCards(detail = false) {
   const h = detail ? 'h2' : 'h3';
-  return `<ul class="range${detail ? ' range-wide' : ''}">${RANGE.map((r) => `<li class="rcard"><${h}>${esc(r.discipline)}</${h}><p class="what">${esc(r.what)}</p><p class="proof"><span class="lbl">Proof</span> ${esc(r.proof)}${r.link ? ` <a href="${r.link}">${r.link === '/work/' ? 'See the work' : 'Read the case study'}</a>` : ''}</p></li>`).join('')}</ul>`;
+  const proof = (r) => `<p class="proof"><span class="lbl">Proof</span> ${esc(r.proof)}${r.link ? ` <a href="${r.link}">${r.link === '/work/' ? 'See the work' : 'Read the case study'}</a>` : ''}</p>`;
+  return `<ul class="range${detail ? ' range-wide' : ''}">${RANGE.map((r) => `<li class="rcard"><${h}>${esc(r.discipline)}</${h}><p class="what">${esc(r.what)}</p>${detail ? proof(r) : ''}</li>`).join('')}</ul>`;
 }
 
 export function home() {
@@ -77,7 +78,7 @@ export function home() {
 <section class="wrap glance" aria-labelledby="glance-h"><h2 id="glance-h" class="mono-l">Career at a glance</h2><ul>${GLANCE.map(([o, n, t, y]) => `<li><span class="nm"><strong>${esc(o)}</strong>${esc(n)}</span><span>${esc(t)}</span><span class="yrs mono">${esc(y)}</span></li>`).join('')}</ul><p class="more-link"><a href="#experience">Full experience</a></p></section>
 <nav class="wrap onpage" aria-label="On this page"><span class="mono-l">On this page</span><ul><li><a href="#products">Products</a></li><li><a href="#range">Range</a></li><li><a href="#agents">How I run AI agents</a></li><li><a href="#platform">Platform</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul></nav>
 ${sec('02', 'products', 'Open them. They are live.', `<p class="sec-lead">Designed, built and run by me. Each opens the live site.</p>${showcase()}<p class="more-link"><a href="/work/">All case studies</a></p>`)}
-${sec('03', 'range', 'Range', `<p class="sec-lead">${esc(RANGE_INTRO)}</p>${rangeCards()}<p class="more-link"><a href="/range/">Range on its own page</a></p>`)}
+${sec('03', 'range', 'Range', `<p class="sec-lead">${esc(RANGE_INTRO)}</p>${rangeCards()}<p class="more-link"><a href="/range/">See the proof for every discipline</a></p>`)}
 <div class="wrap duo">
 <section class="sec bento" id="agents" aria-labelledby="agents-h"><header class="sec-h"><span class="num" aria-hidden="true">04</span><h2 id="agents-h">How I run AI agents as an engineering team</h2></header>
 ${diagram({ id: 'ag', title: 'How AI agents work as an engineering team', desc: 'A person sets the goal. A planner writes briefs. Workers build. The planner reviews. Tests and health checks gate the release. Then it ships and is measured.', layers: [
