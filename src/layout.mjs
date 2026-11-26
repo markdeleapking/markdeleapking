@@ -12,13 +12,12 @@ export function personLd() {
     '@type': 'Person',
     '@id': `${SITE.url}/#person`,
     name: SITE.name,
-    alternateName: SITE.altName,
     url: `${SITE.url}/`,
     image: `${SITE.url}${asset('img/mark-480.webp')}`,
-    jobTitle: SITE.jobTitle,
+    jobTitle: 'Founder, CloudVerg',
     description: SITE.titleLine,
     worksFor: { '@type': 'Organization', name: 'CloudVerg', url: SITE.company },
-    alumniOf: { '@type': 'CollegeOrUniversity', name: 'SPPU University' },
+    alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'SPPU University' }, { '@type': 'Organization', name: 'GE Digital' }, { '@type': 'Organization', name: 'Google' }],
     knowsAbout: KNOWS_ABOUT,
     homeLocation: { '@type': 'Place', name: SITE.location },
     sameAs: [SITE.linkedin, SITE.company, SITE.book],
@@ -52,7 +51,7 @@ export function render(page) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
-<link rel="canonical" href="${url}">
+${page.path === '/404.html' ? '' : `<link rel="canonical" href="${url}">\n`}
 ${robots}<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f6f6fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a0b10" media="(prefers-color-scheme: dark)">

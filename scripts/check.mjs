@@ -44,13 +44,17 @@ for (const f of htmls) {
   const d = (h.match(/<meta name="description" content="([^"]+)"/) || [])[1];
   if (!t) bad(`${r}: no title`); else { if (titles.has(t)) bad(`${r}: duplicate title`); titles.add(t); }
   if (!d) bad(`${r}: no meta description`); else { if (descs.has(d)) bad(`${r}: duplicate description`); descs.add(d); if (d.length > 200) bad(`${r}: description ${d.length} chars`); }
-  if (!/<link rel="canonical" href="https:\/\/markdeleapking\.com\/[^"]*">/.test(h)) bad(`${r}: no canonical`);
+  const is404 = r === '/404.html';
+  if (is404 ? /rel="canonical"/.test(h) : !/<link rel="canonical" href="https:\/\/markdeleapking\.com\/[^"]*">/.test(h)) bad(`${r}: canonical ${is404 ? 'must be absent on the 404' : 'missing'}`);
   if (!/<meta property="og:image" content="https:\/\/markdeleapking\.com\//.test(h) || !/name="twitter:card"/.test(h)) bad(`${r}: missing social tags`);
   for (const m of h.matchAll(/<img\b[^>]*>/g)) if (!/ width="\d+"/.test(m[0]) || !/ height="\d+"/.test(m[0]) || !/ alt="/.test(m[0])) bad(`${r}: img without width, height or alt`);
   if (!/<main\b/.test(h) || !/<header\b/.test(h) || !/<footer\b/.test(h) || !/<nav\b/.test(h)) bad(`${r}: missing landmark`);
   if (statSync(f).size > 60 * 1024) bad(`${r}: html over 60 KB`);
 }
 console.log(`pages: ${htmls.length} checked for one h1, title, description, canonical, social tags, image sizes, landmarks`);
+
+// 2b. No skipped heading levels.
+for (const f of htmls) { const lv = [...readFileSync(f, 'utf8').matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1])); lv.forEach((n, i) => { if (i && n > lv[i - 1] + 1) bad(`${rel(f)}: heading jumps from h${lv[i - 1]} to h${n}`); }); }
 
 // 3. JSON-LD parses, and the required types are present.
 let ld = 0; const types = {};
@@ -65,12 +69,12 @@ for (const [p, ts] of Object.entries(need)) for (const t of ts) if (!(types[p] |
 for (const [p, ts] of Object.entries(types)) if (p.startsWith('/work/') && p !== '/work/index.html' && !(ts.includes('Article') && ts.includes('BreadcrumbList'))) bad(`${p}: case study needs Article and BreadcrumbList`);
 const home = JSON.parse(readFileSync(join(DIST, 'index.html'), 'utf8').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 const person = home.mainEntity;
-if (person.name !== 'Mark DeLeap King' || person.alternateName !== 'Mark King' || person.jobTitle !== 'Founder and Principal Engineer' || person.worksFor.url !== 'https://cloudverg.com' || person.alumniOf.name !== 'SPPU University' || person.sameAs.length !== 3) bad('home Person fields differ from the brief');
+if (person.name !== 'Mark DeLeap King' || person.alternateName || person.jobTitle !== 'Founder, CloudVerg' || person.worksFor.url !== 'https://cloudverg.com' || !Array.isArray(person.alumniOf) || person.alumniOf[0].name !== 'SPPU University' || person.sameAs.length !== 3) bad('home Person fields differ from the brief');
 console.log(`json-ld: ${ld} blocks parsed`);
 
 // 4. Banned strings in everything text-like.
 const textFiles = files.filter((f) => ['.html', '.xml', '.txt', '.svg', '.css'].includes(extname(f)));
-const rules = [['em dash', /—/], ['en dash', /–/], ['Kubernetes', /Kubernetes/i], ['14-person', /14-person/i], ['pilot tenants', /pilot tenants/i], ['GTM engineering', /GTM engineering/i], ['250 (team size)', /\b250\b/], ['$370', /\$370/], ['$100', /\$100/], ['only employee', /only employee/i], ['backups', /backups/i], ['Savitribai', /Savitribai/i], ['Bay Area', /Bay Area|San Francisco/i], ['IPv4 address', /\b(?:\d{1,3}\.){3}\d{1,3}\b/], ['hostname/internal', /(?:contabo|hetzner|tailscale|\.internal\b|ssh )/i], ['personal email', /@(?:gmail|outlook|hotmail)\./i]];
+const rules = [['em dash', /—/], ['en dash', /–/], ['Kubernetes', /Kubernetes/i], ['14-person', /14-person/i], ['pilot tenants', /pilot tenants/i], ['GTM engineering', /GTM engineering/i], ['250 (team size)', /\b250\b/], ['$370', /\$370/], ['AI Senatus', /AI Senatus/], ['AI senators', /AI senators/i], ['publicly traded', /publicly traded/i], ['Patent', /Patent/], ['alternateName', /alternateName/], ['team of five', /team of five/i], ['real checkouts', /real checkouts/i], ['payroll', /without a payroll|no payroll/i], ['$100', /\$100/], ['only employee', /only employee/i], ['backups', /backups/i], ['Savitribai', /Savitribai/i], ['Bay Area', /Bay Area|San Francisco/i], ['IPv4 address', /\b(?:\d{1,3}\.){3}\d{1,3}\b/], ['hostname/internal', /(?:contabo|hetzner|tailscale|\.internal\b|ssh )/i], ['personal email', /@(?:gmail|outlook|hotmail)\./i]];
 for (const [name, re] of rules) {
   const hit = textFiles.filter((f) => re.test(readFileSync(f, 'utf8')));
   console.log(`grep ${name}: ${hit.length ? 'FOUND in ' + hit.map(rel).join(', ') : 'none'}`);
@@ -95,10 +99,17 @@ console.log(`external resources: ${ext}`);
 
 // 5b. Home page gallery: every card links out over https; /range/ exists; home weight.
 const homeHtml = readFileSync(join(DIST, 'index.html'), 'utf8');
-const gcards = homeHtml.split('<li class="gcard">').slice(1).map((c) => c.split('</li>')[0]);
-const badCards = gcards.filter((c) => !/href="https:\/\//.test(c));
-if (gcards.length < 14 || badCards.length) bad(`gallery: ${gcards.length} cards, ${badCards.length} without an https link`);
-console.log(`gallery: ${gcards.length} cards, all with an https link: ${!badCards.length}`);
+// A card runs from its <li> to the end of its links paragraph (class gl).
+const cardsOf = (cls) => [...homeHtml.matchAll(new RegExp(`<li class="${cls}[^"]*">[\\s\\S]*?<p class="gl">[\\s\\S]*?</p>`, 'g'))].map((m) => m[0]);
+const gcards = cardsOf('gcard'), vcards = cardsOf('vcard');
+const noLink = (list) => list.filter((c) => !/href="https:\/\//.test(c));
+if (gcards.length < 12 || noLink(gcards).length) bad(`gallery: ${gcards.length} cards, ${noLink(gcards).length} without an https link`);
+if (vcards.length !== 7 || noLink(vcards).length) bad(`Verg products: ${vcards.length} cards, ${noLink(vcards).length} without an https link`);
+console.log(`gallery: ${gcards.length} cards (tiers 2 and 3) and ${vcards.length} Verg product cards, all with an https link: ${!noLink(gcards).length && !noLink(vcards).length}`);
+const tiers = ['id="tier-1"', 'id="tier-2"', 'id="tier-3"'].map((t) => homeHtml.indexOf(t));
+if (tiers.some((i) => i < 0) || !(tiers[0] < tiers[1] && tiers[1] < tiers[2])) bad(`tiers out of order in home html: ${tiers.join(', ')}`);
+console.log(`tier order in home html: ${tiers.join(' < ')}`);
+if (!/href="\/work\/verg-console\/"/.test(homeHtml.slice(tiers[0], tiers[1]))) bad('tier 1 lacks the Verg case study link');
 if (!existsSync(join(DIST, 'range', 'index.html'))) bad('/range/ missing');
 const cssRef = homeHtml.match(/href="(\/assets\/site\.[^"]+\.css)"/)[1];
 const imgRefs = [...new Set([...homeHtml.matchAll(/<img[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1]))];
@@ -107,7 +118,7 @@ console.log(`home weight: ${(weight / 1024).toFixed(0)} KB (html + css + ${imgRe
 if (weight > 650 * 1024) bad('home page over 650 KB');
 
 // 6. Required files and the contact constant.
-for (const p of ['404.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'favicon.svg', 'og/home.png', 'og/generic.png', 'Mark-DeLeap-King-Resume.pdf']) if (!existsSync(join(DIST, p))) bad(`missing ${p}`);
+for (const p of ['404.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'favicon.svg', 'og/home.png', 'og/generic.png', 'og/case-verg-console.png', 'Mark-DeLeap-King-Resume.pdf']) if (!existsSync(join(DIST, p))) bad(`missing ${p}`);
 const robots = readFileSync(join(DIST, 'robots.txt'), 'utf8');
 if (/Disallow:\s*\S/.test(robots)) bad('robots.txt disallows something');
 const sm = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');

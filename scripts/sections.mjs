@@ -13,6 +13,6 @@ const [w, scheme, out] = [Number(process.argv[2]), process.argv[3], process.argv
 const b = await chromium.launch({ channel: 'chromium' });
 const ctx = await b.newContext({ viewport: { width: w, height: 900 }, colorScheme: scheme }); const p = await ctx.newPage();
 await p.goto(`http://127.0.0.1:${server.address().port}/`, { waitUntil: 'load' }); await p.waitForTimeout(1500);
-await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 100)); } window.scrollTo(0, 0); });
-for (const sel of ['.hero', '#products', '#range', '.duo', '.strip', '#experience', '#contact']) { await p.locator(sel).first().screenshot({ path: `${out}/${sel.replace(/\W/g, '')}-${w}-${scheme}.png` }); }
+await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 300)); } window.scrollTo(0, 0); }); await p.waitForTimeout(2000);
+for (const sel of ['.site-head', '.hero', '.glance', '#tier-1', '#products', '#range', '.duo', '.strip', '#experience', '#contact']) { await p.locator(sel).first().screenshot({ path: `${out}/${sel.replace(/\W/g, '')}-${w}-${scheme}.png` }); }
 await b.close(); server.close();

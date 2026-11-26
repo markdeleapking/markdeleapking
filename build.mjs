@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join, extname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, BIO_SHORT, LOOKING_FOR } from './src/site.mjs';
+import { SITE, BIO_SHORT, LOOKING_FOR, EXPERIENCE } from './src/site.mjs';
 import { A, render } from './src/layout.mjs';
 import { allPages } from './src/pages.mjs';
 import { STUDIES, ORDER } from './src/work.mjs';
@@ -68,11 +68,15 @@ const llms = `# ${SITE.name}
 
 ${BIO_SHORT}
 
-## Target roles
+## Roles I am looking for
 
 ${LOOKING_FOR.roles.map((r) => `- ${r}`).join('\n')}
 
 ${LOOKING_FOR.close} ${LOOKING_FOR.where}
+
+## Experience
+
+${EXPERIENCE.map((e) => `- ${e.role}, ${e.org}, ${e.dates}`).join('\n')}
 
 ## Pages
 

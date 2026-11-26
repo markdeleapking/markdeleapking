@@ -22,12 +22,12 @@ A full-time leadership role where platform, reliability, security and AI meet:
 Never: sales, marketing, HR, recruiting or communications roles (no history supports them).
 
 ## Short bio (about 60 words; home hero and LinkedIn opening)
-I lead engineering organizations and I still build. At GE Digital I ran a global engineering organization. At Google I worked on engineering productivity for privacy, safety and security. Since 2023 I have designed, built and run more than a dozen live products at CloudVerg, using AI agents as my engineering team and holding them to the standards I held my human teams to.
+I have led engineering organizations, and I still build. At GE Digital I ran a global engineering organization. At Google I worked on engineering productivity for privacy, safety and security. Since 2023 I have designed, built and run more than a dozen live products at CloudVerg, using AI agents as my engineering team and holding them to the standards I held my human teams to.
 
 ## Long bio (about page, LinkedIn About)
-I have spent my career making engineering organizations deliver: first as the founder of a software consultancy, then as the technology head of a listed life sciences company, then as a Senior Director at GE Digital leading engineering teams across North America, Europe and Asia, and at Google on engineering productivity for privacy, safety and security.
+I have spent my career making engineering organizations deliver: first as the founder of a software consultancy, then as the technology head of a clinical-stage biopharmaceutical company, then as a Senior Director at GE Digital leading engineering teams across North America, Europe and Asia, and at Google on engineering productivity for privacy, safety and security.
 
-In 2023 I went back to building. CloudVerg is my company, and it is also my proof of how software gets built now. I run more than a dozen live products on it: a single sign-on network with an MCP gateway for AI assistants, an AI agent that works in its own sandboxed browser, a multi-tenant cost recovery ERP, a networking and security console, and a group of community sites. I run it without a payroll. The engineering team is a set of AI agents that I direct the way I directed human teams: a written brief for every task, a planner model that reviews what worker models produce, tests and tenant-isolation checks that must pass, small releases with health checks and one-command rollback, and hard spending caps on every model.
+In 2023 I went back to building. CloudVerg is my company, and it is also my proof of how software gets built now. I run more than a dozen live products on it: a single sign-on network with an MCP gateway for AI assistants, an AI agent that works in its own sandboxed browser, a multi-tenant cost recovery ERP, a networking and security console, and a group of community sites. CloudVerg is founder-led. The engineering team is a set of AI agents that I direct the way I directed human teams: a written brief for every task, a planner model that reviews what worker models produce, tests and tenant-isolation checks that must pass, small releases with health checks and one-command rollback, and hard spending caps on every model.
 
 That is the work I want to do next at larger scale: lead a platform, reliability, security or AI engineering organization, and help it adopt AI agents in a way that is fast, safe and measurable.
 
@@ -39,21 +39,16 @@ What I bring:
 
 ## Experience (dates are the single truth; no overlaps)
 
-### CloudVerg · Founder and Principal Engineer · 2023 to present · California (company registered in Wyoming)
+### CloudVerg · Founder and Principal Engineer · Jul 2023 to present
 Software company. I design, build and operate every product and the infrastructure underneath, working with AI agents as the engineering team.
-- Built and run more than a dozen live production products, including OneLifeVibe (single sign-on across a network of independent sites, a developer platform and an MCP gateway listed in the official MCP registry), PersonalAgent (an AI agent with its own sandboxed browser that a person can watch and take over), ERPSav (multi-tenant cost recovery ERP), and the Verg console (mesh networking, security, AI and infrastructure-as-code products).
-- Run an AI-native engineering process: a planning model writes briefs and reviews the output of cheaper worker models; every change is tested, shipped in small batches and verified in production.
-- Operate the platform myself: Linux VMs joined by a WireGuard mesh, PostgreSQL, Redis and Kafka, Cloudflare (Workers, D1, WAF, Access), self-hosted mail, uptime monitors and a public status page, guarded deploys with health checks and one-command rollback.
-- Put a single AI gateway in front of every product with a hard monthly ceiling per product; it cut AI spend by more than 70 percent without switching a feature off. (Owner 2026-11-25 perception pass: never print the dollar figures, they read as small.)
-- Security engineering across the fleet: OpenID Connect and OAuth 2.0, passkeys, two-step sign-in, signed webhooks, tenant isolation suites that fail any query not scoped to the signed-in workspace, admin surfaces behind zero-trust access.
-- Payments on Stripe and PayPal with money computed only by tested deterministic rules; AI drafts words, never numbers.
-- Accessibility to WCAG 2.2 AA and real-user Core Web Vitals tracked on every site.
+- Design, build and operate a portfolio of live products, including the Verg console (mesh networking, security, AI and infrastructure as code), ERPSav (multi-tenant cost recovery software), OneLifeVibe (single sign-on and an MCP gateway for AI assistants) and PersonalAgent (an AI agent in a sandboxed browser that a person can watch and take over).
+- Run engineering as an AI-native team: a planning model writes briefs and reviews the work of cheaper worker models; every change is tested, shipped in small batches and verified in production.
+- Operate the platform and carry the pager: Linux VMs on a WireGuard mesh, PostgreSQL, Redis, Kafka, Cloudflare, uptime monitors and a public status page, guarded deploys with one-command rollback. One AI gateway with a ceiling per product cut AI spend by more than 70 percent with no feature switched off.
+- Security and money paths: OpenID Connect and OAuth 2.0, passkeys, tenant isolation tests on every deploy, zero-trust admin access; Stripe and PayPal with every amount computed by tested deterministic rules.
 
-### Google · Senior Engineering Leader (L7), Engineering Productivity for Privacy, Safety and Security · Dec 2022 to Jun 2023 · Mountain View, CA
-- Led engineering productivity work for privacy, safety and security teams: tooling standards, build health and release discipline for code that handles sensitive user data.
-- Worked across engineering, legal and policy partners on launch readiness for changes with regulatory exposure, including staged rollouts and rehearsed rollbacks.
-- Pushed compliance evidence collection toward automation so audit preparation came from queryable reports rather than manual gathering.
-- Role ended in Google's January 2023 company-wide layoff of about 12,000 people.
+### Google · Senior Engineering Leader (L7), Engineering Productivity for Privacy, Safety and Security · Dec 2022 to Jun 2023
+- Joined to lead engineering productivity for privacy, safety and security teams: tooling standards, build health and release discipline for code that handles sensitive user data.
+- Position eliminated in Google's January 2023 company-wide layoff of about 12,000 people.
 
 ### GE Digital (now part of GE Vernova) · Senior Director, Engineering · Jan 2019 to Dec 2022 · San Ramon, CA
 - Led a global engineering organization delivering digital platforms for industrial customers, with delivery centers in North America, Europe and Asia.
@@ -63,11 +58,11 @@ Software company. I design, build and operate every product and the infrastructu
 - Set delivery governance for regulated industrial customers: validation evidence, traceability and formal change control built into the pipeline.
 - Developed engineering managers and principal engineers through planned rotation and succession.
 
-### CloudVerg · Founder and Principal Consultant · 2014 to 2019 (owner: founded CloudVerg 2014, left for GE in 2019, returned 2023)
-- Architecture, delivery leadership and program recovery for enterprise clients.
+### CloudVerg (independent consulting practice) · Founder and Principal Consultant · 2014 to 2018
+- Founded CloudVerg. Architecture, delivery leadership and program recovery for enterprise clients, until joining GE Digital in January 2019.
 
-### Agennix AG · Senior Vice President, Technology · 2003 to 2014
-- Headed technology and enterprise systems for a publicly traded biopharmaceutical company: research, clinical and corporate platforms in a validated, audited environment.
+### Agennix (Agennix Incorporated; Agennix AG from 2009) · Senior Vice President, Technology · 2003 to 2014
+- Headed technology and enterprise systems for a clinical-stage biopharmaceutical company, publicly listed from 2009: research, clinical and corporate platforms in a validated, audited environment.
 - Built IT governance, architecture review and vendor management from an early stage.
 
 ### Earlier
@@ -79,7 +74,7 @@ Software company. I design, build and operate every product and the infrastructu
 - IPMA project management certification (International Project Management Association)
 - Six Sigma (Caterpillar)
 - Author, "Perceptions & Realities" (2025): https://a.co/d/0erwdVVt
-- Patent application in preparation: Dynamic Agentic AI Resource Orchestration System for Multi-Tenant Architectures (say "in preparation", never "Patent")
+- (Patent application: not shown anywhere until it is filed.)
 
 ## Skills (ordered; first ten matter most)
 Engineering leadership, Platform engineering, Site reliability engineering, Security and privacy engineering, AI agents and LLM applications, Model Context Protocol (MCP), Cloud architecture, Multi-tenant SaaS, Identity (OIDC, OAuth 2.0, passkeys), Program and delivery management,

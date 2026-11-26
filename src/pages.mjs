@@ -3,7 +3,7 @@ import { SITE, BIO_SHORT, LONG_BIO, LOOKING_FOR, BRING, PRINCIPLES, EXPERIENCE, 
 import { STUDIES, ORDER, FEATURED } from './work.mjs';
 import { diagram } from './diagram.mjs';
 import { asset, profilePageLd, websiteLd, breadcrumbLd } from './layout.mjs';
-import { RANGE, RANGE_INTRO, GALLERY, GALLERY_META } from './range.mjs';
+import { RANGE, RANGE_INTRO, tierOf, GALLERY_META } from './range.mjs';
 
 const study = (slug) => STUDIES.find((s) => s.slug === slug);
 const mail = () => (SITE.email ? `<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>` : '');
@@ -14,7 +14,8 @@ function img(name, w, h, alt, cls = '') {
 }
 // Browser-style frame: decorative bar, rounded corners, soft glow (CSS).
 const frame = (inner, cls = '') => `<div class="frame${cls ? ' ' + cls : ''}"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>${inner}</div>`;
-const SHOT_H = { erpsav: [1200, 667] };
+const SHOT_H = { erpsav: [1200, 667], 'ai-senatus': [1200, 656] };
+const PHONE_H = { 'ai-senatus': 840 };
 function desktopShot(s) {
   const a1200 = asset(`img/${s.img}-desktop-1200.webp`), a640 = asset(`img/${s.img}-desktop-640.webp`);
   const [w, h] = SHOT_H[s.img] || [1200, 750];
@@ -27,23 +28,35 @@ function card(s) {
 }
 
 // ---------- Home ----------
-const CHIPS = ['Google', 'GE Digital, now GE Vernova', 'Founder, CloudVerg', '12+ live products', 'AI agents as the team'];
+const CHIPS = ['12+ live products', 'AI agents as the team'];
+const GLANCE = [['GE Digital', ' (now part of GE Vernova)', 'Senior Director, Engineering', '2019 to 2022'], ['Google', '', 'Engineering productivity for privacy, safety and security', '2022 to 2023'], ['CloudVerg', '', 'Founder', '2014 to 2018 and 2023 to present']];
 
-function gallery() {
-  const initials = (n) => n.replace(/[^A-Za-z]/g, '').slice(0, 2);
-  const cards = GALLERY.map((g, i) => {
-    const m = GALLERY_META[g.name] || {};
-    const host = g.url.replace(/^https:\/\//, '');
-    const visual = m.img
-      ? frame(img(m.img, 640, m.h || 400, `${g.name} home page`), 'gframe')
-      : `<div class="frame gframe tcard t${(i % 5) + 1}"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="tc" aria-hidden="true"><span class="tc-i">${esc(initials(g.name))}</span><span class="tc-h">${esc(host)}</span></div></div>`;
-    return `<li class="gcard">${visual}<div class="gb"><h3>${esc(g.name)}</h3><p>${esc(g.line)}</p><p class="gl"><a class="vis" href="${g.url}" rel="noopener" target="_blank">Visit<span class="sr"> ${esc(g.name)} (opens the live site)</span></a>${m.slug ? `<a href="/work/${m.slug}/">Case study<span class="sr"> for ${esc(g.name)}</span></a>` : ''}</p></div></li>`;
-  }).join('');
-  return `<ul class="gallery">${cards}</ul>`;
+const hostOf = (u) => u.replace(/^https:\/\//, '').replace(/\/$/, '');
+const initials = (n) => n.replace(/[^A-Za-z]/g, '').slice(0, 2);
+const links = (g, m, visit = 'Visit') => `<p class="gl"><a class="vis" href="${g.url}" rel="noopener" target="_blank">${visit}<span class="sr"> ${esc(g.name)} (opens the live site)</span></a>${m.slug ? `<a href="/work/${m.slug}/">Case study<span class="sr"> for ${esc(g.name)}</span></a>` : ''}</p>`;
+const bullets = (g) => (g.bullets.length ? `<ul class="gbul">${g.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : '');
+function visual(g, m, i = 0) {
+  if (m.img) return frame(img(m.img, 640, m.h || 400, `${g.name} ${g.tier === 1 && g.name !== 'CloudVerg' ? 'product page' : 'home page'}`), 'gframe');
+  return `<div class="frame gframe tcard t${(i % 5) + 1}"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="tc" aria-hidden="true"><span class="tc-i">${esc(initials(g.name))}</span><span class="tc-h">${esc(hostOf(g.url))}</span></div></div>`;
+}
+const gcard = (g, i, visit) => { const m = GALLERY_META[g.name] || {}; return `<li class="gcard">${visual(g, m, i)}<div class="gb"><h4>${esc(g.name)}</h4><p>${esc(g.line)}</p>${bullets(g)}${links(g, m, visit)}</div></li>`; };
+
+function showcase() {
+  const [company, ...verg] = tierOf(1);
+  const cm = GALLERY_META.CloudVerg;
+  const a1200 = asset(`img/${cm.img}`), a640 = asset('img/gal-cloudverg-640.webp');
+  const feature = `<article class="feature"><div class="f-img">${frame(`<img src="${a1200}" srcset="${a640} 640w, ${a1200} 1200w" sizes="(min-width: 56rem) 34rem, calc(100vw - 4rem)" width="1200" height="750" alt="CloudVerg home page" loading="lazy" decoding="async">`)}</div><div class="f-b"><span class="tag">The company</span><h4>${esc(company.name)}</h4><p class="f-line">${esc(company.line)}</p><p class="gl"><a class="btn btn-primary" href="${company.url}" rel="noopener" target="_blank">Visit ${esc(company.name)}<span class="sr"> (opens the live site)</span></a></p></div></article>`;
+  const vcards = verg.map((g) => { const m = GALLERY_META[g.name]; return `<li class="vcard">${visual(g, m)}<div class="gb"><h4>${esc(g.name)}</h4><p>${esc(g.line)}</p>${bullets(g)}<p class="gl"><a class="vis" href="${g.url}" rel="noopener">Product page<span class="sr"> for ${esc(g.name)}</span></a></p></div></li>`; }).join('');
+  const t2 = tierOf(2).map((g, i) => `<li class="gcard wide">${visual(g, GALLERY_META[g.name], i)}<div class="gb"><h4>${esc(g.name)}</h4><p>${esc(g.line)}</p>${bullets(g)}${links(g, GALLERY_META[g.name])}</div></li>`).join('');
+  const t3 = tierOf(3).map((g, i) => gcard(g, i)).join('');
+  return `<div class="tier tier-1" id="tier-1"><header class="tier-h"><span class="tier-n mono" aria-hidden="true">Tier 1</span><h3>CloudVerg and the Verg platform</h3><p>The company I run, and the seven products I built on it for teams that run their own machines.</p></header>${feature}<ul class="verg">${vcards}</ul><p class="tier-note">All seven run in one console. <a class="vis" href="https://console.cloudverg.com" rel="noopener">Open the console</a><span class="sep" aria-hidden="true">/</span><a href="/work/verg-console/">Read the Verg case study</a></p></div>
+<div class="tier tier-2" id="tier-2"><header class="tier-h"><span class="tier-n mono" aria-hidden="true">Tier 2</span><h3>Business software</h3></header><ul class="biz">${t2}</ul></div>
+<div class="tier tier-3" id="tier-3"><header class="tier-h"><span class="tier-n mono" aria-hidden="true">Tier 3</span><h3>Community platforms</h3><p>OneLifeVibe is the network and sign-on that connects them, with PersonalAgent beside it.</p></header><ul class="gallery">${t3}</ul></div>`;
 }
 
 function rangeCards(detail = false) {
-  return `<ul class="range${detail ? ' range-wide' : ''}">${RANGE.map((r) => `<li class="rcard"><h3>${esc(r.discipline)}</h3><p class="what">${esc(r.what)}</p><p class="proof"><span class="lbl">Proof</span> ${esc(r.proof)}${r.link ? ` <a href="${r.link}">${r.link === '/work/' ? 'See the work' : 'Read the case study'}</a>` : ''}</p></li>`).join('')}</ul>`;
+  const h = detail ? 'h2' : 'h3';
+  return `<ul class="range${detail ? ' range-wide' : ''}">${RANGE.map((r) => `<li class="rcard"><${h}>${esc(r.discipline)}</${h}><p class="what">${esc(r.what)}</p><p class="proof"><span class="lbl">Proof</span> ${esc(r.proof)}${r.link ? ` <a href="${r.link}">${r.link === '/work/' ? 'See the work' : 'Read the case study'}</a>` : ''}</p></li>`).join('')}</ul>`;
 }
 
 export function home() {
@@ -53,14 +66,15 @@ export function home() {
 <p class="eyebrow"><span class="num" aria-hidden="true">01</span> Open to roles across the United States</p>
 <h1 id="top">${SITE.name}</h1>
 <span class="rule" aria-hidden="true"></span>
-<p class="hero-line">I lead engineering organizations, and I still build.</p>
+<p class="hero-line">I have led engineering organizations, and I still build.</p>
 <p class="hero-sub">${esc(SITE.titleLine)}</p>
 <p class="actions">${btn('/resume/', 'View resume')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${SITE.email ? btn('mailto:' + esc(SITE.email), 'Email', 'secondary') : ''}</p>
 <ul class="chips">${CHIPS.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
 </div>
 <figure class="hero-photo"><div class="ring"><img src="${asset('img/mark-480.webp')}" srcset="${asset('img/mark-240.webp')} 240w, ${asset('img/mark-480.webp')} 480w" sizes="(min-width: 48rem) 22rem, 70vw" width="480" height="480" alt="Mark DeLeap King" decoding="async"></div></figure>
 </section>
-${sec('02', 'products', 'Open them. They are live.', `<p class="sec-lead">Real products with real checkouts, designed, built and run by me. Each opens the live site.</p>${gallery()}<p class="more-link"><a href="/work/">All case studies</a></p>`)}
+<section class="wrap glance" aria-labelledby="glance-h"><h2 id="glance-h" class="mono-l">Career at a glance</h2><ul>${GLANCE.map(([o, n, t, y]) => `<li><span class="nm"><strong>${esc(o)}</strong>${esc(n)}</span><span>${esc(t)}</span><span class="yrs mono">${esc(y)}</span></li>`).join('')}</ul><p class="more-link"><a href="#experience">Full experience</a></p></section>
+${sec('02', 'products', 'Open them. They are live.', `<p class="sec-lead">Designed, built and run by me. Each opens the live site.</p>${showcase()}<p class="more-link"><a href="/work/">All case studies</a></p>`)}
 ${sec('03', 'range', 'Range', `<p class="sec-lead">${esc(RANGE_INTRO)}</p>${rangeCards()}<p class="more-link"><a href="/range/">Range on its own page</a></p>`)}
 <div class="wrap duo">
 <section class="sec bento" id="agents" aria-labelledby="agents-h"><header class="sec-h"><span class="num" aria-hidden="true">04</span><h2 id="agents-h">How I run AI agents as an engineering team</h2></header>
@@ -99,7 +113,7 @@ ${sec('07', 'contact', 'What I am looking for', `<div class="looking"><div><p cl
 }
 
 export function rangePage() {
-  const body = `<div class="wrap page-head hero-band"><p class="eyebrow"><span class="num" aria-hidden="true">03</span> Range</p><h1>Range</h1><span class="rule" aria-hidden="true"></span><p class="lede">${esc(RANGE_INTRO)}</p></div>
+  const body = `<div class="wrap page-head hero-band"><p class="eyebrow">Disciplines and proof</p><h1>Range</h1><span class="rule" aria-hidden="true"></span><p class="lede">${esc(RANGE_INTRO)}</p></div>
 <div class="wrap block">${rangeCards(true)}<p class="actions">${btn('/work/', 'See the case studies')}${btn('/resume/', 'View resume', 'secondary')}</p></div>`;
   return {
     path: '/range/', title: 'Range | Mark DeLeap King',
@@ -110,9 +124,10 @@ export function rangePage() {
 }
 
 // ---------- Work ----------
+const WORK_GROUPS = [['CloudVerg and business software', ['verg-console', 'erpsav']], ['How I run it', ['ai-native-engineering', 'running-the-fleet']], ['Community platforms', ['onelifevibe-platform', 'personalagent', 'ai-senatus', 'helpbless', 'suddengone']]];
 export function workIndex() {
   const body = `<div class="wrap page-head hero-band"><p class="eyebrow">Case studies</p><h1>Work</h1><span class="rule" aria-hidden="true"></span><p class="lede">Case studies of products I designed, built and run, and of the way I run them. Each one covers the problem, what I built, the architecture, the trade-offs and what it shows about how I lead.</p></div>
-<div class="wrap block"><ul class="cards cards-wide">${ORDER.map((s) => card(study(s))).join('')}</ul></div>`;
+<div class="wrap block">${WORK_GROUPS.map(([h, slugs]) => `<h2 class="grp">${h}</h2><ul class="cards cards-wide">${slugs.map((x) => card(study(x))).join('')}</ul>`).join('')}</div>`;
   return {
     path: '/work/', title: 'Work: case studies | Mark DeLeap King',
     description: 'Case studies by Mark DeLeap King: AI-native engineering, running a platform solo, the Verg console, OneLifeVibe, PersonalAgent, ERPSav and more.',
@@ -139,7 +154,7 @@ ${s.img ? desktopShot(s) : ''}
 <section><h2>The problem</h2>${s.problem.map((p) => `<p>${esc(p)}</p>`).join('')}</section>
 <section><h2>What I built</h2><ul class="bullets">${list}</ul></section>
 <section><h2>Architecture</h2>${diagram(s.diagram)}${s.archNote ? `<p>${esc(s.archNote)}</p>` : ''}
-${s.img ? `<figure class="phone">${img(`${s.img}-mobile-420.webp`, 420, 910, s.mobileAlt)}</figure>` : ''}</section>
+${s.img ? `<figure class="phone">${img(`${s.img}-mobile-420.webp`, 420, PHONE_H[s.img] || 910, s.mobileAlt)}</figure>` : ''}</section>
 <section><h2>Decisions and trade-offs</h2><ul class="bullets">${dec}</ul></section>
 <section><h2>What it shows about how I lead</h2>${s.leads.map((p) => `<p>${esc(p)}</p>`).join('')}</section>
 ${s.stack ? `<section><h2>Stack</h2><p class="muted">${esc(s.stack)}</p></section>` : ''}
@@ -153,11 +168,11 @@ export function casePages() {
     const idx = ORDER.indexOf(s.slug);
     const url = `${SITE.url}/work/${s.slug}/`;
     return {
-      path: `/work/${s.slug}/`, title: `${s.title} | Mark DeLeap King`, description: s.desc, current: '/work/', type: 'article', og: 'og/generic.png',
+      path: `/work/${s.slug}/`, title: `${s.title} | Mark DeLeap King`, description: s.desc, current: '/work/', type: 'article', og: `og/case-${s.slug}.png`,
       body: caseBody(s, idx), study: s,
       ld: [{
         '@context': 'https://schema.org', '@type': 'Article', '@id': `${url}#article`, headline: s.title, description: s.desc, url,
-        mainEntityOfPage: url, inLanguage: 'en', image: `${SITE.url}${asset('og/generic.png')}`,
+        mainEntityOfPage: url, inLanguage: 'en', image: `${SITE.url}${asset(`og/case-${s.slug}.png`)}`,
         author: { '@id': `${SITE.url}/#person`, '@type': 'Person', name: SITE.name, url: `${SITE.url}/` },
         publisher: { '@type': 'Person', name: SITE.name, '@id': `${SITE.url}/#person` },
       }, breadcrumbLd([['Home', '/'], ['Work', '/work/'], [s.title, `/work/${s.slug}/`]])],
@@ -172,12 +187,12 @@ export function resume() {
 <header class="r-head">
 <h1>${SITE.name}</h1>
 <p class="r-title">Engineering leader for platform, reliability, security and AI</p>
-<p class="r-contact">United States, open to relocation | markdeleapking.com | <a href="${SITE.linkedin}">${SITE.linkedinShort}</a></p>
+<p class="r-contact">United States | markdeleapking.com | <a href="${SITE.linkedin}">${SITE.linkedinShort}</a></p>
 <p class="actions no-print"><a class="btn btn-primary" href="${SITE.pdf}" download>Download PDF</a>${btn(SITE.linkedin, 'LinkedIn', 'secondary')}</p>
 </header>
 <section><h2>Summary</h2><p>${esc(BIO_SHORT)}</p><p>${esc(LOOKING_FOR.where)}</p></section>
 <section><h2>Experience</h2>${jobs}</section>
-<section><h2>Education</h2><ul>${EDUCATION.map((x) => `<li>${esc(x)}</li>`).join('')}<li>Author, <em>Perceptions &amp; Realities</em> (2025)</li><li>Patent application in preparation: Dynamic Agentic AI Resource Orchestration System for Multi-Tenant Architectures</li></ul></section>
+<section><h2>Education</h2><ul>${EDUCATION.map((x) => `<li>${esc(x)}</li>`).join('')}<li>Author, <em>Perceptions &amp; Realities</em> (2025)</li></ul></section>
 <section><h2>Skills</h2><p><strong>Leadership and architecture:</strong> ${esc(SKILLS_CORE.join(', '))}.</p><p><strong>Technologies and practices:</strong> ${esc(SKILLS_TOOLS.join(', '))}.</p></section>
 </article>`;
   return {
@@ -197,7 +212,7 @@ export function about() {
 </div>
 <section class="wrap block"><h2>What I bring</h2><ul class="bring">${BRING.map(([h, t]) => `<li><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></section>
 <section class="wrap block"><h2>What I am looking for</h2><p>${esc(LOOKING_FOR.lead)}</p><ul class="plain">${LOOKING_FOR.roles.map((r) => `<li>${esc(r)}</li>`).join('')}</ul><p>${esc(LOOKING_FOR.close)}</p><p class="muted">${esc(LOOKING_FOR.where)}</p></section>
-<section class="wrap block"><h2>Education and credentials</h2><ul class="plain">${EDUCATION.map((x) => `<li>${esc(x)}</li>`).join('')}<li>Patent application in preparation: Dynamic Agentic AI Resource Orchestration System for Multi-Tenant Architectures</li></ul></section>
+<section class="wrap block"><h2>Education and credentials</h2><ul class="plain">${EDUCATION.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
 <section class="wrap block"><h2>Book</h2><p><a href="${SITE.book}"><em>Perceptions &amp; Realities</em></a> (2025).</p></section>
 <section class="wrap block"><h2>Writing</h2><ul class="plain">${WRITING.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul></section>
 <section class="wrap block"><h2>Company</h2><p>I founded and run <a href="${SITE.company}">CloudVerg</a>, a software company that builds and operates the products described in the <a href="/work/">case studies</a>.</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</section>`;

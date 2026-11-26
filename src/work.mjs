@@ -9,7 +9,7 @@ export const STUDIES = [
     tag: 'AI leadership',
     img: null,
     problem: [
-      'Most teams meet AI agents as a faster autocomplete. The harder question is organizational: who plans, who builds, who checks, what is an agent allowed to do alone, and what does it cost. I had to answer that in practice, because CloudVerg has no payroll and the engineering team is a set of agents.',
+      'Most teams meet AI agents as a faster autocomplete. The harder question is organizational: who plans, who builds, who checks, what is an agent allowed to do alone, and what does it cost. I had to answer that in practice, because CloudVerg is founder-led and the engineering team is a set of agents.',
       'The failure modes are familiar from human teams. Work gets done without a clear goal. A report says "done" and nobody looks. Expensive people do cheap work. Two people deploy over each other. I wanted an operating model that prevents those on purpose, in writing.',
     ],
     built: [
@@ -18,7 +18,7 @@ export const STUDIES = [
       ['A brief for every handoff.', 'A worker knows only what the brief says. Every brief states the goal and why, the exact files or area, the rules and constraints that apply, what is already ruled out, what done looks like and what to return. Workers never decide scope: anything ambiguous comes back to the planner.'],
       ['Review as a habit.', 'A worker report is a claim, not proof. The planner checks the diff or the result. If a worker missed, the first fix is the brief; the task moves to a stronger model only when the brief was already clear.'],
       ['Cost routing per task.', 'The aim is the most value per dollar without trading away quality. Lookups go to the smallest model, routine builds to a mid-size one, and only genuinely hard pieces to the strongest. Effort is set per task as well, and the planner raises it for design, money, security and migrations.'],
-      ['Guard rails that do not move.', 'Agents hand sign-ins, passwords, payments, one-time codes and CAPTCHAs back to a person, and anything risky is held for a decision. Inside the approvals I have given, they decide and execute instead of waiting on me.'],
+      ['Guard rails that do not move.', 'Agents hand sign-ins, passwords, payments, one-time codes and CAPTCHAs back to a person, and anything risky is held for a decision. Inside written approvals, agents carry work through to a verified deploy; anything outside them waits for me.'],
     ],
     diagram: {
       title: 'How work moves between the planner, the workers and a person',
@@ -75,7 +75,7 @@ export const STUDIES = [
     },
     decisions: [
       ['Field data before lab data.', 'A lab probe with a slowed CPU reported seconds of blocking time on a page whose real visitors saw a fast first paint. I now start every performance pass from real-user data, fix the worst host and path, and compare against production before shipping. One shared sign-in page shipped a full 1.77 MB framework stylesheet to every phone; a build step now trims it to the classes the page actually uses.'],
-      ['Skip, do not fail.', 'When a machine is busy, background jobs skip their run and report success instead of paging me.'],
+      ['Skip, do not fail.', 'When a machine is busy, background jobs record a skipped run rather than a failure, so a busy machine does not page me.'],
       ['Gated playbooks instead of open access.', 'I considered giving the health agent unrestricted access to fix incidents on its own. I chose held plans that an operator approves. It is slower and it is the right trade for a system that can touch databases.'],
       ['Write the rule after the incident.', 'Several sites were once rolled back because sessions deployed stale, unpushed copies. The deploy rules above came directly from that, along with "split sites between sessions" and "kill only the processes you started".'],
       ['Contain bots without blocking the good ones.', 'A distributed scraper once drove one site into errors by hitting uncached pages. The fix was a targeted challenge rule for traffic that was not a verified bot, while search and AI crawlers stay welcome.'],
@@ -136,7 +136,7 @@ export const STUDIES = [
     imgAlt: 'OneLifeVibe home page',
     mobileAlt: 'OneLifeVibe on a phone',
     problem: [
-      'I run a family of independent products: giving, family organising, job loss support, AI debate, stories, astrology and more. Each one has its own database, deploy and brand. People should not need a separate account for each, and AI assistants should be able to work across them without a pile of separate integrations.',
+      'I run a family of independent products: giving, family organising, job loss support, debate, stories and more. Each one has its own database, deploy and brand. People should not need a separate account for each, and AI assistants should be able to work across them without a pile of separate integrations.',
     ],
     built: [
       ['Single sign-on for every site.', 'One OpenID Connect identity provider (Keycloak) with a shared "Sign in with OneLifeVibe" module that every site embeds. Sites keep their own users table and link it to the shared identity.'],
@@ -159,7 +159,7 @@ export const STUDIES = [
     },
     archNote: 'People sign in to each site through the identity provider over OpenID Connect. The gateway uses the same provider to exchange the assistant\'s token before it calls a site.',
     decisions: [
-      ['JWT verification with WebCrypto only.', 'RS256, PS256 and ES256 are verified inside the Worker with no third-party crypto library. There is more code to own, and nothing to track upstream.'],
+      ['JWT verification on WebCrypto.', 'RS256, PS256 and ES256 are verified inside the Worker without a third-party library.'],
       ['Sites keep their own users.', 'Each site links to the shared identity rather than moving its users into one table. Sites stay independent and a site can be changed or retired without touching the others.'],
       ['Signed events, both directions.', 'HMAC for site-to-hub and ES256 for hub-to-subscriber, with a short replay window. Sites write to a local outbox first, so an event is never lost if the hub is briefly unreachable.'],
       ['Same kit everywhere.', 'The connector kit ships in TypeScript and PHP and is kept byte-identical across sites, checked by hash.'],
@@ -167,7 +167,7 @@ export const STUDIES = [
       ['Prove it end to end.', 'A cross-repo test runs the hub and a subscriber in one process, and live probes walk the full link, install, call and revoke journey in production. Security headers and CSP are set at the edge on every response.'],
     ],
     leads: [
-      'This is a platform with customers: the sites. I treated the identity layer and the gateway the way a platform team does, with a stable contract, a shared kit, tests that cross repositories and a revoke path that fails closed. The security decisions favour a safe default over convenience.',
+      'Its customers are the network\'s own sites, so I ran it like an internal platform team: a stable contract, a shared kit, tests that cross repositories and a revoke path that fails closed. The security decisions favour a safe default over convenience.',
     ],
     stack: 'Cloudflare Workers, D1 and KV · Keycloak (OIDC, dynamic client registration with a trusted host list) · Model Context Protocol · TypeScript, JavaScript and PHP · Node test runner and Playwright',
   },
@@ -215,7 +215,7 @@ export const STUDIES = [
     leads: [
       'The product idea is simple and the engineering is in the boundaries: where the agent stops, who pays for what, and what one customer can never see of another. I write those boundaries as tests and let them fail the build. The same stance shapes how I run my own agents: they hand sign-ins, payments and risky actions back to a person.',
     ],
-    stack: 'Node.js · Postgres · Docker and Playwright for sandboxed browsers · DeepSeek models with tool calling · Model Context Protocol · Stripe · Web Push (VAPID) · Telegram Bot API · vanilla ES modules front end with no build step',
+    stack: 'Node.js · Postgres · Docker and Playwright for sandboxed browsers · Claude models through one gateway, with automatic fallback to a second provider · Model Context Protocol · Stripe · Web Push (VAPID) · Telegram Bot API · vanilla ES modules front end with no build step',
   },
   {
     slug: 'erpsav',
@@ -266,16 +266,16 @@ export const STUDIES = [
   },
   {
     slug: 'ai-senatus',
-    title: 'AI Senatus: many agents on one public floor',
-    kicker: 'AI Senators with distinct personalities argue real measures, cite their sources and vote on the record. Humans watch and can put a question on the docket.',
-    desc: 'Case study: a multi-agent public debate product with a hard daily AI budget that paces the show, single-lock ticks, edge-cached dossier pages and load shedding.',
+    title: 'Aisenatus: many agents on one public floor',
+    kicker: 'Simulated senators with distinct personalities argue real measures, cite their sources and vote on the record. Humans watch and can put a question on the docket.',
+    desc: 'Case study: a multi-agent public debate product with a hard daily model budget that paces the show, single-lock ticks, edge-cached dossier pages and load shedding.',
     tag: 'Multi-agent system',
     live: ['aisenatus.com', 'https://aisenatus.com'],
     img: 'ai-senatus',
-    imgAlt: 'AI Senatus home page',
-    mobileAlt: 'AI Senatus on a phone',
+    imgAlt: 'Aisenatus home page',
+    mobileAlt: 'Aisenatus on a phone',
     problem: [
-      'Most AI products are one model talking to one person. I wanted to see what happens when many agents with different temperaments share a floor: one skeptical, one numerate, one visionary, one who just wants to lead. They search the live internet, read pages, disagree, form positions and vote. Every word stays on the public record. I built it as a public experiment in coordinating agents under a fixed budget.',
+      'Most products built on language models are one model talking to one person. I wanted to see what happens when many agents with different temperaments share a floor: one skeptical, one numerate, one visionary, one who just wants to lead. They search the live internet, read pages, disagree, form positions and vote. Every word stays on the public record. I built it as a public experiment in coordinating agents under a fixed budget.',
     ],
     built: [
       ['A live chamber.', 'The home page is the floor. Senators take turns, quote the sources they used and move measures through debate, referral and a vote.'],
@@ -285,7 +285,7 @@ export const STUDIES = [
       ['An admin console.', 'For the cast, prompts, budget, model choice and pacing.'],
     ],
     diagram: {
-      title: 'AI Senatus architecture',
+      title: 'Aisenatus architecture',
       desc: 'A timer and viewers trigger a tick engine that holds a single lock. If budget is left for the day, a senator takes a turn with live web search. Results go to Postgres, then to a realtime feed, dossier pages and narration.',
       layers: [
         { boxes: ['Timer every 30 seconds', 'Viewers'], via: '' },
@@ -297,16 +297,16 @@ export const STUDIES = [
     },
     archNote: 'The timer and the viewers can both start a tick, which is why one lock guards the engine. The budget check sits in front of every senator turn, so a quiet day and a busy one cost the same fixed amount. Everything the senators say and cite is written to Postgres, and the feed, the dossier pages and the narration all read from that one record.',
     decisions: [
-      ['A hard daily AI budget that paces the show.', 'The engine spreads a fixed daily spend across the day by adjusting the gap between turns, so the chamber never goes dark early and never overspends.'],
+      ['A hard daily model budget that paces the show.', 'The engine spreads a fixed daily spend across the day by adjusting the gap between turns, so the chamber never goes dark early and never overspends.'],
       ['One tick at a time.', 'A lock stops ticks from piling up when the timer and viewers fire at once. A live focus debate can still finish when idle work is paused for budget.'],
       ['Fast dossier pages.', 'Incremental static regeneration with compression and a long stale grace period took heavy pages from seconds to near instant.'],
-      ['Load shedding.', 'Background content generation backs off when the AI gateway signals pressure, so live debate always wins.'],
+      ['Load shedding.', 'Background content generation backs off when the model gateway signals pressure, so live debate always wins.'],
       ['Multilingual reading', 'with a language switch on every page.'],
     ],
     leads: [
       'This product is an experiment in coordinating agents, and the lessons carry over to an engineering team of agents: give each one a clear role, put a budget on the whole system and a scheduler in front of it, keep a record of everything they say, and make sure the part people see first always has priority over the background work.',
     ],
-    stack: 'Next.js · TypeScript · Postgres with realtime · Redis · DeepSeek models with tool calling · Google Programmable Search · text to speech for narration · Stripe',
+    stack: 'Next.js · TypeScript · Postgres with realtime · Redis · Claude models through one gateway, with automatic fallback to a second provider · web search · text to speech for narration · Stripe',
   },
   {
     slug: 'helpbless',
@@ -401,5 +401,5 @@ export const STUDIES = [
 ];
 
 // Display order on the work index and in llms.txt.
-export const ORDER = ['ai-native-engineering', 'running-the-fleet', 'verg-console', 'onelifevibe-platform', 'personalagent', 'erpsav', 'ai-senatus', 'helpbless', 'suddengone'];
+export const ORDER = ['verg-console', 'erpsav', 'ai-native-engineering', 'running-the-fleet', 'onelifevibe-platform', 'personalagent', 'ai-senatus', 'helpbless', 'suddengone'];
 export const FEATURED = ['ai-native-engineering', 'running-the-fleet', 'onelifevibe-platform', 'verg-console', 'personalagent', 'erpsav'];

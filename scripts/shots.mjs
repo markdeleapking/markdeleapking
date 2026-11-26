@@ -18,7 +18,7 @@ const server = createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch({ channel: 'chromium' });
-const jobs = [
+const jobs = process.env.ONLY ? [['range', '/range/', [[1280, 'dark']]]] : [
   ['home', '/', [[320, 'dark'], [375, 'dark'], [375, 'light'], [1280, 'dark'], [1280, 'light']]],
   ['range', '/range/', [[1280, 'dark']]],
   ['case', '/work/verg-console/', [[1280, 'dark']]],
