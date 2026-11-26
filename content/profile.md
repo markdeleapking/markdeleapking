@@ -13,12 +13,13 @@ no claim that is not listed here. Nothing internal (IPs, hostnames, admin paths,
 - Company: https://cloudverg.com
 - Photo: ~/Projects/github-showcase/assets/avatar.png
 
-## What I am looking for (shown on the site)
-Senior engineering leadership where platform, reliability, security and AI meet:
-- VP / Senior Director / Director of Engineering (platform, infrastructure, SRE, security and privacy engineering)
-- Head of AI engineering or AI platform
-- CTO or VP Engineering at a growth company
-I am most useful to a company that wants its engineering organization to ship faster and safer with AI agents in the loop, without losing control of cost, security or quality.
+## What I am looking for (shown on the site; owner applies across engineering, IT, SRE, program and product, so no level titles and no "target roles" line on the resume)
+A full-time leadership role where platform, reliability, security and AI meet:
+- Engineering leadership: platform, infrastructure, SRE, security and privacy engineering
+- AI: engineering, platform and product for agents and LLM applications
+- Technical program and product leadership for platform, security and AI products
+- Technology leadership for a startup or growth company, including IT and enterprise systems
+Never: sales, marketing, HR, recruiting or communications roles (no history supports them).
 
 ## Short bio (about 60 words; home hero and LinkedIn opening)
 I lead engineering organizations and I still build. At GE Digital I ran a global engineering organization. At Google I worked on engineering productivity for privacy, safety and security. Since 2023 I have designed, built and run more than a dozen live products at CloudVerg, using AI agents as my engineering team and holding them to the standards I held my human teams to.

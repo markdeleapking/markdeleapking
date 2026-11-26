@@ -25,13 +25,14 @@ export const LONG_BIO = [
 ];
 
 export const LOOKING_FOR = {
-  lead: 'A full-time engineering leadership role where platform, reliability, security and AI meet:',
+  lead: 'A full-time leadership role where platform, reliability, security and AI meet. The work I do well:',
   roles: [
-    'Director, Senior Director or VP of Engineering (platform, infrastructure, SRE, security and privacy engineering)',
-    'Head of AI engineering or AI platform',
-    'CTO or VP Engineering at a startup or growth company',
+    'Engineering leadership: platform, infrastructure, SRE, security and privacy engineering',
+    'AI: engineering, platform and product for agents and LLM applications',
+    'Technical program and product leadership for platform, security and AI products',
+    'Technology leadership for a startup or growth company, including IT and enterprise systems',
   ],
-  close: 'I am most useful to a company that wants its engineering organization to ship faster and safer with AI agents in the loop, without losing control of cost, security or quality. I am comfortable leading a team of five or a global organization, and I stay hands-on in both.',
+  close: 'I am most useful to a company that wants to ship faster and safer with AI agents in the loop, without losing control of cost, security or quality. I am comfortable leading a team of five or a global organization, and I stay hands-on in both.',
   where: 'Open to on-site, hybrid, remote and relocation.',
 };
 

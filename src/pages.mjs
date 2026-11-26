@@ -144,7 +144,7 @@ export function resume() {
 <p class="r-contact">${SITE.location} | markdeleapking.com | <a href="${SITE.linkedin}">${SITE.linkedinShort}</a></p>
 <p class="actions no-print"><a class="btn btn-primary" href="${SITE.pdf}" download>Download PDF</a>${btn(SITE.linkedin, 'LinkedIn', 'secondary')}</p>
 </header>
-<section><h2>Summary</h2><p>${esc(BIO_SHORT)}</p><p><strong>Target roles:</strong> ${esc(LOOKING_FOR.roles.join('; '))}. ${esc(LOOKING_FOR.where)}</p></section>
+<section><h2>Summary</h2><p>${esc(BIO_SHORT)}</p><p>${esc(LOOKING_FOR.where)}</p></section>
 <section><h2>Experience</h2>${jobs}</section>
 <section><h2>Education</h2><ul>${EDUCATION.map((x) => `<li>${esc(x)}</li>`).join('')}<li>Author, <em>Perceptions &amp; Realities</em> (2025)</li><li>Patent application in preparation: Dynamic Agentic AI Resource Orchestration System for Multi-Tenant Architectures</li></ul></section>
 <section><h2>Skills</h2><p><strong>Leadership and architecture:</strong> ${esc(SKILLS_CORE.join(', '))}.</p><p><strong>Technologies and practices:</strong> ${esc(SKILLS_TOOLS.join(', '))}.</p></section>
