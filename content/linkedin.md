@@ -3,32 +3,31 @@
 Keep this file in step with the live profile. Same rules as profile.md.
 
 ## Headline
-Engineering leader: platform, reliability, security, AI | Founder, CloudVerg | ex-Google, ex-GE Digital | Running 12+ live products with AI agents as my engineering team
+Technology leader: product, programs, engineering, IT, security, SRE, AI and operations | Founder, CloudVerg | ex-Google, ex-GE Digital | Building live products with AI agents
 
-## About
-I have led engineering organizations, and I still build.
+## About (2026-11-26, cross-functional)
+I have led technology end to end: product, programs, engineering, IT, security and operations. And I still build.
 
-At GE Digital (now part of GE Vernova) I ran a global engineering organization across North America, Europe and Asia: cloud migration of industrial platforms, the SRE and platform engineering functions, and delivery governance for regulated customers. At Google I joined engineering productivity for privacy, safety and security. Earlier I headed technology for a clinical-stage biopharmaceutical company.
+At GE Digital (now part of GE Vernova) I ran a global engineering organization, its cloud migration programs, its budget and its delivery governance for regulated industrial customers. At Google I worked on engineering productivity for privacy, safety and security. Earlier I headed technology and enterprise systems for a clinical-stage biopharmaceutical company, including IT governance, architecture review and vendor management.
 
-I founded CloudVerg in 2014 and returned to it full time in 2023. It is my company, and it is also my proof of how software gets built now. I run more than a dozen live products on it, including:
-• Verg: mesh networking, security, AI and infrastructure-as-code products in one console
-• ERPSav: a multi-tenant cost recovery ERP where every dollar figure comes from tested rules, never from a model
+I founded CloudVerg in 2014 and returned to it full time in 2023. There I take products from idea to live checkout: product and pricing, programs and delivery, platform and security, growth and customer support. Live today:
+• Verg: networking, security, monitoring and compliance evidence in one console
+• ERPSav: cost recovery software for finance teams
 • Coprsetr: a free map through compliance, privacy, security and trust
-• OneLifeVibe: single sign-on across a network of community sites, a developer platform, and an MCP gateway for AI assistants
-• PersonalAgent: an AI agent with its own sandboxed browser that you can watch and take over
+• OneLifeVibe and PersonalAgent: one sign-on across a network of community sites, and an AI agent you can watch work
 
-CloudVerg is founder-led. The engineering team is a set of AI agents that I direct the way I directed human teams: a written brief for every task, a planning model that reviews what worker models produce, tenant-isolation tests that must pass, small releases with health checks and one-command rollback, and a hard spending cap on every model. One AI gateway with a ceiling per product cut AI spend by more than 70% without switching a feature off.
+CloudVerg is founder-led, with AI agents as the engineering team: written briefs, review, tests, small releases and a hard spending cap on every model.
 
 What I bring:
-• Leadership at any size: from a small founding team to global teams, with budgets, vendors and delivery governance in regulated industries
-• Hands-on depth today: I write the architecture, review the diffs and carry the pager
-• AI engineering that survives production: agents, MCP, tool calling, cost control, human approval for anything risky
-• Security and privacy by habit: OIDC and OAuth 2.0, passkeys, two-step sign-in, zero-trust admin access
-• Range: product, program, customers, budgets, architecture, operations and growth, each with proof at markdeleapking.com/range
+• Product: finding the problem, pricing it, shipping it and measuring it
+• Programs and delivery: cross-team programs run to a date, with governance that auditors accept
+• IT and operations: enterprise systems, vendors, budgets, incident response and process
+• Security and reliability: identity, zero trust, tenant isolation, SRE and on-call
+• AI: agents and LLM applications that survive production, with cost control and human approval for anything risky
 
-What I am looking for: a full-time leadership role in engineering, platform and SRE, security and privacy, AI, or technical program and product, at a startup, growth company or enterprise. Open to roles anywhere in the United States: on-site, hybrid or remote.
+What I am looking for: a full-time leadership role in technology, product and programs, IT, security and operations, or AI, at a startup, growth company or enterprise. Open to roles anywhere in the United States: on-site, hybrid or remote.
 
-Case studies and resume: https://markdeleapking.com
+Case studies, range and resume: https://markdeleapking.com
 
 ## Experience (titles and dates as shown)
 1. Founder and Principal Engineer, CloudVerg (company page with logo), Full-time, Jul 2023 to Present. Description opens "Returned full time to the company I founded in 2014. CloudVerg is founder-led: ..." then the same four bullets as the resume (portfolio with Verg first; AI-native team; platform and pager with the 70 percent line; security and money paths) and "Products and case studies: https://markdeleapking.com/work/".
@@ -54,3 +53,4 @@ Case studies and resume: https://markdeleapking.com
 - Scheduled 2026-11-26 (8:00 AM Pacific): Tue Dec 1 "How do you keep more than a dozen live products boring to operate?" (fleet, links /work/running-the-fleet/); Tue Dec 8 "money comes from rules, words come from models" (ERPSav, links /work/erpsav/); Tue Dec 15 "Letting AI agents work on production systems is a security question" (links /work/ai-native-engineering/). The Verg demo is a separate article drafted by another session (content/linkedin-article-verg-demo.md).
 - 2026-11-26: Google entry now one line (no layoff); education "SPPU University, Master's degree, Computer Management"; unfiled patent entry deleted (re-add once filed with its application number).
 - Gotcha: in the post composer, click the "Share your thoughts" line before typing (focus can sit on the dialog and keystrokes are lost); set the schedule first via the clock icon, type date and time, pick the time from the list, Confirm.
+- 2026-11-26: name now shows First "Mark", Last "King" (was "Mark DeLeap" / "King") and postal code 94101 was added. Not changed by the loop or this session; left as found and flagged to the owner.
