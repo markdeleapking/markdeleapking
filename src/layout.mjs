@@ -5,7 +5,7 @@ import { SITE, KNOWS_ABOUT } from './site.mjs';
 export const A = {};
 export const asset = (n) => { if (!A[n]) throw new Error(`unknown asset ${n}`); return A[n]; };
 
-const NAV = [['/work/', 'Work'], ['/resume/', 'Resume'], ['/about/', 'About'], ['/contact/', 'Contact']];
+const NAV = [['/work/', 'Work'], ['/range/', 'Range'], ['/resume/', 'Resume'], ['/about/', 'About'], ['/contact/', 'Contact']];
 
 export function personLd() {
   const p = {
@@ -18,7 +18,7 @@ export function personLd() {
     jobTitle: SITE.jobTitle,
     description: SITE.titleLine,
     worksFor: { '@type': 'Organization', name: 'CloudVerg', url: SITE.company },
-    alumniOf: { '@type': 'CollegeOrUniversity', name: 'Savitribai Phule Pune University' },
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'SPPU University' },
     knowsAbout: KNOWS_ABOUT,
     homeLocation: { '@type': 'Place', name: SITE.location },
     sameAs: [SITE.linkedin, SITE.company, SITE.book],
@@ -54,8 +54,8 @@ export function render(page) {
 <meta name="description" content="${esc(page.description)}">
 <link rel="canonical" href="${url}">
 ${robots}<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#101416" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f6fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0b10" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="${page.type || 'website'}">
 <meta property="og:site_name" content="${SITE.name}">
 <meta property="og:title" content="${esc(page.title)}">
@@ -89,6 +89,7 @@ ${page.body}
 <ul>
 <li><a href="${SITE.linkedin}" rel="me">LinkedIn</a></li>
 <li><a href="${SITE.company}" rel="me">CloudVerg</a></li>
+<li><a href="/range/">Range</a></li>
 <li><a href="/resume/">Resume</a></li>
 <li><a href="/llms.txt">llms.txt</a></li>
 </ul>

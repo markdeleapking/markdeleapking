@@ -99,7 +99,7 @@ export const STUDIES = [
     built: [
       ['VergMesh.', 'WireGuard mesh networks. An agent on every machine fetches a plan and applies it. Machines behind NAT dial out, and a device can join by a link or a QR code with its keys made in the browser.'],
       ['VergShield.', 'Zero-trust policy for the mesh. Policies have tests and a simulator, start in watch mode before they enforce, time-limited access grants expire on their own, and a posture score shows what is exposed. An enforced policy that causes trouble can be rolled back.'],
-      ['VergMind.', 'Monitoring that learns what normal looks like, opens an incident when it changes and explains it in plain words. It has service level objectives, check-ins for backups and cron jobs, checks that run from inside a private network, maintenance windows, a public status page and a weekly summary.'],
+      ['VergMind.', 'Monitoring that learns what normal looks like, opens an incident when it changes and explains it in plain words. It has service level objectives, check-ins for scheduled jobs, checks that run from inside a private network, maintenance windows, a public status page and a weekly summary.'],
       ['VergRail.', 'Plans and measures lanes for moving large data between storage and the GPUs that need it. The agents measure latency, path MTU and throughput, and the plan uses what the path really does rather than a datasheet.'],
       ['VergForge.', 'Blueprints that stand up a cloud network with a gateway already joined to the mesh. It picks an address range that cannot collide, enforces guardrails (allowed clouds and regions, a monthly budget, required tags), prices the result and hands over OpenTofu you can read and run.'],
     ],

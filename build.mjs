@@ -73,7 +73,7 @@ ${LOOKING_FOR.close} ${LOOKING_FOR.where}
 
 ## Pages
 
-${['/', '/resume/', '/about/', '/work/', '/contact/'].map(line).join('\n')}
+${['/', '/range/', '/resume/', '/about/', '/work/', '/contact/'].map(line).join('\n')}
 
 ## Case studies
 

@@ -110,7 +110,7 @@ export const EXPERIENCE = [
 ];
 
 export const EDUCATION = [
-  "Master's degree in Computer Management, Savitribai Phule Pune University",
+  "Master's degree in Computer Management, SPPU University",
   'Stanford Advanced Project Management certificate (Stanford University)',
   'IPMA project management certification (International Project Management Association)',
   'Six Sigma (Caterpillar)',

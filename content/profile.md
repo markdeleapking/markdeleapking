@@ -74,7 +74,7 @@ Software company. I design, build and operate every product and the infrastructu
 - Founder and Principal, Sceptre Pvt. Ltd., Mumbai: a software consultancy delivering custom enterprise systems. Ran it profitably for seven years.
 
 ## Education and credentials
-- Master's degree in Computer Management, Savitribai Phule Pune University
+- Master's degree in Computer Management, SPPU University
 - Stanford Advanced Project Management certificate (Stanford University)
 - IPMA project management certification (International Project Management Association)
 - Six Sigma (Caterpillar)

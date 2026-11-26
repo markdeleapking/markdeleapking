@@ -18,18 +18,25 @@ const server = createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch({ channel: 'chromium' });
-const pages = [['home', '/'], ['case', '/work/verg-console/'], ['case-img', '/work/onelifevibe-platform/'], ['resume', '/resume/']];
+const jobs = [
+  ['home', '/', [[320, 'dark'], [375, 'dark'], [375, 'light'], [1280, 'dark'], [1280, 'light']]],
+  ['range', '/range/', [[1280, 'dark']]],
+  ['case', '/work/verg-console/', [[1280, 'dark']]],
+  ['case-img', '/work/onelifevibe-platform/', [[375, 'dark']]],
+  ['resume', '/resume/', [[1280, 'dark']]],
+];
 try {
-  for (const [w, h] of [[320, 700], [375, 800], [768, 900], [1280, 900]]) for (const scheme of ['light', 'dark']) {
-    const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme });
+  for (const [name, path, variants] of jobs) for (const [w, scheme] of variants) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, colorScheme: scheme });
     const page = await ctx.newPage();
-    for (const [name, path] of pages) {
-      if ((w === 320 || w === 768) && name !== 'home' && name !== 'case-img') continue;
-      await page.goto(base + path, { waitUntil: 'load' });
-      const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-      await page.screenshot({ path: join(ROOT, '.shots', `${name}-${w}-${scheme}.png`), fullPage: true });
-      console.log(`${name} ${w} ${scheme} overflow=${over}`);
-    }
+    await page.goto(base + path, { waitUntil: 'load' });
+    await page.waitForTimeout(1200);
+    // Scroll through so lazy images load before the full-page capture.
+    await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); } window.scrollTo(0, 0); });
+    await page.waitForTimeout(500);
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    await page.screenshot({ path: join(ROOT, '.shots', `${name}-${w}-${scheme}.png`), fullPage: true });
+    console.log(`${name} ${w} ${scheme} overflow=${over}`);
     await ctx.close();
   }
 } finally { await browser.close(); server.close(); }

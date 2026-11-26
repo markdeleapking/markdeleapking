@@ -10,11 +10,12 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(ROOT, 'src/assets/og');
 mkdirSync(out, { recursive: true });
 const card = (kicker, title, sub) => `<!doctype html><meta charset=utf-8><style>
-*{box-sizing:border-box}body{margin:0;width:1200px;height:630px;background:#101416;color:#ebe8e1;font:32px/1.35 system-ui,-apple-system,Arial,sans-serif;display:flex;flex-direction:column;justify-content:space-between;padding:72px 84px;border-left:18px solid #7fd0c8}
-.k{font-size:26px;letter-spacing:.12em;text-transform:uppercase;color:#7fd0c8}
-h1{font:600 84px/1.05 Charter,"Iowan Old Style",Georgia,serif;margin:18px 0 0;letter-spacing:-.02em}
-p{margin:0;color:#c9cdcf;max-width:960px}.f{font-size:26px;color:#a7adb1}</style>
-<div><div class=k>${kicker}</div><h1>${title}</h1></div><p>${sub}</p><div class=f>markdeleapking.com</div>`;
+*{box-sizing:border-box}body{margin:0;width:1200px;height:630px;background:radial-gradient(900px 420px at 15% 10%,rgba(109,92,246,.38),transparent 70%),radial-gradient(800px 400px at 95% 90%,rgba(34,166,223,.3),transparent 70%),#0a0b10;color:#f3f4f9;font:32px/1.35 ui-sans-serif,system-ui,-apple-system,Arial,sans-serif;display:flex;flex-direction:column;justify-content:space-between;padding:72px 84px}
+.k{font:26px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#aaa1ff}
+h1{font:800 104px/0.95 ui-sans-serif,system-ui,-apple-system,Arial,sans-serif;margin:22px 0 0;letter-spacing:-.05em}
+.r{height:10px;width:260px;border-radius:10px;background:linear-gradient(90deg,#6d5cf6,#a855f7,#22a6df);margin-top:28px}
+p{margin:0;color:#c9ccdc;max-width:980px}.f{font:26px ui-monospace,Menlo,monospace;color:#a7acc0}</style>
+<div><div class=k>${kicker}</div><h1>${title}</h1><div class=r></div></div><p>${sub}</p><div class=f>markdeleapking.com</div>`;
 const jobs = [
   ['home', card('Engineering leader', 'Mark DeLeap King', 'Platform, reliability, security and AI. Founder of CloudVerg. Previously Google and GE Digital.')],
   ['generic', card('Case study', 'Mark DeLeap King', 'How I design, build and run production platforms, and lead the engineering behind them.')],

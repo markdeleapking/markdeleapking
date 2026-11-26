@@ -65,12 +65,12 @@ for (const [p, ts] of Object.entries(need)) for (const t of ts) if (!(types[p] |
 for (const [p, ts] of Object.entries(types)) if (p.startsWith('/work/') && p !== '/work/index.html' && !(ts.includes('Article') && ts.includes('BreadcrumbList'))) bad(`${p}: case study needs Article and BreadcrumbList`);
 const home = JSON.parse(readFileSync(join(DIST, 'index.html'), 'utf8').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 const person = home.mainEntity;
-if (person.name !== 'Mark DeLeap King' || person.alternateName !== 'Mark King' || person.jobTitle !== 'Founder and Principal Engineer' || person.worksFor.url !== 'https://cloudverg.com' || person.alumniOf.name !== 'Savitribai Phule Pune University' || person.sameAs.length !== 3) bad('home Person fields differ from the brief');
+if (person.name !== 'Mark DeLeap King' || person.alternateName !== 'Mark King' || person.jobTitle !== 'Founder and Principal Engineer' || person.worksFor.url !== 'https://cloudverg.com' || person.alumniOf.name !== 'SPPU University' || person.sameAs.length !== 3) bad('home Person fields differ from the brief');
 console.log(`json-ld: ${ld} blocks parsed`);
 
 // 4. Banned strings in everything text-like.
 const textFiles = files.filter((f) => ['.html', '.xml', '.txt', '.svg', '.css'].includes(extname(f)));
-const rules = [['em dash', /—/], ['en dash', /–/], ['Kubernetes', /Kubernetes/i], ['14-person', /14-person/i], ['pilot tenants', /pilot tenants/i], ['GTM engineering', /GTM engineering/i], ['250 (team size)', /\b250\b/], ['IPv4 address', /\b(?:\d{1,3}\.){3}\d{1,3}\b/], ['hostname/internal', /(?:contabo|hetzner|tailscale|\.internal\b|ssh )/i], ['personal email', /@(?:gmail|outlook|hotmail)\./i]];
+const rules = [['em dash', /—/], ['en dash', /–/], ['Kubernetes', /Kubernetes/i], ['14-person', /14-person/i], ['pilot tenants', /pilot tenants/i], ['GTM engineering', /GTM engineering/i], ['250 (team size)', /\b250\b/], ['$370', /\$370/], ['$100', /\$100/], ['only employee', /only employee/i], ['backups', /backups/i], ['Savitribai', /Savitribai/i], ['IPv4 address', /\b(?:\d{1,3}\.){3}\d{1,3}\b/], ['hostname/internal', /(?:contabo|hetzner|tailscale|\.internal\b|ssh )/i], ['personal email', /@(?:gmail|outlook|hotmail)\./i]];
 for (const [name, re] of rules) {
   const hit = textFiles.filter((f) => re.test(readFileSync(f, 'utf8')));
   console.log(`grep ${name}: ${hit.length ? 'FOUND in ' + hit.map(rel).join(', ') : 'none'}`);
@@ -92,6 +92,19 @@ for (const f of htmls) {
 }
 for (const f of files.filter((x) => x.endsWith('.css'))) if (/url\(\s*["']?(?:https?:)?\/\//.test(readFileSync(f, 'utf8'))) bad(`${rel(f)}: external url in css`);
 console.log(`external resources: ${ext}`);
+
+// 5b. Home page gallery: every card links out over https; /range/ exists; home weight.
+const homeHtml = readFileSync(join(DIST, 'index.html'), 'utf8');
+const gcards = homeHtml.split('<li class="gcard">').slice(1).map((c) => c.split('</li>')[0]);
+const badCards = gcards.filter((c) => !/href="https:\/\//.test(c));
+if (gcards.length < 14 || badCards.length) bad(`gallery: ${gcards.length} cards, ${badCards.length} without an https link`);
+console.log(`gallery: ${gcards.length} cards, all with an https link: ${!badCards.length}`);
+if (!existsSync(join(DIST, 'range', 'index.html'))) bad('/range/ missing');
+const cssRef = homeHtml.match(/href="(\/assets\/site\.[^"]+\.css)"/)[1];
+const imgRefs = [...new Set([...homeHtml.matchAll(/<img[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1]))];
+const weight = statSync(join(DIST, 'index.html')).size + statSync(join(DIST, cssRef)).size + imgRefs.reduce((n, u) => n + statSync(join(DIST, u)).size, 0);
+console.log(`home weight: ${(weight / 1024).toFixed(0)} KB (html + css + ${imgRefs.length} images, all lazy except the portrait)`);
+if (weight > 650 * 1024) bad('home page over 650 KB');
 
 // 6. Required files and the contact constant.
 for (const p of ['404.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'favicon.svg', 'og/home.png', 'og/generic.png', 'Mark-DeLeap-King-Resume.pdf']) if (!existsSync(join(DIST, p))) bad(`missing ${p}`);
