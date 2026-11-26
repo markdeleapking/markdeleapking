@@ -51,3 +51,6 @@ Case studies and resume: https://markdeleapking.com
 
 ## Gotcha
 - Adding a new position silently replaces the headline with "<title> at <company>". After adding any role, reopen Edit intro and restore the headline above.
+- Scheduled 2026-11-26 (8:00 AM Pacific): Tue Dec 1 "How do you keep more than a dozen live products boring to operate?" (fleet, links /work/running-the-fleet/); Tue Dec 8 "money comes from rules, words come from models" (ERPSav, links /work/erpsav/); Tue Dec 15 "Letting AI agents work on production systems is a security question" (links /work/ai-native-engineering/). The Verg demo is a separate article drafted by another session (content/linkedin-article-verg-demo.md).
+- 2026-11-26: Google entry now one line (no layoff); education "SPPU University, Master's degree, Computer Management"; unfiled patent entry deleted (re-add once filed with its application number).
+- Gotcha: in the post composer, click the "Share your thoughts" line before typing (focus can sit on the dialog and keystrokes are lost); set the schedule first via the clock icon, type date and time, pick the time from the list, Confirm.
