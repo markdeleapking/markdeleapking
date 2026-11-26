@@ -50,10 +50,5 @@ systemctl reload php8.1-fpm
 ls -1d $APP/releases/* | sort | head -n -5 | xargs -r rm -rf
 "
 
-fail=0
-for p in / /work/ /resume/ /about/ /contact/ /llms.txt /sitemap.xml /Mark-DeLeap-King-Resume.pdf; do
-  code=$(curl -s -o /dev/null -w '%{http_code}' "https://markdeleapking.com$p")
-  [ "$code" = 200 ] || { echo "smoke FAIL $p $code"; fail=1; }
-done
-[ $fail = 0 ] || { echo "smoke tests failed; run: scripts/deploy.sh rollback"; exit 1; }
+sh scripts/smoke.sh || { echo "smoke tests failed; run: scripts/deploy.sh rollback"; exit 1; }
 echo "deployed $REL"
