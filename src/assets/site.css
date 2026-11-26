@@ -270,11 +270,18 @@ main{display:block;padding-bottom:3rem;overflow-x:clip}
 }
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 @media (forced-colors:active){.btn{border:2px solid ButtonText}.dg-box{stroke:CanvasText}.num{color:CanvasText;background:none}}
+.print-only{display:none}
 @media print{
 @page{size:Letter;margin:.5in .6in}
 :root{--bg:#fff;--surface:#fff;--text:#000;--muted:#333;--line:#999;--accent:#000}
 body{font:9.6pt/1.35 Arial,Helvetica,sans-serif;background:#fff;color:#000}
-.site-head,.site-foot,.skip,.no-print{display:none!important}
+.site-head,.site-foot,.skip,.no-print,.pager,.case .actions,.crumbs{display:none!important}
+.print-only{display:block!important}
+.print-src{font-size:8.5pt;color:#333;margin:0 0 6pt;padding-bottom:4pt;border-bottom:.75pt solid #999}
+.case h1{font-size:18pt;line-height:1.15}
+.case h2{font:700 12pt Arial,Helvetica,sans-serif;margin:10pt 0 4pt;break-after:avoid-page}
+.case li,.case figure,.case svg{break-inside:avoid-page}
+.case .rule,.hero-band::before,.hero-band::after{display:none!important}
 main{padding:0}
 .wrap{max-width:none;padding:0}
 a{color:#000;text-decoration:none}

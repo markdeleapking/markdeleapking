@@ -175,6 +175,17 @@ console.log('profilepage: dateCreated and dateModified present on home and about
   console.log(`verg: case study covers ${names.length} products shown on home`);
 }
 
+// Printed case studies say where they came from; the source line is print-only.
+{
+  const css = readdirSync(join(DIST, 'assets')).filter((f) => f.endsWith('.css')).map((f) => readFileSync(join(DIST, 'assets', f), 'utf8')).join('');
+  if (!/\.print-only\{display:none\}/.test(css) || !/@media print\{[\s\S]*\.print-only\{display:block!important\}/.test(css)) bad('print-only rules missing');
+  for (const slug of readdirSync(join(DIST, 'work')).filter((d) => existsSync(join(DIST, 'work', d, 'index.html')))) {
+    const h = readFileSync(join(DIST, 'work', slug, 'index.html'), 'utf8');
+    if (!h.includes(`markdeleapking.com/work/${slug}/`) || !h.includes('class="print-only print-src"')) bad(`work/${slug}: no print source line`);
+  }
+  console.log('print: case studies carry a print-only source line');
+}
+
 // security.txt (RFC 9116): required fields present and Expires within a year.
 {
   const f = join(DIST, '.well-known', 'security.txt');

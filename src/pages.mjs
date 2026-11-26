@@ -143,6 +143,7 @@ function caseBody(s, idx) {
   const next = study(ORDER[(idx + 1) % ORDER.length]);
   return `<article class="wrap case">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a></nav>
+<p class="print-only print-src">Mark DeLeap King · markdeleapking.com/work/${s.slug}/ · linkedin.com/in/markdeleap</p>
 <header class="page-head hero-band">
 <p class="eyebrow">${esc(s.tag)}</p>
 <h1>${esc(s.title)}</h1>
