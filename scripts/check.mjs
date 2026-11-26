@@ -292,6 +292,15 @@ console.log('dates: case studies show an updated date that matches Article dateM
   console.log(`person: ${creds.length} credentials, all on the resume`);
 }
 
+// Contact form: phone keyboards and autofill behave (no capitalised or autocorrected email, Next key between fields).
+{
+  const c = readFileSync(join(DIST, 'contact', 'index.html'), 'utf8');
+  const field = (n) => (c.match(new RegExp(`<(?:input|textarea)[^>]*name="${n}"[^>]*>`)) || [''])[0];
+  const want = { name: ['autocomplete="name"', 'autocapitalize="words"', 'enterkeyhint="next"'], email: ['type="email"', 'autocomplete="email"', 'autocapitalize="off"', 'spellcheck="false"', 'enterkeyhint="next"'], company: ['autocomplete="organization"'], message: ['autocapitalize="sentences"'] };
+  for (const [n, attrs] of Object.entries(want)) for (const a of attrs) if (!field(n).includes(a)) bad(`contact form: ${n} lacks ${a}`);
+  console.log('form: autofill and phone keyboard hints set');
+}
+
 // security.txt (RFC 9116): required fields present and Expires within a year.
 {
   const f = join(DIST, '.well-known', 'security.txt');

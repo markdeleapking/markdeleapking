@@ -232,11 +232,11 @@ export function contact() {
   const f = (id, label, control, hint = '') => `<div class="field"><label for="${id}">${label}</label>${control}${hint ? `<p class="hint" id="${id}-h">${hint}</p>` : ''}</div>`;
   const form = `<form class="cform" method="post" action="/api/contact.php" accept-charset="UTF-8">
 <p class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
-${f('c-name', 'Name <span class="req">(required)</span>', '<input id="c-name" name="name" type="text" required maxlength="120" autocomplete="name" aria-describedby="c-name-h">', 'Your full name.')}
-${f('c-email', 'Email <span class="req">(required)</span>', '<input id="c-email" name="email" type="email" required maxlength="200" autocomplete="email" inputmode="email" aria-describedby="c-email-h">', 'I use it only to reply.')}
-${f('c-company', 'Company <span class="opt">(optional)</span>', '<input id="c-company" name="company" type="text" maxlength="160" autocomplete="organization">')}
+${f('c-name', 'Name <span class="req">(required)</span>', '<input id="c-name" name="name" type="text" required maxlength="120" autocomplete="name" autocapitalize="words" enterkeyhint="next" aria-describedby="c-name-h">', 'Your full name.')}
+${f('c-email', 'Email <span class="req">(required)</span>', '<input id="c-email" name="email" type="email" required maxlength="200" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-describedby="c-email-h">', 'I use it only to reply.')}
+${f('c-company', 'Company <span class="opt">(optional)</span>', '<input id="c-company" name="company" type="text" maxlength="160" autocomplete="organization" autocapitalize="words" enterkeyhint="next">')}
 ${f('c-topic', 'What is this about?', '<select id="c-topic" name="topic"><option value="role">A role</option><option value="introduction">An introduction</option><option value="speaking">Speaking or writing</option><option value="other">Something else</option></select>')}
-${f('c-message', 'Message <span class="req">(required)</span>', '<textarea id="c-message" name="message" required rows="7" maxlength="4000" aria-describedby="c-message-h"></textarea>', 'Up to 4000 characters.')}
+${f('c-message', 'Message <span class="req">(required)</span>', '<textarea id="c-message" name="message" required rows="7" maxlength="4000" autocapitalize="sentences" aria-describedby="c-message-h"></textarea>', 'Up to 4000 characters.')}
 <p class="actions"><button class="btn btn-primary" type="submit">Send message</button></p>
 <p class="muted">Your message goes straight to me.</p>
 </form>`;
