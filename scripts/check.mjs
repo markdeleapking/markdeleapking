@@ -154,6 +154,16 @@ console.log(`contact: form ok, php files in dist: ${php.join(', ')}, result page
   console.log('lcp: hero portrait fetched with high priority');
 }
 
+// ProfilePage dates (Google profile page guidance): dateCreated fixed, dateModified is today's build.
+for (const pg of ['index.html', 'about/index.html']) {
+  const h = readFileSync(join(DIST, pg), 'utf8');
+  const ld = [...h.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)].map((m) => JSON.parse(m[1])).find((o) => o['@type'] === 'ProfilePage');
+  if (!ld) { bad(`${pg}: no ProfilePage`); continue; }
+  if (ld.dateCreated !== '2026-11-25' || !/^\d{4}-\d{2}-\d{2}$/.test(ld.dateModified || '') || ld.dateModified < ld.dateCreated) bad(`${pg}: ProfilePage dateCreated/dateModified missing or wrong`);
+  if (!ld.mainEntity || !Array.isArray(ld.mainEntity.sameAs) || !ld.mainEntity.sameAs.some((u) => u.includes('linkedin.com/in/markdeleap'))) bad(`${pg}: Person.sameAs lacks LinkedIn`);
+}
+console.log('profilepage: dateCreated and dateModified present on home and about');
+
 // security.txt (RFC 9116): required fields present and Expires within a year.
 {
   const f = join(DIST, '.well-known', 'security.txt');

@@ -27,7 +27,7 @@ export function personLd() {
 }
 
 export function profilePageLd(url, name, desc) {
-  return { '@context': 'https://schema.org', '@type': 'ProfilePage', '@id': `${url}#profile`, url, name, description: desc, mainEntity: personLd() };
+  return { '@context': 'https://schema.org', '@type': 'ProfilePage', '@id': `${url}#profile`, url, name, description: desc, dateCreated: '2026-11-25', dateModified: new Date().toISOString().slice(0, 10), mainEntity: personLd() };
 }
 
 export const websiteLd = () => ({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: `${SITE.url}/`, name: SITE.name, description: SITE.titleLine, publisher: { '@id': `${SITE.url}/#person` }, inLanguage: 'en' });
