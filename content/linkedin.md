@@ -2,6 +2,24 @@
 
 Keep this file in step with the live profile. Same rules as profile.md.
 
+## PENDING (2026-11-26, not yet applied: Chrome extension was disconnected)
+Headline (189 chars, limit 220):
+Technology executive, 20+ years: product, programs, engineering, IT, security, SRE, AI and operations | Founder, CloudVerg | ex-Google, ex-GE Digital, ex-SVP Technology | Board and advisory
+
+About, replace the first two paragraphs with:
+For more than 20 years I have led technology end to end: product, programs, engineering, IT, security and operations. And I still build.
+
+As Senior Vice President, Technology I sat on the senior leadership team of a clinical-stage biopharmaceutical company, publicly listed from 2009, where technology budgets, risk and compliance were held to board, auditor and regulator scrutiny. At GE Digital (now part of GE Vernova) I ran a global engineering organization, its cloud migration programs, its budget and its delivery governance. At Google I worked on engineering productivity for privacy, safety and security. I founded CloudVerg in 2014 as a self-funded advisory practice for enterprise leaders.
+
+What I bring, add as first bullet:
+• Executive, board and advisory: strategy, budgets and capital allocation, with risk and investment cases put plainly to executives, boards and auditors
+
+What I am looking for, replace with:
+A full-time executive or senior leadership role in technology, product and programs, IT, security and operations, or AI, at a startup, growth company or enterprise, and selected board and advisory roles. Open to roles anywhere in the United States: on-site, hybrid or remote.
+
+Experience, CloudVerg 2014 to 2018 description: Founded CloudVerg as a self-funded technology advisory practice: advised enterprise leaders on architecture, delivery and the recovery of troubled programs.
+Experience, Agennix: add "Member of the senior leadership team: technology strategy, budgets, risk and compliance, held to board, auditor and regulator scrutiny."
+
 ## Headline
 Technology leader: product, programs, engineering, IT, security, SRE, AI and operations | Founder, CloudVerg | ex-Google, ex-GE Digital | Building live products with AI agents
 
