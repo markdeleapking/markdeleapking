@@ -134,6 +134,13 @@ if (emailPublic && /CONTACT_EMAIL = ''/.test(src)) bad('mailto rendered while CO
 const contactHtml = readFileSync(join(DIST, 'contact', 'index.html'), 'utf8');
 const formTag = (contactHtml.match(/<form\b[^>]*>/) || [''])[0];
 if (!/method="post"/.test(formTag) || !/action="\/api\/contact\.php"/.test(formTag)) bad('/contact/ lacks a form with method=post and action=/api/contact.php');
+{
+  const php = readFileSync('api/contact.php', 'utf8');
+  const server = [...(php.match(/MDK_TOPICS = \[([^\]]*)\]/)?.[1] || '').matchAll(/'([a-z]+)' =>/g)].map((m) => m[1]).join(',');
+  const form = [...contactHtml.matchAll(/<option value="([a-z]+)"/g)].map((m) => m[1]).join(',');
+  if (server !== form) bad(`/contact/ topics (${form}) differ from the handler (${server})`);
+  else console.log(`contact: ${form.split(',').length} topics match the handler`);
+}
 for (const n of ['name', 'email', 'company', 'topic', 'message', 'website']) if (!new RegExp(`name="${n}"`).test(contactHtml)) bad(`/contact/ form lacks field ${n}`);
 if (!existsSync(join(DIST, 'api', 'contact.php'))) bad('dist/api/contact.php missing');
 for (const p of ['contact/sent', 'contact/error']) {

@@ -34,6 +34,10 @@ $bad = [
     'bad topic' => ['topic' => 'spam'] + $good,
     'array field' => ['name' => ['a']] + $good,
 ];
+[$d, $c] = fresh();
+[$s, $to] = mdk_handle(['topic' => 'advisory'] + $good, $ctx, $c);
+check('advisory topic is accepted and stored', $s === 303 && $to === '/contact/sent/' && json_decode(file_get_contents($d . '/messages.jsonl'), true)['topic'] === 'advisory');
+
 foreach ($bad as $label => $post) {
     [$d, $c] = fresh();
     [$s, $to] = mdk_handle($post, $ctx, $c);
