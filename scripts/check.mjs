@@ -377,6 +377,17 @@ console.log('dates: case studies show an updated date that matches Article dateM
   console.log(`newtab: ${n} new-tab links announce themselves`);
 }
 
+// Home has an 'On this page' nav near the top whose anchors all exist (long page on phones).
+{
+  const h = readFileSync(join(DIST, 'index.html'), 'utf8');
+  const nav = (h.match(/<nav class="wrap onpage" aria-label="On this page">[\s\S]*?<\/nav>/) || [''])[0];
+  const ids = [...nav.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
+  if (ids.length < 5) bad('home: on-this-page nav missing or short');
+  for (const id of ids) if (!new RegExp(`id="${id}"`).test(h)) bad(`home: on-this-page link #${id} has no target`);
+  if (h.indexOf('aria-label="On this page"') > h.indexOf('id="products"')) bad('home: on-this-page nav must come before the products section');
+  console.log(`onpage: ${ids.length} jump links, all targets exist`);
+}
+
 // security.txt (RFC 9116): required fields present and Expires within a year.
 {
   const f = join(DIST, '.well-known', 'security.txt');

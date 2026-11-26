@@ -75,6 +75,7 @@ export function home() {
 <figure class="hero-photo"><div class="ring"><img src="${asset('img/mark-480.webp')}" srcset="${asset('img/mark-240.webp')} 240w, ${asset('img/mark-480.webp')} 480w" sizes="(min-width: 48rem) 22rem, 70vw" width="480" height="480" alt="Mark DeLeap King" fetchpriority="high" decoding="async"></div></figure>
 </section>
 <section class="wrap glance" aria-labelledby="glance-h"><h2 id="glance-h" class="mono-l">Career at a glance</h2><ul>${GLANCE.map(([o, n, t, y]) => `<li><span class="nm"><strong>${esc(o)}</strong>${esc(n)}</span><span>${esc(t)}</span><span class="yrs mono">${esc(y)}</span></li>`).join('')}</ul><p class="more-link"><a href="#experience">Full experience</a></p></section>
+<nav class="wrap onpage" aria-label="On this page"><span class="mono-l">On this page</span><ul><li><a href="#products">Products</a></li><li><a href="#range">Range</a></li><li><a href="#agents">How I run AI agents</a></li><li><a href="#platform">Platform</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul></nav>
 ${sec('02', 'products', 'Open them. They are live.', `<p class="sec-lead">Designed, built and run by me. Each opens the live site.</p>${showcase()}<p class="more-link"><a href="/work/">All case studies</a></p>`)}
 ${sec('03', 'range', 'Range', `<p class="sec-lead">${esc(RANGE_INTRO)}</p>${rangeCards()}<p class="more-link"><a href="/range/">Range on its own page</a></p>`)}
 <div class="wrap duo">
