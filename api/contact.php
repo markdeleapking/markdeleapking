@@ -8,6 +8,8 @@ declare(strict_types=1);
 //   MDK_NOTIFY_TO  address that receives the notification
 //   MDK_MAIL_FROM  From address of the notification
 //   MDK_SMTP_HOST, MDK_SMTP_PORT, MDK_SMTP_USER, MDK_SMTP_PASS  submission server (STARTTLS, verified certificate)
+//   MDK_OUTBOX_DIR an existing mail queue directory on this host (one JSON file per message, sent by that
+//                  queue's own retry timer). When set, it is used instead of SMTP, so no mail password lives here.
 
 const MDK_TOPICS = ['role' => 'A role', 'introduction' => 'An introduction', 'speaking' => 'Speaking or writing', 'other' => 'Something else'];
 const MDK_SENT = '/contact/sent/';
@@ -38,6 +40,7 @@ function mdk_config(?string $file = null): array {
         'smtp_port' => (int) $get('MDK_SMTP_PORT', '587'),
         'smtp_user' => $get('MDK_SMTP_USER'),
         'smtp_pass' => $get('MDK_SMTP_PASS'),
+        'outbox' => rtrim($get('MDK_OUTBOX_DIR'), '/'),
         'per_hour' => 5,
         'per_day' => 20,
     ];
@@ -177,8 +180,42 @@ function mdk_smtp_send(array $cfg, string $message): void {
     }
 }
 
+/** Plain-text body of the notification. */
+function mdk_notice_text(array $row): string {
+    return "New message from the contact form at markdeleapking.com.\n\n"
+        . 'Name: ' . $row['name'] . "\n"
+        . 'Email: ' . $row['email'] . "\n"
+        . 'Company: ' . ($row['company'] !== '' ? $row['company'] : '-') . "\n"
+        . 'About: ' . (MDK_TOPICS[$row['topic']] ?? $row['topic']) . "\n\n"
+        . $row['message'] . "\n";
+}
+
+/** Hands the notification to a mail queue directory on this host. Returns true when the file was written. */
+function mdk_outbox_put(array $cfg, array $row, int $now): bool {
+    $dir = $cfg['outbox'];
+    if ($dir === '' || !is_dir($dir) || !is_writable($dir)) return false;
+    $id = gmdate('Ymd-His', $now) . '-' . bin2hex(random_bytes(4));
+    $mail = [
+        'from' => mdk_hdr($cfg['mail_from']), 'from_name' => 'markdeleapking.com', 'to' => mdk_hdr($cfg['notify_to']),
+        'reply_to' => mdk_hdr($row['email']), 'reply_name' => mdk_hdr($row['name']),
+        'subject' => mdk_hdr('[markdeleapking.com] ' . (MDK_TOPICS[$row['topic']] ?? 'Message') . ': ' . $row['name']),
+        'text' => mdk_notice_text($row),
+    ];
+    $json = json_encode(['id' => $id, 'attempts' => 0, 'mail' => $mail], JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+    if ($json === false) return false;
+    $path = $dir . '/' . $id . '.json';
+    if (@file_put_contents($path, $json, LOCK_EX) === false) return false;
+    @chmod($path, 0660);
+    return true;
+}
+
 /** Best effort: a failure is logged and never loses or blocks the message. */
 function mdk_notify(array $cfg, array $row, int $now): void {
+    if ($cfg['outbox'] !== '') {
+        if (!filter_var($cfg['notify_to'], FILTER_VALIDATE_EMAIL) || !filter_var($cfg['mail_from'], FILTER_VALIDATE_EMAIL)) return;
+        if (!mdk_outbox_put($cfg, $row, $now)) error_log('markdeleapking contact: could not queue the notification');
+        return;
+    }
     foreach (['smtp_host', 'smtp_user', 'smtp_pass', 'notify_to', 'mail_from'] as $k) if ($cfg[$k] === '') return; // not configured: the stored line is the record
     if (!filter_var($cfg['notify_to'], FILTER_VALIDATE_EMAIL) || !filter_var($cfg['mail_from'], FILTER_VALIDATE_EMAIL)) return;
     try {

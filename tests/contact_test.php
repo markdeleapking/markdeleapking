@@ -9,7 +9,7 @@ function check(string $name, bool $ok): void { global $pass, $fail; if ($ok) { $
 function lines(string $dir): int { $f = $dir . '/messages.jsonl'; return is_file($f) ? count(file($f, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES)) : 0; }
 function fresh(): array {
     $dir = sys_get_temp_dir() . '/mdk-test-' . bin2hex(random_bytes(4));
-    return [$dir, ['data' => $dir, 'notify_to' => '', 'mail_from' => '', 'smtp_host' => '', 'smtp_port' => 587, 'smtp_user' => '', 'smtp_pass' => '', 'per_hour' => 5, 'per_day' => 20]];
+    return [$dir, ['data' => $dir, 'notify_to' => '', 'mail_from' => '', 'smtp_host' => '', 'smtp_port' => 587, 'smtp_user' => '', 'smtp_pass' => '', 'outbox' => '', 'per_hour' => 5, 'per_day' => 20]];
 }
 $good = ['name' => 'Ada Recruiter', 'email' => 'ada@example.com', 'company' => 'Example Co', 'topic' => 'role', 'message' => "Hello,\nwe have a role.", 'website' => ''];
 $ctx = ['method' => 'POST', 'ip' => '203.0.113.7', 'ua' => 'test', 'now' => 1700000000];
@@ -76,6 +76,24 @@ check('mail dot-stuffs lines', str_contains($body, "\r\n..dot line"));
 // Without SMTP settings notify does nothing and does not throw.
 mdk_notify($cfg, $row, 1700000000);
 check('notify without SMTP settings is silent', true);
+
+// With a mail queue directory set, the notification is handed to that queue as one JSON file and no SMTP is used.
+[$qd, $qc] = fresh();
+$box = sys_get_temp_dir() . '/mdk-test-box-' . bin2hex(random_bytes(4));
+mkdir($box, 0750, true);
+$qc = ['outbox' => $box, 'notify_to' => 'owner@example.com', 'mail_from' => 'noreply@example.com'] + $qc;
+[$s, $to] = mdk_handle($good, $ctx, $qc);
+$files = glob($box . '/*.json') ?: [];
+check('queue path: post is stored and goes to sent', $s === 303 && $to === '/contact/sent/' && lines($qd) === 1);
+check('queue path: exactly one queue file', count($files) === 1);
+$q = $files ? json_decode((string) file_get_contents($files[0]), true) : [];
+check('queue file has the fields the queue expects', ($q['attempts'] ?? null) === 0 && ($q['mail']['to'] ?? '') === 'owner@example.com' && ($q['mail']['from'] ?? '') === 'noreply@example.com' && ($q['mail']['reply_to'] ?? '') === 'ada@example.com' && str_contains($q['mail']['text'] ?? '', 'we have a role.'));
+check('queue subject is one line', !preg_match('/[\r\n]/', $q['mail']['subject'] ?? "\n") && str_starts_with($q['mail']['subject'] ?? '', '[markdeleapking.com] A role: Ada Recruiter'));
+// A queue directory that does not exist loses nothing: the message is still stored and the visitor still sees sent.
+[$qd2, $qc2] = fresh();
+[$s, $to] = mdk_handle($good, $ctx, ['outbox' => '/nonexistent/mdk-box', 'notify_to' => 'owner@example.com', 'mail_from' => 'noreply@example.com'] + $qc2);
+check('missing queue dir still stores and goes to sent', $s === 303 && $to === '/contact/sent/' && lines($qd2) === 1);
+foreach (glob($box . '/*') ?: [] as $f) @unlink($f); @rmdir($box);
 
 // A data directory that cannot be written goes to error.
 [$s, $to] = mdk_handle($good, $ctx, ['data' => '/proc/nonexistent/mdk'] + $cfg);
