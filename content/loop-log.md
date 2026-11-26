@@ -8,7 +8,13 @@ Rules: content/profile.md. Verify live after every deploy.
 - All sitemap pages and home outbound links 200. CSP script-src 'none', HSTS, no third-party requests.
 
 ## Queue (highest value first; source in brackets)
-1. OWNER/HOST (not in loop scope): HTTP/2 needs the cloudverg host off mpm_prefork (php already runs on php-fpm, so mpm_event works); Lighthouse estimates 300 ms LCP savings. Shared host, so do it in a separate session [Lighthouse modern-http insight]
+1. Cross-origin isolation headers: Cross-Origin-Opener-Policy: same-origin and Cross-Origin-Resource-Policy: same-origin (site loads nothing third-party), checked live [web.dev/articles/why-coop-coep; OWASP Secure Headers Project]
+2. Precompressed Brotli and gzip assets: build writes .br/.gz for HTML, CSS, JSON, XML, SVG; Apache serves them by Accept-Encoding without mod_brotli (host has none) [web.dev/articles/reduce-network-payloads-using-text-compression]
+3. text-wrap: balance on headings and pretty on body copy (Baseline) to avoid one-word last lines in the hero and case-study titles [web.dev/articles/css-text-wrap-balance]
+4. Person JSON-LD: hasCredential (EducationalOccupationalCredential) for the Stanford, IPMA and Six Sigma certificates already listed on the resume [schema.org/EducationalOccupationalCredential]
+5. Mobile keyboard and autofill on the contact form: enterkeyhint, autocomplete=organization on Company, autocapitalize on name; verify on 375px [web.dev/learn/forms/autofill; html.spec.whatwg.org enterkeyhint]
+6. Per-page Open Graph images for /range/, /resume/ and /about/ (title on the gradient) so shared links are distinct [ogp.me; LinkedIn post inspector guidance]
+7. OWNER/HOST (not in loop scope): HTTP/2 needs the cloudverg host off mpm_prefork (php already runs on php-fpm, so mpm_event works); Lighthouse estimates 300 ms LCP savings. Shared host, so do it in a separate session [Lighthouse modern-http insight]
 
 ## Shipped
 - 2026-11-25 tick 1: /.well-known/security.txt (RFC 9116: Contact, Expires refreshed by every build, Canonical, Policy) plus a check that fails if Expires leaves the 30 to 365 day window. Verified live: 200 text/plain with Contact and Expires. [rfc-editor.org/rfc/rfc9116]
