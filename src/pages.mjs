@@ -131,7 +131,7 @@ export function workIndex() {
 <div class="wrap block">${WORK_GROUPS.map(([h, slugs]) => `<h2 class="grp">${h}</h2><ul class="cards cards-wide">${slugs.map((x) => card(study(x))).join('')}</ul>`).join('')}</div>`;
   return {
     path: '/work/', title: 'Work: case studies | Mark DeLeap King',
-    description: 'Case studies by Mark DeLeap King: AI-native engineering, running a platform solo, the Verg console, OneLifeVibe, PersonalAgent, ERPSav and more.',
+    description: 'Case studies by Mark DeLeap King: AI-native engineering, running a platform with AI agents as the team, the Verg console, OneLifeVibe, PersonalAgent, ERPSav and more.',
     current: '/work/', og: 'og/work.png', body,
     ld: [breadcrumbLd([['Home', '/'], ['Work', '/work/']])],
   };

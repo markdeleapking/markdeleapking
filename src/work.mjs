@@ -44,14 +44,14 @@ export const STUDIES = [
   },
   {
     slug: 'running-the-fleet',
-    title: 'Running a dozen products as one person',
-    kicker: 'A reliability case study: the mesh, the monitors, the deploy path, the cost ceilings and the habits that keep a one-person platform boring.',
-    desc: 'How Mark DeLeap King operates a dozen live products solo: WireGuard mesh, monitors, guarded deploys with one-command rollback, AI spend caps and real-user Core Web Vitals.',
+    title: 'Running a dozen live products with AI agents as the team',
+    kicker: 'A reliability case study: the mesh, the monitors, the deploy path, the cost ceilings and the habits that keep a founder-led platform boring.',
+    desc: 'How Mark DeLeap King runs a dozen live products with AI agents as the team: WireGuard mesh, monitors, guarded deploys with rollback, AI spend caps and real-user Core Web Vitals.',
     tag: 'Reliability',
     img: null,
     problem: [
-      'More than a dozen live products run on a handful of Linux servers, each with its own database, release and brand, and I am the only person on call. That is only sustainable if operations are boring: every deploy follows the same path, every failure is visible quickly, every dangerous action has a way back, and no single feature or model can run away with the bill.',
-      'This is the same discipline I built into the SRE and platform functions at GE Digital, applied by one person with agents doing the legwork.',
+      'More than a dozen live products run on a handful of Linux servers, each with its own database, release and brand, and I carry the pager. That is only sustainable if operations are boring: every deploy follows the same path, every failure is visible quickly, every dangerous action has a way back, and no single feature or model can run away with the bill.',
+      'This is the same discipline I built into the SRE and platform functions at GE Digital, applied with AI agents doing the legwork and me accountable for every change.',
     ],
     built: [
       ['A private mesh.', 'The servers and my laptop are joined in a WireGuard mesh managed by the Verg console that I built, so internal traffic and admin access never depend on public addresses. Firewall rules allow the mesh explicitly and the policy layer decides who talks to whom.'],
