@@ -71,7 +71,7 @@ export function home() {
 <p class="actions">${btn('/resume/', 'View resume')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/contact/', 'Send a message', 'secondary')}${SITE.email ? btn('mailto:' + esc(SITE.email), 'Email', 'secondary') : ''}</p>
 <ul class="chips">${CHIPS.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
 </div>
-<figure class="hero-photo"><div class="ring"><img src="${asset('img/mark-480.webp')}" srcset="${asset('img/mark-240.webp')} 240w, ${asset('img/mark-480.webp')} 480w" sizes="(min-width: 48rem) 22rem, 70vw" width="480" height="480" alt="Mark DeLeap King" decoding="async"></div></figure>
+<figure class="hero-photo"><div class="ring"><img src="${asset('img/mark-480.webp')}" srcset="${asset('img/mark-240.webp')} 240w, ${asset('img/mark-480.webp')} 480w" sizes="(min-width: 48rem) 22rem, 70vw" width="480" height="480" alt="Mark DeLeap King" fetchpriority="high" decoding="async"></div></figure>
 </section>
 <section class="wrap glance" aria-labelledby="glance-h"><h2 id="glance-h" class="mono-l">Career at a glance</h2><ul>${GLANCE.map(([o, n, t, y]) => `<li><span class="nm"><strong>${esc(o)}</strong>${esc(n)}</span><span>${esc(t)}</span><span class="yrs mono">${esc(y)}</span></li>`).join('')}</ul><p class="more-link"><a href="#experience">Full experience</a></p></section>
 ${sec('02', 'products', 'Open them. They are live.', `<p class="sec-lead">Designed, built and run by me. Each opens the live site.</p>${showcase()}<p class="more-link"><a href="/work/">All case studies</a></p>`)}

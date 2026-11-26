@@ -145,6 +145,15 @@ const php = files.filter((f) => f.endsWith('.php')).map(rel);
 if (php.length !== 1 || php[0] !== '/api/contact.php') bad(`unexpected php files in dist: ${php.join(', ')}`);
 console.log(`contact: form ok, php files in dist: ${php.join(', ')}, result pages noindex and unlisted`);
 
+// The hero portrait is the largest contentful paint on phone and desktop: it must be fetched first and never lazy.
+{
+  const home = readFileSync(join(DIST, 'index.html'), 'utf8');
+  const hero = (home.match(/<figure class="hero-photo">[\s\S]*?<img[^>]*>/) || [''])[0];
+  if (!/fetchpriority="high"/.test(hero) || /loading="lazy"/.test(hero)) bad('hero portrait must have fetchpriority="high" and no loading="lazy"');
+  if ((home.match(/fetchpriority="high"/g) || []).length !== 1) bad('exactly one fetchpriority="high" image on the home page');
+  console.log('lcp: hero portrait fetched with high priority');
+}
+
 // security.txt (RFC 9116): required fields present and Expires within a year.
 {
   const f = join(DIST, '.well-known', 'security.txt');
