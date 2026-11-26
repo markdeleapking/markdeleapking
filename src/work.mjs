@@ -55,7 +55,7 @@ export const STUDIES = [
     ],
     built: [
       ['A private mesh.', 'The servers and my laptop are joined in a WireGuard mesh managed by the Verg console that I built, so internal traffic and admin access never depend on public addresses. Firewall rules allow the mesh explicitly and the policy layer decides who talks to whom.'],
-      ['Monitors and a public status page.', 'About two dozen monitors cover every public site, mail ports and certificates, with service level objectives, check-ins for scheduled jobs, and a public status page.'],
+      ['Monitors and a public status page.', 'Monitors cover every public site, mail ports and certificates, with service level objectives, check-ins for scheduled jobs, and a public status page.'],
       ['One deploy path.', 'Push first, then deploy from a clean copy of the pushed head, never from a working tree. Before switching, the script checks that the release now live is an ancestor of what is shipping, so one session cannot overwrite another\'s work. Builds and checks run before the switch.'],
       ['Health checks and one-command rollback.', 'Each release is a folder and "current" is a symlink. The switch is atomic, a smoke test follows, a failed health check rolls back on its own, and a single command goes back to the previous release. Five releases are kept.'],
       ['Host deploy locks.', 'Only one heavy step (build, deploy, browser sweep) runs per host at a time, at low priority. Scheduled jobs carry a guard that skips a run, without marking it failed, when load or memory is high.'],
@@ -122,7 +122,7 @@ export const STUDIES = [
       ['The API sits outside the CDN.', 'Agents and scripts should never meet a challenge page, so the API has its own host that the CDN does not proxy. The console is documented with OpenAPI 3.1 and an llms.txt for assistants.'],
     ],
     leads: [
-      'Verg shows how I scope and prove a platform: start from a problem I live with, put the contracts (plan, policy, API) in code, and test against the real system instead of a mock. I use my own fleet as the first customer: five servers and a laptop in one mesh, two dozen monitors and a public status page.',
+      'Verg shows how I scope and prove a platform: start from a problem I live with, put the contracts (plan, policy, API) in code, and test against the real system instead of a mock. I use my own production fleet as the first customer: every server and my own laptop in one mesh, two dozen monitors and a public status page.',
     ],
   },
   {
