@@ -19,6 +19,13 @@ export function personLd() {
     worksFor: { '@type': 'Organization', name: 'CloudVerg', url: SITE.company },
     alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'SPPU University' }, { '@type': 'Organization', name: 'GE Digital' }, { '@type': 'Organization', name: 'Google' }],
     knowsAbout: KNOWS_ABOUT,
+    // Credentials exactly as the resume lists them (src/site.mjs EDUCATION); no dates or IDs are claimed.
+    hasCredential: [
+      { '@type': 'EducationalOccupationalCredential', name: "Master's degree in Computer Management", credentialCategory: 'degree', recognizedBy: { '@type': 'CollegeOrUniversity', name: 'SPPU University' } },
+      { '@type': 'EducationalOccupationalCredential', name: 'Advanced Project Management certificate', credentialCategory: 'certificate', recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Stanford University' } },
+      { '@type': 'EducationalOccupationalCredential', name: 'IPMA project management certification', credentialCategory: 'certification', recognizedBy: { '@type': 'Organization', name: 'International Project Management Association' } },
+      { '@type': 'EducationalOccupationalCredential', name: 'Six Sigma', credentialCategory: 'certification', recognizedBy: { '@type': 'Organization', name: 'Caterpillar Inc.' } },
+    ],
     homeLocation: { '@type': 'Place', name: SITE.location },
     sameAs: [SITE.linkedin, SITE.company, SITE.book],
   };

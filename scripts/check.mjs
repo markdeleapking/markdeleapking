@@ -277,6 +277,21 @@ console.log('dates: case studies show an updated date that matches Article dateM
   console.log('type: text-wrap balance on headings, pretty on body');
 }
 
+// Person credentials in JSON-LD must match the resume's Education list, nothing more.
+{
+  const home = readFileSync(join(DIST, 'index.html'), 'utf8');
+  const resume = readFileSync(join(DIST, 'resume', 'index.html'), 'utf8');
+  const ld = [...home.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)].map((m) => JSON.parse(m[1])).find((o) => o['@type'] === 'ProfilePage');
+  const creds = ld?.mainEntity?.hasCredential || [];
+  if (creds.length !== 4) bad(`person: expected 4 credentials, found ${creds.length}`);
+  for (const c of creds) {
+    const issuer = c.recognizedBy?.name?.replace(' Inc.', '').replace('International Project Management Association', 'IPMA');
+    const key = c.name.split(' ')[0];
+    if (!resume.includes(key) || (issuer && !resume.includes(issuer.split(' ')[0]))) bad(`person: credential "${c.name}" (${issuer}) not on the resume`);
+  }
+  console.log(`person: ${creds.length} credentials, all on the resume`);
+}
+
 // security.txt (RFC 9116): required fields present and Expires within a year.
 {
   const f = join(DIST, '.well-known', 'security.txt');
