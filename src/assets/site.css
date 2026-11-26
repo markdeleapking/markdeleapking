@@ -279,6 +279,8 @@ body{font:9.6pt/1.35 Arial,Helvetica,sans-serif;background:#fff;color:#000}
 .print-only{display:block!important}
 .print-src{font-size:8.5pt;color:#333;margin:0 0 6pt;padding-bottom:4pt;border-bottom:.75pt solid #999}
 .case h1{font-size:18pt;line-height:1.15}
+.case .lede{font:11.5pt/1.35 Arial,Helvetica,sans-serif;margin:3pt 0 4pt}
+.case section,.case .block{margin:0;padding:0}
 .case h2{font:700 12pt Arial,Helvetica,sans-serif;margin:10pt 0 4pt;break-after:avoid-page}
 .case li,.case figure,.case svg{break-inside:avoid-page}
 .case .rule,.hero-band::before,.hero-band::after{display:none!important}
