@@ -18,13 +18,13 @@ h1{font:800 ${size}px/1.0 ui-sans-serif,system-ui,-apple-system,Arial,sans-serif
 p{margin:0;color:#c9ccdc;max-width:980px}.f{font:26px ui-monospace,Menlo,monospace;color:#a7acc0}</style>
 <div><div class=k>${kicker}</div><h1>${title}</h1><div class=r></div></div><p>${sub}</p><div class=f>markdeleapking.com</div>`;
 const jobs = [
-  ['home', card('Technology leader', 'Mark DeLeap King', 'Product, programs, engineering, IT, security, AI and operations. Founder of CloudVerg. Previously Google and GE Digital.')],
+  ['home', card('Technology executive', 'Mark DeLeap King', 'More than 20 years across product, programs, engineering, IT, security, AI and operations. Founder, advisor, ex-Google, ex-GE Digital.')],
   ['generic', card('Case study', 'Mark DeLeap King', 'How I design, build and run production platforms, and lead the engineering behind them.')],
   ['range', card('Range', 'Every discipline, with proof', 'Engineering, AI, SRE, security, product, program, infrastructure, architecture, budgets and more. Mark DeLeap King.', 92)],
-  ['resume', card('Resume', 'Mark DeLeap King', 'Technology leader across product, programs, engineering, IT, security and AI. GE Digital, Google, Founder of CloudVerg.')],
+  ['resume', card('Resume', 'Mark DeLeap King', 'Technology executive across product, programs, engineering, IT, security and AI. GE Digital, Google, Founder of CloudVerg.')],
   ['about', card('About', 'Mark DeLeap King', 'I have led technology end to end: product, programs, platforms, IT, security and operations. Founder of CloudVerg.')],
   ['work', card('Case studies', 'Products I designed, built and run', 'The Verg platform, ERPSav, Coprsetr, OneLifeVibe, PersonalAgent and how I run engineering with AI agents.', 84)],
-  ['contact', card('Contact', 'Send me a message', 'Recruiters and hiring leaders welcome. Mark DeLeap King, technology leader across product, programs, IT, security and AI.', 96)],
+  ['contact', card('Contact', 'Send me a message', 'Recruiters and hiring leaders welcome. Mark DeLeap King, technology executive across product, programs, IT, security and AI.', 96)],
 ];
 for (const st of STUDIES) jobs.push([`case-${st.slug}`, card(st.tag, st.title.replace(/&/g, '&amp;'), 'Mark DeLeap King. ' + st.kicker.slice(0, 150).replace(/&/g, '&amp;'), 68)]);
 const browser = await chromium.launch({ channel: 'chromium' });

@@ -6,7 +6,9 @@ no claim that is not listed here. Nothing internal (IPs, hostnames, admin paths,
 
 ## Identity
 - Name everywhere: **Mark DeLeap King** (never just "Mark King": that name is shared with thousands of people and cannot be found).
-- Title line: **Technology leader across product, programs, engineering, IT, security, AI and operations. Founder of CloudVerg. Previously Google and GE Digital.** (owner 2026-11-26: the profile must not read as engineering-only; lead with technology leadership across functions)
+- Title line: **Technology executive with more than 20 years across product, programs, engineering, IT, security, AI and operations. Founder of CloudVerg. Previously Google and GE Digital. Board and advisory.** (owner 2026-11-26: not engineering-only; then: highlight board, advisory, seniority, capital, seasoned professional across the board)
+- Seniority facts we may use (2026-11-26, from the record, nothing invented): more than 20 years of technology leadership (SVP from 2003); Senior Vice President, Technology and member of the senior leadership team of a company publicly listed from 2009, work held to board, auditor and regulator scrutiny; founded two companies (Sceptre, profitable seven years; CloudVerg, self-funded); CloudVerg 2014 to 2018 was a technology advisory practice for enterprise leaders; budgets and capital allocation.
+- Never claim: a board seat or directorship, investor or venture role, money raised, an IPO he led, or any dollar figure. "Open to board and advisory roles" is a goal, not a claim.
 - Contact (owner 2026-11-26): email samarth.mark@outlook.com on the site, resume and contact card; phone (408) 444-5708 only in the resume PDF and contact card.
 - Location: never name a city or metro (owner 2026-11-25: he applies with locations across the USA). Say "United States" and "open to roles anywhere in the United States: on-site, hybrid or remote".
 - Site: https://markdeleapking.com
@@ -59,10 +61,11 @@ Software company. I design, build and operate every product and the infrastructu
 - Developed engineering managers and principal engineers through planned rotation and succession.
 
 ### CloudVerg (independent consulting practice) · Founder and Principal Consultant · 2014 to 2018
-- Founded CloudVerg. Architecture, delivery leadership and program recovery for enterprise clients, until joining GE Digital in January 2019.
+- Founded CloudVerg as a self-funded technology advisory practice: advised enterprise leaders on architecture, delivery and the recovery of troubled programs, until joining GE Digital in January 2019.
 
 ### Agennix (Agennix Incorporated; Agennix AG from 2009) · Senior Vice President, Technology · 2003 to 2014
 - Headed technology and enterprise systems for a clinical-stage biopharmaceutical company, publicly listed from 2009: research, clinical and corporate platforms in a validated, audited environment.
+- Member of the senior leadership team: technology strategy, budgets, risk and compliance, held to board, auditor and regulator scrutiny.
 - Built IT governance, architecture review and vendor management from an early stage.
 
 ### Earlier

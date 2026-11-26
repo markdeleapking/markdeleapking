@@ -106,7 +106,7 @@ writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify({
   const lines = [
     'BEGIN:VCARD', 'VERSION:3.0',
     'N:King;Mark;DeLeap;;', `FN:${SITE.name}`,
-    `TITLE:${esc('Technology leader: product, programs, engineering, IT, security and AI')}`,
+    `TITLE:${esc('Technology executive: product, programs, engineering, IT, security and AI')}`,
     'ORG:CloudVerg',
     `URL:${SITE.url}/`,
     `X-SOCIALPROFILE;TYPE=linkedin:${SITE.linkedin}`,

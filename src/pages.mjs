@@ -68,7 +68,7 @@ export function home() {
 <p class="eyebrow"><span class="num" aria-hidden="true">01</span> Open to roles across the United States</p>
 <h1 id="top">${SITE.name}</h1>
 <span class="rule" aria-hidden="true"></span>
-<p class="hero-line">I have led technology end to end: product, programs, platforms, IT, security and operations. And I still build.</p>
+<p class="hero-line">More than 20 years leading technology end to end: product, programs, platforms, IT, security and operations. Executive, founder and advisor. And I still build.</p>
 <p class="hero-sub">${esc(SITE.titleLine)}</p>
 <p class="actions">${btn('/resume/', 'View resume')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/contact/', 'Send a message', 'secondary')}${SITE.email ? btn('mailto:' + esc(SITE.email), 'Email', 'secondary') : ''}</p>
 <ul class="chips">${CHIPS.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
@@ -108,8 +108,8 @@ ${sec('07', 'contact', 'What I am looking for', `<div class="looking"><div><p cl
 <div class="cta"><p class="mono-l">Say hello</p><p>The quickest way to reach me is a message on LinkedIn.</p><p class="actions">${btn(SITE.linkedin, 'LinkedIn')}${btn('/contact/', 'Send a message', 'secondary')}${btn('/resume/', 'View resume', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</div></div>`)}
 <section class="wrap writing" aria-labelledby="writing-h"><h2 id="writing-h">Writing</h2><ul>${WRITING.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}<li>Book: <a href="${SITE.book}"><em>Perceptions &amp; Realities</em></a> (2025)</li></ul></section>`;
   return {
-    path: '/', title: 'Mark DeLeap King | Technology leader: product, programs, engineering, IT, security and AI',
-    description: 'Mark DeLeap King: technology leader across product, programs, engineering, IT, security, AI and operations. Founder of CloudVerg, previously Google and GE Digital.',
+    path: '/', title: 'Mark DeLeap King | Technology executive, founder and advisor',
+    description: 'Mark DeLeap King: technology executive with more than 20 years across product, programs, engineering, IT, security, AI and operations. Founder of CloudVerg, advisor, previously Google and GE Digital.',
     current: '/', og: 'og/home.png', bodyClass: 'is-home', body,
     ld: [profilePageLd(`${SITE.url}/`, 'Mark DeLeap King', SITE.titleLine), websiteLd()],
   };
@@ -191,7 +191,7 @@ export function resume() {
   const body = `<article class="wrap resume">
 <header class="r-head">
 <h1>${SITE.name}</h1>
-<p class="r-title">Technology leader across product, programs, engineering, IT, security, AI and operations</p>
+<p class="r-title">Technology executive across product, programs, engineering, IT, security, AI and operations</p>
 <p class="r-contact">United States | <a href="mailto:${SITE.email}">${SITE.email}</a><span class="print-only-inline"> | ${SITE.phone}</span> | markdeleapking.com | <a href="${SITE.linkedin}">${SITE.linkedinShort}</a></p>
 <p class="actions no-print"><a class="btn btn-primary" href="${SITE.pdf}" download>Download PDF</a>${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/mark-deleap-king.vcf', 'Save contact card', 'secondary', ' download type="text/vcard"')}</p>
 </header>
@@ -201,7 +201,7 @@ export function resume() {
 <section><h2>Skills</h2><p><strong>Leadership and architecture:</strong> ${esc(SKILLS_CORE.join(', '))}.</p><p><strong>Technologies and practices:</strong> ${esc(SKILLS_TOOLS.join(', '))}.</p></section>
 </article>`;
   return {
-    path: '/resume/', title: 'Resume | Mark DeLeap King', description: 'Resume of Mark DeLeap King: technology leader across product, programs, engineering, IT, security and AI. CloudVerg, Google, GE Digital, Agennix. Download as PDF.',
+    path: '/resume/', title: 'Resume | Mark DeLeap King', description: 'Resume of Mark DeLeap King: technology executive across product, programs, engineering, IT, security and AI. CloudVerg, Google, GE Digital, Agennix. Download as PDF.',
     current: '/resume/', og: 'og/resume.png', bodyClass: 'is-resume', body,
     ld: [breadcrumbLd([['Home', '/'], ['Resume', '/resume/']])],
   };
@@ -222,8 +222,8 @@ export function about() {
 <section class="wrap block"><h2>Writing</h2><ul class="plain">${WRITING.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul></section>
 <section class="wrap block"><h2>Company</h2><p>I founded and run <a href="${SITE.company}">CloudVerg</a>, a software company that builds and operates the products described in the <a href="/work/">case studies</a>.</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</section>`;
   return {
-    path: '/about/', title: 'About Mark DeLeap King | Technology leader and founder of CloudVerg',
-    description: 'About Mark DeLeap King: technology leadership at GE Digital, Google and a biopharmaceutical company, then founder of CloudVerg, running live products with AI agents.',
+    path: '/about/', title: 'About Mark DeLeap King | Technology executive and founder of CloudVerg',
+    description: 'About Mark DeLeap King: more than 20 years of technology leadership, SVP at a listed biopharmaceutical company, GE Digital and Google, then founder of CloudVerg, running live products with AI agents.',
     current: '/about/', og: 'og/about.png', body,
     ld: [profilePageLd(`${SITE.url}/about/`, 'About Mark DeLeap King', LONG_BIO[0]), breadcrumbLd([['Home', '/'], ['About', '/about/']])],
   };
