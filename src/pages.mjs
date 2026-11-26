@@ -258,7 +258,7 @@ ${SITE.email ? `<li><h2>Email</h2><p>${mail()}</p></li>` : ''}
 export function contactSent() {
   return {
     path: '/contact/sent/', title: 'Message sent | Mark DeLeap King', description: 'Your message was sent to Mark DeLeap King.', noindex: true, current: '/contact/',
-    body: `<div class="wrap page-head hero-band"><p class="eyebrow">Message sent</p><h1>Thank you</h1><span class="rule" aria-hidden="true"></span><p class="lede">Thank you. I read every message and reply within two working days.</p><p class="actions">${btn('/', 'Home')}${btn('/work/', 'Case studies', 'secondary')}${btn('/resume/', 'Resume', 'secondary')}</p></div>`,
+    body: `<div class="wrap page-head hero-band"><p class="eyebrow">Message sent</p><h1>Thank you</h1><span class="rule" aria-hidden="true"></span><p class="lede">Thank you. I read every message and reply within two working days.</p><p>While you wait:</p><ul class="nf-list"><li><a href="/mark-deleap-king.vcf" download type="text/vcard">Save my contact card</a>: name, title, site and LinkedIn in your address book</li><li><a href="/resume/">Download the resume</a>: two pages, also as a PDF</li><li><a href="/work/verg-console/">Read the Verg platform case study</a>: the work I would talk about first</li></ul><p class="actions">${btn('/', 'Home')}${btn(SITE.linkedin, 'Connect on LinkedIn', 'secondary')}</p></div>`,
   };
 }
 

@@ -398,6 +398,16 @@ console.log('dates: case studies show an updated date that matches Article dateM
   console.log(`range: ${rows} disciplines on home, proof for each on /range/`);
 }
 
+// After sending a message, the visitor gets useful next steps (contact card, resume, a case study), all resolving.
+{
+  const h = readFileSync(join(DIST, 'contact', 'sent', 'index.html'), 'utf8');
+  for (const href of ['/mark-deleap-king.vcf', '/resume/', '/work/verg-console/']) {
+    if (!h.includes(`href="${href}"`)) bad(`contact/sent: missing next step ${href}`);
+    if (!existsSync(join(DIST, href.endsWith('/') ? href + 'index.html' : href))) bad(`contact/sent: ${href} does not resolve`);
+  }
+  console.log('sent: next steps after a message are present and resolve');
+}
+
 // security.txt (RFC 9116): required fields present and Expires within a year.
 {
   const f = join(DIST, '.well-known', 'security.txt');
