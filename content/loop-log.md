@@ -8,7 +8,11 @@ Rules: content/profile.md. Verify live after every deploy.
 - All sitemap pages and home outbound links 200. CSP script-src 'none', HSTS, no third-party requests.
 
 ## Queue (highest value first; source in brackets)
-1. OWNER/HOST (not in loop scope): HTTP/2 needs the cloudverg host off mpm_prefork (php already runs on php-fpm, so mpm_event works); Lighthouse estimates 300 ms LCP savings. Shared host, so do it in a separate session [Lighthouse modern-http insight]
+1. Reframe "solo / as one person" wording on the fleet case study and work index to founder-led with AI agents (panel review: "solo" anchors small and reads as individual contributor); facts unchanged [content/panel-review-2026-11.md section A5 and persona 8]
+2. Honest sitemap lastmod: per-page date that changes only when that page's content changes (hash, like case studies); today every URL claims today [developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap#lastmod]
+3. llms-full.txt: the full text of every public page in one Markdown file for AI agents, linked from llms.txt [llmstxt.org]
+4. prefers-contrast: more support: stronger borders, no gradient text, muted text at full contrast [developer.mozilla.org/docs/Web/CSS/@media/prefers-contrast]
+5. OWNER/HOST (not in loop scope): HTTP/2 needs the cloudverg host off mpm_prefork (php already runs on php-fpm, so mpm_event works); Lighthouse estimates 300 ms LCP savings. Shared host, so do it in a separate session [Lighthouse modern-http insight]
 
 ## Shipped
 - 2026-11-25 tick 1: /.well-known/security.txt (RFC 9116: Contact, Expires refreshed by every build, Canonical, Policy) plus a check that fails if Expires leaves the 30 to 365 day window. Verified live: 200 text/plain with Contact and Expires. [rfc-editor.org/rfc/rfc9116]
