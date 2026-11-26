@@ -272,6 +272,7 @@ main{display:block;padding-bottom:3rem;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 @media (forced-colors:active){.btn{border:2px solid ButtonText}.dg-box{stroke:CanvasText}.num{color:CanvasText;background:none}}
 .print-only{display:none}
+.nf-list{list-style:none;padding:0;margin:1.2rem 0 1.6rem;display:grid;gap:.55rem;max-width:42rem}.nf-list li{color:var(--muted)}.nf-list a{font-weight:700;display:inline-block;padding:.15rem 0;min-height:24px}
 @media print{
 @page{size:Letter;margin:.5in .6in}
 :root{--bg:#fff;--surface:#fff;--text:#000;--muted:#333;--line:#999;--accent:#000}

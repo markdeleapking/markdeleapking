@@ -270,7 +270,15 @@ export function contactError() {
 export function notFound() {
   return {
     path: '/404.html', title: 'Page not found | Mark DeLeap King', description: 'That page does not exist. Go to the home page, the case studies or the resume.', noindex: true,
-    body: `<div class="wrap page-head"><h1>That page is not here</h1><p class="lede">The link may be old or mistyped.</p><p class="actions">${btn('/', 'Home')}${btn('/work/', 'Case studies', 'secondary')}${btn('/resume/', 'Resume', 'secondary')}</p></div>`,
+    body: `<div class="wrap page-head"><p class="eyebrow">Error 404</p><h1>That page is not here</h1><p class="lede">The link may be old or mistyped. These are the pages most people come for:</p>
+<ul class="nf-list">
+<li><a href="/work/verg-console/">The Verg platform case study</a>: networking, security and monitoring in one console</li>
+<li><a href="/work/">All case studies</a>: the products I designed, built and run</li>
+<li><a href="/range/">Range</a>: every discipline, with proof</li>
+<li><a href="/resume/">Resume</a>: also as a PDF</li>
+<li><a href="/contact/">Contact</a>: send me a message</li>
+</ul>
+<p class="actions">${btn('/', 'Go to the home page')}</p></div>`,
   };
 }
 

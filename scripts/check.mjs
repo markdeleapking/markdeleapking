@@ -234,6 +234,16 @@ console.log('dates: case studies show an updated date that matches Article dateM
   console.log('vcard: valid 3.0, linked from contact and resume');
 }
 
+// 404 page: helpful links that all resolve, still noindex.
+{
+  const nf = readFileSync(join(DIST, '404.html'), 'utf8');
+  const links = [...nf.matchAll(/<ul class="nf-list">([\s\S]*?)<\/ul>/g)].flatMap((m) => [...m[1].matchAll(/href="([^"]+)"/g)].map((x) => x[1]));
+  if (links.length < 4) bad('404: fewer than 4 suggested pages');
+  for (const l of links) if (!existsSync(join(DIST, l, 'index.html'))) bad(`404: suggested link ${l} does not resolve`);
+  if (!/<meta name="robots" content="noindex">/.test(nf)) bad('404: lacks noindex');
+  console.log(`404: ${links.length} suggested pages, all resolve`);
+}
+
 // security.txt (RFC 9116): required fields present and Expires within a year.
 {
   const f = join(DIST, '.well-known', 'security.txt');
