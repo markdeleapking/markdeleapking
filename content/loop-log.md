@@ -9,11 +9,12 @@ Rules: content/profile.md. Verify live after every deploy.
 
 ## Queue (highest value first; source in brackets)
 1. vCard download on /contact/ and the resume page so a recruiter can save the contact in one tap [RFC 6350]
-2. Lighthouse mobile run on home, /work/verg-console/, /resume/; fix anything under 100 in a11y/best practices/SEO and under 95 perf [developer.chrome.com/docs/lighthouse]
+2. Gallery thumbnails: smaller variants (360w) and a srcset on Verg cards; Lighthouse estimates 63 KiB savings on home [Lighthouse image-delivery insight]
 3. Atom feed of case studies with <link rel="alternate">, listed in llms.txt [RFC 4287]
 4. Web app manifest + PNG icons so the site saves cleanly to a phone home screen [web.dev/learn/pwa/web-app-manifest]
 5. 404 page: suggest the three most useful pages plus contact [NN/g 404 guidance]
 6. Speculation Rules for instant next-page loads, only if it can ship without weakening the CSP [developer.chrome.com/docs/web-platform/prerender-pages]
+7. OWNER/HOST (not in loop scope): HTTP/2 needs the cloudverg host off mpm_prefork (php already runs on php-fpm, so mpm_event works); Lighthouse estimates 300 ms LCP savings. Shared host, so do it in a separate session [Lighthouse modern-http insight]
 
 ## Shipped
 - 2026-11-25 tick 1: /.well-known/security.txt (RFC 9116: Contact, Expires refreshed by every build, Canonical, Policy) plus a check that fails if Expires leaves the 30 to 365 day window. Verified live: 200 text/plain with Contact and Expires. [rfc-editor.org/rfc/rfc9116]
@@ -22,3 +23,4 @@ Rules: content/profile.md. Verify live after every deploy.
 - 2026-11-25 tick 4: fixed a consistency defect found while reviewing case studies: the Verg case study said five products while home shows seven. Added VergVitals and VergProof (facts from the public cloudverg.com product data recorded in content/range.md), updated kicker and description; check now fails if the case study misses any Verg product named on home. Verified live: case study shows both new entries and "Seven products", llms.txt lists all seven. [consistency with home; public product pages]
 - 2026-11-25 tick 5: print for case studies (hiring panels print them). Each printed case study now starts with a source line (name, page URL, LinkedIn); pager, buttons and breadcrumbs are hidden in print; sections and list items avoid page breaks; title 18pt above an 11.5pt lede. Check enforces the print-only rules and a source line on all 9 case studies. Verified live: curl shows the source line on /work/erpsav/; Playwright print emulation shows h1 24px > lede 15px, pager and crumbs hidden; resume PDF unchanged (161328 bytes). [developer.mozilla.org/docs/Web/CSS/@media/print; panel review: panels print]
 - 2026-11-25 tick 6: case studies show "Updated <month year> · N min read" (200 wpm) and Article JSON-LD carries datePublished and dateModified. Dates are honest: src/dates.mjs hashes each study and moves its modified date only when its content changes (content/case-dates.json, committed). Check: visible date equals dateModified on all 9. Verified live by curl on /work/verg-console/. [developers.google.com/search/docs/appearance/structured-data/article]
+- 2026-11-25 tick 7: Lighthouse mobile baseline (home 97/100/100/100, Verg case 95/100/100/100, resume 100 x4). Fixed the main finding: LCP element render delay of 2.2 s because the hero and portrait faded in from opacity 0. Hero now animates by movement only; check fails if a hero animation starts at opacity 0 (regex verified against the old CSS). Verified live: home Lighthouse mobile now 100/100/100/100, speed index 4.4 s to 2.1 s, render delay 2198 ms to 554 ms; Playwright slow-4G phone LCP 1084 ms. [web.dev/articles/optimize-lcp; developer.chrome.com/docs/lighthouse]
