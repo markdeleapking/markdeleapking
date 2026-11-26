@@ -207,6 +207,19 @@ console.log('dates: case studies show an updated date that matches Article dateM
   console.log('lcp: hero animations do not start invisible');
 }
 
+// Web app manifest and icons.
+{
+  const m = JSON.parse(readFileSync(join(DIST, 'manifest.webmanifest'), 'utf8'));
+  const need = ['192x192', '512x512'];
+  for (const sz of need) if (!m.icons.some((i) => i.sizes === sz && existsSync(join(DIST, i.src.slice(1))))) bad(`manifest: no ${sz} icon on disk`);
+  if (!m.icons.some((i) => i.purpose === 'maskable')) bad('manifest: no maskable icon');
+  if (!m.name || !m.start_url || !m.display) bad('manifest: name/start_url/display missing');
+  if (!existsSync(join(DIST, 'apple-touch-icon.png'))) bad('apple-touch-icon.png missing');
+  const home = readFileSync(join(DIST, 'index.html'), 'utf8');
+  if (!home.includes('<link rel="manifest" href="/manifest.webmanifest">') || !home.includes('<link rel="apple-touch-icon"')) bad('home: manifest or apple-touch-icon link missing');
+  console.log('manifest: icons 192, 512, maskable and apple-touch-icon present');
+}
+
 // security.txt (RFC 9116): required fields present and Expires within a year.
 {
   const f = join(DIST, '.well-known', 'security.txt');

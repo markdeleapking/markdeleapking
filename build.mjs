@@ -62,6 +62,19 @@ writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\
 // IndexNow key file (Bing and other IndexNow engines); the key is public by design.
 const INDEXNOW_KEY = '769a5f81b9289998ba930914c480a771';
 writeFileSync(join(OUT, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY);
+// App icons and web app manifest: stable root paths (home-screen icons are cached by phones, so no hash in the name).
+for (const f of readdirSync(join(ROOT, 'src/assets/icons'))) cpSync(join(ROOT, 'src/assets/icons', f), join(OUT, f));
+cpSync(join(ROOT, 'src/assets/icons/icon-180.png'), join(OUT, 'apple-touch-icon.png'));
+writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify({
+  name: SITE.name, short_name: 'Mark King', description: SITE.titleLine, id: '/', start_url: '/', scope: '/', display: 'minimal-ui',
+  background_color: '#0a0b10', theme_color: '#0a0b10', lang: 'en',
+  icons: [
+    { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+    { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+    { src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+  ],
+}, null, 1) + '\n');
+
 // security.txt (RFC 9116): how to report a security problem with this site. Expires must stay within a year; the build refreshes it.
 mkdirSync(join(OUT, '.well-known'), { recursive: true });
 {

@@ -68,6 +68,8 @@ ${robots}<meta name="color-scheme" content="light dark">
 <meta name="twitter:description" content="${esc(page.description)}">
 <meta name="twitter:image" content="${og}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="${asset('site.css')}">
 ${(page.ld || []).map(ldTag).join('\n')}
 </head>
