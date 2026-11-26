@@ -45,6 +45,8 @@ if ! apache2ctl configtest >/dev/null 2>&1; then
   apache2ctl configtest; exit 1
 fi
 systemctl reload apache2
+# php-fpm caches the handler by the path it resolved through the old "current" symlink: reload so the new release runs.
+systemctl reload php8.1-fpm
 ls -1d $APP/releases/* | sort | head -n -5 | xargs -r rm -rf
 "
 
