@@ -122,7 +122,7 @@ export const STUDIES = [
       ['The API sits outside the CDN.', 'Agents and scripts should never meet a challenge page, so the API has its own host that the CDN does not proxy. The console is documented with OpenAPI 3.1 and an llms.txt for assistants.'],
     ],
     leads: [
-      'Verg shows how I scope and prove a platform: start from a problem I live with, put the contracts (plan, policy, API) in code, and test against the real system instead of a mock. I use my own production fleet as the first customer: every server and my own laptop in one mesh, two dozen monitors and a public status page.',
+      'Verg shows how I scope and prove a platform: start from a problem I live with, put the contracts (plan, policy, API) in code, and test against the real system instead of a mock. I use my own production fleet as the first customer: every server and my own laptop in one mesh, with monitors and a public status page.',
     ],
   },
   {
