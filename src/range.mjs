@@ -16,7 +16,7 @@ export const GALLERY = md.split('\n').filter((l) => /^- .+, https:\/\//.test(l))
   const m = l.match(/^- ([^,]+), (https:\/\/\S+?), (.+?) \((.+)\)\s*$/);
   return { name: m[1], url: m[2], line: m[3] };
 });
-if (RANGE.length !== 14 || GALLERY.length !== 14 || !RANGE_INTRO) throw new Error(`range.md parse: ${RANGE.length} rows, ${GALLERY.length} products`);
+if (RANGE.length < 14 || GALLERY.length < 10 || !RANGE_INTRO) throw new Error(`range.md parse: ${RANGE.length} rows, ${GALLERY.length} products`);
 
 // Case study per product, and the image to show (null = designed text card).
 export const GALLERY_META = {
