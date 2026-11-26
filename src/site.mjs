@@ -88,7 +88,7 @@ export const EXPERIENCE = [
     ],
   },
   {
-    org: 'CloudVerg (independent consulting practice)', role: 'Founder and Principal Consultant', dates: '2014 to 2018', place: '',
+    org: 'CloudVerg (technology advisory practice)', role: 'Founder and Principal Consultant', dates: '2014 to 2018', place: '',
     line: 'Founded CloudVerg as a self-funded technology advisory practice: architecture, delivery leadership and program recovery for enterprise leaders.',
     bullets: ["Founded CloudVerg as a self-funded technology advisory practice: advised enterprise leaders on architecture, delivery and the recovery of troubled programs, until joining GE Digital in January 2019."],
   },

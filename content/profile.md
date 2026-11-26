@@ -60,7 +60,7 @@ Software company. I design, build and operate every product and the infrastructu
 - Set delivery governance for regulated industrial customers: validation evidence, traceability and formal change control built into the pipeline.
 - Developed engineering managers and principal engineers through planned rotation and succession.
 
-### CloudVerg (independent consulting practice) · Founder and Principal Consultant · 2014 to 2018
+### CloudVerg (technology advisory practice) · Founder and Principal Consultant · 2014 to 2018
 - Founded CloudVerg as a self-funded technology advisory practice: advised enterprise leaders on architecture, delivery and the recovery of troubled programs, until joining GE Digital in January 2019.
 
 ### Agennix (Agennix Incorporated; Agennix AG from 2009) · Senior Vice President, Technology · 2003 to 2014
