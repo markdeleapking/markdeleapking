@@ -16,27 +16,27 @@ export const SITE = {
   email: '',
 };
 
-export const BIO_SHORT = 'I lead engineering organizations and I still build. At GE Digital I ran a global engineering organization. At Google I worked on engineering productivity for privacy, safety and security. Since 2023 I have designed, built and run more than a dozen live products at CloudVerg, using AI agents as my engineering team and holding them to the standards I held my human teams to.';
+export const BIO_SHORT = 'I lead engineering organizations and I still build. At GE Digital I ran a global engineering organization. At Google I worked on engineering productivity for privacy, safety and security. At CloudVerg, the company I founded in 2014 and returned to in 2023, I design, build and run more than a dozen live products, using AI agents as my engineering team and holding them to the standards I held my human teams to.';
 
 export const LONG_BIO = [
-  'I have spent my career making engineering organizations deliver: first as the founder of a software consultancy, then as the technology head of a listed life sciences company, then as a Senior Director at GE Digital leading engineering teams across North America, Europe and Asia, and at Google on engineering productivity for privacy, safety and security.',
-  'In 2023 I went back to building. CloudVerg is my company, and it is also my proof of how software gets built now. I run more than a dozen live products on it: a single sign-on network with an MCP gateway for AI assistants, an AI agent that works in its own sandboxed browser, a multi-tenant cost recovery ERP, a networking and security console, and a group of community sites. I am the only employee. The engineering team is a set of AI agents that I direct the way I directed human teams: a written brief for every task, a planner model that reviews what worker models produce, tests and tenant-isolation checks that must pass, small releases with health checks and one-command rollback, and hard spending caps on every model.',
-  'That is the work I want to do next at larger scale: lead a platform, reliability, security or AI engineering organization, and help it adopt AI agents in a way that is fast, safe and measurable.',
+  'I have spent my career making engineering organizations deliver: as the technology head of a listed life sciences company, as the founder of CloudVerg from 2014, as a Senior Director at GE Digital (now part of GE Vernova) leading engineering teams across North America, Europe and Asia, and at Google on engineering productivity for privacy, safety and security.',
+  'In 2023 I returned to CloudVerg full time and went back to building. It is my company, and it is also my proof of how software gets built now. I run more than a dozen live products on it: a single sign-on network with an MCP gateway for AI assistants, an AI agent that works in its own sandboxed browser, a multi-tenant cost recovery ERP, a networking and security console, and a group of community sites. I run it without a payroll. The engineering team is a set of AI agents that I direct the way I directed human teams: a written brief for every task, a planner model that reviews what worker models produce, tests and tenant-isolation checks that must pass, small releases with health checks and one-command rollback, and hard spending caps on every model.',
+  'That is the work I want to do next with a team, at a startup or a large company: lead platform, reliability, security or AI engineering, and help the team adopt AI agents in a way that is fast, safe and measurable.',
 ];
 
 export const LOOKING_FOR = {
-  lead: 'Senior engineering leadership where platform, reliability, security and AI meet:',
+  lead: 'A full-time engineering leadership role where platform, reliability, security and AI meet:',
   roles: [
-    'VP, Senior Director or Director of Engineering (platform, infrastructure, SRE, security and privacy engineering)',
+    'Director, Senior Director or VP of Engineering (platform, infrastructure, SRE, security and privacy engineering)',
     'Head of AI engineering or AI platform',
-    'CTO or VP Engineering at a growth company',
+    'CTO or VP Engineering at a startup or growth company',
   ],
-  close: 'I am most useful to a company that wants its engineering organization to ship faster and safer with AI agents in the loop, without losing control of cost, security or quality.',
+  close: 'I am most useful to a company that wants its engineering organization to ship faster and safer with AI agents in the loop, without losing control of cost, security or quality. I am comfortable leading a team of five or a global organization, and I stay hands-on in both.',
   where: 'Open to on-site, hybrid, remote and relocation.',
 };
 
 export const BRING = [
-  ['Leadership at scale', 'Global teams, budgets, vendor and delivery governance in regulated industries (industrial, life sciences).'],
+  ['Leadership at any size', 'From a founding team to global teams: budgets, vendors and delivery governance in regulated industries (industrial, life sciences).'],
   ['Hands-on depth today', 'I write the architecture, review the diffs and carry the pager for everything I run.'],
   ['AI engineering that survives production', 'Agents, MCP, tool calling, cost control, human approval for anything risky, and rules that keep money calculations deterministic.'],
   ['Security and privacy by habit', 'OIDC and OAuth, passkeys and two-step sign-in, tenant isolation tested on every release, zero-trust access to admin surfaces.'],
@@ -53,14 +53,14 @@ export const PRINCIPLES = [
 
 export const EXPERIENCE = [
   {
-    org: 'CloudVerg', role: 'Founder and Principal Engineer', dates: '2023 to present', place: 'California (company registered in Wyoming)',
+    org: 'CloudVerg', role: 'Founder and Principal Engineer', dates: '2023 to present', place: 'San Francisco Bay Area, CA',
     line: 'Designed, built and run more than a dozen live products and the infrastructure under them, with AI agents as the engineering team.',
     intro: 'Software company. I design, build and operate every product and the infrastructure underneath, working with AI agents as the engineering team.',
     bullets: [
       'Built and run more than a dozen live production products, including OneLifeVibe (single sign-on across a network of independent sites, a developer platform and an MCP gateway listed in the official MCP registry), PersonalAgent (an AI agent with its own sandboxed browser that a person can watch and take over), ERPSav (multi-tenant cost recovery ERP), and the Verg console (mesh networking, security, AI and infrastructure-as-code products).',
       'Run an AI-native engineering process: a planning model writes briefs and reviews the output of cheaper worker models; every change is tested, shipped in small batches and verified in production.',
       'Operate the platform myself: Linux VMs joined by a WireGuard mesh, PostgreSQL, Redis and Kafka, Cloudflare (Workers, D1, WAF, Access), self-hosted mail, uptime monitors and a public status page, guarded deploys with health checks and one-command rollback.',
-      'Put a single AI gateway in front of every product with a hard monthly ceiling per product; it took a monthly AI bill of more than $370 down to a fixed $100 ceiling without switching a feature off.',
+      'Put a single AI gateway in front of every product with a hard monthly ceiling per product; it cut AI spend by more than 70 percent without switching a feature off.',
       'Security engineering across the fleet: OpenID Connect and OAuth 2.0, passkeys, two-step sign-in, signed webhooks, tenant isolation suites that fail any query not scoped to the signed-in workspace, admin surfaces behind zero-trust access.',
       'Payments on Stripe and PayPal with money computed only by tested deterministic rules; AI drafts words, never numbers.',
       'Accessibility to WCAG 2.2 AA and real-user Core Web Vitals tracked on every site.',
@@ -73,10 +73,11 @@ export const EXPERIENCE = [
       'Led engineering productivity work for privacy, safety and security teams: tooling standards, build health and release discipline for code that handles sensitive user data.',
       'Worked across engineering, legal and policy partners on launch readiness for changes with regulatory exposure, including staged rollouts and rehearsed rollbacks.',
       'Pushed compliance evidence collection toward automation so audit preparation came from queryable reports rather than manual gathering.',
+      "Role ended in Google's January 2023 company-wide layoff of about 12,000 people.",
     ],
   },
   {
-    org: 'GE Digital', role: 'Senior Director, Engineering', dates: 'Jan 2019 to Dec 2022', place: 'San Ramon, CA',
+    org: 'GE Digital (now part of GE Vernova)', role: 'Senior Director, Engineering', dates: 'Jan 2019 to Dec 2022', place: 'San Ramon, CA',
     line: 'Led a global engineering organization across North America, Europe and Asia.',
     bullets: [
       'Led a global engineering organization delivering digital platforms for industrial customers, with delivery centers in North America, Europe and Asia.',
@@ -88,9 +89,9 @@ export const EXPERIENCE = [
     ],
   },
   {
-    org: 'Independent practice (now CloudVerg)', role: 'Founder and Principal Consultant', dates: '2014 to 2018', place: '',
-    line: 'Architecture, delivery leadership and program recovery for enterprise clients.',
-    bullets: ['Architecture, delivery leadership and program recovery for enterprise clients.'],
+    org: 'CloudVerg', role: 'Founder and Principal Consultant', dates: '2014 to 2019', place: '',
+    line: 'Founded CloudVerg. Architecture, delivery leadership and program recovery for enterprise clients.',
+    bullets: ['Founded CloudVerg. Architecture, delivery leadership and program recovery for enterprise clients, until joining GE Digital in 2019.'],
   },
   {
     org: 'Agennix AG', role: 'Senior Vice President, Technology', dates: '2003 to 2014', place: '',

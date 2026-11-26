@@ -9,7 +9,7 @@ export const STUDIES = [
     tag: 'AI leadership',
     img: null,
     problem: [
-      'Most teams meet AI agents as a faster autocomplete. The harder question is organizational: who plans, who builds, who checks, what is an agent allowed to do alone, and what does it cost. I had to answer that in practice, because I am the only employee at CloudVerg and the engineering team is a set of agents.',
+      'Most teams meet AI agents as a faster autocomplete. The harder question is organizational: who plans, who builds, who checks, what is an agent allowed to do alone, and what does it cost. I had to answer that in practice, because CloudVerg has no payroll and the engineering team is a set of agents.',
       'The failure modes are familiar from human teams. Work gets done without a clear goal. A report says "done" and nobody looks. Expensive people do cheap work. Two people deploy over each other. I wanted an operating model that prevents those on purpose, in writing.',
     ],
     built: [
@@ -59,7 +59,7 @@ export const STUDIES = [
       ['One deploy path.', 'Push first, then deploy from a clean copy of the pushed head, never from a working tree. Before switching, the script checks that the release now live is an ancestor of what is shipping, so one session cannot overwrite another\'s work. Builds and checks run before the switch.'],
       ['Health checks and one-command rollback.', 'Each release is a folder and "current" is a symlink. The switch is atomic, a smoke test follows, a failed health check rolls back on its own, and a single command goes back to the previous release. Five releases are kept.'],
       ['Host deploy locks.', 'Only one heavy step (build, deploy, browser sweep) runs per host at a time, at low priority. Scheduled jobs carry a guard that skips a run, without marking it failed, when load or memory is high.'],
-      ['An AI gateway with hard caps.', 'Every product calls models through one gateway that enforces a daily cap per product plus a fleet ceiling, and answers over-budget calls with a clear refusal. It took a monthly AI bill of more than $370 down to a fixed $100 ceiling without switching a feature off.'],
+      ['An AI gateway with hard caps.', 'Every product calls models through one gateway that enforces a daily cap per product plus a fleet ceiling, and answers over-budget calls with a clear refusal. It cut AI spend by more than 70 percent without switching a feature off.'],
       ['Incident playbooks.', 'A health system collects incidents into a queue and proposes fixes as playbooks. Plans are held for approval rather than run on their own.'],
       ['Real-user performance.', 'Core Web Vitals come from real visitors at the 75th percentile, queried from the CDN\'s measurement data, then fixed worst host first.'],
     ],
