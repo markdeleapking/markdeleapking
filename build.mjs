@@ -38,7 +38,7 @@ for (const f of readdirSync(join(ROOT, 'src/assets/og'))) {
   cpSync(join(ROOT, 'src/assets/og', f), join(OUT, 'og', f));
   A[`og/${f}`] = `/og/${f}`;
 }
-writeFileSync(join(OUT, 'favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b5563"/><text x="32" y="43" text-anchor="middle" font-family="Georgia,serif" font-size="32" font-weight="700" fill="#fff">MK</text></svg>\n`);
+writeFileSync(join(OUT, 'favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d5cf6"/><stop offset=".55" stop-color="#a855f7"/><stop offset="1" stop-color="#22a6df"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#g)"/><text x="32" y="43" text-anchor="middle" font-family="system-ui,Helvetica,Arial,sans-serif" font-size="30" font-weight="800" fill="#fff">MK</text></svg>\n`);
 
 const pages = allPages();
 const seen = new Set();
@@ -55,6 +55,9 @@ const indexable = pages.filter((p) => !p.noindex);
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((p) => `<url><loc>${SITE.url}${p.path}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 
 // Every crawler is welcome, AI crawlers included.
+// IndexNow key file (Bing and other IndexNow engines); the key is public by design.
+const INDEXNOW_KEY = '769a5f81b9289998ba930914c480a771';
+writeFileSync(join(OUT, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY);
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
 
 const pg = (path) => pages.find((p) => p.path === path);
