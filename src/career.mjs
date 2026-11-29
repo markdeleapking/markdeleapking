@@ -35,7 +35,7 @@ export const ROLES = [
     did: [
       ['Built a portfolio of products.', 'The Verg console covers networking, security, monitoring, infrastructure as code and compliance evidence. ERPSav finds money a business has already overpaid. Coprsetr maps out compliance and trust. OneLifeVibe gives a network of sites one sign-on and an MCP gateway for AI assistants, and PersonalAgent is an AI agent with its own sandboxed browser that a person can watch and take over.'],
       ['Wrote the operating model for the agents.', "A planning model writes a brief for every task and reviews what the cheaper worker models produce. Nothing is done until someone has looked at the diff, the test run, a request against production or a screenshot."],
-      ['Ran the platform and carried the pager.', 'Linux servers on a private WireGuard mesh, with PostgreSQL, Redis, Kafka and Cloudflare. Uptime monitors and a public status page watch it, and every deploy is guarded and can be rolled back with one command.'],
+      ['Ran the platform and carried the pager.', 'Linux servers on a private WireGuard mesh, with PostgreSQL, Redis, Kafka and Cloudflare. Uptime monitors and a public status page watch it, and every deploy is guarded and can be rolled back with one command. Backups run through a separate offline process.'],
       ['Capped AI spend.', 'I put one AI gateway in front of every model, with a limit for each product. Spend fell by more than 70 percent and no feature had to be switched off.'],
       ['Kept sign-in and payments strict.', 'OpenID Connect and OAuth 2.0, passkeys and two-step sign-in. Tests check tenant isolation on every deploy, admin pages sit behind zero-trust access, and every amount in Stripe and PayPal is worked out by tested rules.'],
       ['Did the growth work as well.', 'Search and content, lifecycle email and some small paid search campaigns. I judge them by sign-ups and paying customers, and traffic on its own tells me very little.'],
@@ -201,7 +201,7 @@ export const LEADERSHIP = {
       id: 'risk', h: 'Security, risk and compliance', lede: 'The security that works is the security a team can keep up every week.',
       points: [
         ['Identity comes first.', 'Strong sign-in with passkeys and two-step verification, single sign-on, and zero-trust access to anything administrative.'],
-        ['I test what we assume.', 'Tenant isolation is checked by tests on every release. Rollbacks and access reviews get tested too.'],
+        ['I test what we assume.', 'Tenant isolation is checked by tests on every release. Backups run through a separate offline process, and rollbacks and access reviews get tested too.'],
         ['Evidence comes from the live systems.', "Compliance evidence is read from the systems as they actually run, so it's still true the week after the audit."],
         ['Money is worked out by rules.', 'Every amount a customer sees comes from tested rules. A model can help with the wording, and a person approves it.'],
       ],
