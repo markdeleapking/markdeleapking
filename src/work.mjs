@@ -217,7 +217,7 @@ export const STUDIES = [
     leads: [
       'The idea is simple, and the care goes into the boundaries. Where does the agent stop, who pays for what, and what can one customer never see of another? I write those answers as tests and let them fail the build. My own agents work the same way. They hand sign-ins, payments and risky actions back to a person.',
     ],
-    stack: 'Node.js · Postgres · Docker and Playwright for sandboxed browsers · Claude models through one gateway, with automatic fallback to a second provider · Model Context Protocol · Stripe · Web Push (VAPID) · Telegram Bot API · vanilla ES modules front end with no build step',
+    stack: 'Node.js · Postgres · Docker and Playwright for sandboxed browsers · Large language models through one gateway, with automatic fallback to a second provider · Model Context Protocol · Stripe · Web Push (VAPID) · Telegram Bot API · vanilla ES modules front end with no build step',
   },
   {
     slug: 'erpsav',
@@ -308,7 +308,7 @@ export const STUDIES = [
     leads: [
       'It showed me how to coordinate agents under a budget, and the lessons carry over to my engineering agents. Each agent gets a clear role. The system as a whole gets a budget, with a scheduler in front of it. Everything they say goes on the record, and whatever people see first outranks background work.',
     ],
-    stack: 'Next.js · TypeScript · Postgres with realtime · Redis · Claude models through one gateway, with automatic fallback to a second provider · web search · text to speech for narration · Stripe',
+    stack: 'Next.js · TypeScript · Postgres with realtime · Redis · Large language models through one gateway, with automatic fallback to a second provider · web search · text to speech for narration · Stripe',
   },
   {
     slug: 'helpbless',
