@@ -20,6 +20,8 @@ I still build. Everything below is live, in production, and designed, shipped an
 | [VergForge](https://cloudverg.com/products/vergforge/) | OpenTofu for six clouds and a recipe for any Linux server, with guardrails and planned address ranges. |
 | [VergProof](https://cloudverg.com/products/vergproof/) | Audit evidence read from the live workspace and mapped to SOC 2, ISO 27001, PCI DSS, HIPAA, CIS and NIST CSF. |
 
+Case study: [verg-console-case-study](https://github.com/markdeleapking/verg-console-case-study)
+
 ### Business software
 
 - [ERPSav](https://erpsav.com) finds money a business already overpaid on supplier invoices, leases, utilities, card fees and warranty claims, and helps get it back. Every amount comes from tested rules, never from a model.
