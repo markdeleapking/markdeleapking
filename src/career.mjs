@@ -3,7 +3,7 @@
 // Context paragraphs describe the setting of a role (what that kind of company demands); they add no claim about results.
 
 export const HOME = {
-  positioning: "I've spent my career helping companies build technology their customers can rely on. These days that includes running engineering at CloudVerg with AI agents as the team, while I review their work and hold the budget.",
+  positioning: "I've spent my career helping companies build technology their customers can rely on. These days that includes running engineering at CloudVerg with AI agents as the team. I review their work and hold the budget.",
   currently: 'Running CloudVerg, building the Verg platform and writing about leadership, security and AI.',
   proof: [
     ['30+', 'years leading technology'],
@@ -272,7 +272,7 @@ export const LEADERSHIP = {
 
 export const ADVISORY = {
   intro: [
-    "I work with companies and boards in three ways. I can join full time as an executive, advise on one focused piece of work, or give a board an independent view of technology, cyber risk and AI. Each one starts with a thirty-minute conversation.",
+    "I work with companies and boards in three ways. I can lead technology as an executive, advise on one focused piece of work, or give a board an independent view of technology, cyber risk and AI. Each one starts with a thirty-minute conversation.",
     'Whichever it is, the aim is the same: better technology decisions, and decisions that still hold up once they reach production.',
   ],
   offers: [
@@ -305,7 +305,7 @@ export const ADVISORY = {
         'An independent view of technology strategy, spend and execution',
         'Cyber risk and resilience, including what to ask management and what good answers sound like',
         "AI governance: where AI is used, how it's controlled and what it costs",
-        'Eleven years as SVP, Technology, five of them on the senior leadership team of a listed company answering to its board, auditors and regulators',
+        'Eleven years as SVP, Technology on the senior leadership team of a company publicly listed from 2009, answering to its board, auditors and regulators',
       ],
       how: 'A board or advisory board seat, or a standing advisory relationship with a founder or leadership team.',
     },
@@ -322,7 +322,7 @@ export const ADVISORY = {
     ['Where are you based?', 'In the United States. I work on-site, hybrid or remote.'],
     ['Do you still write code?', 'I review code and architecture every day, and I still build. In an executive role I spend my time where it helps the team most, which usually means clarity, standards and decisions.'],
     ['Which industries do you know?', 'Life sciences and biopharmaceuticals, industrial software, large technology companies and software as a service. I also know the regulated side that comes with them: validation, audits, formal change control and the scrutiny a listed company is under.'],
-    ['Have you worked with a board?', "Yes. As SVP, Technology I was on the senior leadership team of a publicly listed company and answered to its board, its auditors and its regulators. I'm open to board and advisory board roles."],
+    ['Have you worked with a board?', "Yes. As SVP, Technology I was on the senior leadership team of a publicly listed company and answered to its board, its auditors and its regulators. I take on board and advisory board roles where technology, security and AI matter to the business."],
     ["What don't you take on?", "Work outside technology, product, security and AI, and anything I couldn't do well. If something isn't a fit, I'll say so early."],
     ['How do we start?', 'Send a short note with some context through the contact form or on LinkedIn.'],
   ],
@@ -388,3 +388,12 @@ export const SPEAKING = {
     ['Working session', 'Two to three hours with an engineering or leadership group, ending with a written list of next steps.'],
   ],
 };
+
+export const RESULTS = [
+  { v: '52%', l: 'shorter lead time for changes', org: 'GE Digital', id: 'ge-digital' },
+  { v: '45%', l: 'fewer repeat incidents of the same class', org: 'GE Digital', id: 'ge-digital' },
+  { v: '35%', l: 'lower change failure rate', org: 'Google', id: 'google' },
+  { v: '47%', l: 'fewer critical cloud misconfigurations', org: 'Google', id: 'google' },
+  { v: '100%', l: 'audit readiness through threefold data growth', org: 'Agennix', id: 'agennix' },
+  { v: '70%', l: 'lower AI spend, no feature switched off', org: 'CloudVerg', id: 'cloudverg' },
+];

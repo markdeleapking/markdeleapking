@@ -397,6 +397,18 @@ console.log('dates: case studies show an updated date that matches Article dateM
   console.log(`newtab: ${n} new-tab links announce themselves`);
 }
 
+// Home Results band: six cards, each linking to a role id that exists on /experience/.
+{
+  const h = readFileSync(join(DIST, 'index.html'), 'utf8');
+  const exp = readFileSync(join(DIST, 'experience', 'index.html'), 'utf8');
+  const band = (h.match(/<ul class="results">[\s\S]*?<\/ul>/) || [''])[0];
+  const links = [...band.matchAll(/<li><a href="\/experience\/#([a-z-]+)"/g)].map((m) => m[1]);
+  if (links.length !== 6) bad(`home: Results band has ${links.length} cards (want 6)`);
+  for (const id of links) if (!exp.includes(`id="${id}"`)) bad(`home: Results link #${id} has no target on /experience/`);
+  if (!h.includes('href="#results"')) bad('home: on-this-page nav missing Results');
+  console.log(`results: ${links.length} cards, all role links resolve`);
+}
+
 // Home has an 'On this page' nav near the top whose anchors all exist (long page on phones).
 {
   const h = readFileSync(join(DIST, 'index.html'), 'utf8');

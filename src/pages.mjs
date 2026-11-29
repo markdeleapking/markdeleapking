@@ -5,7 +5,7 @@ import { diagram } from './diagram.mjs';
 import { asset, profilePageLd, websiteLd, breadcrumbLd } from './layout.mjs';
 import { RANGE, RANGE_INTRO, tierOf, GALLERY_META } from './range.mjs';
 import { caseDates, monthYear } from './dates.mjs';
-import { HOME, ROLES } from './career.mjs';
+import { HOME, ROLES, RESULTS } from './career.mjs';
 import { ESSAYS } from './writing.mjs';
 import { mail, btn, sec, longDate, BRIEF_PDF } from './ui.mjs';
 import { experience, leadership, writingIndex, essayPages, advisory, now, briefPage, speakingPage, essayCard, startHere, authorBox, bookPage, bookLine, itemListLd, topicPages, caseTopicsLine } from './pages-career.mjs';
@@ -83,8 +83,9 @@ export function home() {
 </section>
 <section class="wrap glance" aria-labelledby="glance-h"><h2 id="glance-h" class="mono-l">Career at a glance</h2><ul>${glance}</ul><p class="more-link"><a href="/experience/">Full experience</a></p></section>
 <section class="wrap proof-band" aria-label="At a glance"><ul class="proofs">${HOME.proof.map(([v, l]) => `<li><span class="pv">${esc(v)}</span><span class="pl">${esc(l)}</span></li>`).join('')}</ul></section>
-<nav class="wrap onpage" aria-label="On this page"><span class="mono-l">On this page</span><ul><li><a href="#career">Career</a></li><li><a href="#products">Selected work</a></li><li><a href="#range">Range</a></li><li><a href="#agents">How I run AI agents</a></li><li><a href="#platform">Platform</a></li><li><a href="#lead">How I lead</a></li><li><a href="#writing">Writing</a></li><li><a href="#contact">Working together</a></li></ul></nav>
+<nav class="wrap onpage" aria-label="On this page"><span class="mono-l">On this page</span><ul><li><a href="#career">Career</a></li><li><a href="#results">Results</a></li><li><a href="#products">Selected work</a></li><li><a href="#range">Range</a></li><li><a href="#agents">How I run AI agents</a></li><li><a href="#platform">Platform</a></li><li><a href="#lead">How I lead</a></li><li><a href="#writing">Writing</a></li><li><a href="#contact">Working together</a></li></ul></nav>
 ${sec('01', 'career', 'Career', `<ol class="timeline">${timeline}</ol><p class="more-link"><a href="/experience/">Full experience</a><span class="sep" aria-hidden="true">/</span><a href="/resume/">Resume</a></p>`)}
+${sec('', 'results', 'Results', `<p class="sec-lead">A few of the numbers behind the roles. The details are on the experience page.</p><ul class="results">${RESULTS.map((r) => `<li><a href="/experience/#${r.id}" aria-label="${esc(`${r.v} ${r.l}, at ${r.org}`)}"><span class="pv" aria-hidden="true">${esc(r.v)}</span><span class="pl" aria-hidden="true">${esc(r.l)}</span><span class="rl" aria-hidden="true">${esc(r.org)}</span></a></li>`).join('')}</ul><p class="more-link"><a href="/experience/">See every role in detail</a></p>`)}
 ${sec('02', 'products', 'Selected work', `<p class="sec-lead">Designed, built and run by me. Each opens the live site.</p>${showcase()}<p class="more-link"><a href="/work/">All case studies</a></p>`)}
 ${sec('', 'range', 'Range', `<p class="sec-lead">${esc(RANGE_INTRO)}</p>${rangeCards()}<p class="more-link"><a href="/range/">See the proof for every discipline</a></p>`)}
 <div class="wrap duo">

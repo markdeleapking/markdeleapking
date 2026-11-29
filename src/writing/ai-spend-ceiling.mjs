@@ -26,7 +26,7 @@ export default {
     {
       h: 'One gateway in front of every model',
       blocks: [
-        { p: `The gateway is a small service that sits between every product and the model providers. It holds the provider keys, so the products don't. It writes one line per call and enforces the caps. Everything else in this essay hangs off it.` },
+        { p: `The gateway is a small service that sits between every product and the model providers. It holds the provider keys, so the products don't. It writes one line per call and enforces the caps. Everything else here hangs off it.` },
         { p: `On day one the gateway needs to do five things.` },
         { ul: [
           `Authenticate each product with its own key, so spend is attributed to a specific product.`,

@@ -51,7 +51,7 @@ export function leadership() {
 <div class="wrap">${toc('In this manual', LEADERSHIP.sections.map((s) => [s.id, s.h]))}</div>
 <div class="wrap leadership">${secs}</div>
 <section class="wrap strip principles" aria-labelledby="pr-h"><h2 id="pr-h">Principles I hold to</h2><ul>${PRINCIPLES.map(([h, t]) => `<li><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></section>
-${ending("That's how I work. If it fits what you need, here's how to reach me.")}`;
+${ending("If this is how you want your technology run, write to me.")}`;
   return {
     path: '/leadership/', title: 'How I lead | Mark DeLeap King',
     description: 'An operating manual: how Mark DeLeap King leads technology teams and organizations, and the principles he holds to in every product and team.',
