@@ -33,6 +33,7 @@ export function personLd() {
       { '@type': 'EducationalOccupationalCredential', name: 'Advanced Project Management certificate', credentialCategory: 'certificate', recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Stanford University' } },
       { '@type': 'EducationalOccupationalCredential', name: 'IPMA project management certification', credentialCategory: 'certification', recognizedBy: { '@type': 'Organization', name: 'International Project Management Association' } },
       { '@type': 'EducationalOccupationalCredential', name: 'Six Sigma', credentialCategory: 'certification', recognizedBy: { '@type': 'Organization', name: 'Caterpillar Inc.' } },
+      { '@type': 'EducationalOccupationalCredential', name: 'Novell networking certification', credentialCategory: 'certification', recognizedBy: { '@type': 'Organization', name: 'Standard Networks' } },
     ],
     homeLocation: { '@type': 'Place', name: SITE.location },
     sameAs: [SITE.linkedin, SITE.company, SITE.book],

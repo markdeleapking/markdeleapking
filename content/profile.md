@@ -71,7 +71,7 @@ Software company. I design, build and operate every product and the infrastructu
 - Member of the senior leadership team: technology strategy, budgets, risk and compliance, held to board, auditor and regulator scrutiny.
 - Built IT governance, architecture review and vendor management from an early stage.
 
-### Earlier
+### Sceptre Pvt. Ltd. · 1996 to 2003 (dates from the owner's resumes, 2026-11-29)
 - Founder and Principal, Sceptre Pvt. Ltd., Mumbai: a software consultancy delivering custom enterprise systems. Ran it profitably for seven years.
 
 ## Education and credentials
@@ -79,6 +79,7 @@ Software company. I design, build and operate every product and the infrastructu
 - Stanford Advanced Project Management certificate (Stanford University)
 - IPMA project management certification (International Project Management Association)
 - Six Sigma (Caterpillar)
+- Novell networking certification (Standard Networks) (from the owner's resumes, 2026-11-29)
 - Author, "Perceptions & Realities" (2025): https://a.co/d/0erwdVVt
 - (Patent application: not shown anywhere until it is filed.)
 
@@ -107,3 +108,11 @@ TypeScript, Node.js, Next.js, React, PostgreSQL, Redis, Kafka, Cloudflare Worker
 - any sales, HR, communications, recruiting or ML-research role (growth and marketing work at CloudVerg is fine as a discipline)
 - "Patent:" as if granted; "year over year" results at Google (the role lasted seven months)
 - phrases like "supporting GTM engineering and data activation"
+
+## Added 2026-11-29 from the owner's 3,385 resumes (only the base claims repeated in roughly 800 to 1,000 of them)
+- Google: reliability and incident readiness for internal privacy and safety platforms; compliance evidence automation across thousands of services; logging, retention and access-control standards; AI-assisted engineering (LLM code review, test generation) under data governance; launches with regulatory exposure in several jurisdictions; cross-team security engineering, privacy tooling and production operations; mentoring for succession depth.
+- GE Digital: delivery centers run to common standards; data platform modernization (streaming ingestion, time-series storage, analytics); engineering voice in executive forums on privacy and security posture, risk and investment; partner to product and commercial teams; utility and energy customers.
+- Agennix: enterprise applications, infrastructure and data systems for scientific and business teams; validation programs for research and clinical systems; operational readiness gates.
+- Sceptre: built and trained the engineering team; repeat business on long engagements; known for rescuing stalled programs on fixed commitments.
+- CloudVerg: SRE practice (SLOs, blameless reviews); secure SDLC (threat modeling, dependency scanning, release gates); planning, budgets and vendors; versioned APIs and connectors.
+- Still excluded (owner rules): 250-person and 14-person headcounts, AWS and Kubernetes at CloudVerg, "enterprise tenants", "publicly traded", the patent line until filed, every tailored claim of sales, HR, hardware or other careers.

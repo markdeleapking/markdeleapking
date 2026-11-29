@@ -39,6 +39,10 @@ export const ROLES = [
       ['Capped AI spend.', 'I put one AI gateway in front of every model, with a limit for each product. Spend fell by more than 70 percent and no feature had to be switched off.'],
       ['Kept sign-in and payments strict.', 'OpenID Connect and OAuth 2.0, passkeys and two-step sign-in. Tests check tenant isolation on every deploy, admin pages sit behind zero-trust access, and every amount in Stripe and PayPal is worked out by tested rules.'],
       ['Did the growth work as well.', 'Search and content, lifecycle email and some small paid search campaigns. I judge them by sign-ups and paying customers, and traffic on its own tells me very little.'],
+      ['Set up the SRE practice.', 'Service-level objectives, blameless incident reviews and monitors that start from what a customer sees.'],
+      ['Made secure development the default.', 'Threat modeling for anything touching sign-in or money, dependency scanning, and release gates that every service has to pass.'],
+      ['Ran planning, budgets and vendors.', 'As the senior technology leader I plan the roadmap, set the budget and manage every vendor and provider the products depend on.'],
+      ['Set the API and integration approach.', 'Versioned contracts and documented onboarding for the connectors that let products and AI assistants work with each other.'],
     ],
     learned: [
       "An agent sounds just as sure of itself when it's wrong as when it's right. So the skills that matter most are the ones I learned leading people: write a clear brief, review the work properly, and check before you call it done.",
@@ -55,11 +59,18 @@ export const ROLES = [
     mandate: [
       'Lead engineering productivity for the privacy, safety and security teams.',
       'Raise the bar on tooling, build health and how code gets released.',
+      'Keep the platforms behind privacy and safety work reliable and ready for incidents.',
     ],
     did: [
       ['Tooling standards.', 'Shared expectations for how these teams build, test and review their code.'],
       ['Build health.', 'Keeping the builds and tests engineers rely on every day trustworthy, so a passing result means something.'],
       ['Release discipline.', 'A release practice for sensitive code that was clear enough to repeat every time.'],
+      ['Reliability and incident readiness.', 'Owned reliability and incident readiness for critical internal platforms behind privacy and safety work.'],
+      ['Compliance evidence, automated.', 'Built automation that collects compliance evidence across a large and varied production environment with thousands of services.'],
+      ['Standards for sensitive data.', 'Drove standards for logging, retention and access control on production systems that handle sensitive information.'],
+      ['AI in the engineering workflow.', 'Introduced AI-assisted engineering, including code review and test generation with language models, under strict data governance.'],
+      ['Launches with regulatory exposure.', 'Partnered with product and policy leaders on launches that carried regulatory exposure in several jurisdictions.'],
+      ['Work across many teams.', 'Directed engineering efforts that spanned security engineering, privacy tooling and production operations across partner teams, and mentored senior engineers and managers to build succession depth.'],
     ],
     learned: [
       "When productivity work goes well, engineers mostly don't notice it. The best ways I found to measure it were to ask them, and to watch how long a change takes to reach users safely.",
@@ -67,7 +78,7 @@ export const ROLES = [
     skills: ['Engineering productivity', 'Build and release engineering', 'Privacy and security engineering', 'Developer experience'],
   },
   {
-    id: 'ge-digital', org: 'GE Digital (now part of GE Vernova)', role: 'Senior Director, Engineering', dates: 'Jan 2019 to Dec 2022', sector: 'Industrial software',
+    id: 'ge-digital', org: 'GE Digital (now part of GE Vernova)', role: 'Senior Director, Engineering', dates: 'Jan 2019 to Dec 2022', sector: 'Industrial software for utility, energy and industrial customers',
     summary: 'I led a global engineering organization building digital platforms for industrial customers, with delivery centers in North America, Europe and Asia. A big part of those years was moving legacy industrial applications onto cloud platform services.',
     context: [
       "Industrial software sits right next to physical plants. Pick the wrong hour for a cutover and a production line can stop. Many of these customers also work under formal validation and change control, so a migration is an operations and trust problem as much as an engineering one.",
@@ -85,6 +96,10 @@ export const ROLES = [
       ["Ran one of the division's larger operating budgets.", 'It covered hosting, cloud and platform operations, and along the way we retired services and tools that overlapped.'],
       ['Set delivery governance for regulated customers.', 'Validation evidence, traceability and formal change control were built into the pipeline, instead of being pulled together by hand at the end.'],
       ['Grew the next layer of leaders.', 'Engineering managers and principal engineers developed through planned rotation and succession.'],
+      ['Ran delivery centers as one organization.', 'North America, Europe and Asia worked to common standards with shared accountability, so work could move between time zones.'],
+      ['Modernized the data platform.', 'Streaming ingestion, time-series storage and analytics services for data-heavy industrial workloads.'],
+      ['Spoke for engineering at the executive table.', 'Represented engineering in executive forums on privacy and security posture, risk and investment priorities.'],
+      ['Worked closely with product and commercial teams.', 'On strategy, roadmap commitments and escalations from strategic customers.'],
     ],
     learned: [
       "Engineers will put up with change control that happens while they work. If it shows up as a form at the end, they'll find a way around it. So I put governance in the pipeline.",
@@ -128,6 +143,9 @@ export const ROLES = [
       ['Ran research, clinical and corporate platforms.', 'All of it in a validated, audited environment, where change control and documentation were part of the everyday work.'],
       ['Took a seat at the leadership table.', 'I set technology strategy, budgets and risk with the rest of the senior team and answered for them to the board, the auditors and the regulators.'],
       ['Built governance early.', 'IT governance, architecture review and vendor management, set up while the company was small so they could grow with it.'],
+      ['Balanced science and business.', 'Led enterprise applications, infrastructure and data systems for scientific and business teams whose timelines and risk profiles often competed.'],
+      ['Directed validation programs.', 'Research and clinical systems were validated with business, quality and technology people working to shared milestones.'],
+      ['Made readiness a gate.', 'No research or clinical system went live without tested recovery, support procedures and monitoring in place.'],
     ],
     learned: [
       "Boards and auditors rarely want more detail. They want to hear the risk in plain words and what we're doing about it, and they don't want to be surprised later.",
@@ -136,7 +154,7 @@ export const ROLES = [
     skills: ['Executive leadership', 'Enterprise systems', 'Validated environments', 'Risk and compliance', 'Board and auditor reporting', 'Vendor management', 'IT governance'],
   },
   {
-    id: 'sceptre', org: 'Sceptre Pvt. Ltd.', role: 'Founder and Principal', dates: 'Earlier', sector: 'Software consultancy',
+    id: 'sceptre', org: 'Sceptre Pvt. Ltd.', role: 'Founder and Principal', dates: '1996 to 2003', sector: 'Software consultancy',
     summary: 'My first company was a software consultancy building custom enterprise systems. I ran it profitably for seven years.',
     context: [
       'A services firm teaches you early that every promise costs something, and that clients remember which ones you kept.',
@@ -148,6 +166,9 @@ export const ROLES = [
     did: [
       ['Delivered custom enterprise systems.', 'Starting with the first conversation with a client and finishing with a system people used every day.'],
       ['Ran it profitably for seven years.', 'That came down to pricing the work honestly and delivering what we said we would.'],
+      ['Built the engineering team.', 'Hired, trained and developed the engineers, and set the technical and delivery standards I carried into every later role.'],
+      ['Earned repeat business.', 'Long engagements where the next contract depended on how satisfied the client was with the last one.'],
+      ['Took on the stalled programs.', 'The firm became known for rescuing programs that had stalled and for delivering on fixed commitments with tight budgets.'],
     ],
     learned: [
       'Owning a profit and loss that early made me a better executive later on. I still think of every technology decision as an investment that has to pay for itself.',

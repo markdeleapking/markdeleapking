@@ -73,7 +73,9 @@ export const EXPERIENCE = [
     line: 'Engineering productivity for privacy, safety and security teams: tooling standards, build health and release discipline.',
     bullets: [
       "Led engineering productivity for privacy, safety and security teams: tooling standards, build health and release discipline for code that handles sensitive user data.",
-    ],
+          "Owned reliability and incident readiness for critical internal platforms behind privacy and safety work, and built automation that collects compliance evidence across thousands of production services.",
+      "Introduced AI-assisted engineering, including code review and test generation with language models, under strict data governance.",
+],
   },
   {
     org: 'GE Digital (now part of GE Vernova)', role: 'Senior Director, Engineering', dates: 'Jan 2019 to Dec 2022', place: '',
@@ -102,7 +104,7 @@ export const EXPERIENCE = [
     ],
   },
   {
-    org: 'Sceptre Pvt. Ltd., Mumbai', role: 'Founder and Principal', dates: 'Earlier', place: '',
+    org: 'Sceptre Pvt. Ltd., Mumbai', role: 'Founder and Principal', dates: '1996 to 2003', place: '',
     line: 'A software consultancy delivering custom enterprise systems. Ran it profitably for seven years.',
     bullets: ['A software consultancy delivering custom enterprise systems. Ran it profitably for seven years.'],
   },
@@ -113,6 +115,7 @@ export const EDUCATION = [
   'Stanford Advanced Project Management certificate (Stanford University)',
   'IPMA project management certification (International Project Management Association)',
   'Six Sigma (Caterpillar)',
+  'Novell networking certification (Standard Networks)',
 ];
 
 export const SKILLS_CORE = ['Executive and technology leadership', 'Board and advisory', 'Product management', 'Program and delivery management', 'IT and enterprise systems', 'Security and privacy', 'Site reliability and operations', 'AI strategy, agents and LLM applications', 'Engineering leadership', 'Cloud and platform architecture', 'Budgets, capital allocation and governance', 'Customer and stakeholder management', 'Growth: SEO, content and lifecycle email'];
