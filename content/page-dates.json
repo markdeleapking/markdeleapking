@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "8c678ad5589272ae",
+  "hash": "76bf349c8cc01c16",
   "modified": "2026-11-29"
  },
  "/work/": {
@@ -68,11 +68,11 @@
   "modified": "2026-11-29"
  },
  "/writing/": {
-  "hash": "36951f6b4edbb99b",
+  "hash": "db03aacfd12e1859",
   "modified": "2026-11-29"
  },
  "/writing/leading-ai-agents/": {
-  "hash": "5c4f4d59b9f2ded7",
+  "hash": "c70e0157aa475f07",
   "modified": "2026-11-29"
  },
  "/writing/first-90-days/": {
@@ -104,7 +104,7 @@
   "modified": "2026-11-29"
  },
  "/writing/board-technology-questions/": {
-  "hash": "832cec3fb268c799",
+  "hash": "5c3254dad0526ffb",
   "modified": "2026-11-29"
  },
  "/advisory/": {
@@ -128,7 +128,7 @@
   "modified": "2026-11-29"
  },
  "/topics/": {
-  "hash": "6fad13fad4116095",
+  "hash": "6ed17baf9b1cb1fa",
   "modified": "2026-11-29"
  },
  "/topics/ai/": {
@@ -140,7 +140,7 @@
   "modified": "2026-11-29"
  },
  "/topics/reliability/": {
-  "hash": "6b3fd34059402846",
+  "hash": "99dd405db882a3af",
   "modified": "2026-11-29"
  },
  "/topics/regulated/": {
@@ -148,7 +148,11 @@
   "modified": "2026-11-29"
  },
  "/topics/leadership/": {
-  "hash": "fdce6d039d8d0a62",
+  "hash": "f5297728941eccbc",
+  "modified": "2026-11-29"
+ },
+ "/writing/numbers-i-watch/": {
+  "hash": "82259d83132ed06b",
   "modified": "2026-11-29"
  }
 }
