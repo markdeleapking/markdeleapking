@@ -35,7 +35,7 @@ Case study: [verg-console-case-study](https://github.com/markdeleapking/verg-con
 
 ### Community sites
 
-[HelpBLESS](https://helpbless.com) ·
+[HelpBLESS](https://helpbless.com) ([case study](https://github.com/markdeleapking/helpbless-case-study)) ·
 [SuddenGone](https://suddengone.com) ·
 [SupportMeet](https://supportmeet.com) ·
 [WUUUH](https://wuuuh.com) ·
