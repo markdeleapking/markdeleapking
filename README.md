@@ -1,0 +1,61 @@
+## Mark King
+
+Technology executive with more than 30 years across product, programs, engineering, IT, security, AI and operations. Founder of [CloudVerg](https://cloudverg.com/). Previously Google and GE Digital. Board and advisory.
+
+I still build. Everything below is live, in production, and designed, shipped and operated by me with AI agents as the engineering team.
+
+[markdeleapking.com](https://markdeleapking.com) · [LinkedIn](https://www.linkedin.com/in/markdeleap/) · [cloudverg.com](https://cloudverg.com/)
+
+### Cloudverg Console
+
+[Cloudverg Console](https://cloudverg.com/products/console/) is one place to network, secure, watch and build infrastructure across clouds, offices and laptops. It runs a real, live setup across several regions.
+
+| Product | What it does |
+|---|---|
+| [VergMesh](https://cloudverg.com/products/vergmesh/) | A private WireGuard network across clouds, offices and laptops. Keys never leave the machine. |
+| [VergShield](https://cloudverg.com/products/vergshield/) | One access policy compiled to nftables on every node, with tests, approval, expiring access and rollback. |
+| [VergMind](https://cloudverg.com/products/vergmind/) | Watches sites, certificates, cron jobs and private services, confirms a failure from a second place, then alerts and writes the postmortem. |
+| [VergVitals](https://cloudverg.com/products/vergvitals/) | Disk, memory, services, containers and updates from every server, with full-disk forecasts. |
+| [VergRail](https://cloudverg.com/products/vergrail/) | Real throughput, round trip and loss between nodes, and transfer plans with time and egress cost. |
+| [VergForge](https://cloudverg.com/products/vergforge/) | OpenTofu for six clouds and a recipe for any Linux server, with guardrails and planned address ranges. |
+| [VergProof](https://cloudverg.com/products/vergproof/) | Audit evidence read from the live workspace and mapped to SOC 2, ISO 27001, PCI DSS, HIPAA, CIS and NIST CSF. |
+
+Case study: [verg-console-case-study](https://github.com/markdeleapking/verg-console-case-study)
+
+### Business software
+
+- [ERPSav](https://erpsav.com) finds money a business already overpaid on supplier invoices, leases, utilities, card fees and warranty claims, and helps get it back. Every amount comes from tested rules, never from a model. [Case study](https://github.com/markdeleapking/erpsav-case-study)
+- [Coprsetr](https://coprsetr.com) gives roadmaps, templates and live data for SOC 2, ISO 27001, GDPR, HIPAA, FedRAMP and other compliance programs.
+
+### Platforms and AI
+
+- [OneLifeVibe](https://onelifevibe.com): one account across a network of independent websites, with single sign-on, an MCP gateway for AI assistants and signed events between apps. [Case study](https://github.com/markdeleapking/onelifevibe-platform)
+- [PersonalAgent](https://personalagent.onelifevibe.com): an AI agent with its own computer. Each task runs in a fresh sandboxed browser that a person can watch and take over. [Case study](https://github.com/markdeleapking/personalagent-case-study)
+- [Aisenatus](https://aisenatus.com): a public chamber where simulated senators debate real measures, cite live sources and vote on the record. [Case study](https://github.com/markdeleapking/ai-senatus-case-study)
+
+### Community sites
+
+[HelpBLESS](https://helpbless.com) ([case study](https://github.com/markdeleapking/helpbless-case-study)) ·
+[SuddenGone](https://suddengone.com) ([case study](https://github.com/markdeleapking/suddengone-case-study)) ·
+[SupportMeet](https://supportmeet.com) ·
+[WUUUH](https://wuuuh.com) ·
+[TaskFamily](https://taskfamily.com) ·
+[StoryChoose](https://storychoose.com) ·
+[Introworth](https://introworth.com) ·
+[AstroDIOS](https://astrodios.com) ·
+[Soclasica](https://soclasica.com)
+
+### How I run engineering
+
+- **A planning model writes the brief, cheaper models do the work, and the plan is checked against the result.** Every change is tested, shipped in small batches and verified in production.
+- **Money comes from rules, words come from models.** AI drafts text that a person approves. It never computes an amount.
+- **Tenant isolation is tested on every deploy**, not assumed.
+- **Agents hand risky steps back to a person**: sign-ins, payments, codes. Instructions found inside web pages are treated as data.
+- **Every deploy is guarded and can roll back in one command.** Health checks and a public status page show when something breaks.
+- **Cost is designed in.** One AI gateway with a ceiling per product cut AI spend by more than 70 percent with no feature switched off.
+
+Code you can read: [engineering-samples](https://github.com/markdeleapking/engineering-samples).
+
+Stack: TypeScript, Next.js, React, Node.js, PHP, PostgreSQL, Redis, Kafka, Cloudflare Workers, WireGuard, nftables, OpenTofu, Docker, Playwright, Stripe, OpenID Connect, OAuth 2.0, passkeys, MCP.
+
+<sub>Product source code is private. The public repositories document architecture and engineering decisions. © CloudVerg LLC, all rights reserved.</sub>
