@@ -397,3 +397,12 @@ export const RESULTS = [
   { v: '100%', l: 'audit readiness through threefold data growth', org: 'Agennix', id: 'agennix' },
   { v: '70%', l: 'lower AI spend, no feature switched off', org: 'CloudVerg', id: 'cloudverg' },
 ];
+
+// The About page's own story (the copy-ready bios below it stay separate, so the page never repeats itself).
+export const ABOUT_STORY = [
+  "I started my first company, Sceptre, in 1996. It was a software consultancy, and for seven years we built custom enterprise systems for clients who expected them to work on the day we promised. Most of what I believe about delivery comes from those years: price the work fairly, say early when something is slipping, and keep the clients you have by doing the job well.",
+  "In 2003 I became Senior Vice President, Technology at Agennix, a clinical-stage biopharmaceutical company. For eleven years I ran its research, clinical and corporate systems in a validated, audited environment, and after the company listed in Frankfurt in 2009 I answered for technology budgets, risk and compliance to its board, auditors and regulators. That is where I learned to explain risk in plain language, and to treat audit readiness as part of the daily work.",
+  "From 2014 I ran CloudVerg as an advisory practice, helping enterprise leaders with architecture and with programs that had stalled. In 2019 I joined GE Digital as Senior Director, Engineering, leading a global organization across North America, Europe and Asia while legacy industrial applications moved onto cloud platform services around plant outage windows. Then came Google, where I led engineering productivity for the teams that protect privacy, safety and security.",
+  "In 2023 I went back to CloudVerg to build. Today it runs more than a dozen live products, and its engineering team is a set of AI agents working from written briefs, with every risky decision left to a person. Running it keeps me close to how software gets made now, and it is the most direct way I know to learn what AI changes in a team and what it does not.",
+  "Across all of it the job has looked much the same: understand what the people who rely on the technology need, set a clear direction, build a team and a process that can deliver it, and be honest about how it is going. I also wrote a book, Perceptions & Realities, about how the beliefs we carry shape what we see. It came out of the same habit of asking what is really going on before deciding what to do.",
+];

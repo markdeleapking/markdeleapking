@@ -5,7 +5,7 @@ import { diagram } from './diagram.mjs';
 import { asset, profilePageLd, websiteLd, breadcrumbLd } from './layout.mjs';
 import { RANGE, RANGE_INTRO, tierOf, GALLERY_META } from './range.mjs';
 import { caseDates, monthYear } from './dates.mjs';
-import { HOME, ROLES, RESULTS } from './career.mjs';
+import { HOME, ROLES, RESULTS, ABOUT_STORY } from './career.mjs';
 import { ESSAYS } from './writing.mjs';
 import { mail, btn, sec, longDate, BRIEF_PDF } from './ui.mjs';
 import { experience, leadership, writingIndex, essayPages, advisory, now, briefPage, speakingPage, essayCard, startHere, authorBox, bookPage, bookLine, itemListLd, topicPages, caseTopicsLine } from './pages-career.mjs';
@@ -226,7 +226,7 @@ export function about() {
   const body = `<div class="wrap page-head hero-band"><p class="eyebrow">About</p><h1>About Mark DeLeap King</h1><span class="rule" aria-hidden="true"></span><p class="lede">${esc(SITE.titleLine)}</p></div>
 <div class="wrap about">
 <figure class="portrait"><img src="${asset('img/mark-480.webp')}" srcset="${asset('img/mark-240.webp')} 240w, ${asset('img/mark-480.webp')} 480w" sizes="(min-width: 48rem) 15rem, 12rem" width="480" height="480" alt="Mark DeLeap King" decoding="async"></figure>
-<div class="about-text">${LONG_BIO.map((p) => `<p>${esc(p)}</p>`).join('')}
+<div class="about-text">${ABOUT_STORY.map((p) => `<p>${esc(p)}</p>`).join('')}
 <p class="actions">${btn('/resume/', 'View resume')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/contact/', 'Send a message', 'secondary')}${SITE.email ? btn('mailto:' + esc(SITE.email), 'Email', 'secondary') : ''}</p></div>
 </div>
 <section class="wrap block"><h2>What I bring</h2><ul class="bring">${BRING.map(([h, t]) => `<li><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></section>
