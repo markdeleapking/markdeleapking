@@ -7,8 +7,9 @@ import { RANGE, RANGE_INTRO, tierOf, GALLERY_META } from './range.mjs';
 import { caseDates, monthYear } from './dates.mjs';
 import { HOME, ROLES } from './career.mjs';
 import { ESSAYS } from './writing.mjs';
-import { mail, btn, sec } from './ui.mjs';
-import { experience, leadership, writingIndex, essayPages, advisory, now, essayCard, startHere } from './pages-career.mjs';
+import { mail, btn, sec, longDate } from './ui.mjs';
+import { experience, leadership, writingIndex, essayPages, advisory, now, essayCard, startHere, authorBox, bookPage, bookLine, itemListLd } from './pages-career.mjs';
+import { essaysForCase, applySeo } from './links.mjs';
 
 const study = (slug) => STUDIES.find((s) => s.slug === slug);
 
@@ -61,9 +62,13 @@ function rangeCards(detail = false) {
 
 export function home() {
   const timeline = ROLES.map((r) => `<li><p class="when">${esc(r.dates)}</p><div class="tl-b"><h3>${esc(r.role)}</h3><p class="org">${esc(r.org)}</p><p>${esc(r.summary)}</p><p class="tl-more"><a href="/experience/#${esc(r.id)}">Read about this role<span class="sr"> at ${esc(r.org)}</span></a></p></div></li>`).join('');
+  const yrs = (d) => { const y = d.match(/\d{4}/g) || []; return /present/i.test(d) ? `${y[0]} to present` : y.length > 1 && y[0] !== y.at(-1) ? `${y[0]} to ${y.at(-1)}` : d; };
+  const glance = ROLES.slice(0, 3).map((r) => `<li><span class="nm"><a href="/experience/#${esc(r.id)}"><strong>${esc(r.org.replace(/ \(.*\)$/, ''))}</strong></a></span><span>${esc(r.role.replace(/\s*\([^)]*\)/, '').replace(/, Engineering Productivity.*$/, ''))}</span><span class="yrs mono">${esc(yrs(r.dates))}</span></li>`).join('');
+  const newest = [...ESSAYS].sort((a, b) => (a.published < b.published ? 1 : a.published > b.published ? -1 : 0)).slice(0, 4);
+  const wband = `<div class="wband"><section aria-labelledby="wb-new-h"><h3 id="wb-new-h">Newest essays</h3><ul class="plain">${newest.map((e) => `<li><a href="/writing/${e.slug}/">${esc(e.title)}</a> <span class="muted">${longDate(e.published)}</span></li>`).join('')}</ul></section><section aria-labelledby="wb-li-h"><h3 id="wb-li-h">Articles on LinkedIn</h3><ul class="plain">${WRITING.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul></section><section aria-labelledby="wb-bk-h"><h3 id="wb-bk-h">Book</h3><p>${bookLine()}. A practical book on how the beliefs we carry shape what we see.</p><p><a href="/book/">About the book</a></p></section></div>`;
   const writing = ESSAYS.length
-    ? `<p class="sec-lead">Essays on leading technology, products, programs, security and AI, written from the work.</p><ul class="cards cards-wide">${startHere().map(essayCard).join('')}</ul><p class="more-link"><a href="/writing/">All writing</a></p>`
-    : `<p class="sec-lead">Articles on leading technology, written from the work.</p><ul class="plain">${WRITING.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul><p class="more-link"><a href="/writing/">All writing</a></p>`;
+    ? `<p class="sec-lead">Essays on leading technology, products, programs, security and AI, written from the work.</p><ul class="cards cards-wide">${startHere().map(essayCard).join('')}</ul>${wband}<p class="more-link"><a href="/writing/">All writing</a></p>`
+    : `<p class="sec-lead">Articles on leading technology, written from the work.</p>${wband}<p class="more-link"><a href="/writing/">All writing</a></p>`;
   const ways = HOME.ways.map((w) => `<li class="card"><a href="${esc(w.href)}"><h3>${esc(w.h)}</h3><p>${esc(w.t)}</p><span class="more">Read more<span class="sr"> about ${esc(w.h)}</span></span></a></li>`).join('');
   const body = `<section class="hero wrap" aria-labelledby="top">
 <div class="hero-text stagger">
@@ -76,6 +81,7 @@ export function home() {
 </div>
 <figure class="hero-photo"><div class="ring"><img src="${asset('img/mark-480.webp')}" srcset="${asset('img/mark-240.webp')} 240w, ${asset('img/mark-480.webp')} 480w" sizes="(min-width: 48rem) 22rem, 70vw" width="480" height="480" alt="Mark DeLeap King" fetchpriority="high" decoding="async"></div></figure>
 </section>
+<section class="wrap glance" aria-labelledby="glance-h"><h2 id="glance-h" class="mono-l">Career at a glance</h2><ul>${glance}</ul><p class="more-link"><a href="/experience/">Full experience</a></p></section>
 <section class="wrap proof-band" aria-label="At a glance"><ul class="proofs">${HOME.proof.map(([v, l]) => `<li><span class="pv">${esc(v)}</span><span class="pl">${esc(l)}</span></li>`).join('')}</ul></section>
 <nav class="wrap onpage" aria-label="On this page"><span class="mono-l">On this page</span><ul><li><a href="#career">Career</a></li><li><a href="#products">Selected work</a></li><li><a href="#range">Range</a></li><li><a href="#agents">How I run AI agents</a></li><li><a href="#platform">Platform</a></li><li><a href="#lead">How I lead</a></li><li><a href="#writing">Writing</a></li><li><a href="#contact">Working together</a></li></ul></nav>
 ${sec('01', 'career', 'Career', `<ol class="timeline">${timeline}</ol><p class="more-link"><a href="/experience/">Full experience</a><span class="sep" aria-hidden="true">/</span><a href="/resume/">Resume</a></p>`)}
@@ -135,7 +141,7 @@ export function workIndex() {
     path: '/work/', title: 'Work: case studies | Mark DeLeap King',
     description: 'Case studies by Mark DeLeap King: AI-native engineering, running a platform with AI agents as the team, the Verg console, OneLifeVibe, PersonalAgent, ERPSav and more.',
     current: '/work/', og: 'og/work.png', body,
-    ld: [breadcrumbLd([['Home', '/'], ['Work', '/work/']])],
+    ld: [breadcrumbLd([['Home', '/'], ['Work', '/work/']]), itemListLd('Case studies by Mark DeLeap King', ORDER.map((x) => [`/work/${x}/`, study(x).title]))],
   };
 }
 
@@ -163,8 +169,10 @@ ${s.img ? `<figure class="phone">${img(`${s.img}-mobile-420.webp`, 420, PHONE_H[
 <section><h2>Decisions and trade-offs</h2><ul class="bullets">${dec}</ul></section>
 <section><h2>What it shows about how I lead</h2>${s.leads.map((p) => `<p>${esc(p)}</p>`).join('')}</section>
 ${s.stack ? `<section><h2>Stack</h2><p class="muted">${esc(s.stack)}</p></section>` : ''}
+${essaysForCase(s.slug).length ? `<section class="related" aria-labelledby="rel-h"><h2 id="rel-h">Related essays</h2><ul class="plain">${essaysForCase(s.slug).map((e) => `<li><a href="/writing/${e.slug}/">${esc(e.title)}</a></li>`).join('')}</ul></section>` : ''}
 <nav class="pager" aria-label="More case studies"><a href="/work/${prev.slug}/"><span>Previous</span>${esc(prev.title)}</a><a href="/work/${next.slug}/"><span>Next</span>${esc(next.title)}</a></nav>
 <p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/resume/', 'View resume', 'secondary')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}</p>
+${authorBox()}
 </article>`;
 }
 
@@ -172,12 +180,14 @@ export function casePages() {
   return STUDIES.map((s) => {
     const idx = ORDER.indexOf(s.slug);
     const url = `${SITE.url}/work/${s.slug}/`;
+    const words = [s.problem, s.built, s.decisions, s.leads].flat(2).join(' ').split(/\s+/).filter(Boolean).length;
     return {
       path: `/work/${s.slug}/`, title: `${s.title} | Mark DeLeap King`, description: s.desc, current: '/work/', type: 'article', og: `og/case-${s.slug}.png`,
       body: caseBody(s, idx), study: s,
       ld: [{
         '@context': 'https://schema.org', '@type': 'Article', '@id': `${url}#article`, headline: s.title, description: s.desc, url,
-        mainEntityOfPage: url, inLanguage: 'en', datePublished: caseDates(s.slug).published, dateModified: caseDates(s.slug).modified, image: `${SITE.url}${asset(`og/case-${s.slug}.png`)}`,
+        mainEntityOfPage: url, inLanguage: 'en', datePublished: caseDates(s.slug).published, dateModified: caseDates(s.slug).modified, articleSection: s.tag, keywords: s.tag, wordCount: words,
+        about: { '@type': 'Thing', name: s.tag }, isPartOf: { '@id': `${SITE.url}/#website` }, image: `${SITE.url}${asset(`og/case-${s.slug}.png`)}`,
         author: { '@id': `${SITE.url}/#person`, '@type': 'Person', name: SITE.name, url: `${SITE.url}/` },
         publisher: { '@type': 'Person', name: SITE.name, '@id': `${SITE.url}/#person` },
       }, breadcrumbLd([['Home', '/'], ['Work', '/work/'], [s.title, `/work/${s.slug}/`]])],
@@ -219,7 +229,7 @@ export function about() {
 <section class="wrap block"><h2>What I bring</h2><ul class="bring">${BRING.map(([h, t]) => `<li><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></section>
 <section class="wrap block" aria-labelledby="wt-h"><h2 id="wt-h">Working together</h2><p>I work with companies as an executive, as an advisor and on boards. What each looks like, and how to start, is on the <a href="/advisory/">working with me</a> page. If you would rather just talk, <a href="/contact/">start a conversation</a>.</p><p class="actions">${btn('/advisory/', 'Working with me')}${btn('/contact/', 'Start a conversation', 'secondary')}</p></section>
 <section class="wrap block"><h2>Education and credentials</h2><ul class="plain">${EDUCATION.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
-<section class="wrap block"><h2>Book</h2><p><a href="${SITE.book}"><em>Perceptions &amp; Realities</em></a> (2025).</p></section>
+<section class="wrap block"><h2>Book</h2><p>${bookLine()}. <a href="/book/">About the book</a>, or <a href="${SITE.book}">find it on Amazon</a>.</p></section>
 <section class="wrap block"><h2>Writing</h2><ul class="plain">${WRITING.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul><p><a href="/writing/">All essays and articles</a></p></section>
 <section class="wrap block bios" id="bios" aria-labelledby="bios-h"><h2 id="bios-h">Bios for introductions</h2><p class="muted">Three lengths, ready to copy for a program, a panel or an introduction.</p>${bio('Short', [SITE.titleLine])}${bio('Medium', [BIO_SHORT])}${bio('Long', LONG_BIO)}</section>
 <section class="wrap block"><h2>Company</h2><p>I founded and run <a href="${SITE.company}">CloudVerg</a>, a software company that builds and operates the products described in the <a href="/work/">case studies</a>.</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</section>`;
@@ -288,4 +298,4 @@ export function notFound() {
   };
 }
 
-export const allPages = () => [home(), experience(), leadership(), writingIndex(), ...essayPages(), advisory(), now(), workIndex(), rangePage(), ...casePages(), resume(), about(), contact(), contactSent(), contactError(), notFound()];
+export const allPages = () => [home(), experience(), leadership(), writingIndex(), ...essayPages(), advisory(), now(), workIndex(), rangePage(), ...casePages(), bookPage(), resume(), about(), contact(), contactSent(), contactError(), notFound()].map(applySeo);

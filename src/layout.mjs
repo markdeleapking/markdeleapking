@@ -17,7 +17,7 @@ export function personLd() {
     jobTitle: 'Founder, CloudVerg',
     description: SITE.titleLine,
     worksFor: { '@type': 'Organization', name: 'CloudVerg', url: SITE.company },
-    alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'SPPU University' }, { '@type': 'Organization', name: 'GE Digital' }, { '@type': 'Organization', name: 'Google' }],
+    alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'SPPU University' }, { '@type': 'Organization', name: 'GE Digital' }, { '@type': 'Organization', name: 'Google' }, { '@type': 'Organization', name: 'Agennix' }],
     knowsAbout: KNOWS_ABOUT,
     // The occupation as a standard code, so search engines and AI agents can match the profile to executive roles.
     hasOccupation: {
@@ -109,6 +109,7 @@ ${page.body}
 <li><a href="/now/">Now</a></li>
 <li><a href="/resume/">Resume</a></li>
 <li><a href="/range/">Range</a></li>
+<li><a href="/book/">Book</a></li>
 <li><a href="/feed.xml">Writing feed</a></li>
 <li><a href="/llms.txt">llms.txt</a></li>
 </ul>

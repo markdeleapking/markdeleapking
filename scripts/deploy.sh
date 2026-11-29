@@ -51,4 +51,14 @@ ls -1d $APP/releases/* | sort | head -n -5 | xargs -r rm -rf
 "
 
 sh scripts/smoke.sh || { echo "smoke tests failed; run: scripts/deploy.sh rollback"; exit 1; }
+# IndexNow (indexnow.org): after the smoke test passes, tell Bing and the other IndexNow engines about every sitemap URL.
+# The key comes from deploy/indexnow.key, the same file build.mjs serves as /<key>.txt. A failed ping never fails the deploy.
+indexnow() {
+  KEY=$(tr -d '[:space:]' < deploy/indexnow.key)
+  curl -s --max-time 20 https://markdeleapking.com/sitemap.xml | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g' > "$TMP/urls.txt"
+  awk -v key="$KEY" 'BEGIN{printf "{\"host\":\"markdeleapking.com\",\"key\":\"%s\",\"keyLocation\":\"https://markdeleapking.com/%s.txt\",\"urlList\":[", key, key} NR>1{printf ","} {printf "\"%s\"", $0} END{printf "]}"}' "$TMP/urls.txt" > "$TMP/indexnow.json"
+  CODE=$(curl -s -o /dev/null --max-time 20 -w '%{http_code}' -X POST -H 'Content-Type: application/json; charset=utf-8' --data-binary "@$TMP/indexnow.json" https://api.indexnow.org/indexnow) || CODE=000
+  echo "indexnow: HTTP $CODE ($(wc -l < "$TMP/urls.txt" | tr -d ' ') URLs submitted)"
+}
+indexnow || echo "indexnow: ping failed, deploy unaffected"
 echo "deployed $REL"

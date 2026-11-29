@@ -30,6 +30,7 @@ const jobs = [
   ['leadership', card('Operating manual', 'How I lead', 'The principles I hold to in every product and team. Mark DeLeap King, technology executive.', 120)],
   ['writing', card('Writing', 'Essays on leading technology', 'Products, programs, security and AI, written from the work. Mark DeLeap King.', 96)],
   ['advisory', card('Advisory', 'Working with me', 'Executive roles, advisory and board work. Mark DeLeap King, technology executive and founder of CloudVerg.', 112)],
+  ['book', card('Book, 2025', 'Perceptions &amp; Realities', 'A practical book on how the beliefs we carry shape what we see. By Mark DeLeap King.', 96)],
   ['now', card('Now', "What I'm doing now", 'Mark DeLeap King, technology executive and founder of CloudVerg.', 100)],
 ];
 const clip = (t, n) => { const first = t.match(/^.*?[.!?](?=\s|$)/)?.[0] || t; if (first.length <= n) return first; const cut = t.slice(0, n); return cut.slice(0, cut.lastIndexOf(' ')); };

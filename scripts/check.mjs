@@ -516,6 +516,125 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
   console.log(`structure: ${essays.length} essays, ${roleIds.length} roles, nav and footer links, no job-hunt phrasing`);
 }
 
+// Search credibility: book page, author boxes, structured data depth, internal links, titles, IndexNow.
+{
+  const { SITE, WRITING, BIO_SHORT } = await import('../src/site.mjs');
+  const { ROLES } = await import('../src/career.mjs');
+  const rd = (p) => readFileSync(join(DIST, p), 'utf8');
+  const mainOf = (h) => (h.match(/<main[\s\S]*?<\/main>/) || [''])[0];
+  const lds = (h) => [...h.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const essays = readdirSync(join(DIST, 'writing')).filter((d) => existsSync(join(DIST, 'writing', d, 'index.html')));
+  const cases = readdirSync(join(DIST, 'work')).filter((d) => existsSync(join(DIST, 'work', d, 'index.html')));
+  const personId = 'https://markdeleapking.com/#person';
+
+  // Book page and Book JSON-LD; linked from home, about, writing and the footer.
+  if (!existsSync(join(DIST, 'book', 'index.html'))) bad('/book/ missing');
+  else {
+    const b = rd('book/index.html');
+    const book = lds(b).find((o) => o['@type'] === 'Book');
+    if (!book) bad('/book/: no Book JSON-LD');
+    else {
+      if (book.name !== 'Perceptions & Realities' || book.author?.['@id'] !== personId || book.author?.name !== 'Mark DeLeap King') bad('/book/: Book name or author wrong');
+      if (!book.sameAs?.includes(SITE.book) || book.url !== 'https://markdeleapking.com/book/' || !/^\d{4}(-\d{2}-\d{2})?$/.test(book.datePublished || '') || !book.datePublished.startsWith('2025')) bad('/book/: Book url, sameAs link or 2025 date wrong');
+      if (!/^\d{13}$/.test(book.isbn || '') || !(book.numberOfPages > 0)) bad('/book/: Book isbn or numberOfPages missing');
+    }
+    if (!b.includes(`href="${SITE.book}"`)) bad('/book/: no link to the book listing');
+    if (!lds(b).some((o) => o['@type'] === 'BreadcrumbList')) bad('/book/: no BreadcrumbList');
+  }
+  for (const pg of ['index.html', 'about/index.html', 'writing/index.html']) if (!/href="\/book\/"/.test(mainOf(rd(pg)))) bad(`${pg}: no link to /book/ in the page body`);
+  if (!/<footer[\s\S]*href="\/book\/"[\s\S]*<\/footer>/.test(rd('index.html'))) bad('footer: no link to /book/');
+
+  // Author box on every essay, case study and the book page.
+  const box = (h) => (h.match(/<aside class="authorbox"[\s\S]*?<\/aside>/) || [''])[0];
+  for (const pg of [...essays.map((d) => `writing/${d}/index.html`), ...cases.map((d) => `work/${d}/index.html`), 'book/index.html']) {
+    const a = box(rd(pg));
+    const first = BIO_SHORT.split('.')[0];
+    if (!a) { bad(`${pg}: no author box`); continue; }
+    if (!/<img src="[^"]+" width="\d+" height="\d+" alt="Mark DeLeap King"/.test(a) || !a.includes('Mark DeLeap King</a>') || !a.includes(first)) bad(`${pg}: author box lacks photo, name or bio`);
+    for (const h of ['/experience/', '/about/', SITE.linkedin]) if (!a.includes(`href="${h}"`)) bad(`${pg}: author box does not link ${h}`);
+    if (!a.includes('rel="author"')) bad(`${pg}: author box name link lacks rel=author`);
+    if (!/<\/aside>\s*<\/article>/.test(rd(pg).replace(/\s+/g, ' ').replace(/<\/aside> <\/article>/, '</aside></article>'))) bad(`${pg}: author box is not at the end of the article`);
+  }
+
+  // Article JSON-LD depth on essays and case studies; Person alumniOf includes Agennix; ItemList on /writing/ and /work/.
+  for (const [dir, list] of [['writing', essays], ['work', cases]]) for (const d of list) {
+    const h = rd(`${dir}/${d}/index.html`);
+    const art = lds(h).find((o) => o['@type'] === 'Article');
+    for (const k of ['keywords', 'articleSection', 'wordCount', 'about', 'isPartOf', 'dateModified', 'datePublished', 'headline', 'image']) if (!art || art[k] == null) bad(`${dir}/${d}: Article lacks ${k}`);
+    if (art && (art.isPartOf?.['@id'] !== 'https://markdeleapking.com/#website' || !(art.wordCount > 100) || art.keywords !== art.articleSection || !art.about?.name)) bad(`${dir}/${d}: Article keywords, wordCount, about or isPartOf wrong`);
+  }
+  const home = lds(rd('index.html')).find((o) => o['@type'] === 'ProfilePage');
+  if (!home.mainEntity.alumniOf.some((o) => o.name === 'Agennix')) bad('Person alumniOf lacks Agennix');
+  for (const [pg, items] of [['writing/index.html', essays.map((d) => `/writing/${d}/`)], ['work/index.html', cases.map((d) => `/work/${d}/`)]]) {
+    const il = lds(rd(pg)).find((o) => o['@type'] === 'ItemList');
+    if (!il) { bad(`${pg}: no ItemList`); continue; }
+    const urls = il.itemListElement.map((x) => x.url.replace('https://markdeleapking.com', ''));
+    if (il.numberOfItems !== items.length || urls.length !== items.length || items.some((u) => !urls.includes(u))) bad(`${pg}: ItemList does not list every page (${urls.length} of ${items.length})`);
+    il.itemListElement.forEach((x, i) => { if (x.position !== i + 1 || x['@type'] !== 'ListItem' || !x.name) bad(`${pg}: ItemList item ${i + 1} malformed`); });
+    for (const u of urls) if (!existsSync(join(DIST, u, 'index.html'))) bad(`${pg}: ItemList url ${u} does not resolve`);
+  }
+
+  // Home: Career at a glance (three most recent employers, with years) and the Writing band (essays, LinkedIn articles, book).
+  const hm = rd('index.html');
+  const gl = (hm.match(/<section class="wrap glance"[\s\S]*?<\/section>/) || [''])[0];
+  if (!gl || gl.indexOf('class="glance"') > -1 && false) bad('home: no Career at a glance');
+  for (const r of ROLES.slice(0, 3)) {
+    const org = r.org.replace(/ \(.*\)$/, '');
+    if (!gl.includes(`<strong>${org.replace(/&/g, '&amp;')}</strong>`) || !gl.includes(`href="/experience/#${r.id}"`) || !/\d{4} to (present|\d{4})/.test(gl)) bad(`home: glance lacks ${org} with years`);
+  }
+  if (!(gl && hm.indexOf('id="glance-h"') < hm.indexOf('class="proofs"'))) bad('home: glance strip must come before the proof row');
+  const wb = (hm.match(/<div class="wband">[\s\S]*?<\/section><\/div>/) || [''])[0];
+  if (!wb) bad('home: Writing band missing');
+  for (const [, u] of WRITING) if (!wb.includes(`href="${u}"`)) bad(`home: Writing band lacks LinkedIn article ${u}`);
+  if (!wb.includes('href="/book/"') || !wb.includes('Perceptions &amp; Realities')) bad('home: Writing band lacks the book');
+  const dated = essays.map((d) => ({ d, p: (rd(`writing/${d}/index.html`).match(/Published <time datetime="([^"]+)"/) || [])[1] }));
+  const top = dated.map((x) => x.p).sort().at(-1);
+  if (!dated.filter((x) => x.p === top).some((x) => wb.includes(`href="/writing/${x.d}/"`))) bad('home: Writing band lacks an essay from the newest publish date');
+  if (Buffer.byteLength(hm) > 56 * 1024) bad('home: html over 56 KB (hard limit is 60 KB)');
+
+  // Internal links: role <-> essays, case study -> essays.
+  const exp = rd('experience/index.html');
+  let inv = 0;
+  for (const d of essays) {
+    const h = rd(`writing/${d}/index.html`);
+    for (const m of h.matchAll(/<a href="\/experience\/#([a-z0-9-]+)">[^<]*<\/a>/g)) {
+      const role = m[1]; inv++;
+      const sec = (exp.match(new RegExp(`<section class="role" id="${role}"[\\s\\S]*?</section>`)) || [''])[0];
+      if (!sec.includes(`href="/writing/${d}/"`)) bad(`experience: role ${role} does not link essay ${d} that cites it`);
+    }
+    const rel = [...(h.match(/<section class="related" aria-labelledby="rel-h">[\s\S]*?<\/section>/) || [''])[0].matchAll(/href="\/experience\/#([a-z0-9-]+)"/g)].map((m) => m[1]);
+    for (const role of rel) if (!/<h2 id="rel-exp-h">Related experience<\/h2>/.test(h) || !h.includes(`<li><a href="/experience/#${role}">`)) bad(`essay ${d}: cites role ${role} but has no Related experience entry`);
+  }
+  if (!/class="role-essays"/.test(exp)) bad('experience: no role lists the essays that cite it');
+  const expected = { 'ai-native-engineering': ['leading-ai-agents', 'ai-spend-ceiling'], 'running-the-fleet': ['small-releases'], 'verg-console': ['security-you-can-keep'], 'onelifevibe-platform': ['security-you-can-keep'] };
+  for (const c of cases) {
+    const h = rd(`work/${c}/index.html`);
+    const sec = (h.match(/<section class="related"[\s\S]*?<\/section>/) || [''])[0];
+    if (!/href="\/writing\/[a-z0-9-]+\/"/.test(sec)) bad(`work/${c}: no related essay links`);
+    for (const e of expected[c] || []) if (!sec.includes(`href="/writing/${e}/"`)) bad(`work/${c}: lacks essay ${e}`);
+  }
+
+  // Titles: unique, carry the name, about 60 characters; descriptions 120 to 160 characters. Indexable pages only.
+  let tn = 0;
+  for (const f of htmls) {
+    const h = readFileSync(f, 'utf8'); if (/<meta name="robots" content="noindex">/.test(h)) continue;
+    const t = (h.match(/<title>([^<]+)<\/title>/) || [])[1].replace(/&amp;/g, '&'), d = (h.match(/<meta name="description" content="([^"]+)"/) || [])[1].replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+    tn++;
+    if (!/Mark DeLeap King/.test(t)) bad(`${rel(f)}: title lacks the name`);
+    if (t.length > 62) bad(`${rel(f)}: title is ${t.length} characters`);
+    if (d.length < 120 || d.length > 160) bad(`${rel(f)}: description is ${d.length} characters (want 120 to 160)`);
+  }
+
+  // IndexNow: key file served, key shared with deploy.sh, ping runs after the smoke test and never fails the deploy.
+  const key = readFileSync(join(dirname(DIST), 'deploy', 'indexnow.key'), 'utf8').trim();
+  const dep = readFileSync(join(dirname(DIST), 'scripts', 'deploy.sh'), 'utf8');
+  if (!/^[A-Za-z0-9-]{8,128}$/.test(key) || !existsSync(join(DIST, `${key}.txt`)) || readFileSync(join(DIST, `${key}.txt`), 'utf8') !== key) bad('indexnow: key file missing from dist or does not hold the key');
+  if (!dep.includes('https://api.indexnow.org/indexnow') || !dep.includes('deploy/indexnow.key') || !/\\"host\\"[\s\S]*\\"key\\"[\s\S]*\\"keyLocation\\"[\s\S]*\\"urlList\\"/.test(dep) || !/application\/json/.test(dep)) bad('indexnow: deploy.sh lacks the IndexNow POST (host, key, keyLocation, urlList)');
+  if (dep.indexOf('sh scripts/smoke.sh') < 0 || dep.indexOf('indexnow || echo') < dep.indexOf('sh scripts/smoke.sh')) bad('indexnow: ping must come after the smoke test');
+  if (!/indexnow \|\| echo/.test(dep)) bad('indexnow: ping must never fail the deploy');
+  console.log(`credibility: book page + Book JSON-LD, ${essays.length + cases.length + 1} author boxes, ItemLists, ${inv} essay-to-role links inverted, ${tn} titles and descriptions in range, IndexNow wired`);
+}
+
 // Fragment links (page.html#id) point at ids that exist on the target page.
 {
   let n = 0; const cache = new Map();

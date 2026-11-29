@@ -87,7 +87,8 @@ writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\
 
 // Every crawler is welcome, AI crawlers included.
 // IndexNow key file (Bing and other IndexNow engines); the key is public by design.
-const INDEXNOW_KEY = '769a5f81b9289998ba930914c480a771';
+// The key lives in deploy/indexnow.key so scripts/deploy.sh reads the very same value when it pings IndexNow.
+const INDEXNOW_KEY = readFileSync(join(ROOT, 'deploy/indexnow.key'), 'utf8').trim();
 writeFileSync(join(OUT, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY);
 // App icons and web app manifest: stable root paths (home-screen icons are cached by phones, so no hash in the name).
 for (const f of readdirSync(join(ROOT, 'src/assets/icons'))) cpSync(join(ROOT, 'src/assets/icons', f), join(OUT, f));
@@ -175,7 +176,7 @@ ${EXPERIENCE.map((e) => `- ${e.role}, ${e.org}, ${e.dates}`).join('\n')}
 
 ## Pages
 
-${['/', '/experience/', '/leadership/', '/writing/', '/advisory/', '/now/', '/range/', '/resume/', '/about/', '/work/', '/contact/'].map(line).join('\n')}
+${['/', '/experience/', '/leadership/', '/writing/', '/book/', '/advisory/', '/now/', '/range/', '/resume/', '/about/', '/work/', '/contact/'].map(line).join('\n')}
 
 ## Writing
 
@@ -189,7 +190,7 @@ ${ORDER.map((s) => line(`/work/${s}/`)).join('\n')}
 
 - [LinkedIn](${SITE.linkedin}): Profile and messages.
 - [CloudVerg](${SITE.company}): The software company I founded and run.
-- [Perceptions & Realities](${SITE.book}): My book (2025).
+- [Perceptions & Realities](${SITE.url}/book/): My book (2025). Also on [Amazon](${SITE.book}).
 ${SITE.email ? `\n## Contact\n\n- Email: ${SITE.email}\n` : ''}
 
 ## Feeds
