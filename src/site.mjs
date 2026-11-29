@@ -16,44 +16,44 @@ export const SITE = {
   phone: '(408) 444-5708', // printed on the resume PDF only
 };
 
-export const BIO_SHORT = 'For more than 20 years I have led technology end to end: product, programs, engineering, IT, security and operations, and I still build. I was Senior Vice President, Technology at a publicly listed biopharmaceutical company, founded two companies and advised enterprise leaders through my own practice. At GE Digital I ran a global engineering organization, its cloud migration programs and its delivery governance. At Google I worked on engineering productivity for privacy, safety and security. At CloudVerg, the company I founded in 2014 and returned to in 2023, I take products from idea to live checkout: product, pricing, platform, security, growth and support, with AI agents as my engineering team.';
+export const BIO_SHORT = "I've spent more than 20 years helping companies get technology right for the people who depend on it, across product, programs, engineering, IT, security and operations. I was Senior Vice President, Technology at a publicly listed biopharmaceutical company, led a global engineering organization at GE Digital, and worked on engineering productivity for privacy, safety and security at Google. I've founded two companies. The second, CloudVerg, began in 2014 as an advisory practice, and since 2023 I've used it to build live products with AI agents as my engineering team. I still write the briefs, review the work and carry the pager, because that keeps me close to the people who rely on it.";
 
 export const LONG_BIO = [
-  'For more than 20 years I have led technology end to end: product, programs, engineering, IT, security and operations. As Senior Vice President, Technology I sat on the senior leadership team of a clinical-stage biopharmaceutical company, publicly listed from 2009, where technology budgets, risk and compliance were held to board, auditor and regulator scrutiny. I founded CloudVerg in 2014 as a self-funded advisory practice for enterprise leaders, ran a global engineering organization with its cloud migration programs, budget and delivery governance as a Senior Director at GE Digital (now part of GE Vernova), and worked on engineering productivity for privacy, safety and security at Google.',
-  'In 2023 I returned to CloudVerg full time. There I take products from idea to live checkout: product and pricing, programs and delivery, platform and security, growth and customer support. It runs more than a dozen live products, among them the Verg console for networking, security, monitoring and compliance evidence, ERPSav for cost recovery, Coprsetr for compliance and trust, and OneLifeVibe with PersonalAgent. CloudVerg is founder-led, with AI agents as the engineering team: a written brief for every task, review of everything they produce, tests that must pass, small releases with one-command rollback, and a hard spending cap on every model.',
-  'That is the work I want to do next with a team, at a startup, a growth company or an enterprise: lead technology, product and programs, IT, security and operations, or AI, and help the organization adopt AI agents in a way that is fast, safe and measurable. I also take on selected board and advisory work: plain, independent advice on technology, security and AI for boards, founders and investors.',
+  "I've spent more than 20 years leading technology for the people who depend on it. As Senior Vice President, Technology, I was part of the senior leadership team of a clinical-stage biopharmaceutical company, publicly listed from 2009, where our technology budgets, risks and compliance answered to the board, the auditors and the regulators. At GE Digital (now part of GE Vernova) I led a global engineering organization through cloud migration programs for industrial customers, along with the budget and delivery governance that came with them. At Google I worked on engineering productivity for the teams protecting privacy, safety and security.",
+  "I founded CloudVerg in 2014 as a self-funded advisory practice, helping enterprise leaders with architecture and with programs that had gone off track. In 2023 I came back to it full time. Today it runs more than a dozen live products, among them the Verg console for networking, security, monitoring and compliance evidence, ERPSav for cost recovery, Coprsetr for compliance and trust, and OneLifeVibe with PersonalAgent. I take each one from the first idea to paying customers, and I work with AI agents the way I worked with my teams: a clear brief for every task, a careful review of what comes back, tests that must pass, small releases that are easy to roll back, and a firm budget for every model.",
+  "What I want next is to do this alongside people again, at a startup, a growth company or an enterprise. I can lead technology, product and programs, IT, security and operations, or AI, and help a team adopt AI in a way that is quick, safe and easy to measure. I'm also open to board and advisory roles, where I can give founders, boards and investors honest, independent advice on technology, security and AI.",
 ];
 
 export const LOOKING_FOR = {
-  lead: 'A full-time executive or senior leadership role in technology, and selected board and advisory roles. The work I do well:',
+  lead: "I'm looking for a full-time executive or senior leadership role in technology, and I'm open to board and advisory roles. These are the places I can help most:",
   roles: [
-    'Technology leadership: CTO, CIO or head of technology at a startup or growth company, including IT and enterprise systems',
-    'Product and program leadership: product management, technical programs and delivery for platform, security and AI products',
+    'Technology leadership: CTO, CIO or head of technology, including IT and enterprise systems',
+    'Product and program leadership for platform, security and AI products',
     'Security, reliability and operations: security and privacy, SRE, infrastructure and IT operations',
-    'AI: strategy, platform and product for agents and LLM applications',
-    'Engineering leadership: platform and infrastructure organizations',
-    'Board and advisory: technology, security and AI advisor to boards, founders and investors',
+    'AI: strategy, platforms and products built on agents and language models',
+    'Engineering leadership for platform and infrastructure teams',
+    'Board and advisory: technology, security and AI advice for boards, founders and investors',
   ],
-  close: 'I am most useful to a company that wants to ship faster and safer with AI agents in the loop, without losing control of cost, security or quality. I am comfortable leading a small founding team or a global organization, and I stay hands-on in both.',
-  where: 'Open to roles anywhere in the United States: on-site, hybrid or remote.',
+  close: "I'm a good fit for a company that wants to move faster with AI without losing its grip on cost, security or quality. I've led small founding teams and global organizations, and in both I like to stay close to the work and to the people doing it.",
+  where: "I'm open to roles anywhere in the United States, on-site, hybrid or remote.",
 };
 
 export const BRING = [
-  ['Product', 'Finding the problem, pricing it, shipping it and measuring it, from idea to live checkout.'],
-  ['Programs and delivery', 'Cross-team programs run to a date, with governance, traceability and change control that auditors accept.'],
-  ['IT and operations', 'Enterprise systems, vendors, budgets, incident response and written, repeatable process.'],
-  ['Security and reliability', 'Identity, zero trust, tenant isolation tested on every release, SRE practice and on-call.'],
-  ['AI that survives production', 'Agents and LLM applications with cost control, human approval for anything risky, and money computed by rules, not models.'],
-  ['Executive, board and advisory', 'Strategy, budgets and capital allocation, with risk and investment cases put plainly to executives, boards and auditors. From a founding team to a global organization.'],
+  ['Executive, board and advisory', 'Strategy, budgets and capital decisions, explained clearly to executives, boards and auditors, from a founding team to a global organization.'],
+  ['Product', "Understanding the customer's problem first, then pricing, shipping and measuring what actually helps them."],
+  ['Programs and delivery', 'Cross-team programs that land on the date we promised, with the governance and change control auditors expect.'],
+  ['IT and operations', 'Enterprise systems, vendors, budgets and incident response, with the process written down so no one person is a bottleneck.'],
+  ['Security and reliability', "Identity, zero trust, tenant isolation tested on every release, and an on-call practice that respects people's sleep."],
+  ['AI people can trust', 'Agents and language-model features with spending limits, a person approving anything risky, and money always calculated by tested rules.'],
 ];
 
 export const PRINCIPLES = [
-  ['Money comes from rules, words come from models.', 'Every figure is computed by tested, deterministic code. Models draft the wording and a person approves it.'],
-  ['Tenant isolation is tested, not assumed.', 'The suite fails any query that is not scoped to the signed-in workspace.'],
-  ['Agents ask before anything risky.', 'Sign-ins, payments and outward actions go back to a human.'],
-  ['Small, tested releases, shipped often.', 'Health checks on every deploy and one command to roll back.'],
-  ['Accessible by default.', 'WCAG 2.2 AA, checked on every site.'],
-  ['Cost is a feature.', 'A hard ceiling on every model, set before launch.'],
+  ['Money is calculated, never guessed.', 'Every amount comes from tested rules. Models help with the wording, and a person approves it.'],
+  ["Each customer's data stays theirs.", 'The tests fail any query that could reach outside the signed-in workspace.'],
+  ['Agents ask before anything risky.', 'Sign-ins, payments and anything sent to the outside world go back to a person.'],
+  ['Small releases, shipped often.', 'Health checks on every deploy, and one command to roll back.'],
+  ['Built for everyone.', 'WCAG 2.2 AA on every site, because people read with screens, keyboards and screen readers in different ways.'],
+  ['Cost is part of quality.', 'Every model gets a firm spending limit before it goes live.'],
 ];
 
 export const EXPERIENCE = [

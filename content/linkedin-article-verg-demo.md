@@ -1,7 +1,7 @@
 # LinkedIn article: Cloudverg Console demo (draft 2026-11-26)
 
 Author: Mark DeLeap King (linkedin.com/in/markdeleap). Cover image: promo-video/explainer/out/vergdemo-thumb.jpg.
-Rules: no em dashes, no city, no headcount, no dollar figures, human voice. Links filled in after upload.
+Rules: author name Mark King (owner 2026-11-26); no em dashes, no city, no headcount, no dollar figures, human voice. Links filled in after upload.
 
 ## Title
 I filmed a full demo of Cloudverg Console inside the workspace that runs my own company
@@ -13,7 +13,7 @@ Each tool knows a slice. None of them can tell you that an outage started four m
 
 That gap is why I built Cloudverg Console, and this week I recorded a full demo of it. Not in a staged account: in the workspace that runs CloudVerg itself, with servers in Germany, France and Finland, my own Mac, and every website we operate.
 
-Watch it here: {YOUTUBE_URL}
+Watch it here: https://youtu.be/_-X0x16xgEg
 
 Here is what you will see, product by product.
 
@@ -33,7 +33,7 @@ Here is what you will see, product by product.
 
 The part I care about most is that it is one system. Open any server and you see its rules, its health, the checks that watch it and the data lanes that use it on a single page. The incident knows the change that came before it. The audit evidence is read from the same facts you operate on.
 
-Every plan includes all seven products, there is a free plan, and a new workspace gets fourteen days of the Team plan with no card. The written walkthrough with chapter links is on our site: {ARTICLE_URL}
+Every plan includes all seven products, there is a free plan, and a new workspace gets fourteen days of the Team plan with no card. The written walkthrough with chapter links is on our site: https://cloudverg.com/insights/cloudverg-console-demo/
 
 If you run servers across more than one cloud or office, I would like to hear which of those five tools you would retire first.
 
