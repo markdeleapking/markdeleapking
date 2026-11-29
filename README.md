@@ -8,7 +8,7 @@ I still build. Everything below is live, in production, and designed, shipped an
 
 ### Cloudverg Console
 
-[Cloudverg Console](https://cloudverg.com/products/console/) is one place to network, secure, watch and build infrastructure across clouds, offices and laptops. It runs a real, live setup across several regions.
+[Cloudverg Console](https://cloudverg.com/products/console/) is one place to network, secure, watch and build infrastructure across clouds, offices and laptops. It runs a real, live setup across several regions. [Watch the ten minute demo](https://youtu.be/O629VyUkZgk).
 
 | Product | What it does |
 |---|---|
