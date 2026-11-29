@@ -115,7 +115,7 @@ ${sec('04', 'writing', 'Writing', writing)}
 ${sec('05', 'contact', 'Working together', `${ways ? `<ul class="cards ways">${ways}</ul>` : ''}<div class="cta"><p class="mono-l">Say hello</p><p>A short note with the context is plenty. I read every message myself.</p><p class="actions">${btn('/contact/', 'Start a conversation')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/advisory/', 'Working with me', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</div>`)}`;
   return {
     path: '/', title: 'Mark DeLeap King | Technology executive, founder and advisor',
-    description: 'Mark DeLeap King: technology executive with more than 20 years across product, programs, engineering, IT, security, AI and operations. Founder of CloudVerg, advisor, previously Google and GE Digital.',
+    description: 'Mark DeLeap King: technology executive with more than 30 years across product, programs, engineering, IT, security, AI and operations. Founder of CloudVerg, advisor, previously Google and GE Digital.',
     current: '/', og: 'og/home.png', bodyClass: 'is-home', body,
     ld: [profilePageLd(`${SITE.url}/`, 'Mark DeLeap King', SITE.titleLine), websiteLd()],
   };
@@ -235,7 +235,7 @@ export function about() {
 <section class="wrap block"><h2>Company</h2><p>I founded and run <a href="${SITE.company}">CloudVerg</a>, a software company that builds and operates the products described in the <a href="/work/">case studies</a>.</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</section>`;
   return {
     path: '/about/', title: 'About Mark DeLeap King | Technology executive and founder of CloudVerg',
-    description: 'About Mark DeLeap King: more than 20 years of technology leadership, SVP at a listed biopharmaceutical company, GE Digital and Google, then founder of CloudVerg, running live products with AI agents.',
+    description: 'About Mark DeLeap King: more than 30 years of technology leadership, SVP at a listed biopharmaceutical company, GE Digital and Google, then founder of CloudVerg, running live products with AI agents.',
     current: '/about/', og: 'og/about.png', body,
     ld: [profilePageLd(`${SITE.url}/about/`, 'About Mark DeLeap King', LONG_BIO[0]), breadcrumbLd([['Home', '/'], ['About', '/about/']])],
   };

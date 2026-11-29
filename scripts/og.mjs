@@ -19,11 +19,11 @@ h1{font:800 ${size}px/1.0 ui-sans-serif,system-ui,-apple-system,Arial,sans-serif
 p{margin:0;color:#c9ccdc;max-width:980px}.f{font:26px ui-monospace,Menlo,monospace;color:#a7acc0}</style>
 <div><div class=k>${kicker}</div><h1>${title}</h1><div class=r></div></div><p>${sub}</p><div class=f>markdeleapking.com</div>`;
 const jobs = [
-  ['home', card('Technology executive', 'Mark DeLeap King', 'More than 20 years across product, programs, engineering, IT, security, AI and operations. Founder, advisor, ex-Google, ex-GE Digital.')],
+  ['home', card('Technology executive', 'Mark DeLeap King', 'More than 30 years across product, programs, engineering, IT, security, AI and operations. Founder, advisor, ex-Google, ex-GE Digital.')],
   ['generic', card('Case study', 'Mark DeLeap King', 'How I design, build and run production platforms, and lead the engineering behind them.')],
   ['range', card('Range', 'Every discipline, with proof', 'Executive leadership, product, programs, IT, security, AI, SRE, budgets and capital, and more. Mark DeLeap King.', 92)],
   ['resume', card('Resume', 'Mark DeLeap King', 'Technology executive across product, programs, engineering, IT, security and AI. GE Digital, Google, Founder of CloudVerg.')],
-  ['about', card('About', 'Mark DeLeap King', 'More than 20 years leading technology end to end. Executive and advisor, founder of CloudVerg, previously Google and GE Digital.')],
+  ['about', card('About', 'Mark DeLeap King', 'More than 30 years leading technology. Executive and advisor, founder of CloudVerg, previously Google and GE Digital.')],
   ['work', card('Case studies', 'Products I designed, built and run', 'The Verg platform, ERPSav, Coprsetr, OneLifeVibe, PersonalAgent and how I run engineering with AI agents.', 84)],
   ['contact', card('Contact', 'Send me a message', 'Executive roles, advisory work, board conversations or an introduction. Mark DeLeap King, technology executive.', 96)],
   ['experience', card('Experience', 'Every role, in depth', 'The context, the mandate, what I did and what it taught me. Mark DeLeap King, technology executive and founder of CloudVerg.', 96)],

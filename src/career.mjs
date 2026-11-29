@@ -6,7 +6,7 @@ export const HOME = {
   positioning: "I've spent my career helping companies build technology their customers can rely on. These days a lot of that work is about bringing AI into a team while keeping cost, security and quality where they should be.",
   currently: "Right now I'm running CloudVerg and building the Verg platform, writing about leadership and AI, and talking with a few companies and boards about executive and advisory work.",
   proof: [
-    ['20+', 'years leading technology'],
+    ['30+', 'years leading technology'],
     ['SVP', 'Technology at a publicly listed company'],
     ['2', 'companies founded'],
     ['3', 'continents of delivery centers led at GE Digital'],
@@ -158,7 +158,7 @@ export const ROLES = [
 
 export const LEADERSHIP = {
   intro: [
-    "I've written down how I lead, so that a new colleague, a CEO or a board knows what to expect before we start. It draws on more than 20 years in very different places: a listed biopharmaceutical company, a global industrial engineering organization, Google, two companies of my own, and now a team of AI agents.",
+    "I've written down how I lead, so that a new colleague, a CEO or a board knows what to expect before we start. It draws on more than 30 years in very different places: a listed biopharmaceutical company, a global industrial engineering organization, Google, two companies of my own, and now a team of AI agents.",
     "I judge myself by how well the people around me do. Most of my job is making the goal clear, getting obstacles out of the way and keeping our promises to customers. When something goes wrong, I answer for it first.",
   ],
   sections: [

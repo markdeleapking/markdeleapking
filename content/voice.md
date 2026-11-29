@@ -25,7 +25,7 @@ A seasoned technology executive who measures himself by how well the people arou
 - self-description as an engineer only; he is a leader across functions who also builds
 
 ## What must not change
-- Facts: names, titles, dates, products, numbers already on the site. Add no claim. Remove none that the owner asked to show (board and advisory, seniority, capital, 20+ years, SVP, founder twice, Google, GE Digital).
+- Facts: names, titles, dates, products, numbers already on the site. Add no claim. Remove none that the owner asked to show (board and advisory, seniority, capital, 30+ years, SVP, founder twice, Google, GE Digital).
 - Owner rules in profile.md: no headcounts, no city, no dollar figures, no member counts, no disclaimers, no labels, nothing internal, the name is Mark DeLeap King.
 - AI work stays: CloudVerg really is built with AI agents as the engineering team. Describe it the way a leader describes a team he runs, in human words.
 - Structure, ids, links, slugs, HTML, and exact strings that scripts/check.mjs looks for.

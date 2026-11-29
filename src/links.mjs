@@ -41,8 +41,8 @@ export const casesForEssay = (slug) => Object.keys(CASE_ESSAYS).filter((c) => CA
 // The on-page headline and summary keep their full wording.
 const N = ' | Mark DeLeap King';
 export const SEO = {
-  '/': { description: 'Mark DeLeap King is a technology executive with 20+ years in product, programs, engineering, IT, security and AI. Founder of CloudVerg and advisor, ex-Google.' },
-  '/about/': { title: 'About Mark DeLeap King, technology executive', description: 'Mark DeLeap King has led technology for more than 20 years: SVP at a listed biopharmaceutical company, GE Digital, Google, and now founder of CloudVerg.' },
+  '/': { description: 'Mark DeLeap King is a technology executive with 30+ years in product, programs, engineering, IT, security and AI. Founder of CloudVerg and advisor, ex-Google.' },
+  '/about/': { title: 'About Mark DeLeap King, technology executive', description: 'Mark DeLeap King has led technology for more than 30 years: SVP at a listed biopharmaceutical company, GE Digital, Google, and now founder of CloudVerg.' },
   '/advisory/': { description: 'Working with Mark DeLeap King: executive roles, advisory and board work. What each looks like, who it fits, how an engagement runs and common questions.' },
   '/contact/': { description: 'Contact Mark DeLeap King with the message form, by LinkedIn or through the CloudVerg contact page. Executive roles, advisory work and introductions are welcome.' },
   '/now/': { description: 'What Mark DeLeap King is working on and thinking about right now: running CloudVerg, writing about leadership and AI, and talking with companies and boards.' },
