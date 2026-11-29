@@ -5,10 +5,12 @@ import { diagram } from './diagram.mjs';
 import { asset, profilePageLd, websiteLd, breadcrumbLd } from './layout.mjs';
 import { RANGE, RANGE_INTRO, tierOf, GALLERY_META } from './range.mjs';
 import { caseDates, monthYear } from './dates.mjs';
+import { HOME, ROLES } from './career.mjs';
+import { ESSAYS } from './writing.mjs';
+import { mail, btn, sec } from './ui.mjs';
+import { experience, leadership, writingIndex, essayPages, advisory, now, essayCard, startHere } from './pages-career.mjs';
 
 const study = (slug) => STUDIES.find((s) => s.slug === slug);
-const mail = () => (SITE.email ? `<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>` : '');
-const btn = (href, text, kind = 'primary', extra = '') => `<a class="btn btn-${kind}" href="${href}"${extra}>${text}</a>`;
 
 function img(name, w, h, alt, cls = '') {
   return `<img${cls ? ` class="${cls}"` : ''} src="${asset(`img/${name}`)}" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
@@ -22,16 +24,12 @@ function desktopShot(s) {
   const [w, h] = SHOT_H[s.img] || [1200, 750];
   return `<figure class="shot">${frame(`<img src="${a1200}" srcset="${a640} 640w, ${a1200} 1200w" sizes="(min-width: 62rem) 56rem, calc(100vw - 2rem)" width="${w}" height="${h}" alt="${esc(s.imgAlt)}" loading="lazy" decoding="async">`)}</figure>`;
 }
-const sec = (num, id, title, inner, cls = '') => `<section class="wrap sec${cls ? ' ' + cls : ''}" id="${id}" aria-labelledby="${id}-h"><header class="sec-h"><span class="num" aria-hidden="true">${num}</span><h2 id="${id}-h">${title}</h2></header>${inner}</section>`;
 
 function card(s) {
   return `<li class="card"><a href="/work/${s.slug}/"><span class="tag">${esc(s.tag)}</span><h3>${esc(s.title)}</h3><p>${esc(s.kicker)}</p><span class="more">Read the case study</span></a></li>`;
 }
 
 // ---------- Home ----------
-const CHIPS = ['12+ live products', 'AI agents as the team'];
-const GLANCE = [['GE Digital', ' (now part of GE Vernova)', 'Senior Director, Engineering', '2019 to 2022'], ['Google', '', 'Engineering productivity for privacy, safety and security', '2022 to 2023'], ['CloudVerg', '', 'Founder', '2014 to 2018 and 2023 to present']];
-
 const hostOf = (u) => u.replace(/^https:\/\//, '').replace(/\/$/, '');
 const initials = (n) => n.replace(/[^A-Za-z]/g, '').slice(0, 2);
 const links = (g, m, visit = 'Visit') => `<p class="gl"><a class="vis" href="${g.url}" rel="noopener" target="_blank">${visit}<span class="sr"> ${esc(g.name)} (opens the live site in a new tab)</span></a>${m.slug ? `<a href="/work/${m.slug}/">Case study<span class="sr"> for ${esc(g.name)}</span></a>` : ''}</p>`;
@@ -62,25 +60,29 @@ function rangeCards(detail = false) {
 }
 
 export function home() {
-  const roles = LOOKING_FOR.roles.map((r) => `<li>${esc(r)}</li>`).join('');
+  const timeline = ROLES.map((r) => `<li><p class="when">${esc(r.dates)}</p><div class="tl-b"><h3>${esc(r.role)}</h3><p class="org">${esc(r.org)}</p><p>${esc(r.summary)}</p><p class="tl-more"><a href="/experience/#${esc(r.id)}">Read about this role<span class="sr"> at ${esc(r.org)}</span></a></p></div></li>`).join('');
+  const writing = ESSAYS.length
+    ? `<p class="sec-lead">Essays on leading technology, products, programs, security and AI, written from the work.</p><ul class="cards cards-wide">${startHere().map(essayCard).join('')}</ul><p class="more-link"><a href="/writing/">All writing</a></p>`
+    : `<p class="sec-lead">Articles on leading technology, written from the work.</p><ul class="plain">${WRITING.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul><p class="more-link"><a href="/writing/">All writing</a></p>`;
+  const ways = HOME.ways.map((w) => `<li class="card"><a href="${esc(w.href)}"><h3>${esc(w.h)}</h3><p>${esc(w.t)}</p><span class="more">Read more<span class="sr"> about ${esc(w.h)}</span></span></a></li>`).join('');
   const body = `<section class="hero wrap" aria-labelledby="top">
 <div class="hero-text stagger">
-<p class="eyebrow"><span class="num" aria-hidden="true">01</span> Open to roles across the United States</p>
 <h1 id="top">${SITE.name}</h1>
 <span class="rule" aria-hidden="true"></span>
-<p class="hero-line">More than 20 years leading technology end to end: product, programs, platforms, IT, security and operations. Executive, founder and advisor. And I still build.</p>
-<p class="hero-sub">${esc(SITE.titleLine)}</p>
-<p class="actions">${btn('/resume/', 'View resume')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/contact/', 'Send a message', 'secondary')}${SITE.email ? btn('mailto:' + esc(SITE.email), 'Email', 'secondary') : ''}</p>
-<ul class="chips">${CHIPS.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
+<p class="lede">${esc(SITE.titleLine)}</p>
+<p class="hero-sub">${esc(HOME.positioning)}</p>
+<p class="currently"><span class="lbl">Currently</span>${esc(HOME.currently)}</p>
+<p class="actions">${btn('/experience/', 'Experience')}${btn('/writing/', 'Writing', 'secondary')}${btn('/advisory/', 'Working with me', 'secondary')}${btn('/resume/', 'Resume', 'secondary')}</p>
 </div>
 <figure class="hero-photo"><div class="ring"><img src="${asset('img/mark-480.webp')}" srcset="${asset('img/mark-240.webp')} 240w, ${asset('img/mark-480.webp')} 480w" sizes="(min-width: 48rem) 22rem, 70vw" width="480" height="480" alt="Mark DeLeap King" fetchpriority="high" decoding="async"></div></figure>
 </section>
-<section class="wrap glance" aria-labelledby="glance-h"><h2 id="glance-h" class="mono-l">Career at a glance</h2><ul>${GLANCE.map(([o, n, t, y]) => `<li><span class="nm"><strong>${esc(o)}</strong>${esc(n)}</span><span>${esc(t)}</span><span class="yrs mono">${esc(y)}</span></li>`).join('')}</ul><p class="more-link"><a href="#experience">Full experience</a></p></section>
-<nav class="wrap onpage" aria-label="On this page"><span class="mono-l">On this page</span><ul><li><a href="#products">Products</a></li><li><a href="#range">Range</a></li><li><a href="#agents">How I run AI agents</a></li><li><a href="#platform">Platform</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul></nav>
-${sec('02', 'products', 'Open them. They are live.', `<p class="sec-lead">Designed, built and run by me. Each opens the live site.</p>${showcase()}<p class="more-link"><a href="/work/">All case studies</a></p>`)}
-${sec('03', 'range', 'Range', `<p class="sec-lead">${esc(RANGE_INTRO)}</p>${rangeCards()}<p class="more-link"><a href="/range/">See the proof for every discipline</a></p>`)}
+<section class="wrap proof-band" aria-label="At a glance"><ul class="proofs">${HOME.proof.map(([v, l]) => `<li><span class="pv">${esc(v)}</span><span class="pl">${esc(l)}</span></li>`).join('')}</ul></section>
+<nav class="wrap onpage" aria-label="On this page"><span class="mono-l">On this page</span><ul><li><a href="#career">Career</a></li><li><a href="#products">Selected work</a></li><li><a href="#range">Range</a></li><li><a href="#agents">How I run AI agents</a></li><li><a href="#platform">Platform</a></li><li><a href="#lead">How I lead</a></li><li><a href="#writing">Writing</a></li><li><a href="#contact">Working together</a></li></ul></nav>
+${sec('01', 'career', 'Career', `<ol class="timeline">${timeline}</ol><p class="more-link"><a href="/experience/">Full experience</a><span class="sep" aria-hidden="true">/</span><a href="/resume/">Resume</a></p>`)}
+${sec('02', 'products', 'Selected work', `<p class="sec-lead">Designed, built and run by me. Each opens the live site.</p>${showcase()}<p class="more-link"><a href="/work/">All case studies</a></p>`)}
+${sec('', 'range', 'Range', `<p class="sec-lead">${esc(RANGE_INTRO)}</p>${rangeCards()}<p class="more-link"><a href="/range/">See the proof for every discipline</a></p>`)}
 <div class="wrap duo">
-<section class="sec bento" id="agents" aria-labelledby="agents-h"><header class="sec-h"><span class="num" aria-hidden="true">04</span><h2 id="agents-h">How I run AI agents as an engineering team</h2></header>
+<section class="sec bento" id="agents" aria-labelledby="agents-h"><header class="sec-h"><h2 id="agents-h">How I run AI agents as an engineering team</h2></header>
 ${diagram({ id: 'ag', title: 'How AI agents work as an engineering team', desc: 'A person sets the goal. A planner writes briefs. Workers build. The planner reviews. Tests and health checks gate the release. Then it ships and is measured.', layers: [
   { boxes: ['You set the goal'], via: '' },
   { boxes: ['Planner writes the brief'], via: 'goal, files, rules, done', accent: 0 },
@@ -91,7 +93,7 @@ ${diagram({ id: 'ag', title: 'How AI agents work as an engineering team', desc: 
 ] })}
 <ul class="caps"><li>A planner model writes a brief for every task: goal, files, rules and what done looks like.</li><li>Cheaper worker models do the bulk. Nothing counts as done until the planner reviews it.</li><li>Tests and health checks gate every release. Anything risky goes back to a person.</li></ul>
 <p class="more-link"><a href="/work/ai-native-engineering/">Read how I run agents</a></p></section>
-<section class="sec bento" id="platform" aria-labelledby="platform-h"><header class="sec-h"><span class="num" aria-hidden="true">05</span><h2 id="platform-h">The platform underneath</h2></header>
+<section class="sec bento" id="platform" aria-labelledby="platform-h"><header class="sec-h"><h2 id="platform-h">The platform underneath</h2></header>
 ${diagram({ id: 'pl', title: 'The platform underneath the products', desc: 'People and AI assistants sign in once and reach products through an MCP gateway. Live products publish signed events to a shared fabric. A private WireGuard mesh and monitors sit underneath.', layers: [
   { boxes: ['People', 'AI assistants'], via: '' },
   { boxes: ['One sign-on', 'MCP gateway'], via: '', accent: 1 },
@@ -102,11 +104,9 @@ ${diagram({ id: 'pl', title: 'The platform underneath the products', desc: 'Peop
 <ul class="caps"><li>One sign-on across the network, and an MCP gateway so AI assistants can act with a person's permission.</li><li>Products publish signed events to a shared fabric instead of calling each other.</li><li>A private mesh underneath, with monitors and a public status page watching everything.</li></ul>
 <p class="more-link"><a href="/work/running-the-fleet/">How I run the fleet</a> <span class="sep" aria-hidden="true">/</span> <a href="/work/onelifevibe-platform/">The sign-on and gateway</a></p></section>
 </div>
-<section class="wrap strip" aria-label="How I work"><h2 class="sr">How I work</h2><ul>${PRINCIPLES.map(([h, t]) => `<li><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></section>
-${sec('06', 'experience', 'Experience', `<ol class="timeline">${EXPERIENCE.map((e) => `<li><p class="when">${esc(e.dates)}</p><div class="tl-b"><h3>${esc(e.short || e.role)}</h3><p class="org">${esc(e.org)}</p><p>${esc(e.line)}</p></div></li>`).join('')}</ol><p class="more-link"><a href="/resume/">Full resume</a></p>`)}
-${sec('07', 'contact', 'What I am looking for', `<div class="looking"><div><p class="big">${esc(LOOKING_FOR.lead)}</p><ul class="plain">${roles}</ul><p>${esc(LOOKING_FOR.close)}</p><p class="muted">${esc(LOOKING_FOR.where)}</p></div>
-<div class="cta"><p class="mono-l">Say hello</p><p>The quickest way to reach me is a message on LinkedIn.</p><p class="actions">${btn(SITE.linkedin, 'LinkedIn')}${btn('/contact/', 'Send a message', 'secondary')}${btn('/resume/', 'View resume', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</div></div>`)}
-<section class="wrap writing" aria-labelledby="writing-h"><h2 id="writing-h">Writing</h2><ul>${WRITING.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}<li>Book: <a href="${SITE.book}"><em>Perceptions &amp; Realities</em></a> (2025)</li></ul></section>`;
+${sec('03', 'lead', 'How I lead', `<p class="sec-lead">Six rules I hold to in every product and team. The full operating manual is one page away.</p><div class="strip"><ul>${PRINCIPLES.map(([h, t]) => `<li><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></div><p class="more-link"><a href="/leadership/">Read how I lead</a></p>`)}
+${sec('04', 'writing', 'Writing', writing)}
+${sec('05', 'contact', 'Working together', `${ways ? `<ul class="cards ways">${ways}</ul>` : ''}<div class="cta"><p class="mono-l">Say hello</p><p>A short note with the context is plenty. I read every message myself.</p><p class="actions">${btn('/contact/', 'Start a conversation')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/advisory/', 'Working with me', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</div>`)}`;
   return {
     path: '/', title: 'Mark DeLeap King | Technology executive, founder and advisor',
     description: 'Mark DeLeap King: technology executive with more than 20 years across product, programs, engineering, IT, security, AI and operations. Founder of CloudVerg, advisor, previously Google and GE Digital.',
@@ -164,7 +164,7 @@ ${s.img ? `<figure class="phone">${img(`${s.img}-mobile-420.webp`, 420, PHONE_H[
 <section><h2>What it shows about how I lead</h2>${s.leads.map((p) => `<p>${esc(p)}</p>`).join('')}</section>
 ${s.stack ? `<section><h2>Stack</h2><p class="muted">${esc(s.stack)}</p></section>` : ''}
 <nav class="pager" aria-label="More case studies"><a href="/work/${prev.slug}/"><span>Previous</span>${esc(prev.title)}</a><a href="/work/${next.slug}/"><span>Next</span>${esc(next.title)}</a></nav>
-<p class="actions">${btn('/contact/', 'Talk to me about a role')}${btn('/resume/', 'View resume', 'secondary')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}</p>
+<p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/resume/', 'View resume', 'secondary')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}</p>
 </article>`;
 }
 
@@ -208,6 +208,7 @@ export function resume() {
 }
 
 // ---------- About ----------
+const bio = (label, paras) => `<details class="bio"><summary>${label}</summary><div class="bio-text">${paras.map((p) => `<p>${esc(p)}</p>`).join('')}</div></details>`;
 export function about() {
   const body = `<div class="wrap page-head hero-band"><p class="eyebrow">About</p><h1>About Mark DeLeap King</h1><span class="rule" aria-hidden="true"></span><p class="lede">${esc(SITE.titleLine)}</p></div>
 <div class="wrap about">
@@ -216,10 +217,11 @@ export function about() {
 <p class="actions">${btn('/resume/', 'View resume')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/contact/', 'Send a message', 'secondary')}${SITE.email ? btn('mailto:' + esc(SITE.email), 'Email', 'secondary') : ''}</p></div>
 </div>
 <section class="wrap block"><h2>What I bring</h2><ul class="bring">${BRING.map(([h, t]) => `<li><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></section>
-<section class="wrap block"><h2>What I am looking for</h2><p>${esc(LOOKING_FOR.lead)}</p><ul class="plain">${LOOKING_FOR.roles.map((r) => `<li>${esc(r)}</li>`).join('')}</ul><p>${esc(LOOKING_FOR.close)}</p><p class="muted">${esc(LOOKING_FOR.where)}</p></section>
+<section class="wrap block" aria-labelledby="wt-h"><h2 id="wt-h">Working together</h2><p>I work with companies as an executive, as an advisor and on boards. What each looks like, and how to start, is on the <a href="/advisory/">working with me</a> page. If you would rather just talk, <a href="/contact/">start a conversation</a>.</p><p class="actions">${btn('/advisory/', 'Working with me')}${btn('/contact/', 'Start a conversation', 'secondary')}</p></section>
 <section class="wrap block"><h2>Education and credentials</h2><ul class="plain">${EDUCATION.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
 <section class="wrap block"><h2>Book</h2><p><a href="${SITE.book}"><em>Perceptions &amp; Realities</em></a> (2025).</p></section>
-<section class="wrap block"><h2>Writing</h2><ul class="plain">${WRITING.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul></section>
+<section class="wrap block"><h2>Writing</h2><ul class="plain">${WRITING.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul><p><a href="/writing/">All essays and articles</a></p></section>
+<section class="wrap block bios" id="bios" aria-labelledby="bios-h"><h2 id="bios-h">Bios for introductions</h2><p class="muted">Three lengths, ready to copy for a program, a panel or an introduction.</p>${bio('Short', [SITE.titleLine])}${bio('Medium', [BIO_SHORT])}${bio('Long', LONG_BIO)}</section>
 <section class="wrap block"><h2>Company</h2><p>I founded and run <a href="${SITE.company}">CloudVerg</a>, a software company that builds and operates the products described in the <a href="/work/">case studies</a>.</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</section>`;
   return {
     path: '/about/', title: 'About Mark DeLeap King | Technology executive and founder of CloudVerg',
@@ -237,12 +239,12 @@ export function contact() {
 ${f('c-name', 'Name <span class="req">(required)</span>', '<input id="c-name" name="name" type="text" required maxlength="120" autocomplete="name" autocapitalize="words" enterkeyhint="next" aria-describedby="c-name-h">', 'Your full name.')}
 ${f('c-email', 'Email <span class="req">(required)</span>', '<input id="c-email" name="email" type="email" required maxlength="200" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-describedby="c-email-h">', 'I use it only to reply.')}
 ${f('c-company', 'Company <span class="opt">(optional)</span>', '<input id="c-company" name="company" type="text" maxlength="160" autocomplete="organization" autocapitalize="words" enterkeyhint="next">')}
-${f('c-topic', 'What is this about?', '<select id="c-topic" name="topic"><option value="role">A role</option><option value="advisory">A board or advisory role</option><option value="introduction">An introduction</option><option value="speaking">Speaking or writing</option><option value="other">Something else</option></select>')}
+${f('c-topic', 'What is this about?', '<select id="c-topic" name="topic"><option value="role">An executive role</option><option value="advisory">A board or advisory role</option><option value="introduction">An introduction</option><option value="speaking">Speaking or writing</option><option value="other">Something else</option></select>')}
 ${f('c-message', 'Message <span class="req">(required)</span>', '<textarea id="c-message" name="message" required rows="7" maxlength="4000" autocapitalize="sentences" aria-describedby="c-message-h"></textarea>', 'Up to 4000 characters.')}
 <p class="actions"><button class="btn btn-primary" type="submit">Send message</button></p>
 <p class="muted">Your message goes straight to me.</p>
 </form>`;
-  const body = `<div class="wrap page-head hero-band"><p class="eyebrow">Say hello</p><h1>Contact</h1><span class="rule" aria-hidden="true"></span><p class="lede">Recruiters and hiring leaders are welcome. A short note about the role and the company is plenty.</p></div>
+  const body = `<div class="wrap page-head hero-band"><p class="eyebrow">Say hello</p><h1>Contact</h1><span class="rule" aria-hidden="true"></span><p class="lede">Executive roles, advisory work, board conversations or an introduction: a short note with the context is plenty. I read every message myself.</p></div>
 <div class="wrap block contact-grid"><section class="cform-wrap" aria-labelledby="form-h"><h2 id="form-h">Send a message</h2>${form}</section>
 <aside class="routes-col" aria-label="Other ways to reach me"><ul class="routes">
 <li><h2>LinkedIn</h2><p>The quickest route. Send a message on LinkedIn.</p><p>${btn(SITE.linkedin, 'Message me on LinkedIn')}</p><p class="muted">Or <a href="/mark-deleap-king.vcf" download type="text/vcard">save my contact card</a> to your phone or address book.</p></li>
@@ -276,6 +278,8 @@ export function notFound() {
 <ul class="nf-list">
 <li><a href="/work/verg-console/">The Verg platform case study</a>: networking, security and monitoring in one console</li>
 <li><a href="/work/">All case studies</a>: the products I designed, built and run</li>
+<li><a href="/experience/">Experience</a>: every role, in depth</li>
+<li><a href="/writing/">Writing</a>: essays on leading technology</li>
 <li><a href="/range/">Range</a>: every discipline, with proof</li>
 <li><a href="/resume/">Resume</a>: also as a PDF</li>
 <li><a href="/contact/">Contact</a>: send me a message</li>
@@ -284,4 +288,4 @@ export function notFound() {
   };
 }
 
-export const allPages = () => [home(), workIndex(), rangePage(), ...casePages(), resume(), about(), contact(), contactSent(), contactError(), notFound()];
+export const allPages = () => [home(), experience(), leadership(), writingIndex(), ...essayPages(), advisory(), now(), workIndex(), rangePage(), ...casePages(), resume(), about(), contact(), contactSent(), contactError(), notFound()];

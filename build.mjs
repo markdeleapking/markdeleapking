@@ -8,6 +8,7 @@ import { A, render } from './src/layout.mjs';
 import { allPages } from './src/pages.mjs';
 import { STUDIES, ORDER } from './src/work.mjs';
 import { caseDates } from './src/dates.mjs';
+import { ESSAYS } from './src/writing.mjs';
 
 // The one place to set a public contact address. Leave empty until the owner chooses one:
 // when non-empty it renders a mailto link on home, about and contact, and adds email to the JSON-LD.
@@ -60,6 +61,7 @@ const pageDates = existsSync(PAGE_DATES_FILE) ? JSON.parse(readFileSync(PAGE_DAT
   const { createHash } = await import('node:crypto');
   const stamp = new Date().toISOString().slice(0, 10);
   let dirty = false;
+  const firstRun = Object.keys(pageDates).length === 0;
   for (const p of pages.filter((x) => !x.noindex)) {
     const file = p.path.endsWith('.html') ? join(OUT, p.path) : join(OUT, p.path, 'index.html');
     const html = readFileSync(file, 'utf8');
@@ -67,7 +69,7 @@ const pageDates = existsSync(PAGE_DATES_FILE) ? JSON.parse(readFileSync(PAGE_DAT
     const text = main.replace(/<[^>]+>/g, ' ').replace(/Updated [A-Z][a-z]+ \d{4}/g, '').replace(/\s+/g, ' ').trim();
     const hash = createHash('sha256').update(text).digest('hex').slice(0, 16);
     const old = pageDates[p.path];
-    if (!old || old.hash !== hash) { const slug = (p.path.match(/^\/work\/([^/]+)\/$/) || [])[1]; pageDates[p.path] = { hash, modified: old ? stamp : (slug && caseDates(slug) ? caseDates(slug).modified : '2026-11-25') }; dirty = true; }
+    if (!old || old.hash !== hash) { const slug = (p.path.match(/^\/work\/([^/]+)\/$/) || [])[1]; pageDates[p.path] = { hash, modified: old ? stamp : (slug && caseDates(slug) ? caseDates(slug).modified : (firstRun ? '2026-11-25' : stamp)) }; dirty = true; }
     // ProfilePage dateModified follows the page's real content date.
     const fixed = html.replace(/"dateModified":"\d{4}-\d{2}-\d{2}"(?=,"mainEntity")/, `"dateModified":"${pageDates[p.path].modified}"`);
     if (fixed !== html) writeFileSync(file, fixed);
@@ -121,17 +123,19 @@ writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify({
   writeFileSync(join(OUT, 'mark-deleap-king.vcf'), lines.map(fold).join('\r\n') + '\r\n');
 }
 
-// Atom feed of case studies (RFC 4287): updated per study only when its content changes (see src/dates.mjs).
+// Atom feed (RFC 4287) of essays and case studies. A case study's updated date moves only when its content changes (see src/dates.mjs);
+// an essay's updated date is its published date.
 {
   const x = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const ordered = ORDER.map((slug) => STUDIES.find((st) => st.slug === slug)).filter(Boolean);
   const stamp = (d) => `${d}T00:00:00Z`;
-  const newest = ordered.map((st) => caseDates(st.slug).modified).sort().at(-1);
-  const entries = ordered.map((st) => {
-    const d = caseDates(st.slug);
-    return `<entry><title>${x(st.title)}</title><link rel="alternate" type="text/html" href="${SITE.url}/work/${st.slug}/"/><id>${SITE.url}/work/${st.slug}/</id><published>${stamp(d.published)}</published><updated>${stamp(d.modified)}</updated><summary>${x(st.kicker)}</summary><category term="${x(st.tag)}"/></entry>`;
-  }).join('\n');
-  writeFileSync(join(OUT, 'feed.xml'), `<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>${x(SITE.name)}: case studies</title><subtitle>${x(SITE.titleLine)}</subtitle><link rel="self" type="application/atom+xml" href="${SITE.url}/feed.xml"/><link rel="alternate" type="text/html" href="${SITE.url}/work/"/><id>${SITE.url}/feed.xml</id><updated>${stamp(newest)}</updated><author><name>${x(SITE.name)}</name><uri>${SITE.url}/</uri></author>\n${entries}\n</feed>\n`);
+  const items = [
+    ...ESSAYS.map((e) => ({ path: `/writing/${e.slug}/`, title: e.title, published: e.published, updated: e.published, summary: e.summary, tag: e.tag })),
+    ...ordered.map((st) => { const d = caseDates(st.slug); return { path: `/work/${st.slug}/`, title: st.title, published: d.published, updated: d.modified, summary: st.kicker, tag: st.tag }; }),
+  ].sort((a, b) => (a.updated < b.updated ? 1 : a.updated > b.updated ? -1 : 0));
+  const newest = items.map((i) => i.updated).sort().at(-1);
+  const entries = items.map((i) => `<entry><title>${x(i.title)}</title><link rel="alternate" type="text/html" href="${SITE.url}${i.path}"/><id>${SITE.url}${i.path}</id><published>${stamp(i.published)}</published><updated>${stamp(i.updated)}</updated><summary>${x(i.summary)}</summary><category term="${x(i.tag)}"/></entry>`).join('\n');
+  writeFileSync(join(OUT, 'feed.xml'), `<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>${x(SITE.name)}: writing and case studies</title><subtitle>${x(SITE.titleLine)}</subtitle><link rel="self" type="application/atom+xml" href="${SITE.url}/feed.xml"/><link rel="alternate" type="text/html" href="${SITE.url}/writing/"/><id>${SITE.url}/feed.xml</id><updated>${stamp(newest)}</updated><author><name>${x(SITE.name)}</name><uri>${SITE.url}/</uri></author>\n${entries}\n</feed>\n`);
 }
 
 // Speculation rules (delivered by the Speculation-Rules response header, so no inline script and no CSP change):
@@ -159,7 +163,7 @@ const llms = `# ${SITE.name}
 
 ${BIO_SHORT}
 
-## Roles I am looking for
+## Where I can help
 
 ${LOOKING_FOR.roles.map((r) => `- ${r}`).join('\n')}
 
@@ -171,7 +175,11 @@ ${EXPERIENCE.map((e) => `- ${e.role}, ${e.org}, ${e.dates}`).join('\n')}
 
 ## Pages
 
-${['/', '/range/', '/resume/', '/about/', '/work/', '/contact/'].map(line).join('\n')}
+${['/', '/experience/', '/leadership/', '/writing/', '/advisory/', '/now/', '/range/', '/resume/', '/about/', '/work/', '/contact/'].map(line).join('\n')}
+
+## Writing
+
+${ESSAYS.length ? ESSAYS.map((e) => line(`/writing/${e.slug}/`)).join('\n') : `- [All writing](${SITE.url}/writing/): essays and articles`}
 
 ## Case studies
 
@@ -186,7 +194,7 @@ ${SITE.email ? `\n## Contact\n\n- Email: ${SITE.email}\n` : ''}
 
 ## Feeds
 
-- [Case studies feed (Atom)](${SITE.url}/feed.xml): new and updated case studies
+- [Writing and case studies feed (Atom)](${SITE.url}/feed.xml): new essays and updated case studies
 - [Full text (llms-full.txt)](${SITE.url}/llms-full.txt): every public page as plain Markdown in one file
 - [Contact card (vCard)](${SITE.url}/mark-deleap-king.vcf)
 `;

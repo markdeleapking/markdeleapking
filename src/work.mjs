@@ -4,21 +4,21 @@ export const STUDIES = [
   {
     slug: 'ai-native-engineering',
     title: 'Leading AI agents as an engineering team',
-    kicker: 'I lead the engineering at CloudVerg with a team of AI agents. A planner writes the briefs, workers do the bulk of the work, and I keep the risky decisions.',
-    desc: 'How Mark DeLeap King leads AI agents as an engineering team: written briefs, planner and worker models, review, cost routing and limits on what agents do alone.',
+    kicker: 'I lead engineering at CloudVerg with a team of AI agents. A planner writes the briefs, workers do most of the work, and the risky decisions stay with me.',
+    desc: 'Mark DeLeap King on leading AI agents as an engineering team, with written briefs, planner and worker models, review, cost routing and limits on what agents do alone.',
     tag: 'AI leadership',
     img: null,
     problem: [
-      'Many teams meet AI agents as a faster autocomplete. The question I care about is a leadership one. Who plans, who builds, who checks, what may an agent do alone, and what does it cost? I had to answer it in practice, because CloudVerg is founder-led and my engineering team is a set of agents.',
-      'The ways it goes wrong will be familiar to anyone who has led people. Work starts without a clear goal. A report says "done" and nobody looks. Expensive people do cheap work. Two people deploy over each other. I wrote down an operating model that prevents each of those on purpose.',
+      'Many teams meet AI agents as a faster autocomplete. I see it as a leadership question. Who plans, who builds, who checks, what may an agent do alone, and what does it cost? CloudVerg is founder-led and my engineering team is a set of agents, so I had to answer it in practice.',
+      'Anyone who has led people knows how this goes wrong. Work starts with no clear goal. A report says "done" and nobody checks it. Expensive people end up doing cheap work, and two people deploy over each other. So I wrote an operating model that rules each of those out.',
     ],
     built: [
-      ['A planner and workers.', 'The main session is the planner. It reads the request, reads enough to decide, writes the briefs, makes the judgement-heavy edits itself and reviews everything that comes back. Cheaper worker models do the bulk of the work: sweeps, mechanical edits, test runs, log and data pulls, deploy steps.'],
-      ['Four kinds of worker, chosen by the task.', 'A scout does read-only lookups and checks. A runner handles tests, builds and mechanical edits. A builder implements from a brief. An expert takes the pieces that need judgement: money paths, security, migrations, hard bugs and independent review. Choosing the type is the routing.'],
-      ['A brief for every handoff.', 'A worker knows only what the brief says, so every brief gives the goal and why, the exact files or area, the rules that apply, what is already ruled out, what done looks like and what to return. Workers don\'t decide scope. Anything unclear comes back to the planner.'],
+      ['A planner and workers.', 'The main session is the planner. It reads the request, reads enough to decide, writes the briefs, makes the judgment-heavy edits itself and reviews everything that comes back. Cheaper worker models do most of the work, such as sweeps, mechanical edits, test runs, log and data pulls and deploy steps.'],
+      ['Four kinds of worker.', 'A scout does read-only lookups and checks. A runner handles tests, builds and mechanical edits. A builder implements from a brief. An expert takes the pieces that need judgment, like money paths, security, migrations, hard bugs and independent review. Picking the type does the routing.'],
+      ['A brief for every handoff.', 'A worker knows only what the brief says, so each brief states the goal and the reason for it, the exact files or area, the rules that apply, what is already ruled out, what done looks like and what to return. Workers don\'t decide scope. Anything unclear comes back to the planner.'],
       ['Review as a habit.', 'A worker\'s report is a claim until someone checks it. The planner looks at the diff or the result. When a worker misses, I fix the brief first, and I move the task to a stronger model only if the brief was already clear.'],
-      ['Cost routing per task.', 'I want the most value for each dollar without giving up quality. Lookups go to the smallest model, routine builds to a mid-size one, and only the hard pieces to the strongest. Effort is set per task too, and it goes up for design, money, security and migrations.'],
-      ['Guard rails that stay put.', 'Agents hand sign-ins, passwords, payments, one-time codes and CAPTCHAs to a person, and anything risky waits for a decision. Inside written approvals they carry work through to a verified deploy. Anything outside those approvals waits for me.'],
+      ['Cost routing per task.', 'The goal is the most value per dollar with no loss of quality. Lookups go to the smallest model, routine builds to a mid-size one, and only the hard pieces to the strongest. Effort is set per task too, and it goes up for design, money, security and migrations.'],
+      ['Guard rails that stay put.', 'Agents hand sign-ins, passwords, payments, one-time codes and CAPTCHAs to a person. Inside written approvals they carry work through to a verified deploy, and anything outside those approvals waits for me.'],
     ],
     diagram: {
       title: 'How work moves between the planner, the workers and a person',
@@ -32,31 +32,31 @@ export const STUDIES = [
       ],
     },
     decisions: [
-      ['Judgement at the top, volume below.', 'The planner is the expensive seat and the workers are the cheaper ones. That only pays off when the planner knows exactly what is needed and says so. A vague brief wastes the savings, so the brief is where I put my care.'],
+      ['Judgment at the top, volume below.', 'The planner is the expensive seat and the workers are the cheaper ones. That pays off only when the planner knows exactly what\'s needed and says so. A vague brief wastes the savings, so I put my care into the brief.'],
       ['Every report gets checked.', 'Agents sound equally confident when they are right and when they are wrong. I look at the diff, the test output, a production request or a screenshot before I call anything done.'],
-      ['Load limits are part of the process.', 'Heavy steps run one at a time per machine, at low priority, with targeted tests instead of whole suites. The agents never starve the machines I work on or the databases behind live products.'],
-      ['Written rules between sessions.', 'Several agent sessions can work on the same fleet. After stale deploys from different sessions overwrote each other, I wrote the rule: push first, deploy from a clean copy of the pushed head, check that the live release matches origin, and never touch a site another session owns.'],
+      ['Load limits are part of the process.', 'Heavy steps run one at a time per machine, at low priority, with targeted tests instead of whole suites. The agents can\'t starve the machines I work on or the databases behind live products.'],
+      ['Written rules between sessions.', 'Several agent sessions can work on the same fleet. After stale deploys from different sessions overwrote each other, I wrote a rule. Push first, deploy from a clean copy of the pushed head, check that the live release matches origin, and never touch a site another session owns.'],
       ['A written quality bar.', 'The bar covers Core Web Vitals from real users, WCAG 2.2 AA, security habits from OWASP ASVS, delivery metrics from DORA and SRE practice, and honest cost.'],
     ],
     leads: [
-      'Adopting agents well is a management question before it is a tooling one. It takes clear delegation, a quality bar that doesn\'t depend on who wrote the code, review that can\'t be skipped, spending limits set up front and a clear line for what stays with a person. I\'ve led global engineering teams, and I use the same ideas with a team of agents.',
+      'Adopting agents well is a management question before it\'s a tooling one. It takes clear delegation, a quality bar that doesn\'t depend on who wrote the code, review that can\'t be skipped, spending limits set up front and a clear line around what stays with a person. I\'ve led global engineering teams, and the same habits apply to a team of agents.',
     ],
   },
   {
     slug: 'running-the-fleet',
     title: 'Keeping a dozen live products steady',
-    kicker: 'A reliability case study on the mesh, the monitors, the deploy path and the cost ceilings that keep a founder-led platform calm.',
-    desc: 'How Mark DeLeap King runs a dozen live products with AI agents as the team: WireGuard mesh, monitors, guarded deploys with rollback and AI spend caps.',
+    kicker: 'A look at the mesh, the monitors, the deploy path and the cost ceilings that keep a founder-led platform calm.',
+    desc: 'How Mark DeLeap King runs a dozen live products with AI agents as the team, covering the WireGuard mesh, monitors, guarded deploys with rollback and AI spend caps.',
     tag: 'Reliability',
     img: null,
     problem: [
-      'More than a dozen live products run on a handful of Linux servers. Each has its own database, release and brand, and I carry the pager. That only works if operations stay calm and predictable. Every deploy follows the same path, every failure shows up quickly, every risky action has a way back, and no single feature or model can run away with the bill.',
-      'I learned this discipline building the SRE and platform functions at GE Digital, alongside the engineering teams there. Today AI agents do the legwork and I stay accountable for every change.',
+      'More than a dozen live products run on a handful of Linux servers. Each has its own database, release and brand, and I carry the pager. That works only if operations stay calm and predictable. Every deploy takes the same path. Failures show up quickly, risky actions have a way back, and no single feature or model can run away with the bill.',
+      'I learned this building the SRE and platform functions at GE Digital, alongside the engineering teams there. Now AI agents do the legwork, and I answer for every change.',
     ],
     built: [
       ['A private mesh.', 'The servers and my laptop are joined in a WireGuard mesh run by the Verg console that I built, so internal traffic and admin access never depend on public addresses. Firewall rules allow the mesh explicitly, and a policy layer decides who talks to whom.'],
       ['Monitors and a public status page.', 'Monitors watch every public site, the mail ports and the certificates. They come with service level objectives, check-ins for scheduled jobs and a public status page.'],
-      ['One deploy path.', 'Push first, then deploy from a clean copy of the pushed head, never from a working tree. Before the switch, the script checks that the release now live is an ancestor of the one shipping, so one session can\'t overwrite another\'s work. Builds and checks run before the switch.'],
+      ['One deploy path.', 'Push first, then deploy from a clean copy of the pushed head, never from a working tree. Builds and checks run before the switch, and the script confirms that the live release is an ancestor of the one shipping, so one session can\'t overwrite another\'s work.'],
       ['Health checks and one-command rollback.', 'Each release is a folder and "current" is a symlink. The switch is atomic and a smoke test follows. A failed health check rolls back on its own, and one command returns to the previous release. Five releases are kept.'],
       ['Host deploy locks.', 'Only one heavy step (build, deploy, browser sweep) runs on a host at a time, at low priority. Scheduled jobs skip a run, without marking it failed, when load or memory is high.'],
       ['An AI gateway with hard caps.', 'Every product calls models through one gateway with a daily cap per product and a ceiling for the whole fleet. Over-budget calls get a clear refusal. It cut AI spend by more than 70 percent without switching a feature off.'],
@@ -75,33 +75,33 @@ export const STUDIES = [
     },
     decisions: [
       ['Field data before lab data.', 'A lab probe with a slowed CPU reported seconds of blocking time on a page whose real visitors saw a fast first paint. Now every performance pass starts from real-user data. I fix the worst host and path, then compare against production before shipping. One shared sign-in page was sending a full 1.77 MB framework stylesheet to every phone, so a build step now trims it to the classes the page uses.'],
-      ['A busy machine skips.', 'When a machine is busy, background jobs record a skipped run rather than a failure, so a busy machine doesn\'t page me.'],
+      ['A busy machine skips.', 'Background jobs on a busy machine log a skipped run and leave the failure count alone, so load doesn\'t page me.'],
       ['Held plans for the health agent.', 'I considered giving the health agent open access to fix incidents on its own. I chose held plans that an operator approves. It\'s slower, and it\'s the right call for a system that can touch databases.'],
-      ['Write the rule after the incident.', 'Several sites were once rolled back because sessions deployed stale, unpushed copies. That was a gap in how I ran the sessions, and the deploy rules above came directly from it, along with splitting sites between sessions and killing only the processes you started.'],
+      ['Write the rule after the incident.', 'Several sites were once rolled back because sessions deployed stale, unpushed copies. That was a gap in how I ran the sessions, and the deploy rules above came straight from it, along with splitting sites between sessions and killing only the processes a session started.'],
       ['Welcome good crawlers, challenge the rest.', 'A distributed scraper once drove one site into errors by hitting uncached pages. The fix was a targeted challenge rule for traffic that wasn\'t a verified bot. Search and AI crawlers stay welcome.'],
     ],
     leads: [
-      'I run operations so that a team could take them over: one documented path, locks instead of etiquette, rollbacks that take one command and numbers from real users. At larger sizes the same pattern becomes shared CI/CD, observability and incident management across product teams, which is what I built with the teams at GE Digital.',
+      'I run operations so a team could take them over. That means one documented path, locks instead of etiquette, rollbacks that take one command and numbers from real users. In a larger company the same pattern becomes shared CI/CD, observability and incident management across product teams, which is what I built with the teams at GE Digital.',
     ],
   },
   {
     slug: 'verg-console',
     title: 'Verg: networking, security and monitoring in one console',
     kicker: 'Seven products on one platform for teams that run their own machines. They cover a WireGuard mesh, zero-trust policy, monitoring, server health, data-lane planning, cloud blueprints and compliance evidence.',
-    desc: 'The Verg console: VergMesh, VergShield, VergMind, VergVitals, VergRail, VergForge and VergProof, tested on a real Linux kernel and validated with OpenTofu.',
+    desc: 'The Verg console, with VergMesh, VergShield, VergMind, VergVitals, VergRail, VergForge and VergProof, tested on a real Linux kernel and validated with OpenTofu.',
     tag: 'Platform',
     live: ['console.cloudverg.com', 'https://console.cloudverg.com'],
     img: null,
     problem: [
-      'A team that runs its own machines often ends up with a VPN tool, a firewall rule set, an uptime service, a spreadsheet for data transfers and some infrastructure code. None of them knows about the others, and when something breaks nobody can say which change caused it. That is a hard spot for the people on call.',
-      'I run exactly that kind of fleet, so I built one console where the network, the rules, the monitoring and the changes are one system. I use it for my own servers.',
+      'A team that runs its own machines often ends up with a VPN tool, a firewall rule set, an uptime service, a spreadsheet for data transfers and some infrastructure code. None of them knows about the others, and when something breaks nobody can say which change caused it. The people on call pay for that.',
+      'I run that kind of fleet myself, so I built one console that treats the network, the rules, the monitoring and the changes as one system. My own servers run on it.',
     ],
     built: [
       ['VergMesh.', 'WireGuard mesh networks. An agent on every machine fetches a plan and applies it. Machines behind NAT dial out, and a device can join with a link or a QR code, with its keys made in the browser.'],
-      ['VergShield.', 'Zero-trust policy for the mesh. Policies come with tests and a simulator, and start in watch mode before they enforce. Time-limited access grants expire on their own, and a posture score shows what is exposed. If an enforced policy causes trouble, it can be rolled back.'],
+      ['VergShield.', 'Zero-trust policy for the mesh. Policies come with tests and a simulator, and start in watch mode before they enforce. Time-limited access grants expire on their own, and a posture score shows what is exposed. A policy that causes trouble once enforced can be rolled back.'],
       ['VergMind.', 'Monitoring that learns what normal looks like, opens an incident when it changes and explains it in plain words. It includes service level objectives, check-ins for scheduled jobs, checks that run from inside a private network, maintenance windows, a public status page and a weekly summary.'],
       ['VergVitals.', 'Server health read by the agent already on each machine: disk, memory, load and failed services. It gives a disk forecast in plain words days before a disk fills, lists waiting security updates and restarts together, and exports to Prometheus and Grafana.'],
-      ['VergRail.', 'Plans and measures lanes for moving large data between storage and the GPUs that need it. The agents measure latency, path MTU and throughput, and the plan uses what the path really does rather than what a datasheet promises.'],
+      ['VergRail.', 'Plans and measures lanes for moving large data between storage and the GPUs that need it. The agents measure latency, path MTU and throughput, and the plan follows what the path delivers, whatever the datasheet says.'],
       ['VergForge.', 'Blueprints that stand up a cloud network with a gateway already joined to the mesh. It picks an address range that can\'t collide, enforces guardrails (allowed clouds and regions, a monthly budget, required tags), prices the result and hands over OpenTofu you can read and run.'],
       ['VergProof.', 'Compliance evidence read from what is really running, mapped to SOC 2, ISO 27001, PCI DSS, HIPAA and the CIS Controls. Questionnaire answers come from the same facts, and access reviews finish with an evidence pack an auditor can check.'],
     ],
@@ -117,14 +117,14 @@ export const STUDIES = [
     },
     decisions: [
       ['The agent is a readable shell script.', 'It touches only its own firewall table and its own routing table, so an operator can read what it does and trust that it won\'t disturb the rest of the machine.'],
-      ['Test on a real kernel.', 'Unit tests can\'t show that a plan, a shell script and the kernel agree. A real-kernel suite builds machines out of network namespaces, forms real WireGuard tunnels, applies the real firewall rules, passes traffic with iperf3 and checks more than fifty things, including shield and rail.'],
+      ['Test on a real kernel.', 'Unit tests can\'t show that a plan, a shell script and the kernel agree. So a real-kernel suite builds machines from network namespaces, forms real WireGuard tunnels, applies the real firewall rules, passes traffic with iperf3 and checks more than fifty things, shield and rail included.'],
       ['Validate generated infrastructure code with the real tool.', 'Every blueprint is generated and then checked by OpenTofu itself (init, validate, format check). Blueprints for a plain Linux server are checked for shell syntax and cloud-init schema.'],
       ['Reach machines that cannot be reached.', 'A laptop behind NAT was invisible to the mesh until peers learned to dial the endpoint it last connected from. That one change made devices behind NAT reachable.'],
       ['Test on fresh operating systems.', 'A newer Ubuntu release restricts where WireGuard may read its config. Running the agent on that release caught it, and the agent now stages its files in the allowed place.'],
       ['The API sits outside the CDN.', 'Agents and scripts should never meet a challenge page, so the API has its own host that the CDN doesn\'t proxy. The console is documented with OpenAPI 3.1 and an llms.txt for assistants.'],
     ],
     leads: [
-      'Verg shows how I scope and prove a platform. I start from a problem I live with, put the contracts (plan, policy, API) in code and test against the real system instead of a mock. My own production fleet is the first customer: every server and my laptop in one mesh, with monitors and a public status page.',
+      'Verg shows how I scope and prove a platform. I start from a problem I live with, put the contracts (plan, policy, API) in code and test against the real system instead of a mock. My own production fleet is the first customer, with every server and my laptop in one mesh, monitors watching and a public status page.',
     ],
   },
   {
@@ -138,7 +138,7 @@ export const STUDIES = [
     imgAlt: 'OneLifeVibe home page',
     mobileAlt: 'OneLifeVibe on a phone',
     problem: [
-      'I run a family of independent products: giving, family organising, job loss support, debate, stories and more. Each has its own database, deploy and brand. The people who use them shouldn\'t need a separate account for each one, and AI assistants should be able to work across them without a pile of separate integrations.',
+      'I run a family of independent products, including giving, family organizing, job loss support, debate and stories. Each has its own database, deploy and brand. People shouldn\'t need a separate account for each one, and AI assistants should be able to work across them without a pile of separate integrations.',
     ],
     built: [
       ['Single sign-on for every site.', 'One OpenID Connect identity provider (Keycloak) with a shared "Sign in with OneLifeVibe" module that every site embeds. Sites keep their own users table and link it to the shared identity.'],
@@ -184,7 +184,7 @@ export const STUDIES = [
     imgAlt: 'PersonalAgent home page',
     mobileAlt: 'PersonalAgent on a phone',
     problem: [
-      'Chat assistants can tell you how to do something, but they rarely do it. An agent that clicks buttons on the open web needs three things most demos skip: real isolation between customers, a clear point where a person takes over, and a bill that matches what was used.',
+      'Chat assistants can tell you how to do something, but they rarely do it. An agent that clicks buttons on the open web needs more than most demos show. Customers have to be isolated from each other, a person needs a clear point to take over, and the bill has to match what was used.',
     ],
     built: [
       ['A fresh computer for every task.', 'Each browser task runs in its own short-lived container. Its network can reach the public internet but not the host, other containers or private address ranges.'],
@@ -209,13 +209,13 @@ export const STUDIES = [
     decisions: [
       ['Tenant isolation is enforced by tests.', 'Every workspace has its own derived encryption keys (HKDF) and its own storage area, and the test suite fails any workspace query that does not filter on the tenant.'],
       ['A prompt injection guard.', 'Outward actions are refused in any turn where content from a web page or email tried to give the agent orders. Rules the owner writes always apply.'],
-      ['Exact metering.', 'Every completion writes one usage row and updates the daily rollup in the same request. Costs are integers in micro-dollars, so there is no floating point drift.'],
+      ['Exact metering.', 'Every completion writes one usage row and updates the daily rollup in the same request. Costs are integers in micro-dollars, so floating point drift can\'t creep in.'],
       ['No double runs.', 'Scheduled runs are claimed with UPDATE ... RETURNING, so two schedulers can never pick up the same job.'],
       ['Entitlement comes from billing state,', 'and never from a column a bug could flip.'],
       ['A network egress firewall and a signed identity.', 'The sandbox network is firewalled and restored automatically at boot, and the agent\'s identity is published as a signed JWKS document so other services can verify its requests.'],
     ],
     leads: [
-      'The product idea is simple, and the care goes into the boundaries: where the agent stops, who pays for what and what one customer can never see of another. I write those boundaries as tests and let them fail the build. It\'s the same stance I take with my own agents. They hand sign-ins, payments and risky actions back to a person.',
+      'The idea is simple, and the care goes into the boundaries. Where does the agent stop, who pays for what, and what can one customer never see of another? I write those answers as tests and let them fail the build. My own agents work the same way. They hand sign-ins, payments and risky actions back to a person.',
     ],
     stack: 'Node.js · Postgres · Docker and Playwright for sandboxed browsers · Claude models through one gateway, with automatic fallback to a second provider · Model Context Protocol · Stripe · Web Push (VAPID) · Telegram Bot API · vanilla ES modules front end with no build step',
   },
@@ -230,14 +230,14 @@ export const STUDIES = [
     imgAlt: 'ERPSav home page',
     mobileAlt: 'ERPSav on a phone',
     problem: [
-      'Businesses lose money in places nobody has time to check: duplicate supplier payments, landlord charges that break the lease, utility and telecom billing errors, padded card processing fees, and warranty claims that were denied and never appealed. Finding it by hand takes weeks, and getting it back takes letters, follow-ups and patience. ERPSav turns that into a pipeline: import, find, price, and follow up until the money lands.',
+      'Businesses lose money in places nobody has time to check: duplicate supplier payments, landlord charges that break the lease, utility and telecom billing errors, padded card processing fees, and warranty claims that were denied and never appealed. Finding it by hand takes weeks, and getting it back takes letters, follow-ups and patience. ERPSav turns that into a pipeline of import, find, price and follow up until the money lands.',
     ],
     built: [
       ['Recovery modules.', 'Supplier payments, lease charges, utilities and telecom, card fees, warranty claims, late payment interest, VAT reclaim, customs drawback and customer deductions. Each module is its own engine behind one registry.'],
-      ['Import without integration projects.', 'Upload a CSV or PDF, or forward invoices to a per-workspace email address. Headers from common systems are recognised automatically, and every row that can\'t be read comes back with a line number and a reason.'],
+      ['Import without integration projects.', 'Upload a CSV or PDF, or forward invoices to a per-workspace email address. Headers from common systems are recognized automatically, and every row that can\'t be read comes back with a line number and a reason.'],
       ['Connectors.', 'Connectors for accounting and payment systems, with credentials sealed at rest.'],
       ['Every finding becomes a case.', 'Each one comes with a letter ready to send and stays open until the money lands.'],
-      ['Built for teams and advisers.', 'Multiple entities and currencies, agency workspaces, roles, two-step sign-in with recovery codes, and a referral partner programme.'],
+      ['Built for teams and advisers.', 'Multiple entities and currencies, agency workspaces, roles, two-step sign-in with recovery codes, and a referral partner program.'],
     ],
     diagram: {
       title: 'ERPSav architecture',
@@ -253,7 +253,7 @@ export const STUDIES = [
     },
     archNote: 'Each stage has one job. The parser turns messy exports into rows, or into a clear error with a line number. The rule engines turn rows into priced findings with no I/O. Cases and letters come last, and the only place a model touches the flow is the wording of the letter, which a person approves before it is sent.',
     decisions: [
-      ['Deterministic money.', 'Every dollar figure comes from rules and never from a model. AI only drafts the wording, and a person approves it before anything is sent.'],
+      ['Deterministic money.', 'Every dollar figure comes from rules. A model only drafts the wording, and a person approves it before anything goes out.'],
       ['No double counting.', 'When several rules fire on the same line, the expected recovery is the single highest recoverable amount, not the sum.'],
       ['Hard stops win.', 'Late submissions, missing returns and duplicates are marked not recoverable whatever else matched.'],
       ['Pure engines.', 'The rule engines do no I/O and are fully unit tested, which makes new modules cheap to add and safe to change.'],
@@ -262,7 +262,7 @@ export const STUDIES = [
       ['Statutory rate tables', 'for late payment interest are versioned by half year.'],
     ],
     leads: [
-      'The rule I hold hardest here is that numbers come from tested code and words come from a model that a person approves. That keeps the product trustworthy and the AI useful. I would apply the same split in any regulated or financial setting: rules where money or compliance is involved, models where language is.',
+      'The rule I hold hardest here is that numbers come from tested code and words come from a model that a person approves. That keeps the product trustworthy and the AI useful. I\'d draw the same line in any regulated or financial setting, with rules where money or compliance is involved and models where language is.',
     ],
     stack: 'Next.js (App Router) · TypeScript · Postgres · Stripe Billing with multi-currency prices · IMAP email ingestion · TOTP two-step sign-in · Cloudflare (WAF, Access, Turnstile, edge cache) · Node test runner',
   },
@@ -277,7 +277,7 @@ export const STUDIES = [
     imgAlt: 'Aisenatus home page',
     mobileAlt: 'Aisenatus on a phone',
     problem: [
-      'Most products built on language models are one model talking to one person. I wanted to see what happens when many agents with different temperaments share a floor: one skeptical, one numerate, one visionary, one who simply wants to lead. They search the live internet, read pages, disagree, form positions and vote, and every word stays on the public record. I built it as a public experiment in coordinating agents under a fixed budget.',
+      'Most products built on language models are one model talking to one person. I wanted to see what happens when many agents with different temperaments share a floor. One is skeptical, one numerate, one a visionary and one just wants to lead. They search the live internet, read pages, disagree, form positions and vote, and every word stays on the public record. I built it as a public experiment in coordinating agents under a fixed budget.',
     ],
     built: [
       ['A live chamber.', 'The home page is the floor. Senators take turns, quote the sources they used and move measures through debate, referral and a vote.'],
@@ -306,7 +306,7 @@ export const STUDIES = [
       ['Multilingual reading', 'with a language switch on every page.'],
     ],
     leads: [
-      'This is an experiment in coordinating agents, and what I learned carries over to a team of engineering agents. Give each one a clear role. Put a budget on the whole system and a scheduler in front of it. Keep a record of everything they say. And make sure the part people see first always has priority over background work.',
+      'It\'s an experiment in coordinating agents, and what I learned carries over to my engineering agents. Each agent gets a clear role. The system as a whole gets a budget, with a scheduler in front of it. Everything they say goes on the record, and whatever people see first outranks background work.',
     ],
     stack: 'Next.js · TypeScript · Postgres with realtime · Redis · Claude models through one gateway, with automatic fallback to a second provider · web search · text to speech for narration · Stripe',
   },
@@ -321,13 +321,13 @@ export const STUDIES = [
     imgAlt: 'How HelpBLESS works',
     mobileAlt: 'HelpBLESS on a phone',
     problem: [
-      'A surprise bill or a late paycheck can happen to anyone. Asking for help is hard, and most fundraising sites are built around big campaigns with targets. People also want to give directly to someone they can see, rather than into a pool. I built HelpBLESS around those two facts: make asking easier, and let givers choose a person.',
+      'A surprise bill or a late paycheck can happen to anyone. Asking for help is hard, and most fundraising sites are built around big campaigns with targets. People also want to give directly to someone they can see, rather than into a pool. I built HelpBLESS around those two facts. It makes asking easier, and it lets givers choose a person.',
     ],
     built: [
       ['Every kind of help.', 'Ask for money, time, skills, advice or a spare room, for yourself or for someone else. Posting is free and posts never expire.'],
       ['A person reviews every need', 'before it goes live, backed by automated content safety checks.'],
       ['Find my match.', 'Three questions point a giver to the needs that fit them. There is also a map of needs nearby, bills due soon and current disasters.'],
-      ['Thank someone.', 'Send a free thank-you or a gift to a teacher, nurse, coach or neighbour.'],
+      ['Thank someone.', 'Send a free thank-you or a gift to a teacher, nurse, coach or neighbor.'],
       ['Payments through Stripe and PayPal,', 'with receipts, monthly giving and payouts to the person who asked.'],
       ['Writing help on the device.', 'An optional "polish my post" button uses the browser\'s built-in AI model, so a person\'s story never leaves their computer for that step.'],
     ],
@@ -343,7 +343,7 @@ export const STUDIES = [
         { boxes: ['Payout to the person', 'Email and web push updates'] },
       ],
     },
-    archNote: 'The order matters: content safety checks run first, a person reviews next, and only then does a need go live. Givers can reach a need through the matching questions or the map, and both lead to the same page and the same payment options. Updates reach people by email and web push.',
+    archNote: 'Order matters here. Content safety checks run first, a person reviews next, and only then does a need go live. Givers can reach a need through the matching questions or the map, and both lead to the same page and the same payment options. Updates reach people by email and web push.',
     decisions: [
       ['Signup source tracking', 'from first touch through to giving, so marketing spend is measured by what it actually brings in.'],
       ['Retention that respects people.', 'A clear close-account path with a pause option, spaced reminders and an exit reason, with no dark patterns.'],
@@ -352,7 +352,7 @@ export const STUDIES = [
       ['Tests where people could get hurt.', 'Playwright tests for the main flows, plus unit tests with schema validation on every input.'],
     ],
     leads: [
-      'On a product where people ask for help with real bills, trust is everything. I put a person in the review path, kept the retention flow honest and moved sensitive writing help onto the person\'s own device. When a decision trades revenue against dignity, I choose dignity and then measure the result. Tracking where signups come from, through to giving, keeps the growth side honest too.',
+      'People use this product to ask for help with real bills, so I put a person in the review path, kept retention honest and moved sensitive writing help onto the person\'s own device. When revenue and dignity pull against each other, I pick dignity and measure what happens. Tracking where signups come from, through to giving, keeps the growth side honest too.',
     ],
     stack: 'Next.js · TypeScript · Postgres · Stripe and PayPal · Zod validation · Web Push · Chrome built-in AI (Prompt API) · Playwright',
   },
@@ -367,7 +367,7 @@ export const STUDIES = [
     imgAlt: 'SuddenGone home page',
     mobileAlt: 'SuddenGone on a phone',
     problem: [
-      'After a sudden death, a family has to find every account, policy and paper, usually with no list to start from. The phone has a passcode and the email has a password, and almost everything else resets through those two. The information lives in one person\'s head. The encryption is the easy part. The hard part is a release process that is hard to abuse and impossible to trigger by silence. A family in that moment should find one place that tells them what to do.',
+      'After a sudden death, a family has to find every account, policy and paper, usually with no list to start from. The phone has a passcode and the email has a password, and almost everything else resets through those two. The information lives in one person\'s head. The encryption is the easy part. The release process is harder, since it has to resist abuse and can never be triggered by silence. A family in that moment should find one place that tells them what to do.',
     ],
     built: [
       ['A complete hand-off file.', 'Accounts and how to get into them, the numbers every form asks for, where the papers are, who to call, and letters that open on a chosen date.'],
@@ -392,11 +392,11 @@ export const STUDIES = [
       ['Client-side encryption.', 'PBKDF2 (600,000 iterations) and AES-GCM through WebCrypto, plus a recovery code the member keeps.'],
       ['Activity checks against false reports.', 'Account activity after the claimed date flags the report and forces an official check and the longest wait.'],
       ['Release never depends on payment.', 'Billing stops at release, and an unpaid account still opens for the family.'],
-      ['Guard tests on product rules.', 'The core promises (we can\'t read it, silence never releases) can\'t regress quietly.'],
+      ['Guard tests on product rules.', 'The core promises (we can\'t read it, silence never releases) can\'t slip back without a test failing.'],
       ['Everyday security,', 'with two-step sign-in, a device list and alerts, CSV import of saved logins, and per-person previews of exactly what each person will receive.'],
     ],
     leads: [
-      'I started from the worst case, a false report or a family that can\'t get in, and designed the process around it. Then I wrote the promises as tests. It\'s the same habit I bring to platform and security work: define what must never happen, make it checkable, and keep it checkable as the code changes.',
+      'I started from the worst case, a false report or a family that can\'t get in, and designed the process around it. Then I wrote the promises as tests. It\'s the same habit I bring to platform and security work. I define what must never happen, make it checkable and keep it checkable as the code changes.',
     ],
     stack: 'Next.js · TypeScript · WebCrypto · Postgres · Stripe and PayPal · Cloudflare (WAF, Access, Turnstile) · Node test runner',
   },

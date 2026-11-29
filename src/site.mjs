@@ -16,16 +16,16 @@ export const SITE = {
   phone: '(408) 444-5708', // printed on the resume PDF only
 };
 
-export const BIO_SHORT = "I've spent more than 20 years helping companies get technology right for the people who depend on it, across product, programs, engineering, IT, security and operations. I was Senior Vice President, Technology at a publicly listed biopharmaceutical company, led a global engineering organization at GE Digital, and worked on engineering productivity for privacy, safety and security at Google. I've founded two companies. The second, CloudVerg, began in 2014 as an advisory practice, and since 2023 I've used it to build live products with AI agents as my engineering team. I still write the briefs, review the work and carry the pager, because that keeps me close to the people who rely on it.";
+export const BIO_SHORT = "For more than 20 years I've helped companies get technology right for the people who depend on it, across product, programs, engineering, IT, security and operations. I was Senior Vice President, Technology at a publicly listed biopharmaceutical company, led a global engineering organization at GE Digital and worked on engineering productivity for privacy, safety and security at Google. I've founded two companies. The second, CloudVerg, began in 2014 as an advisory practice, and since 2023 I've used it to build live products with AI agents as my engineering team. I write the briefs, review the work and carry the pager, which keeps me close to the people who rely on it.";
 
 export const LONG_BIO = [
-  "I've spent more than 20 years leading technology for the people who depend on it. As Senior Vice President, Technology, I was part of the senior leadership team of a clinical-stage biopharmaceutical company, publicly listed from 2009, where our technology budgets, risks and compliance answered to the board, the auditors and the regulators. At GE Digital (now part of GE Vernova) I led a global engineering organization through cloud migration programs for industrial customers, along with the budget and delivery governance that came with them. At Google I worked on engineering productivity for the teams protecting privacy, safety and security.",
-  "I founded CloudVerg in 2014 as a self-funded advisory practice, helping enterprise leaders with architecture and with programs that had gone off track. In 2023 I came back to it full time. Today it runs more than a dozen live products, among them the Verg console for networking, security, monitoring and compliance evidence, ERPSav for cost recovery, Coprsetr for compliance and trust, and OneLifeVibe with PersonalAgent. I take each one from the first idea to paying customers, and I work with AI agents the way I worked with my teams: a clear brief for every task, a careful review of what comes back, tests that must pass, small releases that are easy to roll back, and a firm budget for every model.",
-  "What I want next is to do this alongside people again, at a startup, a growth company or an enterprise. I can lead technology, product and programs, IT, security and operations, or AI, and help a team adopt AI in a way that is quick, safe and easy to measure. I'm also open to board and advisory roles, where I can give founders, boards and investors honest, independent advice on technology, security and AI.",
+  "I've spent more than 20 years leading technology for the people who depend on it. As Senior Vice President, Technology, I was part of the senior leadership team of a clinical-stage biopharmaceutical company, publicly listed from 2009, where our technology budgets, risks and compliance answered to the board, auditors and regulators. At GE Digital (now part of GE Vernova) I led a global engineering organization through cloud migration programs for industrial customers, along with the budget and delivery governance that came with them. At Google I worked on engineering productivity for the teams protecting privacy, safety and security.",
+  "I founded CloudVerg in 2014 as a self-funded advisory practice, helping enterprise leaders with architecture and with programs that had gone off track. In 2023 I came back to it full time. Today it runs more than a dozen live products, among them the Verg console for networking, security, monitoring and compliance evidence, ERPSav for cost recovery, Coprsetr for compliance and trust, and OneLifeVibe with PersonalAgent. I take each one from the first idea to paying customers, and I work with AI agents the way I worked with my teams. Every task gets a clear brief, and what comes back gets a careful review. Tests have to pass, releases are small and easy to roll back, and every model has a firm budget.",
+  "I work with companies and boards in three ways: as a full-time technology executive, as an advisor on a focused question, and as an independent voice on technology, cyber risk and AI. The executive roles I take on lead technology, product and programs, security and operations, or AI, at startups, growth companies and enterprises. In each of them a big part of the job is helping a team bring in AI quickly and safely, in a way everyone can measure.",
 ];
 
 export const LOOKING_FOR = {
-  lead: "I'm looking for a full-time executive or senior leadership role in technology, and I'm open to board and advisory roles. These are the places I can help most:",
+  lead: "I'm looking for a full-time executive or senior leadership role in technology, and I'm open to board and advisory roles. These are the areas where I can help most:",
   roles: [
     'Technology leadership: CTO, CIO or head of technology, including IT and enterprise systems',
     'Product and program leadership for platform, security and AI products',
@@ -34,13 +34,13 @@ export const LOOKING_FOR = {
     'Engineering leadership for platform and infrastructure teams',
     'Board and advisory: technology, security and AI advice for boards, founders and investors',
   ],
-  close: "I'm a good fit for a company that wants to move faster with AI without losing its grip on cost, security or quality. I've led small founding teams and global organizations, and in both I like to stay close to the work and to the people doing it.",
+  close: "I'd suit a company that wants to move faster with AI and keep a hold on cost, security and quality. I've led small founding teams and global organizations, and in both I stay close to the work and the people doing it.",
   where: "I'm open to roles anywhere in the United States, on-site, hybrid or remote.",
 };
 
 export const BRING = [
   ['Executive, board and advisory', 'Strategy, budgets and capital decisions, explained clearly to executives, boards and auditors, from a founding team to a global organization.'],
-  ['Product', "Understanding the customer's problem first, then pricing, shipping and measuring what actually helps them."],
+  ['Product', "Starting with the customer's problem, then pricing, shipping and measuring what helps them."],
   ['Programs and delivery', 'Cross-team programs that land on the date we promised, with the governance and change control auditors expect.'],
   ['IT and operations', 'Enterprise systems, vendors, budgets and incident response, with the process written down so no one person is a bottleneck.'],
   ['Security and reliability', "Identity, zero trust, tenant isolation tested on every release, and an on-call practice that respects people's sleep."],
@@ -48,24 +48,24 @@ export const BRING = [
 ];
 
 export const PRINCIPLES = [
-  ['Money is calculated, never guessed.', 'Every amount comes from tested rules. Models help with the wording, and a person approves it.'],
-  ["Each customer's data stays theirs.", 'The tests fail any query that could reach outside the signed-in workspace.'],
+  ['A model never does the math.', 'Every amount comes from tested rules. Models help with the wording, and a person approves it.'],
+  ["Customers only see their own data.", 'The tests fail any query that could reach outside the signed-in workspace.'],
   ['Agents ask before anything risky.', 'Sign-ins, payments and anything sent to the outside world go back to a person.'],
   ['Small releases, shipped often.', 'Health checks on every deploy, and one command to roll back.'],
-  ['Built for everyone.', 'WCAG 2.2 AA on every site, because people read with screens, keyboards and screen readers in different ways.'],
-  ['Cost is part of quality.', 'Every model gets a firm spending limit before it goes live.'],
+  ['Anyone can use it.', 'Every site meets WCAG 2.2 AA, since people get around with screens, keyboards and screen readers.'],
+  ['Every model has a spending limit.', 'The limit is set before it goes live.'],
 ];
 
 export const EXPERIENCE = [
   {
     org: 'CloudVerg', role: 'Founder and Principal Engineer', dates: 'Jul 2023 to present', place: '',
     line: 'Designed, built and run a portfolio of live products and the infrastructure under them, with AI agents as the engineering team.',
-    intro: 'Founder-led software company. I own every product end to end, from product and pricing to platform, security and support, with AI agents as the engineering team.',
+    intro: 'Founder-led software company. I run every product, from pricing through platform, security and support, with AI agents as the engineering team.',
     bullets: [
-      "Take products from idea to live checkout, including the Verg console (mesh networking, security, AI and infrastructure as code), ERPSav (multi-tenant cost recovery software), OneLifeVibe (single sign-on and an MCP gateway for AI assistants) and PersonalAgent (an AI agent in a sandboxed browser that a person can watch and take over).",
-      "Run engineering as an AI-native team: a planning model writes briefs and reviews the work of cheaper worker models; every change is tested, shipped in small batches and verified in production.",
-      "Operate the platform and carry the pager: Linux VMs on a WireGuard mesh, PostgreSQL, Redis, Kafka, Cloudflare, uptime monitors and a public status page, guarded deploys with one-command rollback. One AI gateway with a ceiling per product cut AI spend by more than 70 percent with no feature switched off.",
-      "Security and money paths: OpenID Connect and OAuth 2.0, passkeys, tenant isolation tests on every deploy, zero-trust admin access; Stripe and PayPal with every amount computed by tested deterministic rules.",
+      "Take products from idea to live checkout, among them the Verg console (mesh networking, security, AI and infrastructure as code), ERPSav (multi-tenant cost recovery software), OneLifeVibe (single sign-on and an MCP gateway for AI assistants) and PersonalAgent (an AI agent in a sandboxed browser that a person can watch and take over).",
+      "Run engineering with AI agents. A planning model writes briefs and reviews the work of cheaper worker models, and every change is tested, shipped in small batches and verified in production.",
+      "Operate the platform and carry the pager. It runs on Linux VMs on a WireGuard mesh, with PostgreSQL, Redis, Kafka, Cloudflare, uptime monitors, a public status page and guarded deploys with one-command rollback. One AI gateway with a ceiling per product cut AI spend by more than 70 percent with no feature switched off.",
+      "Security and money paths: OpenID Connect and OAuth 2.0, passkeys, tenant isolation tests on every deploy and zero-trust admin access. Stripe and PayPal with every amount computed by tested deterministic rules.",
     ],
   },
   {
@@ -90,14 +90,14 @@ export const EXPERIENCE = [
   {
     org: 'CloudVerg (technology advisory practice)', role: 'Founder and Principal Consultant', dates: '2014 to 2018', place: '',
     line: 'Founded CloudVerg as a self-funded technology advisory practice: architecture, delivery leadership and program recovery for enterprise leaders.',
-    bullets: ["Founded CloudVerg as a self-funded technology advisory practice: advised enterprise leaders on architecture, delivery and the recovery of troubled programs, until joining GE Digital in January 2019."],
+    bullets: ["Founded CloudVerg as a self-funded technology advisory practice and advised enterprise leaders on architecture, delivery and the recovery of troubled programs until joining GE Digital in January 2019."],
   },
   {
     org: 'Agennix (Agennix Incorporated; Agennix AG from 2009)', role: 'Senior Vice President, Technology', dates: '2003 to 2014', place: '',
     line: 'Headed technology and enterprise systems for a clinical-stage biopharmaceutical company, publicly listed from 2009.',
     bullets: [
       "Headed technology and enterprise systems for a clinical-stage biopharmaceutical company, publicly listed from 2009: research, clinical and corporate platforms in a validated, audited environment.",
-      'Member of the senior leadership team: technology strategy, budgets, risk and compliance, held to board, auditor and regulator scrutiny.',
+      'Member of the senior leadership team, responsible for technology strategy, budgets, risk and compliance under board, auditor and regulator scrutiny.',
       'Built IT governance, architecture review and vendor management from an early stage.',
     ],
   },

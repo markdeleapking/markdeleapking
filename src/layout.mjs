@@ -5,7 +5,7 @@ import { SITE, KNOWS_ABOUT, SKILLS_CORE } from './site.mjs';
 export const A = {};
 export const asset = (n) => { if (!A[n]) throw new Error(`unknown asset ${n}`); return A[n]; };
 
-const NAV = [['/work/', 'Work'], ['/range/', 'Range'], ['/resume/', 'Resume'], ['/about/', 'About'], ['/contact/', 'Contact']];
+const NAV = [['/experience/', 'Experience'], ['/work/', 'Work'], ['/leadership/', 'Leadership'], ['/writing/', 'Writing'], ['/advisory/', 'Working with me'], ['/about/', 'About'], ['/contact/', 'Contact']];
 
 export function personLd() {
   const p = {
@@ -85,7 +85,7 @@ ${robots}<meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="alternate" type="application/atom+xml" title="Mark DeLeap King: case studies" href="/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="Mark DeLeap King: writing and case studies" href="/feed.xml">
 <link rel="stylesheet" href="${asset('site.css')}">
 ${(page.ld || []).map(ldTag).join('\n')}
 </head>
@@ -106,8 +106,10 @@ ${page.body}
 <ul>
 <li><a href="${SITE.linkedin}" rel="me">LinkedIn</a></li>
 <li><a href="${SITE.company}" rel="me">CloudVerg</a></li>
-<li><a href="/range/">Range</a></li>
+<li><a href="/now/">Now</a></li>
 <li><a href="/resume/">Resume</a></li>
+<li><a href="/range/">Range</a></li>
+<li><a href="/feed.xml">Writing feed</a></li>
 <li><a href="/llms.txt">llms.txt</a></li>
 </ul>
 </div>

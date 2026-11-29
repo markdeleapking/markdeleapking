@@ -1,10 +1,11 @@
 // Renders the 1200x630 Open Graph images into src/assets/og (committed; the build only copies them).
-// Run: nice node scripts/og.mjs   (uses Playwright from the shared Projects/node_modules)
+// Run: nice node scripts/og.mjs [name ...]   (uses Playwright from the shared Projects/node_modules; names limit the run, e.g. essay-first-90-days)
 import { createRequire } from 'node:module';
 import { mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { STUDIES } from '../src/work.mjs';
+import { ESSAYS } from '../src/writing.mjs';
 const require = createRequire('/Users/meehirr/Projects/node_modules/');
 const { chromium } = require('playwright');
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -24,12 +25,22 @@ const jobs = [
   ['resume', card('Resume', 'Mark DeLeap King', 'Technology executive across product, programs, engineering, IT, security and AI. GE Digital, Google, Founder of CloudVerg.')],
   ['about', card('About', 'Mark DeLeap King', 'More than 20 years leading technology end to end. Executive and advisor, founder of CloudVerg, previously Google and GE Digital.')],
   ['work', card('Case studies', 'Products I designed, built and run', 'The Verg platform, ERPSav, Coprsetr, OneLifeVibe, PersonalAgent and how I run engineering with AI agents.', 84)],
-  ['contact', card('Contact', 'Send me a message', 'Recruiters and hiring leaders welcome. Mark DeLeap King, technology executive across product, programs, IT, security and AI.', 96)],
+  ['contact', card('Contact', 'Send me a message', 'Executive roles, advisory work, board conversations or an introduction. Mark DeLeap King, technology executive.', 96)],
+  ['experience', card('Experience', 'Every role, in depth', 'The context, the mandate, what I did and what it taught me. Mark DeLeap King, technology executive and founder of CloudVerg.', 96)],
+  ['leadership', card('Operating manual', 'How I lead', 'The principles I hold to in every product and team. Mark DeLeap King, technology executive.', 120)],
+  ['writing', card('Writing', 'Essays on leading technology', 'Products, programs, security and AI, written from the work. Mark DeLeap King.', 96)],
+  ['advisory', card('Advisory', 'Working with me', 'Executive roles, advisory and board work. Mark DeLeap King, technology executive and founder of CloudVerg.', 112)],
+  ['now', card('Now', "What I'm doing now", 'Mark DeLeap King, technology executive and founder of CloudVerg.', 100)],
 ];
+const clip = (t, n) => { const first = t.match(/^.*?[.!?](?=\s|$)/)?.[0] || t; if (first.length <= n) return first; const cut = t.slice(0, n); return cut.slice(0, cut.lastIndexOf(' ')); };
+const sizeFor = (t) => (t.length <= 28 ? 96 : t.length <= 44 ? 80 : t.length <= 64 ? 68 : 58);
+for (const e of ESSAYS) jobs.push([`essay-${e.slug}`, card(e.tag.replace(/&/g, '&amp;'), e.title.replace(/&/g, '&amp;'), ('Mark DeLeap King. ' + clip(e.summary, 170)).replace(/&/g, '&amp;'), sizeFor(e.title))]);
 for (const st of STUDIES) jobs.push([`case-${st.slug}`, card(st.tag, st.title.replace(/&/g, '&amp;'), 'Mark DeLeap King. ' + st.kicker.slice(0, 150).replace(/&/g, '&amp;'), 68)]);
 const browser = await chromium.launch({ channel: 'chromium' });
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+const only = process.argv.slice(2);
 for (const [name, html] of jobs) {
+  if (only.length && !only.includes(name)) continue;
   await page.setContent(html);
   await page.screenshot({ path: join(out, `${name}.png`) });
   console.log('wrote', name);

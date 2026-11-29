@@ -1,7 +1,7 @@
 # markdeleapking.com
 
 Personal career site for Mark DeLeap King. Static, no framework, no runtime JavaScript, no third-party requests.
-All career copy comes from `content/profile.md` (see `src/site.mjs`) and the case-study text in `src/work.mjs`.
+All career copy comes from `content/profile.md` (see `src/site.mjs`), the case-study text in `src/work.mjs`, the experience, leadership, advisory, home and now copy in `src/career.mjs`, and the essays in `src/writing/*.mjs` (one file per essay; files starting with `_` are ignored). After adding an essay run `nice node scripts/og.mjs essay-<slug>` for its preview card.
 
 ## Build
 

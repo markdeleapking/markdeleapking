@@ -67,6 +67,8 @@ for (const f of htmls) {
 const need = { '/index.html': ['ProfilePage', 'WebSite'], '/about/index.html': ['ProfilePage'] };
 for (const [p, ts] of Object.entries(need)) for (const t of ts) if (!(types[p] || []).includes(t)) bad(`${p}: missing JSON-LD ${t}`);
 for (const [p, ts] of Object.entries(types)) if (p.startsWith('/work/') && p !== '/work/index.html' && !(ts.includes('Article') && ts.includes('BreadcrumbList'))) bad(`${p}: case study needs Article and BreadcrumbList`);
+for (const [p, ts] of Object.entries(types)) if (/^\/writing\/[^/]+\/index\.html$/.test(p) && !(ts.includes('Article') && ts.includes('BreadcrumbList'))) bad(`${p}: essay needs Article and BreadcrumbList`);
+for (const p of ['/experience/index.html', '/leadership/index.html', '/writing/index.html', '/advisory/index.html', '/now/index.html']) if (!(types[p] || []).includes('BreadcrumbList')) bad(`${p}: missing BreadcrumbList`);
 const home = JSON.parse(readFileSync(join(DIST, 'index.html'), 'utf8').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 const person = home.mainEntity;
 if (person.name !== 'Mark DeLeap King' || person.alternateName || person.jobTitle !== 'Founder, CloudVerg' || person.worksFor.url !== 'https://cloudverg.com' || !Array.isArray(person.alumniOf) || person.alumniOf[0].name !== 'SPPU University' || person.sameAs.length !== 3) bad('home Person fields differ from the brief');
@@ -251,22 +253,28 @@ console.log('dates: case studies show an updated date that matches Article dateM
   console.log(`404: ${links.length} suggested pages, all resolve`);
 }
 
-// Atom feed: well-formed enough to parse, one entry per case study, entry dates match the pages.
+// Atom feed: well-formed enough to parse, one entry per case study and per essay, entry dates match the pages.
 {
   const f = readFileSync(join(DIST, 'feed.xml'), 'utf8');
   const entries = [...f.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map((m) => m[1]);
   const slugs = readdirSync(join(DIST, 'work')).filter((d) => existsSync(join(DIST, 'work', d, 'index.html')));
+  const essays = existsSync(join(DIST, 'writing')) ? readdirSync(join(DIST, 'writing')).filter((d) => existsSync(join(DIST, 'writing', d, 'index.html'))) : [];
   if (!f.startsWith('<?xml') || !f.includes('xmlns="http://www.w3.org/2005/Atom"') || !/<link rel="self"/.test(f)) bad('feed: missing Atom basics');
-  if (entries.length !== slugs.length) bad(`feed: ${entries.length} entries for ${slugs.length} case studies`);
+  if (!f.includes('<title>Mark DeLeap King: writing and case studies</title>')) bad('feed: title must be "Mark DeLeap King: writing and case studies"');
+  if (entries.length !== slugs.length + essays.length) bad(`feed: ${entries.length} entries for ${slugs.length} case studies and ${essays.length} essays`);
   for (const e of entries) {
-    const slug = (e.match(/<id>https:\/\/markdeleapking\.com\/work\/([^/]+)\/<\/id>/) || [])[1];
+    const [, kind, slug] = e.match(/<id>https:\/\/markdeleapking\.com\/(work|writing)\/([^/]+)\/<\/id>/) || [];
     const upd = (e.match(/<updated>(\d{4}-\d{2}-\d{2})T/) || [])[1];
-    const page = slug && existsSync(join(DIST, 'work', slug, 'index.html')) ? readFileSync(join(DIST, 'work', slug, 'index.html'), 'utf8') : '';
-    if (!page.includes(`Updated <time datetime="${upd}">`)) bad(`feed: ${slug} updated ${upd} does not match its page`);
+    const file = kind && join(DIST, kind, slug, 'index.html');
+    const page = file && existsSync(file) ? readFileSync(file, 'utf8') : '';
+    if (kind === 'work' && !page.includes(`Updated <time datetime="${upd}">`)) bad(`feed: ${slug} updated ${upd} does not match its page`);
+    if (kind === 'writing' && !page.includes(`Published <time datetime="${upd}">`)) bad(`feed: essay ${slug} updated ${upd} does not match its published date`);
+    if (!kind) bad('feed: entry id is neither a case study nor an essay');
   }
+  for (const d of essays) if (!f.includes(`<id>https://markdeleapking.com/writing/${d}/</id>`)) bad(`feed: lacks essay ${d}`);
   if (/[^\x09\x0A\x0D\x20-\uFFFF]/.test(f) || /&(?!amp;|lt;|gt;|quot;|#)/.test(f)) bad('feed: unescaped characters');
   if (!readFileSync(join(DIST, 'index.html'), 'utf8').includes('type="application/atom+xml"')) bad('home: no feed link');
-  console.log(`feed: ${entries.length} entries, dates match pages`);
+  console.log(`feed: ${entries.length} entries (${slugs.length} case studies, ${essays.length} essays), dates match pages`);
 }
 
 // Speculation rules: valid JSON, same-origin only, never the form endpoint or files.
@@ -315,14 +323,15 @@ console.log('dates: case studies show an updated date that matches Article dateM
 // Link previews: every indexable top-level page has its own Open Graph image, and it exists.
 {
   const seen = new Map();
-  for (const pg of ['index.html', 'work/index.html', 'range/index.html', 'resume/index.html', 'about/index.html', 'contact/index.html']) {
+  const essayDirs = existsSync(join(DIST, 'writing')) ? readdirSync(join(DIST, 'writing')).filter((d) => existsSync(join(DIST, 'writing', d, 'index.html'))) : [];
+  for (const pg of ['index.html', 'work/index.html', 'range/index.html', 'resume/index.html', 'about/index.html', 'contact/index.html', 'experience/index.html', 'leadership/index.html', 'writing/index.html', 'advisory/index.html', 'now/index.html', ...essayDirs.map((d) => `writing/${d}/index.html`)]) {
     const h = readFileSync(join(DIST, pg), 'utf8');
     const og = (h.match(/<meta property="og:image" content="https:\/\/markdeleapking\.com([^"]+)"/) || [])[1];
     if (!og || !existsSync(join(DIST, og))) { bad(`${pg}: og:image missing or not on disk (${og})`); continue; }
     if (seen.has(og)) bad(`${pg}: shares og:image ${og} with ${seen.get(og)}`);
     seen.set(og, pg);
   }
-  console.log(`og: ${seen.size} top-level pages with distinct preview images`);
+  console.log(`og: ${seen.size} top-level pages and essays with distinct preview images`);
 }
 
 // Sitemap lastmod comes from content/page-dates.json (changes only with content), and ProfilePage agrees.
@@ -365,7 +374,7 @@ console.log('dates: case studies show an updated date that matches Article dateM
 
 // Every page a reader can finish on offers a way to reach out (the contact form), not only LinkedIn.
 {
-  const finish = ['index.html', 'about/index.html', 'range/index.html', ...readdirSync(join(DIST, 'work')).filter((d) => existsSync(join(DIST, 'work', d, 'index.html'))).map((d) => `work/${d}/index.html`)];
+  const finish = ['index.html', 'about/index.html', 'range/index.html', 'experience/index.html', 'leadership/index.html', 'writing/index.html', 'advisory/index.html', 'now/index.html', ...readdirSync(join(DIST, 'writing')).filter((d) => existsSync(join(DIST, 'writing', d, 'index.html'))).map((d) => `writing/${d}/index.html`), ...readdirSync(join(DIST, 'work')).filter((d) => existsSync(join(DIST, 'work', d, 'index.html'))).map((d) => `work/${d}/index.html`)];
   for (const pg of finish) {
     const h = readFileSync(join(DIST, pg), 'utf8');
     const main = (h.match(/<main[\s\S]*?<\/main>/) || [''])[0];
@@ -437,6 +446,91 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
     if (!(days > 30 && days < 366)) bad(`security.txt: Expires not between 30 and 365 days out (${exp})`);
     console.log(`security.txt: ok, expires in ${Math.round(days)} days`);
   }
+}
+
+// Executive-site structure: new pages exist, essays are listed everywhere, nothing reads like a job hunt.
+{
+  const rd = (p) => readFileSync(join(DIST, p), 'utf8');
+  const mainOf = (h) => (h.match(/<main[\s\S]*?<\/main>/) || [''])[0];
+  for (const p of ['experience', 'leadership', 'writing', 'advisory', 'now']) if (!existsSync(join(DIST, p, 'index.html'))) bad(`/${p}/ missing`);
+  const nav = (rd('index.html').match(/<nav aria-label="Main">[\s\S]*?<\/nav>/) || [''])[0];
+  for (const [h, t] of [['/experience/', 'Experience'], ['/work/', 'Work'], ['/leadership/', 'Leadership'], ['/writing/', 'Writing'], ['/advisory/', 'Working with me'], ['/about/', 'About'], ['/contact/', 'Contact']]) if (!nav.includes(`<a href="${h}"`) || !nav.includes(`>${t}</a>`)) bad(`nav: lacks ${t} (${h})`);
+  const foot = (rd('index.html').match(/<footer[\s\S]*?<\/footer>/) || [''])[0];
+  for (const h of ['/now/', '/resume/', '/range/', '/feed.xml']) if (!foot.includes(`href="${h}"`)) bad(`footer: lacks ${h}`);
+
+  // Essays: listed on /writing/, in the sitemap, llms.txt and the feed, with the gist box and own preview image.
+  const essays = existsSync(join(DIST, 'writing')) ? readdirSync(join(DIST, 'writing')).filter((d) => existsSync(join(DIST, 'writing', d, 'index.html'))) : [];
+  const idx = rd('writing/index.html'), sm = rd('sitemap.xml'), ll = rd('llms.txt'), fd = rd('feed.xml');
+  const today = new Date().toISOString().slice(0, 10);
+  for (const d of essays) {
+    const h = rd(`writing/${d}/index.html`), u = `https://markdeleapking.com/writing/${d}/`;
+    if (!idx.includes(`href="/writing/${d}/"`)) bad(`/writing/ does not list ${d}`);
+    if (!sm.includes(`<loc>${u}</loc>`)) bad(`sitemap lacks essay ${d}`);
+    if (!ll.includes(`(${u})`)) bad(`llms.txt lacks essay ${d}`);
+    if (!fd.includes(`<id>${u}</id>`)) bad(`feed lacks essay ${d}`);
+    if (!/<aside class="inshort"[^>]*><h2[^>]*>The gist<\/h2><ul>(?:<li>[\s\S]*?<\/li>)+<\/ul><\/aside>/.test(h)) bad(`essay ${d}: no gist box with takeaways`);
+    const sections = (mainOf(h).match(/<section id="/g) || []).length;
+    if (sections >= 4 && !/<nav class="toc"[^>]*aria-label="In this essay"/.test(h)) bad(`essay ${d}: ${sections} sections but no table of contents`);
+    if (!/class="eyebrow">[^<]+<\/p><h1>/.test(h) || !/Published <time datetime="\d{4}-\d{2}-\d{2}">[^<]+<\/time> · \d+ min read/.test(h)) bad(`essay ${d}: tag eyebrow or meta line missing`);
+    const art = [...h.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)].map((m) => JSON.parse(m[1])).find((o) => o['@type'] === 'Article');
+    const vis = (h.match(/Published <time datetime="(\d{4}-\d{2}-\d{2})">/) || [])[1];
+    if (!art || art.author?.['@id'] !== 'https://markdeleapking.com/#person' || art.datePublished !== vis || art.dateModified < art.datePublished) bad(`essay ${d}: Article author/dates wrong`);
+    if (art && art.datePublished > today) bad(`essay ${d}: published ${art.datePublished} is in the future`);
+    const og = (h.match(/<meta property="og:image" content="https:\/\/markdeleapking\.com([^"]+)"/) || [])[1];
+    if (og !== `/og/essay-${d}.png`) bad(`essay ${d}: og:image is ${og}, expected its own /og/essay-${d}.png (run scripts/og.mjs)`);
+    if (/\$\d/.test(mainOf(h))) bad(`essay ${d}: dollar figure`);
+  }
+  // Pages that must not read as a job hunt.
+  const hunt = [/Open to roles/i, /looking for/i, /What I am looking for/i, /Talk to me about a role/i];
+  const watch = ['index.html', 'about/index.html', 'advisory/index.html', 'experience/index.html', 'leadership/index.html', 'now/index.html', 'writing/index.html', ...readdirSync(join(DIST, 'work')).filter((d) => existsSync(join(DIST, 'work', d, 'index.html'))).map((d) => `work/${d}/index.html`), ...essays.map((d) => `writing/${d}/index.html`)];
+  for (const pg of watch) { const h = rd(pg); for (const re of hunt) if (re.test(h)) bad(`${pg}: contains "${re.source}"`); }
+  // Dollar figures stay off the new pages (owner rule).
+  for (const pg of ['experience/index.html', 'leadership/index.html', 'advisory/index.html', 'now/index.html', 'index.html']) if (/\$\d/.test(mainOf(rd(pg)))) bad(`${pg}: dollar figure`);
+  // Home: no open-to-roles eyebrow, hero lede, proof row, sections in order, under the html budget.
+  const hm = rd('index.html');
+  const order = ['id="career"', 'id="products"', 'id="lead"', 'id="writing"', 'id="contact"'].map((x) => hm.indexOf(x));
+  if (order.some((i) => i < 0) || order.some((v, i) => i && v < order[i - 1])) bad(`home: sections out of order or missing (${order.join(', ')})`);
+  if (!/<ul class="proofs">(?:<li><span class="pv">[^<]+<\/span><span class="pl">[^<]+<\/span><\/li>)+<\/ul>/.test(hm)) bad('home: proof row missing');
+  if (!/<p class="currently">/.test(hm)) bad('home: Currently line missing');
+  const tl = (hm.match(/href="\/experience\/#[a-z0-9-]+"/g) || []).length;
+  if (tl < 1) bad('home: timeline does not link to /experience/#role');
+  for (const m of hm.matchAll(/href="\/experience\/#([a-z0-9-]+)"/g)) if (!rd('experience/index.html').includes(`id="${m[1]}"`)) bad(`home: /experience/#${m[1]} has no target`);
+  const exp = rd('experience/index.html');
+  const roleIds = [...exp.matchAll(/<section class="role" id="([^"]+)"/g)].map((m) => m[1]);
+  const tocIds = [...(exp.match(/<nav class="toc toc-roles"[\s\S]*?<\/nav>/) || [''])[0].matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
+  if (!roleIds.length || roleIds.join() !== tocIds.join()) bad(`experience: table of contents (${tocIds}) does not match the role sections (${roleIds})`);
+  for (const id of roleIds) { const i = exp.indexOf(`id="${id}"`); const chunk = exp.slice(i, exp.indexOf('</section>', i)); for (const h of ['Context', 'Mandate', 'What I did', 'What it taught me']) if (!chunk.includes(`<h3>${h}</h3>`)) bad(`experience: ${id} lacks ${h}`); }
+  // About: bios in three lengths, working together block.
+  const ab = rd('about/index.html');
+  if ((ab.match(/<details class="bio">/g) || []).length !== 3 || !/<h2 id="bios-h">Bios for introductions<\/h2>/.test(ab)) bad('about: three bios in <details> missing');
+  if (!/<h2 id="wt-h">Working together<\/h2>/.test(ab)) bad('about: Working together block missing');
+  // Contact: new lede and first option label, value unchanged.
+  const ct = rd('contact/index.html');
+  if (!ct.includes('Executive roles, advisory work, board conversations or an introduction: a short note with the context is plenty. I read every message myself.') || !ct.includes('<option value="role">An executive role</option>')) bad('contact: lede or first option not updated');
+  // Advisory: offers with anchors, engagement, FAQ in details, no script.
+  const ad = rd('advisory/index.html');
+  if (!/<section class="offer" id="[a-z0-9-]+"/.test(ad) || !/<ol class="steps">/.test(ad) || !/<details><summary>/.test(ad)) bad('advisory: offers, engagement or FAQ missing');
+  // Now: updated date and the nownownow link once.
+  const nw = rd('now/index.html');
+  if (!/Updated <time datetime="\d{4}-\d{2}-\d{2}">/.test(nw) || (nw.match(/nownownow\.com\/about/g) || []).length !== 1) bad('now: updated date or nownownow link wrong');
+  console.log(`structure: ${essays.length} essays, ${roleIds.length} roles, nav and footer links, no job-hunt phrasing`);
+}
+
+// Fragment links (page.html#id) point at ids that exist on the target page.
+{
+  let n = 0; const cache = new Map();
+  const read = (p) => { if (!cache.has(p)) cache.set(p, existsSync(p) ? readFileSync(p, 'utf8') : ''); return cache.get(p); };
+  for (const f of htmls) {
+    const h = readFileSync(f, 'utf8');
+    for (const m of h.matchAll(/\shref="([^"#]*)#([^"]+)"/g)) {
+      const [, u, id] = m;
+      if (/^(https?:|mailto:)/.test(u)) continue;
+      const target = u ? join(DIST, u, u.endsWith('/') ? 'index.html' : '') : f;
+      n++;
+      if (!new RegExp(`\\sid="${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`).test(read(target))) bad(`${rel(f)}: fragment ${u}#${id} has no target`);
+    }
+  }
+  console.log(`fragments: ${n} in-site anchors resolve`);
 }
 
 console.log(`files: ${files.length} in dist`);
