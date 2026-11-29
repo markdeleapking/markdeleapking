@@ -54,7 +54,7 @@ export const ROLES = [
     id: 'google', org: 'Google', role: 'Senior Engineering Leader (L7), Engineering Productivity for Privacy, Safety and Security', dates: 'Dec 2022 to Jun 2023', sector: 'Technology',
     summary: 'I led engineering productivity for the teams that protect privacy, safety and security for users.',
     context: [
-      'These teams write code that handles sensitive user data. When their build is slow or a release process is unclear, the cost is more than lost time, because shortcuts start to look tempting in code where they are dangerous.',
+      'Google runs 15 products used by more than half a billion people each, six of them by more than 2 billion (Google, September 2023). These teams write code that handles sensitive user data. When their build is slow or a release process is unclear, the cost is more than lost time, because shortcuts start to look tempting in code where they are dangerous.',
     ],
     mandate: [
       'Lead engineering productivity for the privacy, safety and security teams.',
@@ -83,6 +83,7 @@ export const ROLES = [
     context: [
       "Industrial software sits right next to physical plants. Pick the wrong hour for a cutover and a production line can stop. Many of these customers also work under formal validation and change control, so a migration is an operations and trust problem as much as an engineering one.",
       'Our teams were spread over three continents, which meant we leaned hard on written standards and shared platforms. A team in one time zone had to be able to pick up where another had stopped.',
+      "The scale was large. GE Digital's grid software served more than 40 percent of the world's transmission utilities and about 30 percent of its distribution utilities, and its manufacturing software ran in about 20,000 plants (GE Reports, March 2022).",
     ],
     mandate: [
       'Lead the engineering organization and what it delivered to industrial customers.',
@@ -133,6 +134,7 @@ export const ROLES = [
     context: [
       "A clinical-stage biopharmaceutical company depends on the integrity of its data. Research and clinical systems have to be validated and every change written down, and a record has to hold up to an inspector years after it was created.",
       'Once the company was publicly listed in 2009, the corporate and financial systems had a second audience. A listed company is expected to have clear controls and to report clearly to its board.',
+      'Agennix had offices in Germany and the United States and was listed on the Frankfurt Stock Exchange. Its lead program, talactoferrin, ran FORTIS-M, a 742-patient global phase III trial in non-small cell lung cancer across more than 160 sites (Agennix, March 2011).',
     ],
     mandate: [
       'Head technology and enterprise systems across research, clinical and corporate platforms.',
@@ -344,9 +346,9 @@ export const BRIEF = {
   scope: [
     ['CloudVerg', 'Founder and Principal Engineer', 'Jul 2023 to present', 'More than a dozen live products, platform, security, payments and AI operations. AI spend cut by more than 70 percent with no feature switched off.'],
     ['Google', 'Senior Engineering Leader (L7)', 'Dec 2022 to Jun 2023', 'Engineering productivity, reliability and compliance evidence automation for privacy, safety and security teams.'],
-    ['GE Digital (now part of GE Vernova)', 'Senior Director, Engineering', 'Jan 2019 to Dec 2022', 'Global engineering organization, cloud migration around plant outage windows, SRE and platform functions, a large operating budget, delivery governance for regulated customers.'],
+    ['GE Digital (now part of GE Vernova)', 'Senior Director, Engineering', 'Jan 2019 to Dec 2022', 'Grid software used by over 40 percent of transmission utilities. Global engineering organization, cloud migration around plant outage windows, SRE and platform functions, a large operating budget, delivery governance for regulated customers.'],
     ['CloudVerg (technology advisory practice)', 'Founder and Principal Consultant', '2014 to 2018', 'Architecture, delivery and the recovery of troubled programs for enterprise leaders.'],
-    ['Agennix', 'Senior Vice President, Technology', '2003 to 2014', 'Senior leadership team of a listed company. Research, clinical and corporate platforms in a validated, audited environment.'],
+    ['Agennix', 'Senior Vice President, Technology', '2003 to 2014', 'Senior leadership team of a listed company running a 742-patient global phase III trial. Research, clinical and corporate platforms in a validated, audited environment.'],
     ['Sceptre Pvt. Ltd.', 'Founder and Principal', '1996 to 2003', 'Software consultancy delivering custom enterprise systems, profitable for seven years.'],
   ],
   matrix: [
