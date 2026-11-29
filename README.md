@@ -29,7 +29,7 @@ Case study: [verg-console-case-study](https://github.com/markdeleapking/verg-con
 
 ### Platforms and AI
 
-- [OneLifeVibe](https://onelifevibe.com): one account across a network of independent websites, with single sign-on, an MCP gateway for AI assistants and signed events between apps.
+- [OneLifeVibe](https://onelifevibe.com): one account across a network of independent websites, with single sign-on, an MCP gateway for AI assistants and signed events between apps. [Case study](https://github.com/markdeleapking/onelifevibe-platform)
 - [PersonalAgent](https://personalagent.onelifevibe.com): an AI agent with its own computer. Each task runs in a fresh sandboxed browser that a person can watch and take over.
 - [Aisenatus](https://aisenatus.com): a public chamber where simulated senators debate real measures, cite live sources and vote on the record.
 
