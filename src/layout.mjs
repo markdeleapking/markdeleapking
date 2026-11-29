@@ -36,7 +36,7 @@ export function personLd() {
       { '@type': 'EducationalOccupationalCredential', name: 'Novell networking certification', credentialCategory: 'certification', recognizedBy: { '@type': 'Organization', name: 'Standard Networks' } },
     ],
     homeLocation: { '@type': 'Place', name: SITE.location },
-    sameAs: [SITE.linkedin, SITE.company, SITE.book],
+    sameAs: [SITE.linkedin, SITE.github, SITE.company, SITE.book],
   };
   if (SITE.email) p.email = SITE.email;
   return p;
@@ -106,6 +106,7 @@ ${page.body}
 <p><strong>${SITE.name}</strong><br>Technology executive across product, programs, engineering, IT, security, AI and operations. Board and advisory.</p>
 <ul>
 <li><a href="${SITE.linkedin}" rel="me">LinkedIn</a></li>
+<li><a href="${SITE.github}" rel="me">GitHub</a></li>
 <li><a href="${SITE.company}" rel="me">CloudVerg</a></li>
 <li><a href="/now/">Now</a></li>
 <li><a href="/resume/">Resume</a></li>

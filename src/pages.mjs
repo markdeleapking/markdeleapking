@@ -173,7 +173,7 @@ ${s.stack ? `<section><h2>Stack</h2><p class="muted">${esc(s.stack)}</p></sectio
 ${essaysForCase(s.slug).length ? `<section class="related" aria-labelledby="rel-h"><h2 id="rel-h">Related essays</h2><ul class="plain">${essaysForCase(s.slug).map((e) => `<li><a href="/writing/${e.slug}/">${esc(e.title)}</a></li>`).join('')}</ul></section>` : ''}
 ${caseTopicsLine(s.slug)}
 <nav class="pager" aria-label="More case studies"><a href="/work/${prev.slug}/"><span>Previous</span>${esc(prev.title)}</a><a href="/work/${next.slug}/"><span>Next</span>${esc(next.title)}</a></nav>
-<p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/resume/', 'View resume', 'secondary')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}</p>
+<p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/resume/', 'View resume', 'secondary')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn(SITE.github, 'Case studies on GitHub', 'secondary')}</p>
 ${authorBox()}
 </article>`;
 }
@@ -204,7 +204,7 @@ export function resume() {
 <header class="r-head">
 <h1>${SITE.name}</h1>
 <p class="r-title">Technology executive across product, programs, engineering, IT, security, AI and operations</p>
-<p class="r-contact">United States | <a href="mailto:${SITE.email}">${SITE.email}</a><span class="print-only-inline"> | ${SITE.phone}</span> | markdeleapking.com | <a href="${SITE.linkedin}">${SITE.linkedinShort}</a></p>
+<p class="r-contact">United States | <a href="mailto:${SITE.email}">${SITE.email}</a><span class="print-only-inline"> | ${SITE.phone}</span> | markdeleapking.com | <a href="${SITE.linkedin}">${SITE.linkedinShort}</a> | <a href="${SITE.github}">${SITE.githubShort}</a></p>
 <p class="actions no-print"><a class="btn btn-primary" href="${SITE.pdf}" download>Download PDF</a>${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/mark-deleap-king.vcf', 'Save contact card', 'secondary', ' download type="text/vcard"')}</p>
 </header>
 <section><h2>Summary</h2><p>${esc(BIO_SHORT)}</p><p>${esc(LOOKING_FOR.where)}</p></section>

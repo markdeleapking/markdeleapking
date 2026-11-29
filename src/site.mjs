@@ -7,6 +7,8 @@ export const SITE = {
   location: 'United States',
   linkedin: 'https://www.linkedin.com/in/markdeleap/',
   linkedinShort: 'linkedin.com/in/markdeleap',
+  github: 'https://github.com/markdeleapking',
+  githubShort: 'github.com/markdeleapking',
   company: 'https://cloudverg.com',
   companyContact: 'https://cloudverg.com/contact/',
   book: 'https://a.co/d/0erwdVVt',
