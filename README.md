@@ -20,23 +20,21 @@ I still build. Everything below is live, in production, and designed, shipped an
 | [VergForge](https://cloudverg.com/products/vergforge/) | OpenTofu for six clouds and a recipe for any Linux server, with guardrails and planned address ranges. |
 | [VergProof](https://cloudverg.com/products/vergproof/) | Audit evidence read from the live workspace and mapped to SOC 2, ISO 27001, PCI DSS, HIPAA, CIS and NIST CSF. |
 
-Case study: [verg-console-case-study](https://github.com/markdeleapking/verg-console-case-study)
-
 ### Business software
 
-- [ERPSav](https://erpsav.com) finds money a business already overpaid on supplier invoices, leases, utilities, card fees and warranty claims, and helps get it back. Every amount comes from tested rules, never from a model. [Case study](https://github.com/markdeleapking/erpsav-case-study)
+- [ERPSav](https://erpsav.com) finds money a business already overpaid on supplier invoices, leases, utilities, card fees and warranty claims, and helps get it back. Every amount comes from tested rules, never from a model.
 - [Coprsetr](https://coprsetr.com) gives roadmaps, templates and live data for SOC 2, ISO 27001, GDPR, HIPAA, FedRAMP and other compliance programs.
 
 ### Platforms and AI
 
-- [OneLifeVibe](https://onelifevibe.com): one account across a network of independent websites, with single sign-on, an MCP gateway for AI assistants and signed events between apps. [Case study](https://github.com/markdeleapking/onelifevibe-platform)
-- [PersonalAgent](https://personalagent.onelifevibe.com): an AI agent with its own computer. Each task runs in a fresh sandboxed browser that a person can watch and take over. [Case study](https://github.com/markdeleapking/personalagent-case-study)
-- [Aisenatus](https://aisenatus.com): a public chamber where simulated senators debate real measures, cite live sources and vote on the record. [Case study](https://github.com/markdeleapking/ai-senatus-case-study)
+- [OneLifeVibe](https://onelifevibe.com): one account across a network of independent websites, with single sign-on, an MCP gateway for AI assistants and signed events between apps.
+- [PersonalAgent](https://personalagent.onelifevibe.com): an AI agent with its own computer. Each task runs in a fresh sandboxed browser that a person can watch and take over.
+- [Aisenatus](https://aisenatus.com): a public chamber where simulated senators debate real measures, cite live sources and vote on the record.
 
 ### Community sites
 
-[HelpBLESS](https://helpbless.com) ([case study](https://github.com/markdeleapking/helpbless-case-study)) ·
-[SuddenGone](https://suddengone.com) ([case study](https://github.com/markdeleapking/suddengone-case-study)) ·
+[HelpBLESS](https://helpbless.com) ·
+[SuddenGone](https://suddengone.com) ·
 [SupportMeet](https://supportmeet.com) ·
 [WUUUH](https://wuuuh.com) ·
 [TaskFamily](https://taskfamily.com) ·
@@ -53,8 +51,6 @@ Case study: [verg-console-case-study](https://github.com/markdeleapking/verg-con
 - **Agents hand risky steps back to a person**: sign-ins, payments, codes. Instructions found inside web pages are treated as data.
 - **Every deploy is guarded and can roll back in one command.** Health checks and a public status page show when something breaks.
 - **Cost is designed in.** One AI gateway with a ceiling per product cut AI spend by more than 70 percent with no feature switched off.
-
-Code you can read: [engineering-samples](https://github.com/markdeleapking/engineering-samples).
 
 Stack: TypeScript, Next.js, React, Node.js, PHP, PostgreSQL, Redis, Kafka, Cloudflare Workers, WireGuard, nftables, OpenTofu, Docker, Playwright, Stripe, OpenID Connect, OAuth 2.0, passkeys, MCP.
 
