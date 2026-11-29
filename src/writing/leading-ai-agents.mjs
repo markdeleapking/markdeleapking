@@ -6,7 +6,7 @@ export default {
   description: 'How to adopt AI agents in an engineering organization: roles, briefs, review, model routing, hard limits, measures and a 30/60/90 plan for a human team.',
   published: '2026-11-29',
   tag: 'AI and engineering',
-  summary: `Most teams meet AI agents as faster autocomplete, then wonder why quality and cost drift. Treat the agents like a new team instead. Give them clear roles and written briefs, review their work every time, and set limits on what they do alone. I've drawn this from how I run engineering at CloudVerg and from leading human teams before that.`,
+  summary: `Most teams meet AI agents as faster autocomplete, then wonder why quality and cost drift. Treat the agents like a new team. Give them clear roles and written briefs, review their work every time, and set limits on what they do alone. I've drawn this from how I run engineering at CloudVerg and from leading human teams before that.`,
   takeaways: [
     `Split the work between a planner that decides and reviews and workers that do the volume. The savings come from the planner's care.`,
     `A worker knows only what the brief says, so the brief covers the goal, the files, the rules, what is ruled out, what done looks like and what to report back.`,
@@ -36,7 +36,7 @@ export default {
       h: 'What a brief must contain',
       blocks: [
         { p: `A worker has no memory of your last conversation and no sense of what you care about. It knows what the brief says. I spend more of my time on the brief than on the code review that follows it.` },
-        { p: `This is the checklist I use for every handoff:` },
+        { p: `Every handoff I write answers six questions.` },
         { ol: [
           `The goal, and why it matters, in a sentence or two. The why lets a worker make small choices correctly without asking.`,
           `The exact files or area. Name the paths, so the worker doesn't search and pick the wrong place.`,
@@ -51,8 +51,8 @@ export default {
     {
       h: 'Review before anything counts as done',
       blocks: [
-        { p: `Agents sound equally confident when they're right and when they're wrong. A report that says all tests pass is a claim. I treat it like a status update from a new hire I like but haven't calibrated yet: pleasantly, and with a look at the work.` },
-        { p: `Looking can mean reading the diff, seeing the real test output, requesting the page in production or checking a screenshot. Pick the cheapest check that would catch the failure you're worried about. For a copy edit that's a glance. For a money path it's an independent reviewer plus a test written to fail on the old behavior.` },
+        { p: `Agents sound equally confident when they're right and when they're wrong. A report that says all tests pass is a claim. I read it the way I read a status update from a new hire I like and haven't calibrated yet: warmly, and with a look at the work.` },
+        { p: `Looking can mean reading the diff, reading the test output, requesting the page in production or checking a screenshot. Pick the cheapest check that would catch the failure you're worried about. For a copy edit that's a glance. For a money path it's an independent reviewer plus a test written to fail on the old behavior.` },
         { p: `When a worker misses, change the brief first. Add the missing rule or constraint. Move the task to a stronger model only if the brief was already clear and the work was still wrong.` },
         { p: `Don't count on people remembering to review. Branch protection, required checks and a deploy path that runs the tests do the job better than reminders.` },
       ],
@@ -63,7 +63,7 @@ export default {
         { p: `Cost and quality both improve once you stop using one model for everything. Lookups, greps and status checks go to the smallest model. Routine builds, tests and content from a clear spec go to a mid-size one, and so do multi-file features from a written plan, with more effort set. Only the pieces that need judgement go to the strongest model: design, money, security, migrations and hard root causes.` },
         { p: `Effort is a second dial. Most tasks run at a low or medium setting. I raise it for design, for anything touching payments or authentication, and for the bug a cheaper pass already missed. Each increase is a decision I make on purpose.` },
         { p: `Write the routing table down and, where your tooling allows, build it into named worker types so nobody has to remember it. A table that lives only in the lead's head stops being followed by week three.` },
-        { p: `Load is part of routing too. Builds, full type checks, deploys and browser sweeps run one at a time per machine, at low priority, with targeted tests instead of whole suites. An agent can start ten things at once, and a machine or a database can't absorb that.` },
+        { p: `Load is part of routing too. Builds, full type checks, deploys and browser sweeps run one at a time per machine, at low priority, with targeted tests. An agent can start ten things at once, and a machine or a database can't absorb that.` },
       ],
     },
     {
@@ -104,7 +104,7 @@ export default {
           `Write the quality bar and the never-alone list, a page each.`,
           `Pick a couple of low-risk areas such as test writing, dependency updates, documentation or log triage.`,
           `Baseline the four measures from your existing history.`,
-          `Teach the brief. In one session, each engineer writes a brief for a real ticket and a colleague critiques it.`,
+          `Teach the brief. In one session, each engineer writes a brief for a ticket from the backlog and a colleague critiques it.`,
         ] },
         { h3: 'Days 31 to 60: widen with guard rails' },
         { ul: [
@@ -129,11 +129,11 @@ export default {
           `Work starts without a clear goal, and the agent produces something plausible and wrong. The brief fixes that.`,
           `A report says done and nobody looks. Put review into the path to production.`,
           `Expensive models do cheap work, or cheap models do hard work. Route by task and effort.`,
-          `Two sessions deploy over each other. At CloudVerg, stale deploys from different sessions once overwrote each other, and the rule I wrote afterward was to push first, deploy from a clean copy of what was pushed and check that the live release matches it. One written deploy path and one owner per area keeps it from happening again.`,
+          `Two sessions deploy over each other. One written deploy path and one owner per area prevent it, and the release rules in my small-releases essay came out of exactly this kind of mistake.`,
           `Spend creeps up unseen. Set limits before launch and send every call through a gateway.`,
           `The team stops reading code because the agent usually gets it right. Keep reviewing, and keep a few engineers writing the hard parts by hand so the skill stays alive.`,
         ] },
-        { p: `None of this is exotic. It's the ordinary work of leading a team, applied to a team that happens to be fast, tireless and sometimes confidently wrong. The leaders who do well with agents are usually the ones who were already good at clear delegation.` },
+        { p: `Leading agents is ordinary management. The difference is that this team is fast and sometimes confidently wrong, so the review matters more. Start this quarter with two pages, the brief checklist and the never-alone list. The rest can wait until both are in use.` },
       ],
     },
   ],

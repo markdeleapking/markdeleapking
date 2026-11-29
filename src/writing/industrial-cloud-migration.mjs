@@ -5,7 +5,7 @@ export default {
   description: 'How to migrate legacy industrial applications to cloud platform services: dependency maps, outage-window cutovers, rollback, dual running and shared SRE.',
   published: '2026-11-29',
   tag: 'Platforms',
-  summary: `A plant doesn't pause for your migration plan. This essay covers what kept industrial software moving to the cloud safely: mapping dependencies, sequencing around outage windows, planning rollback, and building the shared platform and SRE functions that make the result easier to run.`,
+  summary: `A plant doesn't pause for your migration plan. Industrial software can move to the cloud safely when you map dependencies, sequence cutovers around outage windows, plan every rollback and build the shared platform and SRE functions that make the result easier to run.`,
   takeaways: [
     `Inventory first. You can't sequence a migration around dependencies you haven't found, and the undocumented ones cause the outages.`,
     `Plan cutovers around the plant calendar. Outage windows are fixed and scarce, and the project calendar has to fit them.`,
@@ -35,7 +35,7 @@ export default {
       h: 'Sequence cutovers around plant operations',
       blocks: [
         { p: `A plant has its own calendar. Production runs, planned maintenance, seasonal peaks, customer audits and the outage windows when equipment is deliberately stopped. A cutover can be technically ready and still land in the wrong week.` },
-        { p: `I'd build the sequence from three inputs.` },
+        { p: `I build the sequence from three inputs.` },
         { ol: [
           `Dependency order: shared services and data stores move before the applications that rely on them, or you design an explicit bridge between old and new.`,
           `Plant windows: obtain the calendar from each site, mark the windows when the application can safely be unavailable, and treat them as hard limits.`,
@@ -55,7 +55,7 @@ export default {
           `What happens to data written on the new side? If operators have entered readings or records since the switch, the rollback must carry them back or preserve them.`,
           `Who tells the plant, and how?`,
         ] },
-        { p: `Rehearse the rollback in a test environment as seriously as the cutover. One that has never been exercised is an untested assumption.` },
+        { p: `Rehearse the rollback in a test environment as seriously as the cutover. Until a rollback has been exercised, you don't know that it works.` },
       ],
     },
     {
@@ -63,7 +63,7 @@ export default {
       blocks: [
         { p: `Data is where most migration problems hide, because it carries years of exceptions. Plan it as its own work stream, with an owner.` },
         { ul: [
-          `Profile the data early and fix quality issues at the source where you can, instead of carrying them into the new platform.`,
+          `Profile the data early and fix quality issues at the source where you can, before they reach the new platform.`,
           `Migrate in rehearsals: full copies into a test environment, with reconciliation checks on counts, totals and a sample the process owner reviews.`,
           `Keep a time-ordered record of what moved and when.`,
           `Define what happens to history: what is moved, what is archived and where archived data can still be read.`,
@@ -83,7 +83,7 @@ export default {
       h: 'Building the shared platform and SRE functions',
       blocks: [
         { p: `Moving applications to a centrally operated platform pays off only if the platform is run well. If every product team keeps its own pipelines, monitoring and on-call, you have moved the servers and kept the fragmentation.` },
-        { p: `I built the SRE and platform engineering functions that gave product teams shared CI/CD, observability and incident management. I'd repeat these principles:` },
+        { p: `I built the SRE and platform engineering functions that gave product teams shared CI/CD, observability and incident management. Five principles shaped that work.` },
         { ul: [
           `Treat the platform as a product whose customers are the product teams. Ask them what slows them down, publish a roadmap and measure their satisfaction.`,
           `Offer a paved path that is easier than going alone. Teams adopt what saves them work.`,
@@ -102,7 +102,7 @@ export default {
           `Show the budget as three phases: the current state, the overlap period and the target state, with a date when the old environment is switched off.`,
           `Track committed contracts and their end dates so you do not pay for hosting you no longer use.`,
           `Tag cloud resources by application and owner from day one, and send each team its own usage.`,
-          `Review spend monthly against the plan, and explain differences in plain terms.`,
+          `Review spend monthly against the plan, and explain differences in terms finance and the plants both follow.`,
           `Hold the decommissioning dates as firmly as the cutover dates. An old environment left running after a successful move is the most common leak.`,
         ] },
       ],
@@ -117,7 +117,7 @@ export default {
           `Give them a single contact during the window and a clear way to say stop.`,
           `After the cutover, check in the next day and again after a week. Fix what they report, and tell them you did.`,
         ] },
-        { p: `A plant that trusts the team will tell you early when something looks wrong.` },
+        { p: `A plant that trusts the team will tell you early when something looks wrong. For a migration that has to fit a plant calendar, the inventory and the rollback plan come first. Mistakes in either show up in the very first outage window.` },
       ],
     },
   ],

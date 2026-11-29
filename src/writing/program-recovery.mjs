@@ -2,15 +2,15 @@ export default {
   slug: 'program-recovery',
   order: 8,
   title: 'Rescuing a technology program that has gone off track',
-  description: 'How to recover a troubled technology program: spot the signs, run a two-week assessment, re-plan honestly, hold vendors accountable and know when to stop.',
+  description: 'How to recover a troubled technology program: spot the signs, run a two-week assessment, re-plan once, hold vendors accountable and know when to stop.',
   published: '2026-11-29',
   tag: 'Programs',
-  summary: `Most troubled programs aren't failing for the reason their status reports give. This essay lays out the first two weeks of a recovery, how to separate scope, schedule, quality and people problems, how to re-plan honestly, and how to tell a sponsor that a program should stop.`,
+  summary: `Most troubled programs aren't failing for the reason their status reports give. A recovery starts with two weeks of independent assessment, separates scope, schedule, quality and people problems, re-plans once with a range and tells the sponsor the truth, including when a program should stop.`,
   takeaways: [
     `A green status report on a late program is the strongest warning sign. Look at the work itself.`,
     `Spend the first two weeks on an independent assessment and on conversations with the people doing the work.`,
     `Name the type of problem before choosing the cure, since scope, schedule, quality and people problems each need a different response.`,
-    `Re-plan once, honestly, with a range and the assumptions behind it. A second re-plan costs you your sponsor's trust.`,
+    `Re-plan once, with a range and the assumptions behind it. A second re-plan costs you your sponsor's trust.`,
     `Stopping a program is sometimes the right result. Make that decision on evidence, early, and with the sponsor.`,
   ],
   sections: [
@@ -20,12 +20,12 @@ export default {
         { p: `Programs rarely fail in a single moment. They drift, and the drift is visible long before anyone says it out loud. After years of advising enterprise leaders on the recovery of troubled programs, I look for a small set of signs.` },
         { ul: [
           `The status stays green while dates slip, or milestones are redefined so that they can be met.`,
-          `Demos show screens instead of working outcomes. Nobody can run the thing on real data.`,
+          `Progress reviews show screens and no working outcomes. Nobody can run the thing on actual data.`,
           `The same defects reappear after being closed, and the defect count is a number nobody trusts.`,
           `Important people stop attending meetings, or the people in the room never disagree.`,
           `Each supplier says its part is finished and points at another for the delay.`,
           `Change requests arrive faster than the team can estimate them.`,
-          `The sponsor hears about problems from rumor instead of from the program.`,
+          `The sponsor hears about problems through rumor before the program reports them.`,
           `Nobody can state, in a sentence, what done looks like.`,
         ] },
         { p: `One of these is normal. Three or four together mean the program needs an outside look.` },
@@ -39,7 +39,7 @@ export default {
         { ol: [
           `Agree the scope of the review with the sponsor in writing: what you will look at, what you will not and who will see the result.`,
           `Read the evidence: the contract, the original business case, the plan and its history, defect and test data, financials and the last several status reports.`,
-          `Run the system. See what works today, on real data, with a real user.`,
+          `Run the system. See what works today, on live data, with a user.`,
           `Talk to the people doing the work, one at a time, away from their managers. Ask what is blocking them, what they would change and what they have stopped saying in meetings.`,
           `Talk to the users and the business owners about what they expected and what they have seen.`,
           `Write a short report covering what is true, what is unknown, what you recommend, and what decisions the sponsor must make.`,
@@ -61,13 +61,13 @@ export default {
       ],
     },
     {
-      h: 'The honest re-plan',
+      h: 'The re-plan',
       blocks: [
-        { p: `You usually get one credible re-plan, and I'd build it this way.` },
+        { p: `You usually get one credible re-plan, and I build it this way.` },
         { ul: [
           `Start from what exists and works. Count what is actually done: working, tested, accepted.`,
           `Estimate the rest with the people who will build it, and give a range with the assumptions underneath. A single date on a troubled program claims more certainty than anyone has.`,
-          `Cut scope to the smallest release that delivers real value to a real user. Everything else goes to a list, with a reason.`,
+          `Cut scope to the smallest release that delivers value to a user. Everything else goes to a list, with a reason.`,
           `Show the critical path and the external dependencies, including supplier deliveries and decisions the business still owes.`,
           `Add capacity for risks you can already name, and state the amount.`,
           `Say what the re-plan costs and what it saves compared with the alternatives, including stopping.`,
@@ -76,10 +76,10 @@ export default {
       ],
     },
     {
-      h: 'Governance that helps instead of punishes',
+      h: 'Governance that helps',
       blocks: [
         { p: `Many programs already have governance, and it often adds to the problem, with long reports, a steering group that meets monthly to be told good news, and a culture where bad news travels slowly.` },
-        { p: `Recovery governance should be light and frequent, and it should reward honesty.` },
+        { p: `Recovery governance should be light and frequent, and it should reward candor.` },
         { ul: [
           `A short weekly review with the program lead, the main suppliers and the sponsor's delegate: what was done, what is blocked, what decision is needed.`,
           `One page of measures that cannot be argued with: working software accepted, defects open by severity, milestones met against the re-plan, spend against forecast.`,
@@ -87,7 +87,7 @@ export default {
           `A rule that raising a problem early is rewarded, and that nobody is blamed for reporting it.`,
           `A defined path for escalation, with a short time limit at each step.`,
         ] },
-        { p: `People report honestly when the consequence is help. If the first response to bad news is blame, you will get no more of it, and you will be steering blind.` },
+        { p: `People speak up when the consequence is help. If the first response to bad news is blame, you will get no more of it, and you will be steering blind.` },
       ],
     },
     {
@@ -97,9 +97,9 @@ export default {
         { p: `If you're recovering a program like this, settle the following quickly.` },
         { ol: [
           `Name one party accountable for the integrated outcome. It may be you, one of the suppliers or a new role.`,
-          `Read each contract for the real obligations: acceptance criteria, service levels, remedies and the notice needed to change anything.`,
+          `Read each contract for the obligations that bind: acceptance criteria, service levels, remedies and the notice needed to change anything.`,
           `Hold joint working sessions with every supplier in the room, so that interfaces and handoffs are agreed in front of everyone.`,
-          `Tie payment to accepted, working results rather than hours or documents.`,
+          `Tie payment to accepted, working results.`,
           `Keep a log of commitments by each supplier and review it weekly.`,
           `Decide in advance what would cause you to replace a supplier, and tell them.`,
         ] },
@@ -109,8 +109,8 @@ export default {
     {
       h: 'Telling the sponsor, including when to stop',
       blocks: [
-        { p: `Sponsors need to hear three things regularly: where the program really is, what has changed since last time and what you need from them. Keep the same format each week so that changes stand out, and report in the business's terms, such as outcomes accepted and risks open, rather than effort.` },
-        { p: `When the evidence says the program should stop, say so. A program deserves to stop when:` },
+        { p: `Sponsors need to hear three things regularly: where the program stands, what has changed since last time and what you need from them. Keep the same format each week so that changes stand out, and report in the business's terms, such as outcomes accepted and risks open.` },
+        { p: `When the evidence says the program should stop, say so. A program deserves to stop when any of the following holds.` },
         { ul: [
           `The business case no longer holds, even with the cheapest credible plan.`,
           `The remaining cost to complete exceeds the value it will deliver.`,
@@ -118,7 +118,7 @@ export default {
           `The organization cannot absorb the change, whatever the program delivers.`,
           `Repeated re-plans have failed for reasons that remain unresolved.`,
         ] },
-        { p: `Money already spent is gone, and it should not argue for spending more. Ask what you would decide if you were starting today with what you now know. If you would not begin, say so, and propose how to stop well: keep the parts that have value, close contracts properly, move the people to work that matters and write down what was learned.` },
+        { p: `Money already spent is gone, and it should not argue for spending more. Ask what you would decide if you were starting today with what you now know. If you would not begin, say so, and propose how to stop well: keep the parts that have value, close contracts properly, move the people to work that matters and write down what was learned. Give the assessment its full two weeks before you announce a plan. Everything after that goes faster for having started from the facts.` },
       ],
     },
   ],

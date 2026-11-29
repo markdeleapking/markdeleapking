@@ -16,11 +16,11 @@ export const SITE = {
   phone: '(408) 444-5708', // printed on the resume PDF only
 };
 
-export const BIO_SHORT = "For more than 30 years I've helped companies get technology right for the people who depend on it, across product, programs, engineering, IT, security and operations. I was Senior Vice President, Technology at a publicly listed biopharmaceutical company, led a global engineering organization at GE Digital and worked on engineering productivity for privacy, safety and security at Google. I've founded two companies. The second, CloudVerg, began in 2014 as an advisory practice, and since 2023 I've used it to build live products with AI agents as my engineering team. I write the briefs, review the work and carry the pager, which keeps me close to the people who rely on it.";
+export const BIO_SHORT = "For more than 30 years I've helped companies get technology right for the people who depend on it, across product, programs, engineering, IT, security and operations. I was Senior Vice President, Technology at a publicly listed biopharmaceutical company, led a global engineering organization at GE Digital and led engineering productivity for privacy, safety and security teams at Google. I've founded two companies. The second, CloudVerg, began in 2014 as an advisory practice, and since 2023 I've used it to build live products with AI agents as my engineering team. I write the briefs, review the work and carry the pager, which keeps me close to the people who rely on it.";
 
 export const LONG_BIO = [
   "I've spent more than 30 years leading technology for the people who depend on it. As Senior Vice President, Technology, I was part of the senior leadership team of a clinical-stage biopharmaceutical company, publicly listed from 2009, where our technology budgets, risks and compliance answered to the board, auditors and regulators. At GE Digital (now part of GE Vernova) I led a global engineering organization through cloud migration programs for industrial customers, along with the budget and delivery governance that came with them. At Google I worked on engineering productivity for the teams protecting privacy, safety and security.",
-  "I founded CloudVerg in 2014 as a self-funded advisory practice, helping enterprise leaders with architecture and with programs that had gone off track. In 2023 I came back to it full time. Today it runs more than a dozen live products, among them the Verg console for networking, security, monitoring and compliance evidence, ERPSav for cost recovery, Coprsetr for compliance and trust, and OneLifeVibe with PersonalAgent. I take each one from the first idea to paying customers, and I work with AI agents the way I worked with my teams. Every task gets a clear brief, and what comes back gets a careful review. Tests have to pass, releases are small and easy to roll back, and every model has a firm budget.",
+  "I founded CloudVerg in 2014 as a self-funded advisory practice, helping enterprise leaders with architecture and with programs that had gone off track. In 2023 I returned to CloudVerg to build its products. Today it runs more than a dozen live products, among them the Verg console for networking, security, monitoring and compliance evidence, ERPSav for cost recovery, Coprsetr for compliance and trust, and OneLifeVibe with PersonalAgent. I take each one from the first idea to a live product with checkout and support, and I work with AI agents the way I worked with my teams. Every task gets a clear brief, and what comes back gets a careful review. Tests have to pass, releases are small and easy to roll back, and every model has a firm budget.",
   "I work with companies and boards in three ways: as a full-time technology executive, as an advisor on a focused question, and as an independent voice on technology, cyber risk and AI. The executive roles I take on lead technology, product and programs, security and operations, or AI, at startups, growth companies and enterprises. In each of them a big part of the job is helping a team bring in AI quickly and safely, in a way everyone can measure.",
 ];
 
@@ -35,7 +35,7 @@ export const LOOKING_FOR = {
     'Board and advisory: technology, security and AI advice for boards, founders and investors',
   ],
   close: "I'd suit a company that wants to move faster with AI and keep a hold on cost, security and quality. I've led small founding teams and global organizations, and in both I stay close to the work and the people doing it.",
-  where: "I'm open to roles anywhere in the United States, on-site, hybrid or remote.",
+  where: 'Based in the United States. On-site, hybrid or remote.',
 };
 
 export const BRING = [
@@ -52,7 +52,7 @@ export const PRINCIPLES = [
   ["Customers only see their own data.", 'The tests fail any query that could reach outside the signed-in workspace.'],
   ['Agents ask before anything risky.', 'Sign-ins, payments and anything sent to the outside world go back to a person.'],
   ['Small releases, shipped often.', 'Health checks on every deploy, and one command to roll back.'],
-  ['Anyone can use it.', 'Every site meets WCAG 2.2 AA, since people get around with screens, keyboards and screen readers.'],
+  ['Anyone can use it.', 'I build to WCAG 2.2 AA and check pages with automated accessibility tests and a keyboard, because people get around in different ways.'],
   ['Every model has a spending limit.', 'The limit is set before it goes live.'],
 ];
 
@@ -104,7 +104,7 @@ export const EXPERIENCE = [
     ],
   },
   {
-    org: 'Sceptre Pvt. Ltd., Mumbai', role: 'Founder and Principal', dates: '1996 to 2003', place: '',
+    org: 'Sceptre Pvt. Ltd.', role: 'Founder and Principal', dates: '1996 to 2003', place: '',
     line: 'A software consultancy delivering custom enterprise systems. Ran it profitably for seven years.',
     bullets: ['A software consultancy delivering custom enterprise systems. Ran it profitably for seven years.'],
   },

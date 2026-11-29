@@ -7,9 +7,9 @@ import { RANGE, RANGE_INTRO, tierOf, GALLERY_META } from './range.mjs';
 import { caseDates, monthYear } from './dates.mjs';
 import { HOME, ROLES } from './career.mjs';
 import { ESSAYS } from './writing.mjs';
-import { mail, btn, sec, longDate } from './ui.mjs';
-import { experience, leadership, writingIndex, essayPages, advisory, now, essayCard, startHere, authorBox, bookPage, bookLine, itemListLd } from './pages-career.mjs';
-import { essaysForCase, applySeo } from './links.mjs';
+import { mail, btn, sec, longDate, BRIEF_PDF } from './ui.mjs';
+import { experience, leadership, writingIndex, essayPages, advisory, now, briefPage, speakingPage, essayCard, startHere, authorBox, bookPage, bookLine, itemListLd } from './pages-career.mjs';
+import { essaysForCase, applySeo, closingHeading } from './links.mjs';
 
 const study = (slug) => STUDIES.find((s) => s.slug === slug);
 
@@ -64,15 +64,15 @@ export function home() {
   const timeline = ROLES.map((r) => `<li><p class="when">${esc(r.dates)}</p><div class="tl-b"><h3>${esc(r.role)}</h3><p class="org">${esc(r.org)}</p><p>${esc(r.summary)}</p><p class="tl-more"><a href="/experience/#${esc(r.id)}">Read about this role<span class="sr"> at ${esc(r.org)}</span></a></p></div></li>`).join('');
   const yrs = (d) => { const y = d.match(/\d{4}/g) || []; return /present/i.test(d) ? `${y[0]} to present` : y.length > 1 && y[0] !== y.at(-1) ? `${y[0]} to ${y.at(-1)}` : d; };
   const glance = ROLES.slice(0, 3).map((r) => `<li><span class="nm"><a href="/experience/#${esc(r.id)}"><strong>${esc(r.org.replace(/ \(.*\)$/, ''))}</strong></a></span><span>${esc(r.role.replace(/\s*\([^)]*\)/, '').replace(/, Engineering Productivity.*$/, ''))}</span><span class="yrs mono">${esc(yrs(r.dates))}</span></li>`).join('');
-  const newest = [...ESSAYS].sort((a, b) => (a.published < b.published ? 1 : a.published > b.published ? -1 : 0)).slice(0, 4);
-  const wband = `<div class="wband"><section aria-labelledby="wb-new-h"><h3 id="wb-new-h">Newest essays</h3><ul class="plain">${newest.map((e) => `<li><a href="/writing/${e.slug}/">${esc(e.title)}</a> <span class="muted">${longDate(e.published)}</span></li>`).join('')}</ul></section><section aria-labelledby="wb-li-h"><h3 id="wb-li-h">Articles on LinkedIn</h3><ul class="plain">${WRITING.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul></section><section aria-labelledby="wb-bk-h"><h3 id="wb-bk-h">Book</h3><p>${bookLine()}. A practical book on how the beliefs we carry shape what we see.</p><p><a href="/book/">About the book</a></p></section></div>`;
+  const more = ESSAYS.filter((e) => !startHere().includes(e));
+  const wband = `<div class="wband">${more.length ? `<section aria-labelledby="wb-new-h"><h3 id="wb-new-h">More essays</h3><ul class="plain">${more.map((e) => `<li><a href="/writing/${e.slug}/">${esc(e.title)}</a> <span class="muted">${esc(e.tag)}</span></li>`).join('')}</ul></section>` : ''}<section aria-labelledby="wb-li-h"><h3 id="wb-li-h">Articles on LinkedIn</h3><ul class="plain">${WRITING.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul></section><section aria-labelledby="wb-bk-h"><h3 id="wb-bk-h">Book</h3><p>${bookLine()}. A practical book on how the beliefs we carry shape what we see.</p><p><a href="/book/">About the book</a></p></section></div>`;
   const writing = ESSAYS.length
-    ? `<p class="sec-lead">Essays on leading technology, products, programs, security and AI, written from the work.</p><ul class="cards cards-wide">${startHere().map(essayCard).join('')}</ul>${wband}<p class="more-link"><a href="/writing/">All writing</a></p>`
+    ? `<p class="sec-lead">Essays on leading technology, products, programs, security and AI, written from the work.</p><ul class="cards cards-3">${startHere().map(essayCard).join('')}</ul>${wband}<p class="more-link"><a href="/writing/">All writing</a></p>`
     : `<p class="sec-lead">Articles on leading technology, written from the work.</p>${wband}<p class="more-link"><a href="/writing/">All writing</a></p>`;
   const ways = HOME.ways.map((w) => `<li class="card"><a href="${esc(w.href)}"><h3>${esc(w.h)}</h3><p>${esc(w.t)}</p><span class="more">Read more<span class="sr"> about ${esc(w.h)}</span></span></a></li>`).join('');
   const body = `<section class="hero wrap" aria-labelledby="top">
 <div class="hero-text stagger">
-<h1 id="top">${SITE.name}</h1>
+<h1 id="top" class="hero-name">${SITE.name}</h1>
 <span class="rule" aria-hidden="true"></span>
 <p class="lede">${esc(SITE.titleLine)}</p>
 <p class="hero-sub">${esc(HOME.positioning)}</p>
@@ -112,7 +112,7 @@ ${diagram({ id: 'pl', title: 'The platform underneath the products', desc: 'Peop
 </div>
 ${sec('03', 'lead', 'How I lead', `<p class="sec-lead">Six rules I hold to in every product and team. The full operating manual is one page away.</p><div class="strip"><ul>${PRINCIPLES.map(([h, t]) => `<li><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></div><p class="more-link"><a href="/leadership/">Read how I lead</a></p>`)}
 ${sec('04', 'writing', 'Writing', writing)}
-${sec('05', 'contact', 'Working together', `${ways ? `<ul class="cards ways">${ways}</ul>` : ''}<div class="cta"><p class="mono-l">Say hello</p><p>A short note with the context is plenty. I read every message myself.</p><p class="actions">${btn('/contact/', 'Start a conversation')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/advisory/', 'Working with me', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</div>`)}`;
+${sec('05', 'contact', 'Working together', `${ways ? `<ul class="cards cards-3 ways">${ways}</ul>` : ''}<div class="cta"><p class="mono-l">Say hello</p><p>A short note with the context is plenty.</p><p class="actions">${btn('/contact/', 'Start a conversation')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/advisory/', 'Working with me', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</div>`)}`;
   return {
     path: '/', title: 'Mark DeLeap King | Technology executive, founder and advisor',
     description: 'Mark DeLeap King: technology executive with more than 30 years across product, programs, engineering, IT, security, AI and operations. Founder of CloudVerg, advisor, previously Google and GE Digital.',
@@ -164,10 +164,10 @@ ${s.live ? `<p class="muted">Live: <a href="${s.live[1]}">${esc(s.live[0])}</a><
 ${s.img ? desktopShot(s) : ''}
 <section><h2>The problem</h2>${s.problem.map((p) => `<p>${esc(p)}</p>`).join('')}</section>
 <section><h2>What I built</h2><ul class="bullets">${list}</ul></section>
-<section><h2>Architecture</h2>${diagram(s.diagram)}${s.archNote ? `<p>${esc(s.archNote)}</p>` : ''}
+<section><h2>Architecture</h2>${diagram(s.diagram)}${s.archNote ? `<p>${esc(s.archNote)}</p>` : s.diagram.desc ? `<p class="dg-cap">${esc(s.diagram.desc)}</p>` : ''}
 ${s.img ? `<figure class="phone">${img(`${s.img}-mobile-420.webp`, 420, PHONE_H[s.img] || 910, s.mobileAlt)}</figure>` : ''}</section>
 <section><h2>Decisions and trade-offs</h2><ul class="bullets">${dec}</ul></section>
-<section><h2>What it shows about how I lead</h2>${s.leads.map((p) => `<p>${esc(p)}</p>`).join('')}</section>
+<section><h2>${esc(closingHeading(s.slug))}</h2>${s.leads.map((p) => `<p>${esc(p)}</p>`).join('')}</section>
 ${s.stack ? `<section><h2>Stack</h2><p class="muted">${esc(s.stack)}</p></section>` : ''}
 ${essaysForCase(s.slug).length ? `<section class="related" aria-labelledby="rel-h"><h2 id="rel-h">Related essays</h2><ul class="plain">${essaysForCase(s.slug).map((e) => `<li><a href="/writing/${e.slug}/">${esc(e.title)}</a></li>`).join('')}</ul></section>` : ''}
 <nav class="pager" aria-label="More case studies"><a href="/work/${prev.slug}/"><span>Previous</span>${esc(prev.title)}</a><a href="/work/${next.slug}/"><span>Next</span>${esc(next.title)}</a></nav>
@@ -209,6 +209,7 @@ export function resume() {
 <section><h2>Experience</h2>${jobs}</section>
 <section><h2>Education</h2><ul>${EDUCATION.map((x) => `<li>${esc(x)}</li>`).join('')}<li>Author, <em>Perceptions &amp; Realities</em> (2025)</li></ul></section>
 <section><h2>Skills</h2><p><strong>Leadership and architecture:</strong> ${esc(SKILLS_CORE.join(', '))}.</p><p><strong>Technologies and practices:</strong> ${esc(SKILLS_TOOLS.join(', '))}.</p></section>
+<div class="r-end no-print"><p class="actions"><a class="btn btn-primary" href="${SITE.pdf}" download>Download the PDF</a>${btn('/contact/', 'Start a conversation', 'secondary')}</p><p>Email: ${mail()}. A one-page version for search firms and boards is the <a href="/brief/">executive brief</a> (<a href="${BRIEF_PDF}" download>PDF</a>).</p></div>
 </article>`;
   return {
     path: '/resume/', title: 'Resume | Mark DeLeap King', description: 'Resume of Mark DeLeap King: technology executive across product, programs, engineering, IT, security and AI. CloudVerg, Google, GE Digital, Agennix. Download as PDF.',
@@ -227,11 +228,11 @@ export function about() {
 <p class="actions">${btn('/resume/', 'View resume')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/contact/', 'Send a message', 'secondary')}${SITE.email ? btn('mailto:' + esc(SITE.email), 'Email', 'secondary') : ''}</p></div>
 </div>
 <section class="wrap block"><h2>What I bring</h2><ul class="bring">${BRING.map(([h, t]) => `<li><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></section>
-<section class="wrap block" aria-labelledby="wt-h"><h2 id="wt-h">Working together</h2><p>I work with companies as an executive, as an advisor and on boards. What each looks like, and how to start, is on the <a href="/advisory/">working with me</a> page. If you would rather just talk, <a href="/contact/">start a conversation</a>.</p><p class="actions">${btn('/advisory/', 'Working with me')}${btn('/contact/', 'Start a conversation', 'secondary')}</p></section>
+<section class="wrap block" aria-labelledby="wt-h"><h2 id="wt-h">Working together</h2><p>I work with companies as an executive, as an advisor and on boards. What each looks like, and how to start, is on the <a href="/advisory/">working with me</a> page. I also speak with boards and leadership teams; see <a href="/speaking/">speaking and briefings</a>. If you would rather just talk, <a href="/contact/">start a conversation</a>.</p><p class="actions">${btn('/advisory/', 'Working with me')}${btn('/contact/', 'Start a conversation', 'secondary')}</p></section>
 <section class="wrap block"><h2>Education and credentials</h2><ul class="plain">${EDUCATION.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
 <section class="wrap block"><h2>Book</h2><p>${bookLine()}. <a href="/book/">About the book</a>, or <a href="${SITE.book}">find it on Amazon</a>.</p></section>
 <section class="wrap block"><h2>Writing</h2><ul class="plain">${WRITING.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul><p><a href="/writing/">All essays and articles</a></p></section>
-<section class="wrap block bios" id="bios" aria-labelledby="bios-h"><h2 id="bios-h">Bios for introductions</h2><p class="muted">Three lengths, ready to copy for a program, a panel or an introduction.</p>${bio('Short', [SITE.titleLine])}${bio('Medium', [BIO_SHORT])}${bio('Long', LONG_BIO)}</section>
+<section class="wrap block bios" id="bios" aria-labelledby="bios-h"><h2 id="bios-h">Bios for introductions</h2><p class="muted">Three lengths, ready to copy for a program, a panel or an introduction.</p>${bio('Short', [SITE.titleLine])}${bio('Medium', [BIO_SHORT])}${bio('Long', LONG_BIO)}<p>For search firms and boards, the one-page <a href="/brief/">executive brief</a> (<a href="${BRIEF_PDF}" download>PDF</a>) covers the same ground.</p></section>
 <section class="wrap block"><h2>Company</h2><p>I founded and run <a href="${SITE.company}">CloudVerg</a>, a software company that builds and operates the products described in the <a href="/work/">case studies</a>.</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</section>`;
   return {
     path: '/about/', title: 'About Mark DeLeap King | Technology executive and founder of CloudVerg',
@@ -270,7 +271,7 @@ ${SITE.email ? `<li><h2>Email</h2><p>${mail()}</p></li>` : ''}
 export function contactSent() {
   return {
     path: '/contact/sent/', title: 'Message sent | Mark DeLeap King', description: 'Your message was sent to Mark DeLeap King.', noindex: true, current: '/contact/',
-    body: `<div class="wrap page-head hero-band"><p class="eyebrow">Message sent</p><h1>Thank you</h1><span class="rule" aria-hidden="true"></span><p class="lede">Thank you. I read every message and reply within two working days.</p><p>While you wait:</p><ul class="nf-list"><li><a href="/mark-deleap-king.vcf" download type="text/vcard">Save my contact card</a>: name, title, site and LinkedIn in your address book</li><li><a href="/resume/">Download the resume</a>: two pages, also as a PDF</li><li><a href="/work/verg-console/">Read the Verg platform case study</a>: the work I would talk about first</li></ul><p class="actions">${btn('/', 'Home')}${btn(SITE.linkedin, 'Connect on LinkedIn', 'secondary')}</p></div>`,
+    body: `<div class="wrap page-head hero-band"><p class="eyebrow">Message sent</p><h1>Thank you</h1><span class="rule" aria-hidden="true"></span><p class="lede">Thank you. I reply within two working days.</p><p>While you wait:</p><ul class="nf-list"><li><a href="/mark-deleap-king.vcf" download type="text/vcard">Save my contact card</a>: name, title, site and LinkedIn in your address book</li><li><a href="/resume/">Download the resume</a>: two pages, also as a PDF</li><li><a href="/work/verg-console/">Read the Verg platform case study</a>: the work I would talk about first</li></ul><p class="actions">${btn('/', 'Home')}${btn(SITE.linkedin, 'Connect on LinkedIn', 'secondary')}</p></div>`,
   };
 }
 
@@ -298,4 +299,4 @@ export function notFound() {
   };
 }
 
-export const allPages = () => [home(), experience(), leadership(), writingIndex(), ...essayPages(), advisory(), now(), workIndex(), rangePage(), ...casePages(), bookPage(), resume(), about(), contact(), contactSent(), contactError(), notFound()].map(applySeo);
+export const allPages = () => [home(), experience(), leadership(), writingIndex(), ...essayPages(), advisory(), now(), briefPage(), speakingPage(), workIndex(), rangePage(), ...casePages(), bookPage(), resume(), about(), contact(), contactSent(), contactError(), notFound()].map(applySeo);

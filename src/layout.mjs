@@ -109,6 +109,8 @@ ${page.body}
 <li><a href="${SITE.company}" rel="me">CloudVerg</a></li>
 <li><a href="/now/">Now</a></li>
 <li><a href="/resume/">Resume</a></li>
+<li><a href="/brief/">Executive brief</a></li>
+<li><a href="/speaking/">Speaking</a></li>
 <li><a href="/range/">Range</a></li>
 <li><a href="/book/">Book</a></li>
 <li><a href="/feed.xml">Writing feed</a></li>

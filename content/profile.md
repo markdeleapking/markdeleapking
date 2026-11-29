@@ -72,7 +72,7 @@ Software company. I design, build and operate every product and the infrastructu
 - Built IT governance, architecture review and vendor management from an early stage.
 
 ### Sceptre Pvt. Ltd. · 1996 to 2003 (dates from the owner's resumes, 2026-11-29)
-- Founder and Principal, Sceptre Pvt. Ltd., Mumbai: a software consultancy delivering custom enterprise systems. Ran it profitably for seven years.
+- Founder and Principal, Sceptre Pvt. Ltd.: a software consultancy delivering custom enterprise systems. Ran it profitably for seven years.
 
 ## Education and credentials
 - Master's degree in Computer Management, SPPU University

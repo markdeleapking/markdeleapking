@@ -176,7 +176,7 @@ ${EXPERIENCE.map((e) => `- ${e.role}, ${e.org}, ${e.dates}`).join('\n')}
 
 ## Pages
 
-${['/', '/experience/', '/leadership/', '/writing/', '/book/', '/advisory/', '/now/', '/range/', '/resume/', '/about/', '/work/', '/contact/'].map(line).join('\n')}
+${['/', '/experience/', '/leadership/', '/writing/', '/book/', '/advisory/', '/speaking/', '/now/', '/range/', '/resume/', '/brief/', '/about/', '/work/', '/contact/'].map(line).join('\n')}
 
 ## Writing
 
@@ -197,6 +197,7 @@ ${SITE.email ? `\n## Contact\n\n- Email: ${SITE.email}\n` : ''}
 
 - [Writing and case studies feed (Atom)](${SITE.url}/feed.xml): new essays and updated case studies
 - [Full text (llms-full.txt)](${SITE.url}/llms-full.txt): every public page as plain Markdown in one file
+- [Executive brief (PDF)](${SITE.url}/Mark-DeLeap-King-Executive-Brief.pdf): the one-page brief for search firms and boards
 - [Contact card (vCard)](${SITE.url}/mark-deleap-king.vcf)
 `;
 writeFileSync(join(OUT, 'llms.txt'), llms);
@@ -204,14 +205,47 @@ writeFileSync(join(OUT, 'llms.txt'), llms);
 // llms-full.txt (llmstxt.org): the visible text of every indexable page as Markdown, generated from the built HTML.
 {
   const ent = (t) => t.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+  // Remove every element marked aria-hidden="true" (decorative bars, separators, initials tiles), nested tags included.
+  const dropHidden = (html) => {
+    const VOID = /^(?:br|hr|img|input|meta|link|source)$/;
+    let out = html;
+    for (let guard = 0; guard < 5000; guard++) {
+      const m = /<([a-z][a-z0-9]*)\b[^>]*\saria-hidden="true"[^>]*>/i.exec(out);
+      if (!m) break;
+      const tag = m[1].toLowerCase();
+      let end = m.index + m[0].length;
+      if (!VOID.test(tag) && !m[0].endsWith('/>')) {
+        const re = new RegExp(`<(/?)${tag}\\b[^>]*>`, 'gi');
+        re.lastIndex = end;
+        let depth = 1, t;
+        while (depth && (t = re.exec(out))) { depth += t[1] ? -1 : 1; end = re.lastIndex; }
+      }
+      out = out.slice(0, m.index) + out.slice(end);
+    }
+    return out;
+  };
+  const plain = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   const md = (html) => {
     let m = (html.match(/<main[\s\S]*?<\/main>/) || [''])[0];
-    m = m.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<figure[\s\S]*?<\/figure>/g, '').replace(/<(nav|form)[\s\S]*?<\/\1>/g, '').replace(/<p class="print-only[^"]*">[\s\S]*?<\/p>/g, '').replace(/<span class="num"[^>]*>[\s\S]*?<\/span>/g, '');
-    m = m.replace(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g, (_, h, t) => { const txt = t.replace(/<[^>]+>/g, '').trim(); const url = h.startsWith('/') ? SITE.url + h : h; return txt ? ` [${txt}](${url}) ` : ''; });
-    m = m.replace(/<h([1-4])[^>]*>([\s\S]*?)<\/h\1>/g, (_, n, t) => `\n\n${'#'.repeat(+n + 1)} ${t.replace(/<[^>]+>/g, '').trim()}\n\n`);
-    m = m.replace(/<li[^>]*>/g, '\n- ').replace(/<\/(p|div|section|header|article|ul|ol|blockquote)>/g, '\n\n').replace(/<br\s*\/?>/g, '\n');
+    m = m.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<figure[\s\S]*?<\/figure>/g, '').replace(/<(nav|form)[\s\S]*?<\/\1>/g, '').replace(/<thead[\s\S]*?<\/thead>/g, '').replace(/<p class="print-only[^"]*">[\s\S]*?<\/p>/g, '').replace(/<span class="num"[^>]*>[\s\S]*?<\/span>/g, '');
+    m = dropHidden(m);
+    // A visible label keeps its words and gains a colon: "Currently: Right now ..."
+    m = m.replace(/<span class="lbl">([\s\S]*?)<\/span>/g, (_, t) => `${plain(t)}: `);
+    m = m.replace(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g, (_, h, t) => {
+      const url = h.startsWith('/') ? SITE.url + h : h;
+      const hd = t.match(/<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/);
+      if (hd) {
+        // A card: link the title, then its kicker, summary and meta on the same line, separated by " · ".
+        const rest = t.replace(hd[0], '').replace(/<\/(?:p|span|div)>/g, '$&\u0001').split('\u0001').map(plain).filter(Boolean);
+        return ` [${plain(hd[1])}](${url})${rest.length ? ': ' + rest.join(' · ') : ''} `;
+      }
+      const txt = plain(t);
+      return txt ? ` [${txt}](${url}) ` : '';
+    });
+    m = m.replace(/<h([1-4])[^>]*>([\s\S]*?)<\/h\1>/g, (_, n, t) => `\n\n${'#'.repeat(+n + 1)} ${plain(t)}\n\n`);
+    m = m.replace(/<tr[^>]*>/g, '\n- ').replace(/<\/t[dh]>/g, ' · ').replace(/<li[^>]*>/g, '\n- ').replace(/<\/(p|div|section|header|article|ul|ol|blockquote|tr|table)>/g, '\n\n').replace(/<br\s*\/?>/g, '\n');
     m = ent(m.replace(/<[^>]+>/g, ' '));
-    return m.split('\n').map((l) => l.replace(/[ \t]+/g, ' ').trim()).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+    return m.split('\n').map((l) => l.replace(/[ \t]+/g, ' ').replace(/ ([.,;:])/g, '$1').replace(/ · ?$/, '').trim()).filter((l) => l !== '-').join('\n').replace(/\n{3,}/g, '\n\n').trim();
   };
   const parts = pages.filter((p) => !p.noindex).map((p) => {
     const file = p.path.endsWith('.html') ? join(OUT, p.path) : join(OUT, p.path, 'index.html');

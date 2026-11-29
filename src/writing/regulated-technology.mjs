@@ -2,10 +2,10 @@ export default {
   slug: 'regulated-technology',
   order: 3,
   title: 'Running technology in a validated, audited company',
-  description: 'How to run IT where systems must be validated and audits are routine: validation in plain words, change control people accept, and how to modernize safely.',
+  description: 'How to run IT where systems must be validated and audits are routine: what validation means, change control people accept, and how to modernize safely.',
   published: '2026-11-29',
   tag: 'Regulated industries',
-  summary: `Validated environments reward discipline, and they don't have to be slow. This essay covers computer system validation in plain words, electronic records rules, change control that engineers will follow, and how to modernize without losing your validated state.`,
+  summary: `Validated environments can be fast if you scale the evidence to the risk. That idea runs through computer system validation, the electronic records rules, change control that engineers will follow and the way you modernize without losing your validated state.`,
   takeaways: [
     `Validation is evidence that a system does what you say it does, kept current as the system changes. It's a habit that continues long after go-live.`,
     `Scale the effort to the risk. A system that touches patient data or a regulated record needs far more evidence than an internal wiki.`,
@@ -15,11 +15,11 @@ export default {
   ],
   sections: [
     {
-      h: 'What validation means, in plain words',
+      h: 'What validation means',
       blocks: [
         { p: `Computer system validation is the practice of showing, with documented evidence, that a computer system does what it is meant to do, consistently, in the way your regulated processes depend on. The vocabulary around it, such as qualification, protocols and traceability matrices, is only a way of organizing the evidence.` },
         { p: `In a life sciences company, the regulated processes are the ones that affect product quality, patient safety or the integrity of data submitted to a regulator. The shorthand for the rules that govern them is GxP, meaning good practice in clinical work, laboratory work, manufacturing and so on. Any system that creates, changes or stores a GxP record is in scope.` },
-        { p: `I worked in this environment as Senior Vice President, Technology at Agennix, a clinical-stage biopharmaceutical company that became publicly listed in 2009. Technology there answered to the board, to auditors and to regulators, and the research, clinical and corporate platforms lived in a validated, audited environment. The rest of this essay is what I'd tell anyone starting in a company like it.` },
+        { p: `I worked in this environment as Senior Vice President, Technology at Agennix, a clinical-stage biopharmaceutical company that became publicly listed in 2009. Technology there answered to the board, to auditors and to regulators, and the research, clinical and corporate platforms lived in a validated, audited environment. What follows is what I tell anyone starting in a company like it.` },
       ],
     },
     {
@@ -40,7 +40,7 @@ export default {
       h: 'Scale the work to the risk',
       blocks: [
         { p: `The most common mistake I see is treating every system the same. Either everything is validated to the highest standard, which makes the team slow and resentful, or nothing is categorized, and the one system that matters gets the same casual treatment as the rest.` },
-        { p: `A short triage helps with both. For each system I'd ask three questions: does it create or change a regulated record, could a failure harm a patient or a submission, and can a person catch an error before it matters? The answers place it in a tier, and each tier has a defined set of evidence.` },
+        { p: `A short triage helps with both. I ask three questions of each system: does it create or change a regulated record, could a failure harm a patient or a submission, and can a person catch an error before it matters? The answers place it in a tier, and each tier has a defined set of evidence.` },
         { h3: `A working checklist for a new or changed system` },
         { ol: [
           `Name the business process it supports and the regulated records it touches.`,
@@ -58,7 +58,7 @@ export default {
       h: 'Change control that engineers do not hate',
       blocks: [
         { p: `Engineers hate change control when it is a form that arrives after the decision. They accept it when it is the way work gets done and when it saves them an argument later.` },
-        { p: `I'd design it around three paths.` },
+        { p: `I design it around three paths.` },
         { ul: [
           `Standard changes, which are low-risk, repeatable and pre-approved, such as a security patch with a known test or a configuration value inside an agreed range. They need a record and no meeting.`,
           `Normal changes, which are reviewed by the system owner and quality, with a defined impact assessment and test evidence.`,
@@ -87,7 +87,7 @@ export default {
       h: 'Vendor qualification',
       blocks: [
         { p: `In a regulated company you inherit the risk of the software you buy. You cannot validate what you cannot see, so the vendor relationship has to give you enough visibility to rely on their work.` },
-        { p: `Scale the review the same way you scale validation. For a low-risk tool, a questionnaire and a read of the vendor's security report may do. For a system holding regulated records, I would expect a documented assessment of their development and quality practices, how they notify you of changes, what they test before a release, how they handle data and incidents, and the right to audit or to receive audit reports. Put those expectations in the contract. Check that you can get your data out, in a usable form, if you leave.` },
+        { p: `Scale the review the same way you scale validation. For a low-risk tool, a questionnaire and a read of the vendor's security report may do. For a system holding regulated records, I expect a documented assessment of their development and quality practices, how they notify you of changes, what they test before a release, how they handle data and incidents, and the right to audit or to receive audit reports. Put those expectations in the contract. Check that you can get your data out, in a usable form, if you leave.` },
         { p: `Keep a vendor register with renewal dates and review dates. Cloud providers update their software on their own schedule, so your change control has to cover the changes you don't make yourself, usually through release notes, a test on a non-production copy and a defined window to review.` },
       ],
     },
@@ -95,7 +95,7 @@ export default {
       h: 'Modernizing without breaking validation',
       blocks: [
         { p: `A validated state is valuable and fragile. Teams sometimes freeze old systems for years because the fear of revalidation feels larger than the cost of staying. That cost compounds in unsupported software and shrinking expertise.` },
-        { p: `I'd trust a modernization plan that does these things.` },
+        { p: `A modernization plan earns my trust when it does these things.` },
         { ul: [
           `Starts with the risk tier, so the most regulated systems get the most careful path and the rest move first.`,
           `Defines the validation approach before the build, and agrees it with quality. Requirements shouldn't be discovered at the end.`,
@@ -112,8 +112,8 @@ export default {
       h: 'Explaining risk to auditors and boards',
       blocks: [
         { p: `Auditors and board members ask different questions, but both want confidence that you know where the risk is and are managing it on purpose.` },
-        { p: `For an auditor, show the control, the evidence that it operated, and what you do when it fails. For a board, translate. Which systems matter most, what could go wrong, how likely that is, what the impact would be, and what you've tested rather than assumed.` },
-        { p: `Say what you don't know, bring the risk register with owners and dates, and keep the language plain. A director buried in terminology can't govern the risk.` },
+        { p: `For an auditor, show the control, the evidence that it operated, and what you do when it fails. For a board, translate. Which systems matter most, what could go wrong, how likely that is, what the impact would be, and what you've tested.` },
+        { p: `Say what you don't know, bring the risk register with owners and dates, and keep the language simple. A director buried in terminology can't govern the risk. In a validated company, the risk tiers come first. Once every system has one, most of the other decisions get easier.` },
       ],
     },
   ],

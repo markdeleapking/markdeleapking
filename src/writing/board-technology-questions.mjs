@@ -5,7 +5,7 @@ export default {
   description: 'A working list of board questions on technology spend, cyber risk, AI governance, data, vendors and key people, with what good and weak answers sound like.',
   published: '2026-11-29',
   tag: 'Board and governance',
-  summary: `Directors don't need to be technical to oversee technology well. They need good questions and a way to tell a solid answer from an evasive one. This essay groups the questions that matter most and says what to listen for.`,
+  summary: `Directors can oversee technology well without being technical. They need good questions and a way to tell a solid answer from an evasive one. The questions below cover strategy and spend, cyber risk, AI, data, vendors and key people, with what to listen for in each answer.`,
   takeaways: [
     `Ask what was decided and what happened. A good answer names a risk, an owner, a date and a result.`,
     `Cyber risk is now a disclosure matter for listed companies. Directors should know how incidents are assessed for materiality and how fast.`,
@@ -17,7 +17,7 @@ export default {
     {
       h: 'How to use this list',
       blocks: [
-        { p: `I was part of the senior leadership team of a company publicly listed from 2009, where technology budgets, risk and compliance answered to the board, the auditors and the regulators. These are the questions I'd have wanted a director to ask me, because they made my answers better.` },
+        { p: `I was part of the senior leadership team of a company publicly listed from 2009, where technology budgets, risk and compliance answered to the board, the auditors and the regulators. These are the questions I wanted directors to ask me, because they made my answers better.` },
         { p: `You don't need to ask all of these in one meeting. Pick the group that fits the moment, ask follow-ups until the answer is concrete, and compare answers over time. Consistency from one quarter to the next tells you more than any single response.` },
       ],
     },
@@ -123,7 +123,7 @@ export default {
           `Answers include owners, dates and measures.`,
           `The leader says "I do not know yet" and brings the answer by a stated date.`,
           `Independent sources, such as auditors and testers, are quoted, including the unflattering findings.`,
-          `Plain language, with terms explained.`,
+          `Clear language, with terms explained.`,
         ] },
         { h3: `Red flags` },
         { ul: [
@@ -134,7 +134,7 @@ export default {
           `Reluctance to share the underlying report.`,
           `Different answers to the same question in different quarters.`,
         ] },
-        { p: `For cadence, I'd put a short technology and risk report on every regular board or committee agenda, a deeper session on cyber and resilience at least once a year with a rehearsed incident exercise, and AI and data on the agenda twice a year while the field is changing quickly. Ask the same core questions every time, so that trends become visible.` },
+        { p: `For cadence, I recommend a short technology and risk report on every regular board or committee agenda, a deeper session on cyber and resilience at least once a year with a rehearsed incident exercise, and AI and data on the agenda twice a year while the field is changing quickly. Ask the same core questions every time, so that trends become visible. If you take one question to your next meeting, ask when the company last restored from backup on purpose. The answer says a lot about how far to trust the rest.` },
       ],
     },
   ],

@@ -3,8 +3,8 @@
 // Context paragraphs describe the setting of a role (what that kind of company demands); they add no claim about results.
 
 export const HOME = {
-  positioning: "I've spent my career helping companies build technology their customers can rely on. These days a lot of that work is about bringing AI into a team while keeping cost, security and quality where they should be.",
-  currently: "Right now I'm running CloudVerg and building the Verg platform, writing about leadership and AI, and talking with a few companies and boards about executive and advisory work.",
+  positioning: "I've spent my career helping companies build technology their customers can rely on. These days that includes running engineering at CloudVerg with AI agents as the team, while I review their work and hold the budget.",
+  currently: 'Running CloudVerg, building the Verg platform and writing about leadership, security and AI.',
   proof: [
     ['30+', 'years leading technology'],
     ['SVP', 'Technology at a publicly listed company'],
@@ -13,7 +13,7 @@ export const HOME = {
     ['12+', 'live products I run today'],
   ],
   ways: [
-    { h: 'Executive roles', t: 'Leading technology, product and programs, security and operations, or AI. Startups, growth companies and enterprises all interest me.', href: '/advisory/#executive' },
+    { h: 'Executive roles', t: "Leading technology, product and programs, security and operations, or AI. I've led a founding team, a listed company's technology and a global engineering organization.", href: '/advisory/#executive' },
     { h: 'Advisory work', t: "A focused look at one hard question, like an AI rollout, a security program or a project that's slipping, with a written plan at the end.", href: '/advisory/#advisory' },
     { h: 'Board conversations', t: "An outside view on technology, cyber risk and AI for boards, founders and investors, from someone who's had to answer to a board.", href: '/advisory/#board' },
   ],
@@ -24,11 +24,11 @@ export const ROLES = [
     id: 'cloudverg', org: 'CloudVerg', role: 'Founder and Principal Engineer', dates: 'Jul 2023 to present', sector: 'Software company, founder-led',
     summary: 'In 2023 I went back to the company I started in 2014 and set out to find out for myself how far AI agents can go in real software work. CloudVerg now runs more than a dozen live products, built and operated with agents as the engineering team. I still make every decision that carries real risk.',
     context: [
-      "Most companies I talk to are still deciding what AI agents should be allowed to do. I didn't want to answer that from a slide deck. I wanted real products with real users, real payments and a pager that actually goes off.",
+      "Most companies I talk to are still deciding what AI agents should be allowed to do. I didn't want to answer that from a slide deck. I wanted live products, live checkout and a pager that actually goes off.",
       'CloudVerg is founder-led. I decide what we build, write the brief for each piece of work, review what comes back, approve anything risky and take the calls at night. The agents handle the volume, inside rules I wrote down.',
     ],
     mandate: [
-      'Take each product from the first idea to paying customers, including pricing, security, growth and support.',
+      'Take each product from the first idea to a live product with checkout, support and someone on call, including pricing, security and growth.',
       'Work out an operating model for AI agents that holds up on quality, security and cost.',
       'Run the infrastructure under every product and keep it healthy.',
     ],
@@ -184,7 +184,7 @@ export const LEADERSHIP = {
   ],
   sections: [
     {
-      id: 'direction', h: 'Setting direction', lede: 'People do their best work when they know what matters and why it matters.',
+      id: 'direction', h: 'Setting direction', lede: 'I set direction in writing, with a short list of priorities that stays steady.',
       points: [
         ['I write the strategy down.', "A short document covers the problem, who it's for, what we'll do and what we won't, and how we'll know it worked. If I can't write it plainly, I'm not ready to ask people to follow it."],
         ['Every plan names a person.', 'It says who the work serves and the one number that will show it helped them, such as a task finished, a sign-up, a renewal or an incident that never happened.'],
@@ -193,7 +193,7 @@ export const LEADERSHIP = {
       ],
     },
     {
-      id: 'people', h: 'Leading people', lede: "A team's results are the best measure I know of its leader.",
+      id: 'people', h: 'Leading people', lede: 'Most of my time with a team goes into context, growing people and protecting their time.',
       points: [
         ['I share the context.', 'The why, the constraints and what good looks like. Then the people closest to the work decide how to do it.'],
         ['I grow the next leaders on purpose.', 'Managers and principal engineers rotate through roles, and succession is planned, so nothing depends on one person. That includes me.'],
@@ -202,7 +202,7 @@ export const LEADERSHIP = {
       ],
     },
     {
-      id: 'delivery', h: 'Running programs and delivery', lede: "When we give a date, someone outside the room is planning around it.",
+      id: 'delivery', h: 'Running programs and delivery', lede: 'Every program I run has one owner, a plan that matches what is really happening, and small releases.',
       points: [
         ['One person owns each outcome.', 'Every program and every vendor relationship has a single named owner. In my experience, when three people share accountability, nobody has it.'],
         ['The plan has to match reality.', "The moment it stops being true, we re-plan out loud. I would much rather hear bad news in week two than in month six."],
@@ -211,7 +211,7 @@ export const LEADERSHIP = {
       ],
     },
     {
-      id: 'money', h: 'Budgets and capital', lede: 'I treat technology spend as an investment and argue for it the same way.',
+      id: 'money', h: 'Budgets and capital', lede: 'I review technology spend line by line and make the case for investment the way a CFO would want to see it.',
       points: [
         ['Every line has an owner and a reason.', "Hosting, cloud, licences and vendors get reviewed regularly. When two services do the same job, one of them goes."],
         ['Limits come before launch.', 'Every AI model and cloud service gets a spending limit before it goes live, with alerts well before the limit is hit.'],
@@ -219,7 +219,7 @@ export const LEADERSHIP = {
       ],
     },
     {
-      id: 'risk', h: 'Security, risk and compliance', lede: 'The security that works is the security a team can keep up every week.',
+      id: 'risk', h: 'Security, risk and compliance', lede: 'I start with identity, test what we assume and collect evidence from the live systems.',
       points: [
         ['Identity comes first.', 'Strong sign-in with passkeys and two-step verification, single sign-on, and zero-trust access to anything administrative.'],
         ['I test what we assume.', 'Tenant isolation is checked by tests on every release. Backups run through a separate offline process, and rollbacks and access reviews get tested too.'],
@@ -228,7 +228,7 @@ export const LEADERSHIP = {
       ],
     },
     {
-      id: 'operations', h: 'Operations and incidents', lede: 'Customers notice reliability every day, even when they never mention it.',
+      id: 'operations', h: 'Operations and incidents', lede: 'Every deploy has health checks and a way back, and monitoring starts from what customers do.',
       points: [
         ['Every deploy has health checks and a way back.', 'If a release goes wrong, rolling back is one command. How fast we recover matters as much as how fast we ship.'],
         ['Reviews look at the system.', 'After an incident we write down what happened, what we learned and what we will change, and then we actually change it.'],
@@ -236,7 +236,7 @@ export const LEADERSHIP = {
       ],
     },
     {
-      id: 'ai', h: 'Bringing in AI', lede: "If AI makes a team faster but less safe, it isn't ready yet.",
+      id: 'ai', h: 'Bringing in AI', lede: 'I bring AI into a team the way I would bring in new people: with briefs, review and clear limits.',
       points: [
         ['I run agents the way I run a team.', 'Every task gets a clear brief, everything that comes back gets reviewed, tests have to pass, and there are limits on what an agent may do on its own.'],
         ['People keep the risky calls.', 'Sign-ins, payments, anything sent to the outside world and anything hard to undo goes back to a person.'],
@@ -245,7 +245,7 @@ export const LEADERSHIP = {
       ],
     },
     {
-      id: 'board', h: 'Working with the CEO and the board', lede: "I don't like surprises, and I don't hand them out either.",
+      id: 'board', h: 'Working with the CEO and the board', lede: 'With a CEO and a board I use plain language, give a clear recommendation and keep surprises to a minimum.',
       points: [
         ['I explain things in plain language.', "Risks, trade-offs and investment cases come with a clear recommendation and the options I turned down."],
         ['Everyone hears the same story.', 'What the board hears matches what the team hears and what the numbers show.'],
@@ -266,7 +266,7 @@ export const LEADERSHIP = {
 
 export const ADVISORY = {
   intro: [
-    "I work with companies and boards in three ways. I can join full time as an executive, advise on one focused piece of work, or give a board an independent view of technology, cyber risk and AI. I keep the number small so each one gets my full attention.",
+    "I work with companies and boards in three ways. I can join full time as an executive, advise on one focused piece of work, or give a board an independent view of technology, cyber risk and AI. Each one starts with a thirty-minute conversation.",
     'Whichever it is, the aim is the same: better technology decisions, and decisions that still hold up once they reach production.',
   ],
   offers: [
@@ -279,7 +279,7 @@ export const ADVISORY = {
         'AI strategy, platforms and products built on agents and language models',
         'Engineering leadership for platform and infrastructure teams',
       ],
-      how: "Full time, anywhere in the United States, on-site, hybrid or remote. I've led small founding teams and global organizations, and in both I stayed close to the work.",
+      how: "Based in the United States and comfortable on-site, hybrid or remote. I've led small founding teams and global organizations, and in both I stayed close to the work.",
     },
     {
       id: 'advisory', h: 'Advisory work', who: 'For CEOs, CTOs and founders who want an outside view on a specific question.',
@@ -289,7 +289,7 @@ export const ADVISORY = {
         'An architecture and platform review: how the systems fit together, where they will break and what to fix first',
         "Program recovery for a project that's drifted, with an independent assessment and a new plan people can commit to",
         'A technology cost review of cloud and AI spend and overlapping services, and where a spending limit would pay for itself',
-        "Technology due diligence for founders and investors, to see what's really behind the demo",
+        'A technology review for founders and investors who want to see how a product really works',
       ],
       how: 'We agree a fixed scope up front. I talk to the people doing the work, look at the real systems and finish with a written report and a plan in order of priority.',
     },
@@ -299,7 +299,7 @@ export const ADVISORY = {
         'An independent view of technology strategy, spend and execution',
         'Cyber risk and resilience, including what to ask management and what good answers sound like',
         "AI governance: where AI is used, how it's controlled and what it costs",
-        "Years on a listed company's senior leadership team, answering to its board, auditors and regulators",
+        'Eleven years as SVP, Technology, five of them on the senior leadership team of a listed company answering to its board, auditors and regulators',
       ],
       how: 'A board or advisory board seat, or a standing advisory relationship with a founder or leadership team.',
     },
@@ -312,24 +312,73 @@ export const ADVISORY = {
     ['Follow-through, if you want it.', 'Regular check-ins while the plan is carried out.'],
   ],
   faq: [
-    ['What kind of full-time role are you open to?', "An executive or senior leadership role in technology. That could be technology leadership, product and programs, security and operations, AI, or engineering leadership. The size of the company matters less to me than whether technology is central to how it serves its customers."],
-    ['Where can you work?', 'Anywhere in the United States, on-site, hybrid or remote.'],
+    ['What kind of executive role fits you best?', "An executive or senior leadership role in technology. That could be technology leadership, product and programs, security and operations, AI, or engineering leadership. The size of the company matters less to me than whether technology is central to how it serves its customers."],
+    ['Where are you based?', 'In the United States. I work on-site, hybrid or remote.'],
     ['Do you still write code?', 'I review code and architecture every day, and I still build. In an executive role I spend my time where it helps the team most, which usually means clarity, standards and decisions.'],
     ['Which industries do you know?', 'Life sciences and biopharmaceuticals, industrial software, large technology companies and software as a service. I also know the regulated side that comes with them: validation, audits, formal change control and the scrutiny a listed company is under.'],
     ['Have you worked with a board?', "Yes. As SVP, Technology I was on the senior leadership team of a publicly listed company and answered to its board, its auditors and its regulators. I'm open to board and advisory board roles."],
     ["What don't you take on?", "Work outside technology, product, security and AI, and anything I couldn't do well. If something isn't a fit, I'll say so early."],
-    ['How do we start?', 'Send a short note with some context through the contact form or on LinkedIn. I read every message myself.'],
+    ['How do we start?', 'Send a short note with some context through the contact form or on LinkedIn.'],
   ],
 };
 
 export const NOW = {
   updated: '2026-11-29',
-  intro: "What I'm spending my time on at the moment, roughly what I'd tell a friend I hadn't seen in a while.",
+  intro: "What I'm working on at the moment.",
   items: [
     ['Building the Verg platform.', 'Seven products in one console for teams that run their own machines. It covers a private WireGuard network, access policy, monitoring, server health, transfer planning, infrastructure as code and compliance evidence.'],
     ["Running CloudVerg's products.", "There are more than a dozen of them live, including ERPSav, Coprsetr, OneLifeVibe and PersonalAgent. AI agents do the engineering and I'm the one on call."],
     ['Writing.', 'Longer field guides on leading technology, bringing in AI agents safely, keeping security manageable and what boards should be asking. They go on the Writing page, and I post something shorter on LinkedIn most weeks.'],
-    ['Talking with companies and boards.', 'A few conversations at a time about executive, advisory and board roles at companies where technology, security and AI really matter to the business.'],
+    ['Meeting with boards and leadership teams.', 'Conversations about technology, security and AI at companies where they matter to the business.'],
     ["What I'm thinking about.", 'How AI agents will change the way engineering teams are organized and measured, and how boards ought to govern them.'],
+  ],
+};
+
+// Short byline for the author box on essays and case studies (the full bio stays on /about/ and /resume/).
+export const BYLINE = 'Mark DeLeap King is a technology executive with more than 30 years in technology leadership. He was Senior Vice President, Technology at a publicly listed biopharmaceutical company, led a global engineering organization at GE Digital and engineering productivity for privacy, safety and security teams at Google, and founded CloudVerg.';
+
+// One-page executive brief for search firms, boards and hiring leaders (web page and PDF).
+export const BRIEF = {
+  lede: 'A one-page summary for search firms, nominating committees and hiring leaders.',
+  bio: 'Mark DeLeap King has led technology for more than 30 years. As Senior Vice President, Technology at Agennix, a clinical-stage biopharmaceutical company publicly listed from 2009, he sat on the senior leadership team and answered for technology budgets, risk and compliance to the board, the auditors and the regulators. At GE Digital (now part of GE Vernova) he led a global engineering organization with delivery centers in North America, Europe and Asia, directed the migration of legacy industrial applications to cloud platform services and built its SRE and platform engineering functions. At Google he led engineering productivity for privacy, safety and security teams. He founded two companies: Sceptre, a software consultancy he ran profitably for seven years, and CloudVerg, which began as a technology advisory practice in 2014 and today runs more than a dozen live products built with AI agents as the engineering team.',
+  scope: [
+    ['CloudVerg', 'Founder and Principal Engineer', 'Jul 2023 to present', 'More than a dozen live products, platform, security, payments and AI operations. AI spend cut by more than 70 percent with no feature switched off.'],
+    ['Google', 'Senior Engineering Leader (L7)', 'Dec 2022 to Jun 2023', 'Engineering productivity, reliability and compliance evidence automation for privacy, safety and security teams.'],
+    ['GE Digital (now part of GE Vernova)', 'Senior Director, Engineering', 'Jan 2019 to Dec 2022', 'Global engineering organization, cloud migration around plant outage windows, SRE and platform functions, a large operating budget, delivery governance for regulated customers.'],
+    ['CloudVerg (technology advisory practice)', 'Founder and Principal Consultant', '2014 to 2018', 'Architecture, delivery and the recovery of troubled programs for enterprise leaders.'],
+    ['Agennix', 'Senior Vice President, Technology', '2003 to 2014', 'Senior leadership team of a listed company. Research, clinical and corporate platforms in a validated, audited environment.'],
+    ['Sceptre Pvt. Ltd.', 'Founder and Principal', '1996 to 2003', 'Software consultancy delivering custom enterprise systems, profitable for seven years.'],
+  ],
+  matrix: [
+    ['Technology and digital strategy', 'SVP, Technology; Senior Director, Engineering; founder of two companies'],
+    ['Cybersecurity and resilience', 'Identity, zero trust, incident management, SRE functions at GE Digital and CloudVerg'],
+    ['AI governance and adoption', 'Runs AI agents as an engineering team with spending limits and human approval for risky actions'],
+    ['Regulated industries', 'Validated life sciences systems; formal change control for regulated industrial customers'],
+    ['Risk, audit and compliance', 'Answered to a board, auditors and regulators; compliance evidence automation at Google'],
+    ['Budgets and capital', 'One of the larger operating budgets in its division at GE Digital; profit and loss as a founder'],
+    ['Product and growth', 'Takes products from idea to live checkout, including pricing, search and lifecycle email'],
+  ],
+  credentials: "Master's degree in Computer Management, SPPU University. Stanford Advanced Project Management certificate. IPMA project management certification. Six Sigma (Caterpillar). Novell networking certification. Author of Perceptions & Realities (2025).",
+};
+
+// Talks and briefings. Offered topics, drawn from the field guides; no past talks are claimed.
+export const SPEAKING = {
+  intro: [
+    'I speak with leadership teams, boards and engineering groups about leading technology, bringing AI agents into a team, and keeping security and cost under control. Each topic comes from work I have done and written about.',
+    'Formats are flexible: a keynote, a panel, a closed-door briefing for a board or executive team, or a working session with an engineering group.',
+  ],
+  topics: [
+    { h: 'Leading AI agents like an engineering team', t: 'What changes when part of the team is AI: briefs, review, routing work by difficulty, limits on what agents do alone, and how to measure it.', essay: 'leading-ai-agents', who: 'Engineering leaders and executive teams' },
+    { h: 'Questions a board should ask about technology, security and AI', t: 'A briefing for directors on strategy and spend, cyber risk, AI governance, vendor concentration and key-person risk, and what good answers sound like.', essay: 'board-technology-questions', who: 'Boards and audit or risk committees' },
+    { h: 'Putting a ceiling on AI spend', t: 'One gateway, a limit for each product and separate lanes for background work. How AI spend fell by more than 70 percent with no feature switched off.', essay: 'ai-spend-ceiling', who: 'CTOs, CFOs and platform teams' },
+    { h: 'Technology in a regulated company', t: 'Validation, electronic records rules and change control that engineers will follow, and how to modernize without losing a validated state.', essay: 'regulated-technology', who: 'Life sciences and other regulated companies' },
+    { h: 'The first 90 days leading technology', t: 'How to listen, read what the systems already record, choose an early win and put a written plan in front of the CEO and board.', essay: 'first-90-days', who: 'New and aspiring technology executives' },
+    { h: 'Getting a stalled program back on track', t: 'Signs of trouble, the first two weeks, a re-plan people believe and accountability when several suppliers share the work.', essay: 'program-recovery', who: 'Sponsors, PMOs and delivery leaders' },
+  ],
+  formats: [
+    ['Keynote', 'Thirty to forty-five minutes on one topic, with time for questions.'],
+    ['Board or executive briefing', 'A closed-door session of about an hour, built around your situation and your questions.'],
+    ['Panel', 'A shorter, conversational version of any topic.'],
+    ['Working session', 'Two to three hours with an engineering or leadership group, ending with a written list of next steps.'],
   ],
 };

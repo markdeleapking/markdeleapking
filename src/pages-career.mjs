@@ -1,12 +1,12 @@
 // Experience, leadership, writing, working-with-me and now pages. Copy lives in career.mjs and writing/*.mjs.
 import { esc } from './util.mjs';
-import { SITE, PRINCIPLES, WRITING, BIO_SHORT } from './site.mjs';
-import { ROLES, LEADERSHIP, ADVISORY, NOW } from './career.mjs';
+import { SITE, PRINCIPLES, WRITING, BIO_SHORT, LONG_BIO, EDUCATION } from './site.mjs';
+import { ROLES, LEADERSHIP, ADVISORY, NOW, BYLINE, BRIEF, SPEAKING } from './career.mjs';
 import { ESSAYS, readMin, essayWords } from './writing.mjs';
 import { A, asset, breadcrumbLd } from './layout.mjs';
 import { STUDIES } from './work.mjs';
 import { essaysForRole, rolesForEssay, casesForEssay } from './links.mjs';
-import { btn, sec, mail, slugify, longDate } from './ui.mjs';
+import { btn, sec, mail, slugify, longDate, BRIEF_PDF } from './ui.mjs';
 
 const para = (p) => `<p>${esc(p)}</p>`;
 const points = (list) => `<ul class="points">${list.map(([h, t]) => `<li><strong>${esc(h)}</strong> ${esc(t)}</li>`).join('')}</ul>`;
@@ -16,7 +16,7 @@ const toc = (label, items, cls = '') => `<nav class="toc${cls ? ' ' + cls : ''}"
 const ending = (lead = '') => `<div class="wrap block end">${lead ? `<p class="end-lead">${esc(lead)}</p>` : ''}<p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/advisory/', 'Working with me', 'secondary')}${btn('/resume/', 'View resume', 'secondary')}</p></div>`;
 
 // Author box (E-E-A-T): who wrote this, their background, and where to read more. Shown at the end of every essay and case study.
-export const authorBox = () => `<aside class="authorbox" aria-labelledby="author-h"><img src="${asset('img/mark-240.webp')}" width="96" height="96" alt="Mark DeLeap King" loading="lazy" decoding="async"><div class="ab-text"><h2 id="author-h">About the author</h2><p class="ab-name"><a href="/about/" rel="author">${esc(SITE.name)}</a><span class="ab-role">${esc(SITE.jobTitle)}</span></p><p>${esc(BIO_SHORT)}</p><p class="ab-links"><a href="/experience/">Experience</a><a href="/about/">About</a><a href="${SITE.linkedin}" rel="me noopener">LinkedIn</a><a href="/book/">Book</a></p></div></aside>`;
+export const authorBox = () => `<aside class="authorbox" aria-labelledby="author-h"><img src="${asset('img/mark-240.webp')}" width="96" height="96" alt="Mark DeLeap King" loading="lazy" decoding="async"><div class="ab-text"><h2 id="author-h">About the author</h2><p class="ab-name"><a href="/about/" rel="author">${esc(SITE.name)}</a><span class="ab-role">${esc(SITE.jobTitle)}</span></p><p>${esc(BYLINE)}</p><p class="ab-links"><a href="/experience/">Experience</a><a href="/about/">About</a><a href="${SITE.linkedin}" rel="me noopener">LinkedIn</a><a href="/book/">Book</a></p></div></aside>`;
 export const bookLine = () => `<a href="/book/"><em>Perceptions &amp; Realities</em></a> (2025)`;
 
 // ---------- Experience ----------
@@ -32,10 +32,10 @@ export function experience() {
 </div>
 ${essaysForRole(r.id).length ? `<p class="role-essays"><span class="lbl">Essays that draw on this role</span><span class="re-links">${essaysForRole(r.id).map((e) => `<a href="/writing/${e.slug}/">${esc(e.title)}</a>`).join('')}</span></p>` : ''}
 </section>`).join('\n');
-  const body = `${head('Experience', 'Experience', 'Each role below covers the situation I walked into, what I was asked to do, what I did and what I took from it. The short version is on the resume.', `<p class="actions">${btn('/resume/', 'View resume')}${btn(SITE.pdf, 'Download PDF', 'secondary', ' download')}${btn('/contact/', 'Start a conversation', 'secondary')}</p>`)}
+  const body = `${head('Experience', 'Experience', 'Each role below covers the situation I walked into, what I was asked to do, what I did and what I took from it. The short version is on the resume.', `<p class="actions">${btn('/resume/', 'View resume')}${btn(SITE.pdf, 'Download PDF', 'secondary', ' download')}${btn('/brief/', 'Executive brief', 'secondary')}${btn(BRIEF_PDF, 'Brief as PDF', 'secondary', ' download')}${btn('/contact/', 'Start a conversation', 'secondary')}</p>`)}
 <div class="wrap">${toc('Roles', ROLES.map((r) => [r.id, `${r.role}, ${r.org}`, r.dates]), 'toc-roles')}</div>
 <div class="wrap roles">${roles}</div>
-${ending('If one of these roles looks like the problem you are working on, I would be glad to talk it through.')}`;
+${ending('Questions about any of these roles are welcome.')}`;
   return {
     path: '/experience/', title: 'Experience | Mark DeLeap King',
     description: 'Every role Mark DeLeap King has held, with the context, the mandate, what he did and what it taught him. CloudVerg, Google, GE Digital and more.',
@@ -51,7 +51,7 @@ export function leadership() {
 <div class="wrap">${toc('In this manual', LEADERSHIP.sections.map((s) => [s.id, s.h]))}</div>
 <div class="wrap leadership">${secs}</div>
 <section class="wrap strip principles" aria-labelledby="pr-h"><h2 id="pr-h">Principles I hold to</h2><ul>${PRINCIPLES.map(([h, t]) => `<li><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></section>
-${ending('If this is how you want your technology led, I would like to hear from you.')}`;
+${ending("That's how I work. If it fits what you need, here's how to reach me.")}`;
   return {
     path: '/leadership/', title: 'How I lead | Mark DeLeap King',
     description: 'An operating manual: how Mark DeLeap King leads technology teams and organizations, and the principles he holds to in every product and team.',
@@ -67,12 +67,12 @@ export const itemListLd = (name, items) => ({ '@context': 'https://schema.org', 
 export const startHere = () => ESSAYS.slice(0, 3);
 
 export function writingIndex() {
-  const start = ESSAYS.length > 3 ? `<h2 class="grp">Start here</h2><ul class="cards cards-wide">${startHere().map(essayCard).join('')}</ul>` : '';
-  const all = ESSAYS.length ? `<h2 class="grp">${ESSAYS.length > 3 ? 'All essays' : 'Essays'}</h2><ul class="cards cards-wide">${ESSAYS.map(essayCard).join('')}</ul>` : '';
+  const start = ESSAYS.length > 3 ? `<h2 class="grp">Start here</h2><ul class="cards cards-3">${startHere().map(essayCard).join('')}</ul>` : '';
+  const all = ESSAYS.length ? `<h2 class="grp">${ESSAYS.length > 3 ? 'All essays' : 'Essays'}</h2><ul class="cards cards-3">${ESSAYS.map(essayCard).join('')}</ul>` : '';
   const body = `${head('Essays and field notes', 'Writing', 'Essays on leading technology, products, programs, security and AI, written from the work. If you are new here, start with the first three.', `<p class="muted"><a href="/feed.xml">Subscribe with the Atom feed</a></p>`)}
 <div class="wrap block">${start}${all}
 <h2 class="grp">Elsewhere</h2><ul class="plain elsewhere">${WRITING.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a> <span class="muted">on LinkedIn</span></li>`).join('')}<li>Book: ${bookLine()}, also <a href="${SITE.book}">on Amazon</a></li></ul>
-<p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/work/', 'Read the case studies', 'secondary')}</p></div>`;
+<p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/work/', 'Read the case studies', 'secondary')}${btn('/speaking/', 'Speaking and briefings', 'secondary')}</p></div>`;
   return {
     path: '/writing/', title: 'Writing | Mark DeLeap King',
     description: 'Essays by Mark DeLeap King on leading technology, products, programs, security and AI, written from the work. Plus articles on LinkedIn and his book.',
@@ -102,7 +102,7 @@ ${related}
 ${relExp}
 ${relCases}
 ${ESSAYS.length > 1 ? `<nav class="pager" aria-label="More essays"><a href="/writing/${prev.slug}/"><span>Previous</span>${esc(prev.title)}</a><a href="/writing/${next.slug}/"><span>Next</span>${esc(next.title)}</a></nav>` : ''}
-<div class="essay-end"><p class="end-lead">If this matches a problem you are working on, I would be glad to hear about it.</p><p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/advisory/', 'Working with me', 'secondary')}</p></div>
+<div class="essay-end"><p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/advisory/', 'Working with me', 'secondary')}</p></div>
 ${authorBox()}
 </article>`;
 }
@@ -135,7 +135,7 @@ export function advisory() {
 <div class="wrap offers">${offers}</div>
 <section class="wrap block engage" aria-labelledby="eng-h"><h2 id="eng-h">How an engagement runs</h2><ol class="steps">${ADVISORY.engagement.map(([h, t]) => `<li><strong>${esc(h)}</strong> ${esc(t)}</li>`).join('')}</ol></section>
 <section class="wrap block faq" aria-labelledby="faq-h"><h2 id="faq-h">Questions people ask</h2>${faq}</section>
-<section class="wrap block" aria-labelledby="adv-contact-h"><h2 id="adv-contact-h">Start a conversation</h2><p>A short note with the context is plenty. I read every message myself.</p><p class="actions">${btn('/contact/', 'Send a message')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/experience/', 'Read my experience', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</section>`;
+<section class="wrap block" aria-labelledby="adv-contact-h"><h2 id="adv-contact-h">Start a conversation</h2><p>A short note with the context is plenty.</p><p class="actions">${btn('/contact/', 'Send a message')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/experience/', 'Read my experience', 'secondary')}${btn('/brief/', 'Executive brief', 'secondary')}${btn('/speaking/', 'Speaking and briefings', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</section>`;
   return {
     path: '/advisory/', title: 'Working with me | Mark DeLeap King',
     description: 'Working with Mark DeLeap King: executive roles, advisory and board work. What each looks like, who it fits, how an engagement runs and answers to common questions.',
@@ -205,5 +205,49 @@ ${authorBox()}
       datePublished: BOOK.date, inLanguage: 'en', isbn: BOOK.isbn, numberOfPages: BOOK.pages, sameAs: [SITE.book],
       isPartOf: { '@id': `${SITE.url}/#website` },
     }, breadcrumbLd([['Home', '/'], ['Book', '/book/']])],
+  };
+}
+
+// A WebPage entry that points at the Person, so crawlers tie the page to the profile.
+const personPageLd = (path, name, description) => ({ '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${SITE.url}${path}#webpage`, url: `${SITE.url}${path}`, name, description, inLanguage: 'en', about: { '@id': `${SITE.url}/#person` }, author: { '@id': `${SITE.url}/#person` }, isPartOf: { '@id': `${SITE.url}/#website` } });
+
+// ---------- Executive brief ----------
+export function briefPage() {
+  const desc = 'One-page executive brief for Mark DeLeap King: profile, scope of leadership, board skills matrix and credentials, for search firms and boards.';
+  const scope = BRIEF.scope.map(([org, role, dates, sum]) => `<tr><th scope="row">${esc(org)}</th><td>${esc(role)}</td><td class="bt-dates">${esc(dates)}</td><td>${esc(sum)}</td></tr>`).join('');
+  const matrix = BRIEF.matrix.map(([area, ev]) => `<tr><th scope="row">${esc(area)}</th><td>${esc(ev)}</td></tr>`).join('');
+  const body = `<article class="wrap brief">
+${crumbs(['Executive brief'])}
+<header class="page-head hero-band"><p class="eyebrow">${esc(SITE.name)}</p><h1>Executive brief</h1><span class="rule" aria-hidden="true"></span><p class="lede">${esc(BRIEF.lede)}</p>
+<p class="actions no-print">${btn(BRIEF_PDF, 'Download PDF', 'primary', ' download')}${btn('/resume/', 'View resume', 'secondary')}${btn('/contact/', 'Start a conversation', 'secondary')}</p></header>
+<section class="brief-sec" aria-labelledby="br-bio-h"><h2 id="br-bio-h">Profile</h2><p>${esc(BRIEF.bio)}</p></section>
+<section class="brief-sec" aria-labelledby="br-scope-h"><h2 id="br-scope-h">Scope of leadership</h2><table class="brief-table scope"><thead><tr><th scope="col">Organization</th><th scope="col">Role</th><th scope="col">Dates</th><th scope="col">Scope</th></tr></thead><tbody>${scope}</tbody></table></section>
+<section class="brief-sec" aria-labelledby="br-matrix-h"><h2 id="br-matrix-h">Board skills matrix</h2><table class="brief-table matrix"><thead><tr><th scope="col">Area</th><th scope="col">Evidence</th></tr></thead><tbody>${matrix}</tbody></table></section>
+<section class="brief-sec brief-foot" aria-labelledby="br-cred-h"><h2 id="br-cred-h">Credentials</h2><p>${esc(BRIEF.credentials)}</p>
+<p class="brief-contact"><strong>Contact</strong> ${SITE.email ? `${mail()} · ` : ''}<a href="${SITE.url}/">markdeleapking.com</a></p></section>
+</article>`;
+  return {
+    path: '/brief/', title: 'Executive brief | Mark DeLeap King', description: desc,
+    current: '/experience/', og: 'og/brief.png', bodyClass: 'is-brief', body,
+    ld: [personPageLd('/brief/', 'Executive brief', desc), breadcrumbLd([['Home', '/'], ['Executive brief', '/brief/']])],
+  };
+}
+
+// ---------- Speaking ----------
+export function speakingPage() {
+  const desc = 'Talks and briefings by Mark DeLeap King for boards, leadership teams and engineering groups on leading AI agents, technology risk and AI spend.';
+  const topics = SPEAKING.topics.map((t) => {
+    const e = ESSAYS.find((x) => x.slug === t.essay);
+    if (!e) throw new Error(`speaking: no essay ${t.essay}`);
+    return `<li class="card topic"><h3>${esc(t.h)}</h3><p>${esc(t.t)}</p><p class="who"><span class="lbl">Who it's for</span>${esc(t.who)}</p><p class="topic-link"><a class="more" href="/writing/${e.slug}/">Read the essay<span class="sr">: ${esc(e.title)}</span></a></p></li>`;
+  }).join('');
+  const body = `${head('Speaking', 'Speaking and briefings', SPEAKING.intro[0], `<p class="intro-p">${esc(SPEAKING.intro[1])}</p><p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/advisory/', 'Working with me', 'secondary')}</p>`)}
+<section class="wrap block" aria-labelledby="sp-topics-h"><h2 id="sp-topics-h">Topics</h2><ul class="cards cards-3 topics">${topics}</ul></section>
+<section class="wrap block" aria-labelledby="sp-formats-h"><h2 id="sp-formats-h">Formats</h2>${points(SPEAKING.formats)}</section>
+<section class="wrap block" aria-labelledby="sp-ask-h"><h2 id="sp-ask-h">Ask me to speak</h2><p>Tell me about the audience and the date, and I will suggest a topic and a format. The contact form has a Speaking or writing option.</p><p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/advisory/', 'Working with me', 'secondary')}${btn('/writing/', 'Read the writing', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</section>`;
+  return {
+    path: '/speaking/', title: 'Speaking and briefings | Mark DeLeap King', description: desc,
+    current: '/advisory/', og: 'og/speaking.png', body,
+    ld: [personPageLd('/speaking/', 'Speaking and briefings', desc), breadcrumbLd([['Home', '/'], ['Speaking and briefings', '/speaking/']])],
   };
 }

@@ -447,3 +447,68 @@ p{margin:0 0 4pt}
 .job ul,.resume section>ul{padding-left:14pt;margin:2pt 0 0}
 .job li,.resume section>ul>li{margin-bottom:1.5pt}
 }
+/* three-up card grids (home essays and ways, writing index, speaking topics): stack on phones, two on tablets, three on desktop */
+@media (min-width:48rem){.cards.cards-3{grid-template-columns:1fr 1fr}}
+@media (min-width:64rem){.cards.cards-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* hero name stays on one line: its size follows the width of the text column (container query units) */
+.hero-text{container-type:inline-size}
+.hero h1.hero-name{font-size:clamp(2rem,calc(100cqi/8.1),6rem)}
+@media (min-width:25rem){.hero h1.hero-name{white-space:nowrap}}
+.dg-cap{color:var(--muted);font-size:.97rem;margin-top:.9rem}
+.ab-name a{display:inline-flex;align-items:center;min-height:1.6rem}
+.r-end{margin-top:2.25rem;padding-top:1.25rem;border-top:1px solid var(--line)}
+.r-end .actions{margin-top:0}
+.topic{padding:1.2rem 1.3rem;display:flex;flex-direction:column}
+.topic h3{margin:0 0 .5rem}
+.topic .who{color:var(--text);font-size:.95rem}
+.topic .who .lbl{margin-bottom:.1rem}
+.topic .topic-link{margin:auto 0 0;padding-top:.4rem}
+.topic .more{display:inline-flex;align-items:center;min-height:1.75rem;height:auto;padding:0}
+/* executive brief */
+.brief-sec{margin-block:2rem}
+.brief-sec h2{font-size:clamp(1.4rem,4vw,1.9rem);margin-bottom:.75rem}
+.brief-table{width:100%;border-collapse:collapse;font-size:.97rem}
+.brief-table th,.brief-table td{text-align:left;vertical-align:top;padding:.7rem .8rem;border-bottom:1px solid var(--line)}
+.brief-table thead th{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.72rem;font-weight:400;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.brief-table tbody th{font-weight:700}
+.bt-dates{white-space:nowrap}
+.brief-contact{margin:.75rem 0 0}
+@media (max-width:47.99rem){
+.brief-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.brief-table,.brief-table tbody,.brief-table tr,.brief-table th,.brief-table td{display:block;width:100%}
+.brief-table tr{padding:.8rem 0;border-bottom:1px solid var(--line)}
+.brief-table th,.brief-table td{padding:.1rem 0;border:0}
+.bt-dates{white-space:normal;color:var(--muted)}
+}
+@media print{
+.brief{page:brief}
+@page brief{size:Letter;margin:.4in .5in}
+.brief .actions,.brief .rule,.brief .crumbs{display:none!important}
+.brief .page-head{padding:0 0 5pt;border-bottom:1.25pt solid #000;margin-bottom:9pt}
+.brief .eyebrow{font:700 22pt Arial,Helvetica,sans-serif;letter-spacing:0;text-transform:none;color:#000;margin:0}
+.brief h1{font:700 10.5pt Arial,Helvetica,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:2pt 0 4pt}
+.brief .lede{font:italic 10pt/1.35 Arial,Helvetica,sans-serif;margin:0;max-width:none;color:#000}
+.brief-sec{margin:0 0 11pt;break-inside:avoid-page}
+.brief-sec h2{font:700 10.5pt Arial,Helvetica,sans-serif;text-transform:uppercase;letter-spacing:.07em;margin:0 0 4pt;padding-bottom:2pt;border-bottom:.75pt solid #000}
+.brief p{font-size:9.4pt;line-height:1.38;margin:0 0 3pt}
+.brief-table{font-size:8.7pt;line-height:1.28}
+.brief-table th,.brief-table td{padding:3pt 5pt;border-bottom:.5pt solid #999}
+.brief-table thead th{font:700 7.8pt Arial,Helvetica,sans-serif;letter-spacing:.05em;color:#000;border-bottom:.75pt solid #000}
+.brief-table tbody th{font-weight:700;width:19%}
+.brief-table.matrix tbody th{width:27%}
+.brief-table tr{break-inside:avoid}
+.brief-table th:first-child,.brief-table td:first-child{padding-left:0}
+.brief-contact{margin-top:6pt!important}
+}
+/* phone header: brand and the seven links share lines, two rows at 375px; every link keeps a 28px-tall target */
+@media (max-width:39.99rem){
+.head-in{display:block;padding-block:.15rem}
+.brand{float:left;min-height:1.75rem;font-size:1rem;margin-right:.35rem;gap:.45rem}
+.head-in nav{display:block}
+nav ul{display:block}
+nav li{display:inline}
+nav a{min-height:1.75rem;padding:0 .38rem;font-size:.875rem;line-height:1.75rem}
+}
+@media (max-width:26rem){.brand{font-size:.92rem;gap:.3rem;margin-right:.2rem}nav a{padding:0 .22rem;font-size:.8rem}}
+@media (max-width:24rem){.brand{font-size:.88rem;gap:.25rem}nav a{padding:0 .17rem;font-size:.77rem}}
+@media (max-width:21rem){.brand::before{display:none}nav a{padding:0 .1rem;font-size:.72rem}}

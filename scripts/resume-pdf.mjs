@@ -1,4 +1,4 @@
-// Prints /resume/ to dist/Mark-DeLeap-King-Resume.pdf (US Letter, selectable text, single column).
+// Prints /resume/ (2 pages) and /brief/ (1 page) to dist/ as PDFs (US Letter, selectable text, single column).
 // Run after the build: nice node build.mjs && nice node scripts/resume-pdf.mjs
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
@@ -23,20 +23,27 @@ const server = createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const port = server.address().port;
 const browser = await chromium.launch({ channel: 'chromium' });
+// Each print job: the page, the PDF name and the exact number of pages it must have.
+const JOBS = [
+  { path: '/resume/', file: 'Mark-DeLeap-King-Resume.pdf', pages: 2 },
+  { path: '/brief/', file: 'Mark-DeLeap-King-Executive-Brief.pdf', pages: 1 },
+];
 try {
   const page = await browser.newPage();
-  await page.goto(`http://127.0.0.1:${port}/resume/`, { waitUntil: 'load' });
-  await page.emulateMedia({ media: 'print' });
-  const out = join(DIST, 'Mark-DeLeap-King-Resume.pdf');
-  await page.pdf({
-    path: out, format: 'Letter', printBackground: false, preferCSSPageSize: true, displayHeaderFooter: false,
-    tagged: true, outline: false,
-  });
-  // Optional review aid: SHOT_DIR=.shots also writes page 2 alone so it can be rendered to an image.
-  if (process.env.SHOT_DIR) await page.pdf({ path: join(process.env.SHOT_DIR, 'pdf-p2.pdf'), format: 'Letter', preferCSSPageSize: true, pageRanges: '2' });
-  const pages = (readFileSync(out, 'latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
-  console.log(`wrote ${out} (${statSync(out).size} bytes, ${pages} pages)`);
-  if (pages !== 2) { console.error(`expected 2 pages, got ${pages}`); process.exitCode = 1; }
+  for (const job of JOBS) {
+    await page.goto(`http://127.0.0.1:${port}${job.path}`, { waitUntil: 'load' });
+    await page.emulateMedia({ media: 'print' });
+    const out = join(DIST, job.file);
+    await page.pdf({
+      path: out, format: 'Letter', printBackground: false, preferCSSPageSize: true, displayHeaderFooter: false,
+      tagged: true, outline: false,
+    });
+    // Optional review aid: SHOT_DIR=.shots also writes page 2 of the resume alone so it can be rendered to an image.
+    if (process.env.SHOT_DIR && job.path === '/resume/') await page.pdf({ path: join(process.env.SHOT_DIR, 'pdf-p2.pdf'), format: 'Letter', preferCSSPageSize: true, pageRanges: '2' });
+    const pages = (readFileSync(out, 'latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+    console.log(`wrote ${out} (${statSync(out).size} bytes, ${pages} pages)`);
+    if (pages !== job.pages) { console.error(`${job.file}: expected ${job.pages} page${job.pages > 1 ? 's' : ''}, got ${pages}`); process.exitCode = 1; }
+  }
 } finally {
   await browser.close();
   server.close();

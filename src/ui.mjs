@@ -10,3 +10,5 @@ export const slugify = (s) => String(s).toLowerCase().replace(/&/g, ' and ').rep
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 /** 2026-11-29 -> November 29, 2026 */
 export const longDate = (iso) => `${MONTHS[+iso.slice(5, 7) - 1]} ${+iso.slice(8, 10)}, ${iso.slice(0, 4)}`;
+/** The one-page executive brief, printed from /brief/ by scripts/resume-pdf.mjs. */
+export const BRIEF_PDF = '/Mark-DeLeap-King-Executive-Brief.pdf';

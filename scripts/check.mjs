@@ -1,4 +1,4 @@
-// Checks the built site in dist/. Run after: node build.mjs && node scripts/resume-pdf.mjs
+// Checks the built site in dist/. Run after: node build.mjs && node scripts/resume-pdf.mjs (writes the resume and brief PDFs)
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -76,7 +76,7 @@ console.log(`json-ld: ${ld} blocks parsed`);
 
 // 4. Banned strings in everything text-like.
 const textFiles = files.filter((f) => ['.html', '.xml', '.txt', '.svg', '.css'].includes(extname(f)));
-const rules = [['em dash', /—/], ['en dash', /–/], ['Kubernetes', /Kubernetes/i], ['14-person', /14-person/i], ['pilot tenants', /pilot tenants/i], ['GTM engineering', /GTM engineering/i], ['250 (team size)', /\b250\b/], ['$370', /\$370/], ['AI Senatus', /AI Senatus/], ['AI senators', /AI senators/i], ['publicly traded', /publicly traded/i], ['Patent', /Patent/], ['alternateName', /alternateName/], ['team of five', /team of five/i], ['real checkouts', /real checkouts/i], ['payroll', /without a payroll|no payroll/i], ['$100', /\$100/], ['only employee', /only employee/i], ['Savitribai', /Savitribai/i], ['layoff', /layoff|laid off|position eliminated/i], ['solo framing', /\bsolo\b|as one person|one-person|only person on call/i], ['Bay Area', /Bay Area|San Francisco/i], ['IPv4 address', /\b(?:\d{1,3}\.){3}\d{1,3}\b/], ['hostname/internal', /(?:contabo|hetzner|tailscale|\.internal\b|ssh )/i], ['personal email', /(?<!samarth\.mark)@(?:gmail|outlook|hotmail)\./i]];
+const rules = [['em dash', /—/], ['en dash', /–/], ['Kubernetes', /Kubernetes/i], ['14-person', /14-person/i], ['pilot tenants', /pilot tenants/i], ['GTM engineering', /GTM engineering/i], ['250 (team size)', /\b250\b/], ['$370', /\$370/], ['AI Senatus', /AI Senatus/], ['AI senators', /AI senators/i], ['publicly traded', /publicly traded/i], ['Patent', /Patent/], ['alternateName', /alternateName/], ['team of five', /team of five/i], ['real checkouts', /real checkouts/i], ['payroll', /without a payroll|no payroll/i], ['$100', /\$100/], ['only employee', /only employee/i], ['Savitribai', /Savitribai/i], ['layoff', /layoff|laid off|position eliminated/i], ['solo framing', /\bsolo\b|as one person|one-person|only person on call/i], ['city', /Bay Area|San Francisco|Mumbai|San Ramon|Tracy/i], ['IPv4 address', /\b(?:\d{1,3}\.){3}\d{1,3}\b/], ['hostname/internal', /(?:contabo|hetzner|tailscale|\.internal\b|ssh )/i], ['personal email', /(?<!samarth\.mark)@(?:gmail|outlook|hotmail)\./i]];
 for (const [name, re] of rules) {
   const hit = textFiles.filter((f) => re.test(readFileSync(f, 'utf8')));
   console.log(`grep ${name}: ${hit.length ? 'FOUND in ' + hit.map(rel).join(', ') : 'none'}`);
@@ -120,7 +120,7 @@ console.log(`home weight: ${(weight / 1024).toFixed(0)} KB (html + css + ${imgRe
 if (weight > 650 * 1024) bad('home page over 650 KB');
 
 // 6. Required files and the contact constant.
-for (const p of ['404.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'favicon.svg', 'og/home.png', 'og/generic.png', 'og/case-verg-console.png', 'Mark-DeLeap-King-Resume.pdf']) if (!existsSync(join(DIST, p))) bad(`missing ${p}`);
+for (const p of ['404.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'favicon.svg', 'og/home.png', 'og/generic.png', 'og/case-verg-console.png', 'Mark-DeLeap-King-Resume.pdf', 'Mark-DeLeap-King-Executive-Brief.pdf']) if (!existsSync(join(DIST, p))) bad(`missing ${p}`);
 const robots = readFileSync(join(DIST, 'robots.txt'), 'utf8');
 if (/Disallow:\s*\S/.test(robots)) bad('robots.txt disallows something');
 const isIndexable = (f) => !f.endsWith('404.html') && !/<meta name="robots" content="noindex">/.test(readFileSync(f, 'utf8'));
@@ -324,7 +324,7 @@ console.log('dates: case studies show an updated date that matches Article dateM
 {
   const seen = new Map();
   const essayDirs = existsSync(join(DIST, 'writing')) ? readdirSync(join(DIST, 'writing')).filter((d) => existsSync(join(DIST, 'writing', d, 'index.html'))) : [];
-  for (const pg of ['index.html', 'work/index.html', 'range/index.html', 'resume/index.html', 'about/index.html', 'contact/index.html', 'experience/index.html', 'leadership/index.html', 'writing/index.html', 'advisory/index.html', 'now/index.html', ...essayDirs.map((d) => `writing/${d}/index.html`)]) {
+  for (const pg of ['index.html', 'work/index.html', 'range/index.html', 'resume/index.html', 'about/index.html', 'contact/index.html', 'experience/index.html', 'leadership/index.html', 'writing/index.html', 'advisory/index.html', 'now/index.html', 'brief/index.html', 'speaking/index.html', ...essayDirs.map((d) => `writing/${d}/index.html`)]) {
     const h = readFileSync(join(DIST, pg), 'utf8');
     const og = (h.match(/<meta property="og:image" content="https:\/\/markdeleapking\.com([^"]+)"/) || [])[1];
     if (!og || !existsSync(join(DIST, og))) { bad(`${pg}: og:image missing or not on disk (${og})`); continue; }
@@ -374,7 +374,7 @@ console.log('dates: case studies show an updated date that matches Article dateM
 
 // Every page a reader can finish on offers a way to reach out (the contact form), not only LinkedIn.
 {
-  const finish = ['index.html', 'about/index.html', 'range/index.html', 'experience/index.html', 'leadership/index.html', 'writing/index.html', 'advisory/index.html', 'now/index.html', ...readdirSync(join(DIST, 'writing')).filter((d) => existsSync(join(DIST, 'writing', d, 'index.html'))).map((d) => `writing/${d}/index.html`), ...readdirSync(join(DIST, 'work')).filter((d) => existsSync(join(DIST, 'work', d, 'index.html'))).map((d) => `work/${d}/index.html`)];
+  const finish = ['index.html', 'about/index.html', 'range/index.html', 'experience/index.html', 'leadership/index.html', 'writing/index.html', 'advisory/index.html', 'now/index.html', 'speaking/index.html', ...readdirSync(join(DIST, 'writing')).filter((d) => existsSync(join(DIST, 'writing', d, 'index.html'))).map((d) => `writing/${d}/index.html`), ...readdirSync(join(DIST, 'work')).filter((d) => existsSync(join(DIST, 'work', d, 'index.html'))).map((d) => `work/${d}/index.html`)];
   for (const pg of finish) {
     const h = readFileSync(join(DIST, pg), 'utf8');
     const main = (h.match(/<main[\s\S]*?<\/main>/) || [''])[0];
@@ -518,8 +518,8 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
 
 // Search credibility: book page, author boxes, structured data depth, internal links, titles, IndexNow.
 {
-  const { SITE, WRITING, BIO_SHORT } = await import('../src/site.mjs');
-  const { ROLES } = await import('../src/career.mjs');
+  const { SITE, WRITING } = await import('../src/site.mjs');
+  const { ROLES, BYLINE } = await import('../src/career.mjs');
   const rd = (p) => readFileSync(join(DIST, p), 'utf8');
   const mainOf = (h) => (h.match(/<main[\s\S]*?<\/main>/) || [''])[0];
   const lds = (h) => [...h.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)].map((m) => JSON.parse(m[1]));
@@ -548,11 +548,12 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
   const box = (h) => (h.match(/<aside class="authorbox"[\s\S]*?<\/aside>/) || [''])[0];
   for (const pg of [...essays.map((d) => `writing/${d}/index.html`), ...cases.map((d) => `work/${d}/index.html`), 'book/index.html']) {
     const a = box(rd(pg));
-    const first = BIO_SHORT.split('.')[0];
+    const first = BYLINE.split('.')[0];
     if (!a) { bad(`${pg}: no author box`); continue; }
     if (!/<img src="[^"]+" width="\d+" height="\d+" alt="Mark DeLeap King"/.test(a) || !a.includes('Mark DeLeap King</a>') || !a.includes(first)) bad(`${pg}: author box lacks photo, name or bio`);
     for (const h of ['/experience/', '/about/', SITE.linkedin]) if (!a.includes(`href="${h}"`)) bad(`${pg}: author box does not link ${h}`);
     if (!a.includes('rel="author"')) bad(`${pg}: author box name link lacks rel=author`);
+    if (!a.includes(`<p>${BYLINE.replace(/&/g, '&amp;')}</p>`)) bad(`${pg}: author box does not carry the short BYLINE`);
     if (!/<\/aside>\s*<\/article>/.test(rd(pg).replace(/\s+/g, ' ').replace(/<\/aside> <\/article>/, '</aside></article>'))) bad(`${pg}: author box is not at the end of the article`);
   }
 
@@ -587,9 +588,15 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
   if (!wb) bad('home: Writing band missing');
   for (const [, u] of WRITING) if (!wb.includes(`href="${u}"`)) bad(`home: Writing band lacks LinkedIn article ${u}`);
   if (!wb.includes('href="/book/"') || !wb.includes('Perceptions &amp; Realities')) bad('home: Writing band lacks the book');
-  const dated = essays.map((d) => ({ d, p: (rd(`writing/${d}/index.html`).match(/Published <time datetime="([^"]+)"/) || [])[1] }));
-  const top = dated.map((x) => x.p).sort().at(-1);
-  if (!dated.filter((x) => x.p === top).some((x) => wb.includes(`href="/writing/${x.d}/"`))) bad('home: Writing band lacks an essay from the newest publish date');
+  // Every essay appears once in the home writing section: three Start-here cards, the rest under More essays.
+  const wsec = hm.slice(hm.indexOf('id="writing" aria-labelledby'), hm.indexOf('id="contact" aria-labelledby'));
+  const startCards = (wsec.match(/<ul class="cards cards-3">[\s\S]*?<\/ul>/) || [''])[0];
+  if (!/<h3 id="wb-new-h">More essays<\/h3>/.test(hm) || /Newest essays/.test(hm)) bad('home: writing band must be titled More essays');
+  if ((startCards.match(/<li class="card">/g) || []).length !== 3) bad('home: Start here must hold three essay cards');
+  for (const d of essays) {
+    const n = (wsec.match(new RegExp(`href="/writing/${d}/"`, 'g')) || []).length;
+    if (n !== 1) bad(`home: essay ${d} appears ${n} times in the writing section (want once)`);
+  }
   if (Buffer.byteLength(hm) > 56 * 1024) bad('home: html over 56 KB (hard limit is 60 KB)');
 
   // Internal links: role <-> essays, case study -> essays.
@@ -633,6 +640,77 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
   if (dep.indexOf('sh scripts/smoke.sh') < 0 || dep.indexOf('indexnow || echo') < dep.indexOf('sh scripts/smoke.sh')) bad('indexnow: ping must come after the smoke test');
   if (!/indexnow \|\| echo/.test(dep)) bad('indexnow: ping must never fail the deploy');
   console.log(`credibility: book page + Book JSON-LD, ${essays.length + cases.length + 1} author boxes, ItemLists, ${inv} essay-to-role links inverted, ${tn} titles and descriptions in range, IndexNow wired`);
+}
+
+// Hero name stays on one line; brief and speaking pages, their PDFs and links; closing headings; text export clean.
+{
+  const rd = (p) => readFileSync(join(DIST, p), 'utf8');
+  const css = readdirSync(join(DIST, 'assets')).filter((f) => f.endsWith('.css')).map((f) => readFileSync(join(DIST, 'assets', f), 'utf8')).join('');
+  const home = rd('index.html');
+  if (!/<h1 id="top" class="hero-name">/.test(home)) bad('home: hero h1 lacks the hero-name class');
+  if (!/@media \(min-width:25rem\)\{\.hero h1\.hero-name\{white-space:nowrap\}\}/.test(css) || !/\.hero-text\{container-type:inline-size\}/.test(css) || !/\.hero h1\.hero-name\{font-size:clamp\([^}]*cqi/.test(css)) bad('css: hero name nowrap rule or cqi sizing missing');
+
+  // PDFs: the resume is two pages, the brief exactly one US Letter page.
+  const pdfPages = (f) => (readFileSync(join(DIST, f), 'latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+  if (!existsSync(join(DIST, 'Mark-DeLeap-King-Executive-Brief.pdf'))) bad('brief PDF missing (run scripts/resume-pdf.mjs)');
+  else if (pdfPages('Mark-DeLeap-King-Executive-Brief.pdf') !== 1) bad(`brief PDF has ${pdfPages('Mark-DeLeap-King-Executive-Brief.pdf')} pages, want exactly 1`);
+  if (existsSync(join(DIST, 'Mark-DeLeap-King-Resume.pdf')) && pdfPages('Mark-DeLeap-King-Resume.pdf') !== 2) bad(`resume PDF has ${pdfPages('Mark-DeLeap-King-Resume.pdf')} pages, want 2`);
+
+  // Brief page content and JSON-LD.
+  const br = rd('brief/index.html'), sp = rd('speaking/index.html');
+  const lds = (h) => [...h.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  if ((br.match(/<table class="brief-table/g) || []).length !== 2 || !/<h2 id="br-matrix-h">Board skills matrix<\/h2>/.test(br)) bad('brief: scope table or Board skills matrix missing');
+  if (!/<td class="bt-dates">[^<]+<\/td>/.test(br) || !br.includes('class="brief-contact"') || !br.includes('href="/Mark-DeLeap-King-Executive-Brief.pdf"')) bad('brief: dates, contact line or PDF link missing');
+  for (const [pg, h] of [['brief', br], ['speaking', sp]]) {
+    const l = lds(h);
+    if (!l.some((o) => o['@type'] === 'BreadcrumbList') || !l.some((o) => o['@type'] === 'WebPage' && o.about?.['@id'] === 'https://markdeleapking.com/#person')) bad(`${pg}: needs BreadcrumbList and a Person-linked WebPage`);
+    if (!existsSync(join(DIST, 'og', `${pg}.png`)) || !h.includes(`/og/${pg}.png`)) bad(`${pg}: own og image missing (run scripts/og.mjs ${pg})`);
+  }
+  // Print rules for the one-page brief.
+  if (!/@media print\{[^]*@page brief\{size:Letter/.test(css) || !/\.brief\{page:brief\}/.test(css)) bad('css: brief print rules (named @page, Letter) missing');
+  // Links: /brief/ from experience, resume, about, advisory and the footer; PDF from experience and resume; /speaking/ from advisory, writing, about and the footer.
+  const from = (pg) => rd(pg);
+  for (const pg of ['experience/index.html', 'resume/index.html', 'about/index.html', 'advisory/index.html', 'index.html']) if (!from(pg).includes('href="/brief/"')) bad(`${pg}: no link to /brief/`);
+  for (const pg of ['experience/index.html', 'resume/index.html', 'about/index.html']) if (!from(pg).includes('href="/Mark-DeLeap-King-Executive-Brief.pdf"')) bad(`${pg}: no link to the brief PDF`);
+  for (const pg of ['advisory/index.html', 'writing/index.html', 'about/index.html', 'index.html']) if (!from(pg).includes('href="/speaking/"')) bad(`${pg}: no link to /speaking/`);
+  const foot = (home.match(/<footer[\s\S]*?<\/footer>/) || [''])[0];
+  for (const h of ['/brief/', '/speaking/']) if (!foot.includes(`href="${h}"`)) bad(`footer: lacks ${h}`);
+  // Speaking: every topic links its essay with "Read the essay"; no past talks are claimed.
+  const topics = (sp.match(/<li class="card topic">/g) || []).length;
+  const reads = [...sp.matchAll(/href="\/writing\/([a-z0-9-]+)\/">Read the essay/g)].map((m) => m[1]);
+  if (topics < 4 || reads.length !== topics) bad(`speaking: ${topics} topics but ${reads.length} Read the essay links`);
+  for (const d of reads) if (!existsSync(join(DIST, 'writing', d, 'index.html'))) bad(`speaking: essay ${d} does not exist`);
+  if (!/Who it's for/.test(sp) || !/Start a conversation/.test(sp) || !/Working with me/.test(sp) || /\b(keynoted|spoke at|has spoken|past talks|previous talks|recent talks)\b/i.test(sp)) bad('speaking: who-it-is-for, actions missing or a past talk is claimed');
+  // /llms.txt and the sitemap list both pages (the general loops cover every indexable page; this names them).
+  for (const p of ['/brief/', '/speaking/']) if (!rd('llms.txt').includes(`(https://markdeleapking.com${p})`) || !rd('sitemap.xml').includes(`<loc>https://markdeleapking.com${p}</loc>`) || !rd('llms-full.txt').includes(`## Page: https://markdeleapking.com${p}\n`)) bad(`${p}: missing from llms.txt, llms-full.txt or the sitemap`);
+
+  // Case studies: each mapped closing heading is used, and the old shared heading is not reused where a mapped one exists.
+  const { CLOSING_HEADING, CLOSING_DEFAULT } = await import('../src/links.mjs');
+  for (const d of readdirSync(join(DIST, 'work')).filter((x) => existsSync(join(DIST, 'work', x, 'index.html')))) {
+    const h = rd(`work/${d}/index.html`);
+    const want = CLOSING_HEADING[d];
+    if (want && (!h.includes(`<h2>${want}</h2>`) || h.includes(`<h2>${CLOSING_DEFAULT}</h2>`))) bad(`work/${d}: closing heading should be "${want}"`);
+    if (!want && !h.includes(`<h2>${CLOSING_DEFAULT}</h2>`)) bad(`work/${d}: no closing heading`);
+    // A diagram-only Architecture section still carries its description as visible text.
+    if (!/<p class="dg-cap">/.test(h) && !/<\/figure><p>/.test(h.slice(h.indexOf('<h2>Architecture</h2>')))) bad(`work/${d}: Architecture has no visible text under the diagram`);
+  }
+  const headings = readdirSync(join(DIST, 'work')).filter((x) => CLOSING_HEADING[x]).map((x) => CLOSING_HEADING[x]);
+  if (new Set(headings).size !== headings.length) bad('closing headings are not all different');
+
+  // Text export: no initials-tile artifacts ("Su supportmeet.com"), no empty list items, no run-together card text.
+  const full = rd('llms-full.txt');
+  const tiles = full.split('\n').filter((l) => /^[A-Z][a-z] [a-z0-9.-]+\.(com|org)$/.test(l));
+  if (tiles.length) bad(`llms-full: initials tile artifacts: ${tiles.slice(0, 3).join(' | ')}`);
+  if (/^- *$/m.test(full)) bad('llms-full: empty list item');
+  if (/[a-z]AI and engineering[A-Z]|engineeringA field guide/.test(full)) bad('llms-full: card kicker, title and summary run together');
+  if (!/Currently: /.test(full)) bad('llms-full: the Currently label is not rendered as a label');
+  // Closers stay specific: no stock "glad to hear" line anywhere, and "I read every message myself" only on /contact/.
+  for (const f of htmls) {
+    const h = readFileSync(f, 'utf8');
+    if (/glad to hear/i.test(h)) bad(`${rel(f)}: contains "glad to hear"`);
+    if (/I read every message myself/.test(h) && rel(f) !== '/contact/index.html') bad(`${rel(f)}: repeats "I read every message myself"`);
+  }
+  console.log('export: hero name nowrap, brief (1 page) and speaking pages linked, closing headings distinct, llms-full clean of tile artifacts');
 }
 
 // Fragment links (page.html#id) point at ids that exist on the target page.

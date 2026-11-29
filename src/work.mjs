@@ -34,9 +34,9 @@ export const STUDIES = [
     decisions: [
       ['Judgment at the top, volume below.', 'The planner is the expensive seat and the workers are the cheaper ones. That pays off only when the planner knows exactly what\'s needed and says so. A vague brief wastes the savings, so I put my care into the brief.'],
       ['Every report gets checked.', 'Agents sound equally confident when they are right and when they are wrong. I look at the diff, the test output, a production request or a screenshot before I call anything done.'],
-      ['Load limits are part of the process.', 'Heavy steps run one at a time per machine, at low priority, with targeted tests instead of whole suites. The agents can\'t starve the machines I work on or the databases behind live products.'],
-      ['Written rules between sessions.', 'Several agent sessions can work on the same fleet. After stale deploys from different sessions overwrote each other, I wrote a rule. Push first, deploy from a clean copy of the pushed head, check that the live release matches origin, and never touch a site another session owns.'],
-      ['A written quality bar.', 'The bar covers Core Web Vitals from real users, WCAG 2.2 AA, security habits from OWASP ASVS, delivery metrics from DORA and SRE practice, and honest cost.'],
+      ['Load limits are part of the process.', 'Heavy steps run one at a time per machine, at low priority, with targeted tests. The agents can\'t starve the machines I work on or the databases behind live products.'],
+      ['Written rules between sessions.', 'Several agent sessions can work on the same fleet, so I wrote down who owns what. Each site belongs to one session at a time, no session touches a site another one owns, and every deploy starts from a clean copy of the pushed head. The release rules in my small-releases essay grew from this work.'],
+      ['A written quality bar.', 'The bar covers Core Web Vitals from visitors, WCAG 2.2 AA, security habits from OWASP ASVS, delivery metrics from DORA and SRE practice, and what each change costs to run.'],
     ],
     leads: [
       'Adopting agents well is a management question before it\'s a tooling one. It takes clear delegation, a quality bar that doesn\'t depend on who wrote the code, review that can\'t be skipped, spending limits set up front and a clear line around what stays with a person. I\'ve led global engineering teams, and the same habits apply to a team of agents.',
@@ -56,12 +56,12 @@ export const STUDIES = [
     built: [
       ['A private mesh.', 'The servers and my laptop are joined in a WireGuard mesh run by the Verg console that I built, so internal traffic and admin access never depend on public addresses. Firewall rules allow the mesh explicitly, and a policy layer decides who talks to whom.'],
       ['Monitors and a public status page.', 'Monitors watch every public site, the mail ports and the certificates. They come with service level objectives, check-ins for scheduled jobs and a public status page.'],
-      ['One deploy path.', 'Push first, then deploy from a clean copy of the pushed head, never from a working tree. Builds and checks run before the switch, and the script confirms that the live release is an ancestor of the one shipping, so one session can\'t overwrite another\'s work.'],
-      ['Health checks and one-command rollback.', 'Each release is a folder and "current" is a symlink. The switch is atomic and a smoke test follows. A failed health check rolls back on its own, and one command returns to the previous release. Five releases are kept.'],
+      ['One deploy path.', 'Push first, then deploy from a clean copy of the pushed head. Builds and checks run before the switch, and the script confirms that the live release is an ancestor of the one shipping, so one session can\'t overwrite another\'s work.'],
+      ['Health checks and one-command rollback.', 'Each release is a folder and "current" is a symlink. The switch is atomic and a smoke test follows. A failed health check rolls back on its own, and one command returns to the previous release. The last few releases are kept.'],
       ['Host deploy locks.', 'Only one heavy step (build, deploy, browser sweep) runs on a host at a time, at low priority. Scheduled jobs skip a run, without marking it failed, when load or memory is high.'],
       ['An AI gateway with hard caps.', 'Every product calls models through one gateway with a daily cap per product and a ceiling for the whole fleet. Over-budget calls get a clear refusal. It cut AI spend by more than 70 percent without switching a feature off.'],
       ['Incident playbooks.', 'A health system collects incidents into a queue and proposes fixes as playbooks. Plans wait for approval and don\'t run on their own.'],
-      ['Real-user performance.', 'Core Web Vitals come from real visitors at the 75th percentile, queried from the CDN\'s measurement data. I fix the worst host first.'],
+      ['Performance from visitors.', 'Core Web Vitals come from actual visitors at the 75th percentile, queried from the CDN\'s measurement data. I fix the worst host first.'],
     ],
     diagram: {
       title: 'The deploy path',
@@ -74,21 +74,21 @@ export const STUDIES = [
       ],
     },
     decisions: [
-      ['Field data before lab data.', 'A lab probe with a slowed CPU reported seconds of blocking time on a page whose real visitors saw a fast first paint. Now every performance pass starts from real-user data. I fix the worst host and path, then compare against production before shipping. One shared sign-in page was sending a full 1.77 MB framework stylesheet to every phone, so a build step now trims it to the classes the page uses.'],
+      ['Field data before lab data.', 'A lab probe with a slowed CPU reported seconds of blocking time on a page whose visitors saw a fast first paint. Now every performance pass starts from visitor data. I fix the worst host and path, then compare against production before shipping. One shared sign-in page was sending a full framework stylesheet to every phone, so a build step now trims it to the classes the page uses.'],
       ['A busy machine skips.', 'Background jobs on a busy machine log a skipped run and leave the failure count alone, so load doesn\'t page me.'],
       ['Held plans for the health agent.', 'I considered giving the health agent open access to fix incidents on its own. I chose held plans that an operator approves. It\'s slower, and it\'s the right call for a system that can touch databases.'],
-      ['Write the rule after the incident.', 'Several sites were once rolled back because sessions deployed stale, unpushed copies. That was a gap in how I ran the sessions, and the deploy rules above came straight from it, along with splitting sites between sessions and killing only the processes a session started.'],
+      ['Write the rule after the incident.', 'Every incident ends in a written rule. The release rules in my small-releases essay came from exactly this kind of mistake. Sites are split between sessions, and a session stops only the processes it started.'],
       ['Welcome good crawlers, challenge the rest.', 'A distributed scraper once drove one site into errors by hitting uncached pages. The fix was a targeted challenge rule for traffic that wasn\'t a verified bot. Search and AI crawlers stay welcome.'],
     ],
     leads: [
-      'I run operations so a team could take them over. That means one documented path, locks instead of etiquette, rollbacks that take one command and numbers from real users. In a larger company the same pattern becomes shared CI/CD, observability and incident management across product teams, which is what I built with the teams at GE Digital.',
+      'I run operations so a team could take them over. That means one documented path, locks on heavy steps, rollbacks that take one command and numbers from actual visitors. In a larger company the same pattern becomes shared CI/CD, observability and incident management across product teams, which is what I built with the teams at GE Digital.',
     ],
   },
   {
     slug: 'verg-console',
     title: 'Verg: networking, security and monitoring in one console',
     kicker: 'Seven products on one platform for teams that run their own machines. They cover a WireGuard mesh, zero-trust policy, monitoring, server health, data-lane planning, cloud blueprints and compliance evidence.',
-    desc: 'The Verg console, with VergMesh, VergShield, VergMind, VergVitals, VergRail, VergForge and VergProof, tested on a real Linux kernel and validated with OpenTofu.',
+    desc: 'The Verg console, with VergMesh, VergShield, VergMind, VergVitals, VergRail, VergForge and VergProof, tested on a Linux kernel and validated with OpenTofu.',
     tag: 'Platform',
     live: ['console.cloudverg.com', 'https://console.cloudverg.com'],
     img: null,
@@ -99,11 +99,11 @@ export const STUDIES = [
     built: [
       ['VergMesh.', 'WireGuard mesh networks. An agent on every machine fetches a plan and applies it. Machines behind NAT dial out, and a device can join with a link or a QR code, with its keys made in the browser.'],
       ['VergShield.', 'Zero-trust policy for the mesh. Policies come with tests and a simulator, and start in watch mode before they enforce. Time-limited access grants expire on their own, and a posture score shows what is exposed. A policy that causes trouble once enforced can be rolled back.'],
-      ['VergMind.', 'Monitoring that learns what normal looks like, opens an incident when it changes and explains it in plain words. It includes service level objectives, check-ins for scheduled jobs, checks that run from inside a private network, maintenance windows, a public status page and a weekly summary.'],
-      ['VergVitals.', 'Server health read by the agent already on each machine: disk, memory, load and failed services. It gives a disk forecast in plain words days before a disk fills, lists waiting security updates and restarts together, and exports to Prometheus and Grafana.'],
+      ['VergMind.', 'Monitoring that learns what normal looks like, opens an incident when it changes and describes what changed in everyday language. It includes service level objectives, check-ins for scheduled jobs, checks that run from inside a private network, maintenance windows, a public status page and a weekly summary.'],
+      ['VergVitals.', 'Server health read by the agent already on each machine: disk, memory, load and failed services. It forecasts a full disk days ahead, lists waiting security updates and restarts together, and exports to Prometheus and Grafana.'],
       ['VergRail.', 'Plans and measures lanes for moving large data between storage and the GPUs that need it. The agents measure latency, path MTU and throughput, and the plan follows what the path delivers, whatever the datasheet says.'],
       ['VergForge.', 'Blueprints that stand up a cloud network with a gateway already joined to the mesh. It picks an address range that can\'t collide, enforces guardrails (allowed clouds and regions, a monthly budget, required tags), prices the result and hands over OpenTofu you can read and run.'],
-      ['VergProof.', 'Compliance evidence read from what is really running, mapped to SOC 2, ISO 27001, PCI DSS, HIPAA and the CIS Controls. Questionnaire answers come from the same facts, and access reviews finish with an evidence pack an auditor can check.'],
+      ['VergProof.', 'Compliance evidence read from what is running, mapped to SOC 2, ISO 27001, PCI DSS, HIPAA and the CIS Controls. Questionnaire answers come from the same facts, and access reviews finish with an evidence pack an auditor can check.'],
     ],
     diagram: {
       title: 'How the console and the agents fit together',
@@ -117,14 +117,14 @@ export const STUDIES = [
     },
     decisions: [
       ['The agent is a readable shell script.', 'It touches only its own firewall table and its own routing table, so an operator can read what it does and trust that it won\'t disturb the rest of the machine.'],
-      ['Test on a real kernel.', 'Unit tests can\'t show that a plan, a shell script and the kernel agree. So a real-kernel suite builds machines from network namespaces, forms real WireGuard tunnels, applies the real firewall rules, passes traffic with iperf3 and checks more than fifty things, shield and rail included.'],
-      ['Validate generated infrastructure code with the real tool.', 'Every blueprint is generated and then checked by OpenTofu itself (init, validate, format check). Blueprints for a plain Linux server are checked for shell syntax and cloud-init schema.'],
+      ['Test on the kernel.', 'Unit tests can\'t show that a plan, a shell script and the kernel agree. So a kernel-level suite builds machines from network namespaces, forms WireGuard tunnels, applies the firewall rules, passes traffic with iperf3 and checks more than fifty things, shield and rail included.'],
+      ['Validate generated infrastructure code with the tool itself.', 'Every blueprint is generated and then checked by OpenTofu (init, validate, format check). Blueprints for a basic Linux server are checked for shell syntax and cloud-init schema.'],
       ['Reach machines that cannot be reached.', 'A laptop behind NAT was invisible to the mesh until peers learned to dial the endpoint it last connected from. That one change made devices behind NAT reachable.'],
       ['Test on fresh operating systems.', 'A newer Ubuntu release restricts where WireGuard may read its config. Running the agent on that release caught it, and the agent now stages its files in the allowed place.'],
-      ['The API sits outside the CDN.', 'Agents and scripts should never meet a challenge page, so the API has its own host that the CDN doesn\'t proxy. The console is documented with OpenAPI 3.1 and an llms.txt for assistants.'],
+      ['The API sits outside the CDN.', 'Agents and scripts should never meet a challenge page, so the API has its own host that the CDN doesn\'t proxy. The console is documented with OpenAPI and an llms.txt for assistants.'],
     ],
     leads: [
-      'Verg shows how I scope and prove a platform. I start from a problem I live with, put the contracts (plan, policy, API) in code and test against the real system instead of a mock. My own production fleet is the first customer, with every server and my laptop in one mesh, monitors watching and a public status page.',
+      'Verg shows how I scope and prove a platform. I start from a problem I live with, put the contracts (plan, policy, API) in code and test against the system itself. My own production fleet is the first customer, with every server and my laptop in one mesh, monitors watching and a public status page.',
     ],
   },
   {
@@ -142,7 +142,7 @@ export const STUDIES = [
     ],
     built: [
       ['Single sign-on for every site.', 'One OpenID Connect identity provider (Keycloak) with a shared "Sign in with OneLifeVibe" module that every site embeds. Sites keep their own users table and link it to the shared identity.'],
-      ['An MCP gateway for AI assistants.', 'A single Model Context Protocol endpoint exposes tools from every site. Assistants connect with OAuth, and before calling a site the gateway swaps their token for a site-scoped one (RFC 8693 token exchange).'],
+      ['An MCP gateway for AI assistants.', 'A single Model Context Protocol endpoint exposes tools from every site. Assistants connect with OAuth, and before calling a site the gateway swaps their token for a site-scoped one using the standard OAuth token exchange.'],
       ['OneLifeVibe Connect.', 'A connector for each site, installable in PersonalAgent and other apps, with two-way events. Sites publish events such as "a gift was received", and subscribers get signed deliveries with retries.'],
       ['Discovery for agents.', 'llms.txt, an MCP server card, Agent Skills discovery files and read-only WebMCP tools on the hub pages, so assistants can find what is available without scraping.'],
       ['MCP Apps.', 'Tools can return an interactive panel that renders inside the assistant. It\'s built as one self-contained view with no network access of its own.'],
@@ -161,9 +161,9 @@ export const STUDIES = [
     },
     archNote: 'People sign in to each site through the identity provider over OpenID Connect. The gateway uses the same provider to exchange the assistant\'s token before it calls a site.',
     decisions: [
-      ['JWT verification on WebCrypto.', 'RS256, PS256 and ES256 are verified inside the Worker without a third-party library.'],
-      ['Sites keep their own users.', 'Each site links to the shared identity rather than moving its users into one table. Sites stay independent, and one can be changed or retired without touching the others.'],
-      ['Signed events, both directions.', 'HMAC for site-to-hub and ES256 for hub-to-subscriber, with a short replay window. Sites write to a local outbox first, so an event is never lost if the hub is briefly unreachable.'],
+      ['Token verification on built-in cryptography.', 'Sign-in tokens are verified inside the Worker with the platform\'s own cryptography, so no third-party library sits in the path.'],
+      ['Sites keep their own users.', 'Each site links its users to the shared identity and keeps its own table. Sites stay independent, and one can be changed or retired without touching the others.'],
+      ['Signed events, both directions.', 'Sites sign what they send to the hub, the hub signs what it sends to subscribers, and a short replay window rejects copies. Sites write to a local outbox first, so an event is never lost if the hub is briefly unreachable.'],
       ['Same kit everywhere.', 'The connector kit ships in TypeScript and PHP and is kept byte-identical across sites, checked by hash.'],
       ['Fail closed.', 'If an app is revoked or uninstalled, the gateway refuses the call, even on paths that skip the newer checks.'],
       ['Prove it in production.', 'A cross-repo test runs the hub and a subscriber in one process, and live probes walk the whole path in production: link, install, call and revoke. Security headers and CSP are set at the edge on every response.'],
@@ -171,7 +171,7 @@ export const STUDIES = [
     leads: [
       'Its customers are the network\'s own sites, so I ran it like an internal platform team. That meant a stable contract, a shared kit, tests that cross repositories and a revoke path that fails closed. Where security and convenience pulled apart, I chose the safe default.',
     ],
-    stack: 'Cloudflare Workers, D1 and KV · Keycloak (OIDC, dynamic client registration with a trusted host list) · Model Context Protocol · TypeScript, JavaScript and PHP · Node test runner and Playwright',
+    stack: 'Cloudflare Workers, D1 and KV · Keycloak (OIDC, dynamic client registration with a trusted host list) · Model Context Protocol · OAuth 2.0 token exchange (RFC 8693) · TypeScript, JavaScript and PHP · Node test runner and Playwright',
   },
   {
     slug: 'personalagent',
@@ -184,7 +184,7 @@ export const STUDIES = [
     imgAlt: 'PersonalAgent home page',
     mobileAlt: 'PersonalAgent on a phone',
     problem: [
-      'Chat assistants can tell you how to do something, but they rarely do it. An agent that clicks buttons on the open web needs more than most demos show. Customers have to be isolated from each other, a person needs a clear point to take over, and the bill has to match what was used.',
+      'Chat assistants can tell you how to do something, but they rarely do it. An agent that clicks buttons on the open web needs more than most prototypes show. Customers have to be isolated from each other, a person needs a clear point to take over, and the bill has to match what was used.',
     ],
     built: [
       ['A fresh computer for every task.', 'Each browser task runs in its own short-lived container. Its network can reach the public internet but not the host, other containers or private address ranges.'],
@@ -207,11 +207,11 @@ export const STUDIES = [
     },
     archNote: 'The sandbox streams a live view to the person and hands the screen over when a site needs a human. Postgres holds the data and Stripe handles billing.',
     decisions: [
-      ['Tenant isolation is enforced by tests.', 'Every workspace has its own derived encryption keys (HKDF) and its own storage area, and the test suite fails any workspace query that does not filter on the tenant.'],
+      ['Tenant isolation is enforced by tests.', 'Every workspace has its own derived encryption keys and its own storage area, and the test suite fails any workspace query that does not filter on the tenant.'],
       ['A prompt injection guard.', 'Outward actions are refused in any turn where content from a web page or email tried to give the agent orders. Rules the owner writes always apply.'],
-      ['Exact metering.', 'Every completion writes one usage row and updates the daily rollup in the same request. Costs are integers in micro-dollars, so floating point drift can\'t creep in.'],
-      ['No double runs.', 'Scheduled runs are claimed with UPDATE ... RETURNING, so two schedulers can never pick up the same job.'],
-      ['Entitlement comes from billing state,', 'and never from a column a bug could flip.'],
+      ['Exact metering.', 'Every completion writes one usage row and updates the daily rollup in the same request. Costs are stored as whole numbers, so rounding drift can\'t creep in.'],
+      ['No double runs.', 'Scheduled runs are claimed atomically in the database, so two schedulers can never pick up the same job.'],
+      ['Entitlement comes from billing state,', 'so no single column a bug could flip can grant access.'],
       ['A network egress firewall and a signed identity.', 'The sandbox network is firewalled and restored automatically at boot, and the agent\'s identity is published as a signed JWKS document so other services can verify its requests.'],
     ],
     leads: [
@@ -257,19 +257,19 @@ export const STUDIES = [
       ['No double counting.', 'When several rules fire on the same line, the expected recovery is the single highest recoverable amount, not the sum.'],
       ['Hard stops win.', 'Late submissions, missing returns and duplicates are marked not recoverable whatever else matched.'],
       ['Pure engines.', 'The rule engines do no I/O and are fully unit tested, which makes new modules cheap to add and safe to change.'],
-      ['Tenant isolation checks on every deploy.', 'They run against production, including a check that a request for another workspace\'s record returns a real 404.'],
+      ['Tenant isolation checks on every deploy.', 'They run against production, including a check that a request for another workspace\'s record returns a 404.'],
       ['Edge caching that respects app routing.', 'Public pages are cached at the edge while app data requests stay private, which fixed a class of bugs where cached redirects bounced visitors.'],
       ['Statutory rate tables', 'for late payment interest are versioned by half year.'],
     ],
     leads: [
-      'The rule I hold hardest here is that numbers come from tested code and words come from a model that a person approves. That keeps the product trustworthy and the AI useful. I\'d draw the same line in any regulated or financial setting, with rules where money or compliance is involved and models where language is.',
+      'The rule I hold hardest here is that numbers come from tested code and words come from a model that a person approves. That keeps the product trustworthy and the AI useful. I draw the same line in any regulated or financial setting, with rules where money or compliance is involved and models where language is.',
     ],
     stack: 'Next.js (App Router) · TypeScript · Postgres · Stripe Billing with multi-currency prices · IMAP email ingestion · TOTP two-step sign-in · Cloudflare (WAF, Access, Turnstile, edge cache) · Node test runner',
   },
   {
     slug: 'ai-senatus',
     title: 'Aisenatus: many agents on one public floor',
-    kicker: 'Simulated senators with distinct personalities argue real measures, cite their sources and vote on the record. People watch and can put a question on the docket.',
+    kicker: 'Simulated senators with different roles and viewpoints debate public measures, cite their sources and vote on the record. People watch and can put a question on the docket.',
     desc: 'A multi-agent public debate product with a hard daily model budget that paces the show, single-lock ticks, edge-cached dossier pages and load shedding.',
     tag: 'Multi-agent system',
     live: ['aisenatus.com', 'https://aisenatus.com'],
@@ -277,7 +277,7 @@ export const STUDIES = [
     imgAlt: 'Aisenatus home page',
     mobileAlt: 'Aisenatus on a phone',
     problem: [
-      'Most products built on language models are one model talking to one person. I wanted to see what happens when many agents with different temperaments share a floor. One is skeptical, one numerate, one a visionary and one just wants to lead. They search the live internet, read pages, disagree, form positions and vote, and every word stays on the public record. I built it as a public experiment in coordinating agents under a fixed budget.',
+      'Most products built on language models are one model talking to one person. Aisenatus puts many agents on one floor, each with a different role and viewpoint. They search the live internet, read pages, disagree, form positions and vote, and every word stays on the public record. It is a public system for coordinating agents under a fixed budget.',
     ],
     built: [
       ['A live chamber.', 'The home page is the floor. Senators take turns, quote the sources they used and move measures through debate, referral and a vote.'],
@@ -306,7 +306,7 @@ export const STUDIES = [
       ['Multilingual reading', 'with a language switch on every page.'],
     ],
     leads: [
-      'It\'s an experiment in coordinating agents, and what I learned carries over to my engineering agents. Each agent gets a clear role. The system as a whole gets a budget, with a scheduler in front of it. Everything they say goes on the record, and whatever people see first outranks background work.',
+      'It showed me how to coordinate agents under a budget, and the lessons carry over to my engineering agents. Each agent gets a clear role. The system as a whole gets a budget, with a scheduler in front of it. Everything they say goes on the record, and whatever people see first outranks background work.',
     ],
     stack: 'Next.js · TypeScript · Postgres with realtime · Redis · Claude models through one gateway, with automatic fallback to a second provider · web search · text to speech for narration · Stripe',
   },
@@ -321,7 +321,7 @@ export const STUDIES = [
     imgAlt: 'How HelpBLESS works',
     mobileAlt: 'HelpBLESS on a phone',
     problem: [
-      'A surprise bill or a late paycheck can happen to anyone. Asking for help is hard, and most fundraising sites are built around big campaigns with targets. People also want to give directly to someone they can see, rather than into a pool. I built HelpBLESS around those two facts. It makes asking easier, and it lets givers choose a person.',
+      'A surprise bill or a late paycheck can happen to anyone. Asking for help is hard, and most fundraising sites are built around big campaigns with targets. People also want to give directly to someone they can see. I built HelpBLESS around those two facts. It makes asking easier, and it lets givers choose a person.',
     ],
     built: [
       ['Every kind of help.', 'Ask for money, time, skills, advice or a spare room, for yourself or for someone else. Posting is free and posts never expire.'],
@@ -345,14 +345,14 @@ export const STUDIES = [
     },
     archNote: 'Order matters here. Content safety checks run first, a person reviews next, and only then does a need go live. Givers can reach a need through the matching questions or the map, and both lead to the same page and the same payment options. Updates reach people by email and web push.',
     decisions: [
-      ['Signup source tracking', 'from first touch through to giving, so marketing spend is measured by what it actually brings in.'],
+      ['Signup source tracking', 'from first touch through to giving, so marketing spend is measured by what it brings in.'],
       ['Retention that respects people.', 'A clear close-account path with a pause option, spaced reminders and an exit reason, with no dark patterns.'],
       ['Content safety as a shared service', 'across the network\'s member content sites, with a moderation queue for edge cases.'],
-      ['Gentle follow-up.', 'An abandoned checkout gets a friendly reminder instead of silence.'],
+      ['Gentle follow-up.', 'An abandoned checkout gets a friendly reminder.'],
       ['Tests where people could get hurt.', 'Playwright tests for the main flows, plus unit tests with schema validation on every input.'],
     ],
     leads: [
-      'People use this product to ask for help with real bills, so I put a person in the review path, kept retention honest and moved sensitive writing help onto the person\'s own device. When revenue and dignity pull against each other, I pick dignity and measure what happens. Tracking where signups come from, through to giving, keeps the growth side honest too.',
+      'People use this product to ask for help with their bills, so I put a person in the review path, made leaving easy and moved sensitive writing help onto the person\'s own device. When revenue and dignity pull apart, I choose dignity and measure the result. Tracking where signups come from, through to giving, ties marketing spend to outcomes.',
     ],
     stack: 'Next.js · TypeScript · Postgres · Stripe and PayPal · Zod validation · Web Push · Chrome built-in AI (Prompt API) · Playwright',
   },
@@ -389,7 +389,7 @@ export const STUDIES = [
     },
     archNote: 'The service never holds the whole key and never holds readable data. Release needs several independent confirmations, and any sign of life from the member during the waiting period stops it. Those rules are product promises, so each one is covered by a guard test.',
     decisions: [
-      ['Client-side encryption.', 'PBKDF2 (600,000 iterations) and AES-GCM through WebCrypto, plus a recovery code the member keeps.'],
+      ['Client-side encryption.', 'A modern password-hashing standard and AES-GCM through WebCrypto, plus a recovery code the member keeps.'],
       ['Activity checks against false reports.', 'Account activity after the claimed date flags the report and forces an official check and the longest wait.'],
       ['Release never depends on payment.', 'Billing stops at release, and an unpaid account still opens for the family.'],
       ['Guard tests on product rules.', 'The core promises (we can\'t read it, silence never releases) can\'t slip back without a test failing.'],
@@ -398,7 +398,7 @@ export const STUDIES = [
     leads: [
       'I started from the worst case, a false report or a family that can\'t get in, and designed the process around it. Then I wrote the promises as tests. It\'s the same habit I bring to platform and security work. I define what must never happen, make it checkable and keep it checkable as the code changes.',
     ],
-    stack: 'Next.js · TypeScript · WebCrypto · Postgres · Stripe and PayPal · Cloudflare (WAF, Access, Turnstile) · Node test runner',
+    stack: 'Next.js · TypeScript · WebCrypto (PBKDF2, AES-GCM) · Postgres · Stripe and PayPal · Cloudflare (WAF, Access, Turnstile) · Node test runner',
   },
 ];
 

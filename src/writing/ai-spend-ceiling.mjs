@@ -20,16 +20,16 @@ export default {
       blocks: [
         { p: `The usual response to a surprising AI bill is to turn something off. A summary feature goes away, a nightly job is disabled, a free tier gets stricter. It works, and it costs you the features that made the product worth using.` },
         { p: `There's a better order. Most of the spend in a young AI product is waste nobody could see: a large model answering questions a small one handles fine, the same prompt asked a thousand times, a retry loop that never stopped, a background job running at three times the rate anyone intended. Find that first. Then put a hard ceiling over whatever remains, so the next mistake has a bounded cost.` },
-        { p: `At CloudVerg, every product calls models through one gateway, with a cap per product and a ceiling for the whole fleet. Putting that in place cut AI spend by more than 70 percent, and no feature was switched off. Most of that came from the visibility. Once each call was attributed to a product and a purpose, the waste was easy to see.` },
+        { p: `At CloudVerg, every product calls models through one gateway, with a cap per product and a ceiling for the whole fleet. Putting that in place cut AI spend by more than 70 percent, and no feature was switched off. Once each call was tied to a product, the waste was easy to see.` },
       ],
     },
     {
       h: 'One gateway in front of every model',
       blocks: [
-        { p: `The gateway is a small service that every product calls instead of calling a model provider directly. It holds the provider keys, so the products don't. It writes one line per call and enforces the caps. Everything else in this essay hangs off it.` },
-        { p: `What the gateway needs to do on day one:` },
+        { p: `The gateway is a small service that sits between every product and the model providers. It holds the provider keys, so the products don't. It writes one line per call and enforces the caps. Everything else in this essay hangs off it.` },
+        { p: `On day one the gateway needs to do five things.` },
         { ul: [
-          `Authenticate each product with its own key, so spend is attributed to something real.`,
+          `Authenticate each product with its own key, so spend is attributed to a specific product.`,
           `Record the product, the lane, the model, the token counts in and out, the latency and the result of every call.`,
           `Refuse calls that would go over a cap, with a clear error the calling product can show to a person.`,
           `Apply routing rules, so changing a model is a configuration change and doesn't mean releasing every product.`,
@@ -42,16 +42,16 @@ export default {
       h: 'Caps: per product, per fleet, set before launch',
       blocks: [
         { p: `Give each product a daily cap, and give the whole fleet a ceiling under the sum of the product caps. Two levels are needed because the failure modes differ. One runaway product should hit its own cap and stop. Several products each running just under their caps should still be stopped by the fleet ceiling.` },
-        { p: `Set the number before the feature launches, from a rough estimate of use and a margin you can defend. Set afterward, it's a reaction to a bill, and it'll be wrong in one of two directions. Too high and it protects nothing. Too low and it cuts off real users on a good day.` },
-        { p: `A short checklist for setting a cap:` },
+        { p: `Set the number before the feature launches, from a rough estimate of use and a margin you can defend. Set afterward, it's a reaction to a bill, and it'll be wrong in one of two directions. Too high and it protects nothing. Too low and it cuts off users on a good day.` },
+        { p: `Setting a cap takes five steps.` },
         { ol: [
           `Estimate calls per day from realistic use, and leave the best case out of it.`,
-          `Multiply by the typical tokens per call for the model you chose, using real numbers from the first week in a test environment.`,
+          `Multiply by the typical tokens per call for the model you chose, using numbers from the first week in a test environment.`,
           `Add headroom for a successful day and name who gets told when the cap is reached.`,
           `Decide what the product does when it's refused (queue, degrade or show a clear message), then build that path and test it.`,
           `Review the cap monthly against what was actually spent.`,
         ] },
-        { p: `The refusal matters as much as the number. An over-budget call should come back as a plain refusal that the product can turn into a sentence a person understands. A silent failure is worse than an honest "try again later".` },
+        { p: `The refusal matters as much as the number. An over-budget call should come back as a clear refusal that the product can turn into a sentence a person understands. A silent failure is worse than a clear "try again later".` },
       ],
     },
     {
@@ -70,8 +70,8 @@ export default {
     {
       h: 'The cheapest model that keeps the quality',
       blocks: [
-        { p: `This is where most of the real savings are, and it needs a measurement you trust. Take a task, say classifying support requests or drafting a short description. Run it on the model you use now and on the next one down. Compare the outputs on a fixed set of real examples, scored by the same rubric you use in review. If the smaller model passes, move the task to it.` },
-        { p: `Keep the routing in the gateway so the decision lives in one place. A rough rule of thumb:` },
+        { p: `This is where most of the savings are, and it needs a measurement you trust. Take a task, say classifying support requests or drafting a short description. Run it on the model you use now and on the next one down. Compare the outputs on a fixed set of examples, scored by the same rubric you use in review. If the smaller model passes, move the task to it.` },
+        { p: `Keep the routing in the gateway so the decision lives in one place. A rough rule of thumb follows.` },
         { ul: [
           `Classification, extraction, routing and short rewrites go to the smallest model that passes your examples.`,
           `Drafting and summarizing from a clear spec go to a mid-size model.`,
@@ -96,15 +96,15 @@ export default {
     {
       h: 'Alerts and the monthly review',
       blocks: [
-        { p: `A cap protects you from the worst case. Alerts tell you about slow drift before the cap does. A few are enough:` },
+        { p: `A cap protects you from the worst case. Alerts tell you about slow drift before the cap does, and a few are enough.` },
         { ul: [
-          `Spend rate for a product against its normal rate for that hour, as well as the daily total. A job that doubles its speed shows up within an hour instead of at midnight.`,
+          `Spend rate for a product against its normal rate for that hour, as well as the daily total. A job that doubles its speed shows up within the hour, well before midnight.`,
           `A product reaching a set share of its daily cap.`,
-          `A jump in refusals or fallbacks, which points to either a bug or real growth.`,
+          `A jump in refusals or fallbacks, which points to a bug or to growth.`,
           `A change in the average tokens per call for a feature, which usually means a prompt grew.`,
         ] },
         { p: `Once a month, put the gateway's own data in front of the people who run the products. Which feature costs the most per use? Which cap was hit, and was it right to hit it? Which task can move to a cheaper model this month? The conversation takes thirty minutes and keeps cost part of how the team thinks about quality.` },
-        { p: `I hold my own work to one rule: every model gets a firm spending limit before it goes live. People who use a product are better served by a feature that stays on than by one that was great for a week and then got switched off.` },
+        { p: `I hold my own work to one rule: every model gets a firm spending limit before it goes live. People who use a product are better served by a feature that stays on than by one that was great for a week and then got switched off. Before the next AI feature launches, put the gateway and the cap in place. Adding them after the first surprise bill is much harder.` },
       ],
     },
   ],

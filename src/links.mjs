@@ -74,3 +74,18 @@ export function applySeo(page) {
   if (o.description) next.ld = (page.ld || []).map((x) => (x.description === old ? { ...x, description: o.description } : x));
   return next;
 }
+
+// Closing heading of each case study (the section that says what the work shows about how I lead). One per slug so no two read alike.
+export const CLOSING_DEFAULT = 'What it shows about how I lead';
+export const CLOSING_HEADING = {
+  'ai-native-engineering': 'What this taught me about leading',
+  'running-the-fleet': "What I'd bring to a larger company",
+  'verg-console': 'Why I built it this way',
+  'onelifevibe-platform': 'What a larger team could reuse',
+  personalagent: "What I'd tell a team building agents",
+  erpsav: 'What it says about how I work',
+  'ai-senatus': 'What I learned running many agents',
+  helpbless: 'What it taught me about trust',
+  suddengone: 'What it taught me about care',
+};
+export const closingHeading = (slug) => CLOSING_HEADING[slug] || CLOSING_DEFAULT;
