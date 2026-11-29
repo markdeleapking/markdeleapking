@@ -83,7 +83,7 @@ export const EXPERIENCE = [
     line: 'Led a global engineering organization across North America, Europe and Asia.',
     bullets: [
       'Cut repeat incidents of the same class by 45 percent, customer-impacting outages by 38 percent and lead time for changes by 52 percent; release predictability reached 92 percent.',
-      'Led a global engineering organization delivering digital platforms for industrial customers, with delivery centers in North America, Europe and Asia.',
+      'Led a global engineering organization delivering digital platforms for industrial customers, with delivery centers in North America, Europe and Asia. GE Digital\'s grid software served more than 40 percent of the world\'s transmission utilities, and its manufacturing software ran in about 20,000 plants.',
       'Directed the migration of legacy industrial applications to centrally operated cloud platform services, sequencing cutovers around plant operations and outage windows.',
       'Built the SRE and platform engineering functions: shared CI/CD, observability and incident management across product teams.',
       "Managed one of the division's larger operating budgets across hosting, cloud and platform operations, and retired overlapping services and tooling.",
@@ -101,7 +101,7 @@ export const EXPERIENCE = [
     line: 'Headed technology and enterprise systems for a clinical-stage biopharmaceutical company, publicly listed from 2009.',
     bullets: [
       'Kept 100 percent audit readiness across inspections through threefold growth in study data; release predictability improved 36 percent and operating costs fell 19 percent.',
-      "Headed technology and enterprise systems for a clinical-stage biopharmaceutical company, publicly listed from 2009: research, clinical and corporate platforms in a validated, audited environment.",
+      "Headed technology and enterprise systems for a clinical-stage biopharmaceutical company, publicly listed from 2009: research, clinical and corporate platforms in a validated, audited environment, supporting a 742-patient global phase III trial across more than 160 sites.",
       'Member of the senior leadership team, responsible for technology strategy, budgets, risk and compliance under board, auditor and regulator scrutiny.',
       'Built IT governance, architecture review and vendor management from an early stage.',
     ],

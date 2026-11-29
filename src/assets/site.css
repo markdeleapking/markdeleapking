@@ -447,7 +447,7 @@ h1{font:700 20pt Arial,Helvetica,sans-serif;letter-spacing:0}
 .r-contact{margin:0;color:#000}
 .resume h2{font:700 11pt Arial,Helvetica,sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:9pt 0 4pt;padding-bottom:2pt;border-bottom:.75pt solid #000}
 h3{font:700 10pt Arial,Helvetica,sans-serif}
-.job{margin-bottom:7pt;break-inside:avoid-page}
+.job{margin-bottom:7pt}.job h3,.job .job-meta{break-after:avoid-page}.job li{break-inside:avoid-page}
 .job-meta{font-size:9pt;margin:0 0 2pt;color:#000}
 p{margin:0 0 4pt}
 .job ul,.resume section>ul{padding-left:14pt;margin:2pt 0 0}
