@@ -8,7 +8,7 @@ import { caseDates, monthYear } from './dates.mjs';
 import { HOME, ROLES } from './career.mjs';
 import { ESSAYS } from './writing.mjs';
 import { mail, btn, sec, longDate, BRIEF_PDF } from './ui.mjs';
-import { experience, leadership, writingIndex, essayPages, advisory, now, briefPage, speakingPage, essayCard, startHere, authorBox, bookPage, bookLine, itemListLd } from './pages-career.mjs';
+import { experience, leadership, writingIndex, essayPages, advisory, now, briefPage, speakingPage, essayCard, startHere, authorBox, bookPage, bookLine, itemListLd, topicPages, caseTopicsLine } from './pages-career.mjs';
 import { essaysForCase, applySeo, closingHeading } from './links.mjs';
 
 const study = (slug) => STUDIES.find((s) => s.slug === slug);
@@ -170,6 +170,7 @@ ${s.img ? `<figure class="phone">${img(`${s.img}-mobile-420.webp`, 420, PHONE_H[
 <section><h2>${esc(closingHeading(s.slug))}</h2>${s.leads.map((p) => `<p>${esc(p)}</p>`).join('')}</section>
 ${s.stack ? `<section><h2>Stack</h2><p class="muted">${esc(s.stack)}</p></section>` : ''}
 ${essaysForCase(s.slug).length ? `<section class="related" aria-labelledby="rel-h"><h2 id="rel-h">Related essays</h2><ul class="plain">${essaysForCase(s.slug).map((e) => `<li><a href="/writing/${e.slug}/">${esc(e.title)}</a></li>`).join('')}</ul></section>` : ''}
+${caseTopicsLine(s.slug)}
 <nav class="pager" aria-label="More case studies"><a href="/work/${prev.slug}/"><span>Previous</span>${esc(prev.title)}</a><a href="/work/${next.slug}/"><span>Next</span>${esc(next.title)}</a></nav>
 <p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/resume/', 'View resume', 'secondary')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}</p>
 ${authorBox()}
@@ -299,4 +300,4 @@ export function notFound() {
   };
 }
 
-export const allPages = () => [home(), experience(), leadership(), writingIndex(), ...essayPages(), advisory(), now(), briefPage(), speakingPage(), workIndex(), rangePage(), ...casePages(), bookPage(), resume(), about(), contact(), contactSent(), contactError(), notFound()].map(applySeo);
+export const allPages = () => [home(), experience(), leadership(), writingIndex(), ...essayPages(), ...topicPages(), advisory(), now(), briefPage(), speakingPage(), workIndex(), rangePage(), ...casePages(), bookPage(), resume(), about(), contact(), contactSent(), contactError(), notFound()].map(applySeo);

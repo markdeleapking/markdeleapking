@@ -490,8 +490,8 @@ p{margin:0 0 4pt}
 .brief .lede{font:italic 10pt/1.35 Arial,Helvetica,sans-serif;margin:0;max-width:none;color:#000}
 .brief-sec{margin:0 0 11pt;break-inside:avoid-page}
 .brief-sec h2{font:700 10.5pt Arial,Helvetica,sans-serif;text-transform:uppercase;letter-spacing:.07em;margin:0 0 4pt;padding-bottom:2pt;border-bottom:.75pt solid #000}
-.brief p{font-size:9.4pt;line-height:1.38;margin:0 0 3pt}
-.brief-table{font-size:8.7pt;line-height:1.28}
+.brief p{font-size:9.2pt;line-height:1.33;margin:0 0 3pt}
+.brief-table{font-size:8.5pt;line-height:1.24}
 .brief-table th,.brief-table td{padding:3pt 5pt;border-bottom:.5pt solid #999}
 .brief-table thead th{font:700 7.8pt Arial,Helvetica,sans-serif;letter-spacing:.05em;color:#000;border-bottom:.75pt solid #000}
 .brief-table tbody th{font-weight:700;width:19%}
@@ -512,3 +512,7 @@ nav a{min-height:1.75rem;padding:0 .38rem;font-size:.875rem;line-height:1.75rem}
 @media (max-width:26rem){.brand{font-size:.92rem;gap:.3rem;margin-right:.2rem}nav a{padding:0 .22rem;font-size:.8rem}}
 @media (max-width:24rem){.brand{font-size:.88rem;gap:.25rem}nav a{padding:0 .17rem;font-size:.77rem}}
 @media (max-width:21rem){.brand::before{display:none}nav a{padding:0 .1rem;font-size:.72rem}}
+
+.topics-line{max-width:68ch;margin-top:2rem;display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center;font-size:.95rem}
+.topics-line .lbl{color:var(--muted);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+.topics-line a{display:inline-flex;align-items:center;min-height:2.25rem}

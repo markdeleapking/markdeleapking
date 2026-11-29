@@ -5,7 +5,7 @@ import { ROLES, LEADERSHIP, ADVISORY, NOW, BYLINE, BRIEF, SPEAKING } from './car
 import { ESSAYS, readMin, essayWords } from './writing.mjs';
 import { A, asset, breadcrumbLd } from './layout.mjs';
 import { STUDIES } from './work.mjs';
-import { essaysForRole, rolesForEssay, casesForEssay } from './links.mjs';
+import { essaysForRole, rolesForEssay, casesForEssay, TOPICS, topicsForEssay, topicsForCase } from './links.mjs';
 import { btn, sec, mail, slugify, longDate, BRIEF_PDF } from './ui.mjs';
 
 const para = (p) => `<p>${esc(p)}</p>`;
@@ -72,7 +72,7 @@ export function writingIndex() {
   const body = `${head('Essays and field notes', 'Writing', 'Essays on leading technology, products, programs, security and AI, written from the work. If you are new here, start with the first three.', `<p class="muted"><a href="/feed.xml">Subscribe with the Atom feed</a></p>`)}
 <div class="wrap block">${start}${all}
 <h2 class="grp">Elsewhere</h2><ul class="plain elsewhere">${WRITING.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a> <span class="muted">on LinkedIn</span></li>`).join('')}<li>Book: ${bookLine()}, also <a href="${SITE.book}">on Amazon</a></li></ul>
-<p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/work/', 'Read the case studies', 'secondary')}${btn('/speaking/', 'Speaking and briefings', 'secondary')}</p></div>`;
+<p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/topics/', 'Browse by topic', 'secondary')}${btn('/work/', 'Read the case studies', 'secondary')}${btn('/speaking/', 'Speaking and briefings', 'secondary')}</p></div>`;
   return {
     path: '/writing/', title: 'Writing | Mark DeLeap King',
     description: 'Essays by Mark DeLeap King on leading technology, products, programs, security and AI, written from the work. Plus articles on LinkedIn and his book.',
@@ -101,6 +101,7 @@ ${secs.length >= 4 ? toc('In this essay', secs.map((s) => [s.id, s.h])) : ''}
 ${related}
 ${relExp}
 ${relCases}
+${essayTopicsLine(e.slug)}
 ${ESSAYS.length > 1 ? `<nav class="pager" aria-label="More essays"><a href="/writing/${prev.slug}/"><span>Previous</span>${esc(prev.title)}</a><a href="/writing/${next.slug}/"><span>Next</span>${esc(next.title)}</a></nav>` : ''}
 <div class="essay-end"><p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/advisory/', 'Working with me', 'secondary')}</p></div>
 ${authorBox()}
@@ -251,3 +252,58 @@ export function speakingPage() {
     ld: [personPageLd('/speaking/', 'Speaking and briefings', desc), breadcrumbLd([['Home', '/'], ['Speaking and briefings', '/speaking/']])],
   };
 }
+
+// ---------- Topic hubs ----------
+/** "Topics" line on an essay or case study: links to every hub that lists it. */
+export const topicsLine = (list) => (list.length ? `<p class="topics-line"><span class="lbl">Topics</span>${list.map((t) => `<a href="/topics/${t.slug}/">${esc(t.title)}</a>`).join('')}</p>` : '');
+export const essayTopicsLine = (slug) => topicsLine(topicsForEssay(slug));
+export const caseTopicsLine = (slug) => topicsLine(topicsForCase(slug));
+
+const topicCard = (st) => `<li class="card"><a href="/work/${st.slug}/"><span class="tag">${esc(st.tag)}</span><h3>${esc(st.title)}</h3><p>${esc(st.kicker)}</p></a></li>`;
+
+function topicHub(t) {
+  const essays = t.essays.map((s) => ESSAYS.find((e) => e.slug === s)).filter(Boolean);
+  const cases = t.cases.map((s) => STUDIES.find((x) => x.slug === s)).filter(Boolean);
+  const roles = t.roles.map((id) => ROLES.find((r) => r.id === id)).filter(Boolean);
+  const lead = t.leadership.map((id) => LEADERSHIP.sections.find((x) => x.id === id)).filter(Boolean);
+  const talks = t.speaking.map((s) => SPEAKING.topics.find((x) => x.essay === s)).filter(Boolean);
+  const blk = (id, h, inner) => `<section class="wrap block" id="${id}" aria-labelledby="${id}-h"><h2 id="${id}-h">${h}</h2>${inner}</section>`;
+  const others = TOPICS.filter((x) => x.slug !== t.slug);
+  const body = `<div class="wrap">${crumbs(['Topics', '/topics/'], [t.title])}</div>
+${head('Topic', t.title, t.intro)}
+${essays.length ? blk('essays', 'Essays', `<ul class="cards cards-3">${essays.map(essayCard).join('')}</ul>`) : ''}
+${cases.length ? blk('cases', 'Case studies', `<ul class="cards cards-3">${cases.map(topicCard).join('')}</ul>`) : ''}
+${roles.length ? blk('roles', 'Roles', `<ul class="plain">${roles.map((r) => `<li><a href="/experience/#${esc(r.id)}">${esc(r.role)}, ${esc(r.org)}</a> <span class="muted">${esc(r.dates)}</span></li>`).join('')}</ul>`) : ''}
+${lead.length ? blk('lead', 'How I lead', `<ul class="plain">${lead.map((x) => `<li><a href="/leadership/#${esc(x.id)}">${esc(x.h)}</a> <span class="muted">${esc(x.lede)}</span></li>`).join('')}</ul>`) : ''}
+${talks.length ? blk('talks', 'Speaking', `<ul class="plain">${talks.map((x) => `<li><a href="/speaking/">${esc(x.h)}</a> <span class="muted">${esc(x.t)}</span></li>`).join('')}</ul>`) : ''}
+<section class="wrap block" aria-labelledby="more-topics-h"><h2 id="more-topics-h">More topics</h2><ul class="plain">${others.map((x) => `<li><a href="/topics/${x.slug}/">${esc(x.title)}</a></li>`).join('')}</ul><p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/topics/', 'All topics', 'secondary')}</p></section>`;
+  const path = `/topics/${t.slug}/`;
+  const parts = [...essays.map((e) => [`/writing/${e.slug}/`, e.title]), ...cases.map((c) => [`/work/${c.slug}/`, c.title])];
+  return {
+    path, title: `${t.title} | Mark DeLeap King`, description: t.description, current: '/writing/', og: `og/topic-${t.slug}.png`, body,
+    ld: [
+      { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${SITE.url}${path}#page`, url: `${SITE.url}${path}`, name: t.title, description: t.description, inLanguage: 'en', isPartOf: { '@id': `${SITE.url}/#website` }, about: { '@type': 'Thing', name: t.title }, author: { '@id': `${SITE.url}/#person` }, mainEntity: { '@id': `${SITE.url}${path}#list` } },
+      breadcrumbLd([['Home', '/'], ['Topics', '/topics/'], [t.title, path]]),
+      { ...itemListLd(t.title, parts), '@id': `${SITE.url}${path}#list` },
+    ],
+  };
+}
+
+export function topicsIndex() {
+  const cards = TOPICS.map((t) => `<li class="card"><a href="/topics/${t.slug}/"><span class="tag">${t.essays.length} ${t.essays.length === 1 ? 'essay' : 'essays'}${t.cases.length ? `, ${t.cases.length} case ${t.cases.length === 1 ? 'study' : 'studies'}` : ''}</span><h3>${esc(t.title)}</h3><p>${esc(t.intro.split('. ')[0])}.</p></a></li>`).join('');
+  const lede = 'Everything on this site, grouped by subject: essays, case studies, roles and talks. Pick the topic you care about.';
+  const body = `<div class="wrap">${crumbs(['Topics'])}</div>
+${head('Topics', 'Topics', lede)}
+<div class="wrap block"><h2 class="grp">Pick a subject</h2><ul class="cards cards-3">${cards}</ul>
+<p class="actions">${btn('/writing/', 'All writing', 'secondary')}${btn('/work/', 'Case studies', 'secondary')}${btn('/experience/', 'Experience', 'secondary')}</p></div>`;
+  const desc = 'Mark DeLeap King by subject: AI agents, security and identity, reliability and releases, regulated industries, and technology leadership and governance.';
+  return {
+    path: '/topics/', title: 'Topics | Mark DeLeap King', description: desc, current: '/writing/', og: 'og/topics.png', body,
+    ld: [
+      { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${SITE.url}/topics/#page`, url: `${SITE.url}/topics/`, name: 'Topics', description: desc, inLanguage: 'en', isPartOf: { '@id': `${SITE.url}/#website` }, author: { '@id': `${SITE.url}/#person` }, mainEntity: { '@id': `${SITE.url}/topics/#list` } },
+      breadcrumbLd([['Home', '/'], ['Topics', '/topics/']]),
+      { ...itemListLd('Topics', TOPICS.map((t) => [`/topics/${t.slug}/`, t.title])), '@id': `${SITE.url}/topics/#list` },
+    ],
+  };
+}
+export const topicPages = () => [topicsIndex(), ...TOPICS.map(topicHub)];

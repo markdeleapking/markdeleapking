@@ -9,6 +9,7 @@ import { allPages } from './src/pages.mjs';
 import { STUDIES, ORDER } from './src/work.mjs';
 import { caseDates } from './src/dates.mjs';
 import { ESSAYS } from './src/writing.mjs';
+import { TOPICS } from './src/links.mjs';
 
 // The one place to set a public contact address. Leave empty until the owner chooses one:
 // when non-empty it renders a mailto link on home, about and contact, and adds email to the JSON-LD.
@@ -176,11 +177,15 @@ ${EXPERIENCE.map((e) => `- ${e.role}, ${e.org}, ${e.dates}`).join('\n')}
 
 ## Pages
 
-${['/', '/experience/', '/leadership/', '/writing/', '/book/', '/advisory/', '/speaking/', '/now/', '/range/', '/resume/', '/brief/', '/about/', '/work/', '/contact/'].map(line).join('\n')}
+${['/', '/experience/', '/leadership/', '/writing/', '/topics/', '/book/', '/advisory/', '/speaking/', '/now/', '/range/', '/resume/', '/brief/', '/about/', '/work/', '/contact/'].map(line).join('\n')}
 
 ## Writing
 
 ${ESSAYS.length ? ESSAYS.map((e) => line(`/writing/${e.slug}/`)).join('\n') : `- [All writing](${SITE.url}/writing/): essays and articles`}
+
+## Topics
+
+${['/topics/', ...TOPICS.map((t) => `/topics/${t.slug}/`)].filter((p, i) => i).map(line).join('\n')}
 
 ## Case studies
 

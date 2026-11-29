@@ -72,6 +72,7 @@ export const EXPERIENCE = [
     org: 'Google', role: 'Senior Engineering Leader (L7), Engineering Productivity for Privacy, Safety and Security', short: 'Senior Engineering Leader (L7)', dates: 'Dec 2022 to Jun 2023', place: '',
     line: 'Engineering productivity for privacy, safety and security teams: tooling standards, build health and release discipline.',
     bullets: [
+      'Change failure rates fell 35 percent, repeat incidents 44 percent and critical cloud misconfigurations 47 percent.',
       "Led engineering productivity for privacy, safety and security teams: tooling standards, build health and release discipline for code that handles sensitive user data.",
           "Owned reliability and incident readiness for critical internal platforms behind privacy and safety work, and built automation that collects compliance evidence across thousands of production services.",
       "Introduced AI-assisted engineering, including code review and test generation with language models, under strict data governance.",
@@ -81,6 +82,7 @@ export const EXPERIENCE = [
     org: 'GE Digital (now part of GE Vernova)', role: 'Senior Director, Engineering', dates: 'Jan 2019 to Dec 2022', place: '',
     line: 'Led a global engineering organization across North America, Europe and Asia.',
     bullets: [
+      'Cut repeat incidents of the same class by 45 percent, customer-impacting outages by 38 percent and lead time for changes by 52 percent; release predictability reached 92 percent.',
       'Led a global engineering organization delivering digital platforms for industrial customers, with delivery centers in North America, Europe and Asia.',
       'Directed the migration of legacy industrial applications to centrally operated cloud platform services, sequencing cutovers around plant operations and outage windows.',
       'Built the SRE and platform engineering functions: shared CI/CD, observability and incident management across product teams.',
@@ -98,6 +100,7 @@ export const EXPERIENCE = [
     org: 'Agennix (Agennix Incorporated; Agennix AG from 2009)', role: 'Senior Vice President, Technology', dates: '2003 to 2014', place: '',
     line: 'Headed technology and enterprise systems for a clinical-stage biopharmaceutical company, publicly listed from 2009.',
     bullets: [
+      'Kept 100 percent audit readiness across inspections through threefold growth in study data; release predictability improved 36 percent and operating costs fell 19 percent.',
       "Headed technology and enterprise systems for a clinical-stage biopharmaceutical company, publicly listed from 2009: research, clinical and corporate platforms in a validated, audited environment.",
       'Member of the senior leadership team, responsible for technology strategy, budgets, risk and compliance under board, auditor and regulator scrutiny.',
       'Built IT governance, architecture review and vendor management from an early stage.',
@@ -106,7 +109,7 @@ export const EXPERIENCE = [
   {
     org: 'Sceptre Pvt. Ltd.', role: 'Founder and Principal', dates: '1996 to 2003', place: '',
     line: 'A software consultancy delivering custom enterprise systems. Ran it profitably for seven years.',
-    bullets: ['A software consultancy delivering custom enterprise systems. Ran it profitably for seven years.'],
+    bullets: ['A software consultancy delivering custom enterprise systems. Ran it profitably for seven years.', 'Served more than 40 clients with repeat business above 85 percent and 98 percent of milestones delivered on schedule.'],
   },
 ];
 

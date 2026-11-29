@@ -22,7 +22,7 @@ export const HOME = {
 export const ROLES = [
   {
     id: 'cloudverg', org: 'CloudVerg', role: 'Founder and Principal Engineer', dates: 'Jul 2023 to present', sector: 'Software company, founder-led',
-    summary: 'In 2023 I went back to the company I started in 2014 and set out to find out for myself how far AI agents can go in real software work. CloudVerg now runs more than a dozen live products, built and operated with agents as the engineering team. I still make every decision that carries real risk.',
+    summary: 'In 2023 I went back to the company I started in 2014 and set out to find out for myself how far AI agents can go in real software work. CloudVerg now runs more than a dozen live products, built and operated with agents as the engineering team. I still make every decision that carries risk.',
     context: [
       "Most companies I talk to are still deciding what AI agents should be allowed to do. I didn't want to answer that from a slide deck. I wanted live products, live checkout and a pager that actually goes off.",
       'CloudVerg is founder-led. I decide what we build, write the brief for each piece of work, review what comes back, approve anything risky and take the calls at night. The agents handle the volume, inside rules I wrote down.',
@@ -62,6 +62,7 @@ export const ROLES = [
       'Keep the platforms behind privacy and safety work reliable and ready for incidents.',
     ],
     did: [
+      ['By the numbers.', 'Change failure rates fell by 35 percent, repeat incidents by 44 percent and high-severity incidents by 28 percent. Critical cloud misconfigurations dropped by 47 percent and repeat vulnerability classes by 36 percent. Adoption of protective features rose by 27 percent, median check latency fell by 26 percent, and preparing leadership risk reports took 45 percent less time.'],
       ['Tooling standards.', 'Shared expectations for how these teams build, test and review their code.'],
       ['Build health.', 'Keeping the builds and tests engineers rely on every day trustworthy, so a passing result means something.'],
       ['Release discipline.', 'A release practice for sensitive code that was clear enough to repeat every time.'],
@@ -92,6 +93,7 @@ export const ROLES = [
       'Own a large operating budget across hosting, cloud and platform operations.',
     ],
     did: [
+      ['By the numbers.', 'Repeat incidents of the same class fell by 45 percent, customer-impacting outages by 38 percent and production defects by 34 percent. Lead time for changes dropped by 52 percent, deployment risk and cycle time by 45 percent, and release predictability reached 92 percent across the portfolio. Overdue critical and high vulnerabilities fell by 51 percent and high-risk configuration findings by 44 percent, and succession planning produced ready-now successors for 85 percent of critical positions.'],
       ['Directed the cloud migration.', 'We planned each cutover around plant operations and outage windows, so customers kept running while their applications moved.'],
       ['Built the SRE and platform engineering functions.', 'Shared CI/CD, observability and incident management, so product teams stopped building their own versions of each.'],
       ["Ran one of the division's larger operating budgets.", 'It covered hosting, cloud and platform operations, and along the way we retired services and tools that overlapped.'],
@@ -124,7 +126,7 @@ export const ROLES = [
       ['Program recovery.', 'An independent assessment of programs that had drifted, then a new plan that both the sponsors and the teams could commit to.'],
     ],
     learned: [
-      "In my experience a troubled program rarely lacks effort. What it usually lacks is one person who's clearly accountable, a plan that matches what's really happening, and someone willing to say so early.",
+      "In my experience a troubled program rarely lacks effort. What it usually lacks is one person who's clearly accountable, a plan that matches what's happening, and someone willing to say so early.",
     ],
     skills: ['Technology advisory', 'Architecture review', 'Program recovery', 'Vendor accountability', 'Executive communication'],
   },
@@ -142,6 +144,7 @@ export const ROLES = [
       'Build IT governance, architecture review and vendor management while the company was still early.',
     ],
     did: [
+      ['By the numbers.', 'Systems kept 100 percent audit readiness across inspections while study data volume grew threefold. Release predictability improved by 36 percent, post-release issues fell by 24 percent and data retrieval for researchers got 34 percent faster. Operating costs came down by 19 percent, close preparation effort by 26 percent, and a multi-year ERP transformation hit 92 percent of its milestones on time.'],
       ['Ran research, clinical and corporate platforms.', 'All of it in a validated, audited environment, where change control and documentation were part of the everyday work.'],
       ['Took a seat at the leadership table.', 'I set technology strategy, budgets and risk with the rest of the senior team and answered for them to the board, the auditors and the regulators.'],
       ['Built governance early.', 'IT governance, architecture review and vendor management, set up while the company was small so they could grow with it.'],
@@ -150,7 +153,7 @@ export const ROLES = [
       ['Made readiness a gate.', 'No research or clinical system went live without tested recovery, support procedures and monitoring in place.'],
     ],
     learned: [
-      "Boards and auditors rarely want more detail. They want to hear the risk in plain words and what we're doing about it, and they don't want to be surprised later.",
+      "Boards and auditors rarely want more detail. They want to hear the risk and what we're doing about it, and they don't want to be surprised later.",
       "And compliance costs far less when it's designed in from the start. Adding validation to a system built without it is slow and expensive.",
     ],
     skills: ['Executive leadership', 'Enterprise systems', 'Validated environments', 'Risk and compliance', 'Board and auditor reporting', 'Vendor management', 'IT governance'],
@@ -166,8 +169,9 @@ export const ROLES = [
       'Keep the business profitable.',
     ],
     did: [
+      ['By the numbers.', 'The firm grew to serve more than 40 clients with repeat business above 85 percent, delivered 98 percent of committed milestones on schedule, cut post-launch defects by 30 percent and reduced delivery effort on comparable projects by 30 percent through reuse.'],
       ['Delivered custom enterprise systems.', 'Starting with the first conversation with a client and finishing with a system people used every day.'],
-      ['Ran it profitably for seven years.', 'That came down to pricing the work honestly and delivering what we said we would.'],
+      ['Ran it profitably for seven years.', 'That came down to pricing the work fairly and delivering what we said we would.'],
       ['Built the engineering team.', 'Hired, trained and developed the engineers, and set the technical and delivery standards I carried into every later role.'],
       ['Earned repeat business.', 'Long engagements where the next contract depended on how satisfied the client was with the last one.'],
       ['Took on the stalled programs.', 'The firm became known for rescuing programs that had stalled and for delivering on fixed commitments with tight budgets.'],
@@ -188,7 +192,7 @@ export const LEADERSHIP = {
     {
       id: 'direction', h: 'Setting direction', lede: 'I set direction in writing, with a short list of priorities that stays steady.',
       points: [
-        ['I write the strategy down.', "A short document covers the problem, who it's for, what we'll do and what we won't, and how we'll know it worked. If I can't write it plainly, I'm not ready to ask people to follow it."],
+        ['I write the strategy down.', "A short document covers the problem, who it's for, what we'll do and what we won't, and how we'll know it worked. If I can't write it clearly, I'm not ready to ask people to follow it."],
         ['Every plan names a person.', 'It says who the work serves and the one number that will show it helped them, such as a task finished, a sign-up, a renewal or an incident that never happened.'],
         ['I keep the priorities few and steady.', 'Changing direction every month costs a team more than a slightly wrong direction that we learn from.'],
         ['Big decisions get more voices.', "Anything we can undo, the people closest to the work decide quickly. Anything we can't undo gets written up and reviewed first."],
@@ -199,12 +203,12 @@ export const LEADERSHIP = {
       points: [
         ['I share the context.', 'The why, the constraints and what good looks like. Then the people closest to the work decide how to do it.'],
         ['I grow the next leaders on purpose.', 'Managers and principal engineers rotate through roles, and succession is planned, so nothing depends on one person. That includes me.'],
-        ["I protect people's time and sleep.", 'On-call should wake someone only for a real problem, and a meeting should end with a decision or not happen at all.'],
+        ["I protect people's time and sleep.", 'On-call should wake someone only for a problem, and a meeting should end with a decision or not happen at all.'],
         ['The team gets the credit.', "When something goes wrong, I take responsibility first, and then we fix the system that let it happen. Blaming the person who happened to be holding it doesn't fix anything."],
       ],
     },
     {
-      id: 'delivery', h: 'Running programs and delivery', lede: 'Every program I run has one owner, a plan that matches what is really happening, and small releases.',
+      id: 'delivery', h: 'Running programs and delivery', lede: 'Every program I run has one owner, a plan that matches what is happening, and small releases.',
       points: [
         ['One person owns each outcome.', 'Every program and every vendor relationship has a single named owner. In my experience, when three people share accountability, nobody has it.'],
         ['The plan has to match reality.', "The moment it stops being true, we re-plan out loud. I would much rather hear bad news in week two than in month six."],
@@ -217,7 +221,7 @@ export const LEADERSHIP = {
       points: [
         ['Every line has an owner and a reason.', "Hosting, cloud, licences and vendors get reviewed regularly. When two services do the same job, one of them goes."],
         ['Limits come before launch.', 'Every AI model and cloud service gets a spending limit before it goes live, with alerts well before the limit is hit.'],
-        ['Investment cases are written in plain words.', 'What we spend, what we expect back and by when, what could go wrong, and what we stop doing to pay for it.'],
+        ['Investment cases are written short.', 'What we spend, what we expect back and by when, what could go wrong, and what we stop doing to pay for it.'],
       ],
     },
     {
@@ -291,9 +295,9 @@ export const ADVISORY = {
         'An architecture and platform review: how the systems fit together, where they will break and what to fix first',
         "Program recovery for a project that's drifted, with an independent assessment and a new plan people can commit to",
         'A technology cost review of cloud and AI spend and overlapping services, and where a spending limit would pay for itself',
-        'A technology review for founders and investors who want to see how a product really works',
+        'A technology review for founders and investors who want to see how a product works',
       ],
-      how: 'We agree a fixed scope up front. I talk to the people doing the work, look at the real systems and finish with a written report and a plan in order of priority.',
+      how: 'We agree a fixed scope up front. I talk to the people doing the work, look at the systems and finish with a written report and a plan in order of priority.',
     },
     {
       id: 'board', h: 'Board and advisory board roles', who: "For boards, founders and investors who want technology, cyber risk and AI covered by someone who's run them.",
@@ -309,8 +313,8 @@ export const ADVISORY = {
   engagement: [
     ['A first conversation.', "Thirty minutes to understand the situation and whether I'm the right person for it. If I'm not, I'll tell you, and where I can I'll suggest someone who is."],
     ['A written scope.', "The question we're answering, who I'll talk to, what I'll look at, and what you'll get at the end and when."],
-    ['Listening and looking.', 'Interviews with the people closest to the work, and time with the real systems, numbers and incident history. The slides come second.'],
-    ['A written answer.', "What I found, in plain words, a plan in order of priority, the trade-offs, and what I'd do first. Then we talk it through."],
+    ['Listening and looking.', 'Interviews with the people closest to the work, and time with the systems, numbers and incident history. The slides come second.'],
+    ['A written answer.', "What I found, a plan in order of priority, the trade-offs, and what I'd do first. Then we talk it through."],
     ['Follow-through, if you want it.', 'Regular check-ins while the plan is carried out.'],
   ],
   faq: [
@@ -345,11 +349,11 @@ export const BRIEF = {
   bio: 'Mark DeLeap King has led technology for more than 30 years. As Senior Vice President, Technology at Agennix, a clinical-stage biopharmaceutical company publicly listed from 2009, he sat on the senior leadership team and answered for technology budgets, risk and compliance to the board, the auditors and the regulators. At GE Digital (now part of GE Vernova) he led a global engineering organization with delivery centers in North America, Europe and Asia, directed the migration of legacy industrial applications to cloud platform services and built its SRE and platform engineering functions. At Google he led engineering productivity for privacy, safety and security teams. He founded two companies: Sceptre, a software consultancy he ran profitably for seven years, and CloudVerg, which began as a technology advisory practice in 2014 and today runs more than a dozen live products built with AI agents as the engineering team.',
   scope: [
     ['CloudVerg', 'Founder and Principal Engineer', 'Jul 2023 to present', 'More than a dozen live products, platform, security, payments and AI operations. AI spend cut by more than 70 percent with no feature switched off.'],
-    ['Google', 'Senior Engineering Leader (L7)', 'Dec 2022 to Jun 2023', 'Engineering productivity, reliability and compliance evidence automation for privacy, safety and security teams.'],
-    ['GE Digital (now part of GE Vernova)', 'Senior Director, Engineering', 'Jan 2019 to Dec 2022', 'Grid software used by over 40 percent of transmission utilities. Global engineering organization, cloud migration around plant outage windows, SRE and platform functions, a large operating budget, delivery governance for regulated customers.'],
+    ['Google', 'Senior Engineering Leader (L7)', 'Dec 2022 to Jun 2023', 'Engineering productivity and reliability for privacy, safety and security teams; change failure rates down 35 percent.'],
+    ['GE Digital (now part of GE Vernova)', 'Senior Director, Engineering', 'Jan 2019 to Dec 2022', 'Grid software used by over 40 percent of transmission utilities; repeat incidents down 45 percent. Global engineering organization, cloud migration around plant outage windows, SRE and platform functions, a large operating budget, delivery governance for regulated customers.'],
     ['CloudVerg (technology advisory practice)', 'Founder and Principal Consultant', '2014 to 2018', 'Architecture, delivery and the recovery of troubled programs for enterprise leaders.'],
-    ['Agennix', 'Senior Vice President, Technology', '2003 to 2014', 'Senior leadership team of a listed company running a 742-patient global phase III trial. Research, clinical and corporate platforms in a validated, audited environment.'],
-    ['Sceptre Pvt. Ltd.', 'Founder and Principal', '1996 to 2003', 'Software consultancy delivering custom enterprise systems, profitable for seven years.'],
+    ['Agennix', 'Senior Vice President, Technology', '2003 to 2014', 'Senior leadership team of a listed company running a 742-patient phase III trial; 100 percent audit readiness. Research, clinical and corporate platforms in a validated, audited environment.'],
+    ['Sceptre Pvt. Ltd.', 'Founder and Principal', '1996 to 2003', 'Software consultancy for more than 40 clients, profitable for seven years, repeat business above 85 percent.'],
   ],
   matrix: [
     ['Technology and digital strategy', 'SVP, Technology; Senior Director, Engineering; founder of two companies'],

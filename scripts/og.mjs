@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { STUDIES } from '../src/work.mjs';
 import { ESSAYS } from '../src/writing.mjs';
+import { TOPICS } from '../src/links.mjs';
 const require = createRequire('/Users/meehirr/Projects/node_modules/');
 const { chromium } = require('playwright');
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -37,6 +38,8 @@ const jobs = [
 ];
 const clip = (t, n) => { const first = t.match(/^.*?[.!?](?=\s|$)/)?.[0] || t; if (first.length <= n) return first; const cut = t.slice(0, n); return cut.slice(0, cut.lastIndexOf(' ')); };
 const sizeFor = (t) => (t.length <= 28 ? 96 : t.length <= 44 ? 80 : t.length <= 64 ? 68 : 58);
+jobs.push(['topics', card('Topics', 'Browse by subject', 'AI agents, security, reliability, regulated industries and technology leadership. Mark DeLeap King.', 96)]);
+for (const t of TOPICS) jobs.push([`topic-${t.slug}`, card('Topic', t.title.replace(/&/g, '&amp;'), ('Mark DeLeap King. ' + clip(t.intro, 150)).replace(/&/g, '&amp;'), sizeFor(t.title))]);
 for (const e of ESSAYS) jobs.push([`essay-${e.slug}`, card(e.tag.replace(/&/g, '&amp;'), e.title.replace(/&/g, '&amp;'), ('Mark DeLeap King. ' + clip(e.summary, 170)).replace(/&/g, '&amp;'), sizeFor(e.title))]);
 for (const st of STUDIES) jobs.push([`case-${st.slug}`, card(st.tag, st.title.replace(/&/g, '&amp;'), 'Mark DeLeap King. ' + st.kicker.slice(0, 150).replace(/&/g, '&amp;'), 68)]);
 const browser = await chromium.launch({ channel: 'chromium' });

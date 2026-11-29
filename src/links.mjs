@@ -89,3 +89,62 @@ export const CLOSING_HEADING = {
   suddengone: 'What it taught me about care',
 };
 export const closingHeading = (slug) => CLOSING_HEADING[slug] || CLOSING_DEFAULT;
+
+// Topic hubs at /topics/<slug>/. One object drives the hubs, the "Topics" line on essays and case studies, the footer and the checks.
+// essays and speaking are essay slugs, cases are case study slugs, roles are /experience/ ids, leadership are /leadership/ section ids.
+// Every essay and every case study must sit in at least one hub (scripts/check.mjs enforces it).
+export const TOPICS = [
+  {
+    slug: 'ai', title: 'AI agents and AI adoption',
+    description: 'Mark DeLeap King on leading AI agents like an engineering team, putting a ceiling on AI spend, and the products he has built with agents.',
+    intro: "Since 2023 I have led engineering at CloudVerg with a team of AI agents. A planner writes the briefs, workers do most of the work, and the decisions that carry real risk stay with me. I have written down what works: how to brief, how to review, how to route work by difficulty and how to keep AI spend under a ceiling.",
+    essays: ['leading-ai-agents', 'ai-spend-ceiling'],
+    cases: ['ai-native-engineering', 'personalagent', 'ai-senatus', 'onelifevibe-platform'],
+    roles: ['cloudverg'],
+    leadership: ['ai'],
+    speaking: ['leading-ai-agents', 'ai-spend-ceiling'],
+  },
+  {
+    slug: 'security', title: 'Security, identity and compliance',
+    description: 'Mark DeLeap King on security a growing company can keep up, single sign-on and identity, and compliance evidence, from Google to CloudVerg.',
+    intro: "I have worked on security from several sides: engineering productivity for the teams that protect privacy, safety and security at Google, technology risk and compliance that answered to a board and auditors, and now identity, zero-trust networking and sealed storage in products I run at CloudVerg. The lesson I keep coming back to is that a control only counts if the team can keep it up.",
+    essays: ['security-you-can-keep', 'board-technology-questions'],
+    cases: ['verg-console', 'onelifevibe-platform', 'erpsav', 'suddengone'],
+    roles: ['google', 'cloudverg', 'agennix'],
+    leadership: ['risk'],
+    speaking: ['board-technology-questions'],
+  },
+  {
+    slug: 'reliability', title: 'Reliability, releases and operations',
+    description: 'Mark DeLeap King on small releases with one-command rollback, running a dozen live products, and moving industrial software to the cloud.',
+    intro: "I run more than a dozen live products at CloudVerg on small releases, monitors that watch the machines and a rollback that takes one command. A big part of my years at GE Digital was moving legacy industrial applications onto cloud platform services. Frequent small changes are safer than rare large ones, and the pages below show how I run that way.",
+    essays: ['small-releases', 'industrial-cloud-migration'],
+    cases: ['running-the-fleet', 'verg-console', 'helpbless'],
+    roles: ['cloudverg', 'ge-digital'],
+    leadership: ['operations'],
+    speaking: [],
+  },
+  {
+    slug: 'regulated', title: 'Regulated industries',
+    description: 'Mark DeLeap King on running technology in validated, audited companies, from a clinical-stage biopharmaceutical company to industrial software at GE Digital.',
+    intro: "I headed technology and enterprise systems for a clinical-stage biopharmaceutical company, where our budgets, risks and compliance answered to the board, the auditors and the regulators. Later I led a global engineering organization building platforms for industrial customers. Validated environments can move quickly when the evidence scales to the risk, and that is the idea I carry into every regulated company.",
+    essays: ['regulated-technology', 'industrial-cloud-migration'],
+    cases: ['verg-console'],
+    roles: ['agennix', 'ge-digital'],
+    leadership: ['risk'],
+    speaking: ['regulated-technology'],
+  },
+  {
+    slug: 'leadership', title: 'Technology leadership and governance',
+    description: 'Mark DeLeap King on leading technology: the first 90 days, rescuing programs, questions for a board, and how he sets direction and leads people.',
+    intro: "I judge myself by how well the people around me do. I have led technology as a Senior Vice President, led a global engineering organization, founded two companies and worked with boards on technology, security and AI. This is how I set direction, run programs and answer to a CEO and a board.",
+    essays: ['first-90-days', 'program-recovery', 'board-technology-questions'],
+    cases: [],
+    roles: ['agennix', 'ge-digital', 'advisory', 'sceptre'],
+    leadership: ['direction', 'people', 'delivery', 'money', 'board', 'expect'],
+    speaking: ['first-90-days', 'program-recovery', 'board-technology-questions'],
+  },
+];
+export const topic = (slug) => TOPICS.find((t) => t.slug === slug);
+export const topicsForEssay = (slug) => TOPICS.filter((t) => t.essays.includes(slug));
+export const topicsForCase = (slug) => TOPICS.filter((t) => t.cases.includes(slug));

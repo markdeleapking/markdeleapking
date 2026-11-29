@@ -713,6 +713,45 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
   console.log('export: hero name nowrap, brief (1 page) and speaking pages linked, closing headings distinct, llms-full clean of tile artifacts');
 }
 
+// Topic hubs: five hubs plus an index, every essay and case study in at least one hub and linking back, all hub links resolve.
+{
+  const rd = (p) => readFileSync(join(DIST, p), 'utf8');
+  const slugs = ['ai', 'security', 'reliability', 'regulated', 'leadership'];
+  const dirs = (d) => existsSync(join(DIST, d)) ? readdirSync(join(DIST, d)).filter((x) => existsSync(join(DIST, d, x, 'index.html'))) : [];
+  const essays = dirs('writing'), cases = dirs('work');
+  if (!existsSync(join(DIST, 'topics', 'index.html'))) bad('/topics/ missing');
+  const idx = existsSync(join(DIST, 'topics', 'index.html')) ? rd('topics/index.html') : '';
+  const sm = rd('sitemap.xml'), ll = rd('llms.txt'), full = rd('llms-full.txt');
+  const covered = new Set();
+  for (const t of ['topics', ...slugs.map((s) => `topics/${s}`)]) {
+    const f = join(DIST, t, 'index.html');
+    if (!existsSync(f)) { bad(`/${t}/ missing`); continue; }
+    const h = rd(`${t}/index.html`), u = `https://markdeleapking.com/${t}/`;
+    const ty = types[`/${t}/index.html`] || [];
+    for (const k of ['CollectionPage', 'BreadcrumbList', 'ItemList']) if (!ty.includes(k)) bad(`/${t}/: missing JSON-LD ${k}`);
+    if (!sm.includes(`<loc>${u}</loc>`)) bad(`sitemap lacks ${u}`);
+    if (!ll.includes(`(${u})`)) bad(`llms.txt lacks ${u}`);
+    if (!full.includes(`## Page: ${u}\n`)) bad(`llms-full lacks ${u}`);
+    if (!existsSync(join(DIST, 'og', t === 'topics' ? 'topics.png' : `topic-${t.split('/')[1]}.png`))) bad(`/${t}/: og card missing`);
+    if (t === 'topics') { for (const s of slugs) if (!idx.includes(`href="/topics/${s}/"`)) bad(`/topics/ does not link /topics/${s}/`); continue; }
+    if (!/<h1>[^<]+<\/h1>/.test(h) || !/class="lede">[^<]{80,}</.test(h)) bad(`/${t}/: h1 or intro missing`);
+    for (const m of h.matchAll(/href="\/(writing|work)\/([^/"]+)\/"/g)) covered.add(`${m[1]}/${m[2]}`);
+    for (const m of h.matchAll(/href="\/experience\/#([^"]+)"/g)) if (!new RegExp(`\\sid="${m[1]}"`).test(rd('experience/index.html'))) bad(`/${t}/: role ${m[1]} not on /experience/`);
+  }
+  for (const [kind, list] of [['writing', essays], ['work', cases]]) for (const d of list) {
+    if (kind === 'work' && !existsSync(join(DIST, 'work', d, 'index.html'))) continue;
+    const key = `${kind}/${d}`;
+    if (!covered.has(key)) { bad(`${key}: not in any topic hub`); continue; }
+    const h = rd(`${kind}/${d}/index.html`);
+    const back = slugs.filter((s) => rd(`topics/${s}/index.html`).includes(`href="/${kind}/${d}/"`));
+    for (const s of back) if (!h.includes(`href="/topics/${s}/"`)) bad(`${key}: does not link back to /topics/${s}/`);
+    if (!/class="topics-line"/.test(h)) bad(`${key}: no Topics line`);
+  }
+  if (!/href="\/topics\/"/.test(rd('writing/index.html'))) bad('/writing/ does not link /topics/');
+  if (!/<footer[\s\S]*href="\/topics\/"[\s\S]*<\/footer>/.test(rd('index.html'))) bad('footer lacks Topics');
+  console.log(`topics: ${slugs.length} hubs + index, ${essays.length} essays and ${cases.length} case studies each in a hub and linked back`);
+}
+
 // Fragment links (page.html#id) point at ids that exist on the target page.
 {
   let n = 0; const cache = new Map();
