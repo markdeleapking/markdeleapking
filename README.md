@@ -54,6 +54,8 @@ Case study: [verg-console-case-study](https://github.com/markdeleapking/verg-con
 - **Every deploy is guarded and can roll back in one command.** Health checks and a public status page show when something breaks.
 - **Cost is designed in.** One AI gateway with a ceiling per product cut AI spend by more than 70 percent with no feature switched off.
 
+Code you can read: [engineering-samples](https://github.com/markdeleapking/engineering-samples).
+
 Stack: TypeScript, Next.js, React, Node.js, PHP, PostgreSQL, Redis, Kafka, Cloudflare Workers, WireGuard, nftables, OpenTofu, Docker, Playwright, Stripe, OpenID Connect, OAuth 2.0, passkeys, MCP.
 
 <sub>Product source code is private. The public repositories document architecture and engineering decisions. © CloudVerg LLC, all rights reserved.</sub>
