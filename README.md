@@ -24,7 +24,7 @@ Case study: [verg-console-case-study](https://github.com/markdeleapking/verg-con
 
 ### Business software
 
-- [ERPSav](https://erpsav.com) finds money a business already overpaid on supplier invoices, leases, utilities, card fees and warranty claims, and helps get it back. Every amount comes from tested rules, never from a model.
+- [ERPSav](https://erpsav.com) finds money a business already overpaid on supplier invoices, leases, utilities, card fees and warranty claims, and helps get it back. Every amount comes from tested rules, never from a model. [Case study](https://github.com/markdeleapking/erpsav-case-study)
 - [Coprsetr](https://coprsetr.com) gives roadmaps, templates and live data for SOC 2, ISO 27001, GDPR, HIPAA, FedRAMP and other compliance programs.
 
 ### Platforms and AI
