@@ -293,7 +293,6 @@ export const ADVISORY = {
   faq: [
     ['What kind of full-time role are you open to?', "An executive or senior leadership role in technology. That could be technology leadership, product and programs, security and operations, AI, or engineering leadership. The size of the company matters less to me than whether technology is central to how it serves its customers."],
     ['Where can you work?', 'Anywhere in the United States, on-site, hybrid or remote.'],
-    ['What happens to CloudVerg if you join a company full time?', "CloudVerg is founder-led, and its products run on automation and AI agents that I direct. We'd agree openly, before I start, how much time it gets, so there's never a question about where my attention is."],
     ['Do you still write code?', 'I review code and architecture every day, and I still build. In an executive role I spend my time where it helps the team most, which usually means clarity, standards and decisions.'],
     ['Which industries do you know?', 'Life sciences and biopharmaceuticals, industrial software, large technology companies and software as a service. I also know the regulated side that comes with them: validation, audits, formal change control and the scrutiny a listed company is under.'],
     ['Have you worked with a board?', "Yes. As SVP, Technology I was on the senior leadership team of a publicly listed company and answered to its board, its auditors and its regulators. I'm open to board and advisory board roles."],
