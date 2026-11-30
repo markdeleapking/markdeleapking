@@ -84,7 +84,7 @@ cpSync(join(ROOT, 'api/contact.php'), join(OUT, 'api/contact.php'));
 
 const today = new Date().toISOString().slice(0, 10);
 const indexable = pages.filter((p) => !p.noindex);
-writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((p) => `<url><loc>${SITE.url}${p.path}</loc><lastmod>${pageDates[p.path]?.modified || today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${indexable.map((p) => `<url><loc>${SITE.url}${p.path}</loc><lastmod>${pageDates[p.path]?.modified || today}</lastmod>${p.path === '/' || p.path === '/about/' ? `<image:image><image:loc>${SITE.url}/mark-king.jpg</image:loc></image:image>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 
 // Every crawler is welcome, AI crawlers included.
 // IndexNow key file (Bing and other IndexNow engines); the key is public by design.
@@ -94,6 +94,8 @@ writeFileSync(join(OUT, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY);
 // App icons and web app manifest: stable root paths (home-screen icons are cached by phones, so no hash in the name).
 for (const f of readdirSync(join(ROOT, 'src/assets/icons'))) cpSync(join(ROOT, 'src/assets/icons', f), join(OUT, f));
 cpSync(join(ROOT, 'src/assets/icons/icon-180.png'), join(OUT, 'apple-touch-icon.png'));
+// A plainly named portrait so image search and knowledge panels can tie the face to the name.
+cpSync(join(ROOT, 'src/assets/photo/mark-king.jpg'), join(OUT, 'mark-king.jpg'));
 writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify({
   name: SITE.name, short_name: 'Mark King', description: SITE.titleLine, id: '/', start_url: '/', scope: '/', display: 'minimal-ui',
   background_color: '#0a0b10', theme_color: '#0a0b10', lang: 'en',

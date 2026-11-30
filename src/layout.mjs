@@ -19,7 +19,7 @@ export function personLd() {
     familyName: 'King',
     disambiguatingDescription: 'Executive and advisor across business, product, technology, programs and security; founder of CloudVerg, previously at Google and GE Digital',
     url: `${SITE.url}/`,
-    image: `${SITE.url}${asset('img/mark-480.webp')}`,
+    image: { '@type': 'ImageObject', url: `${SITE.url}/mark-king.jpg`, contentUrl: `${SITE.url}/mark-king.jpg`, caption: 'Mark King', width: 800, height: 800 },
     jobTitle: 'Founder, CloudVerg',
     description: SITE.titleLine,
     worksFor: { '@type': 'Organization', name: 'CloudVerg', url: SITE.company },

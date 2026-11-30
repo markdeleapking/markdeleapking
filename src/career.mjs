@@ -3,7 +3,7 @@
 // Context paragraphs describe the setting of a role (what that kind of company demands); they add no claim about results.
 
 export const HOME = {
-  positioning: "I've spent my career helping companies build technology their customers can rely on. These days that includes running engineering at CloudVerg with AI agents as the team. I review their work and hold the budget.",
+  positioning: "I've spent my career helping companies grow: shaping the product, running the programs and processes that deliver it, and keeping the technology and the business secure. These days that includes running CloudVerg, where AI agents are the engineering team. I review their work and hold the budget.",
   currently: 'Running CloudVerg, building the Verg platform and writing about leadership, security and AI.',
   proof: [
     ['30+', 'years leading technology'],
@@ -277,7 +277,7 @@ export const ADVISORY = {
   ],
   offers: [
     {
-      id: 'executive', h: 'Executive roles', who: 'For startups, growth companies and enterprises that need a senior technology leader.',
+      id: 'executive', h: 'Executive roles', who: 'For startups, growth companies and enterprises that need a senior leader for technology, product, programs or security.',
       what: [
         'Technology leadership as CTO, CIO or head of technology, including IT and enterprise systems',
         'Product and program leadership for platform, security and AI products',
