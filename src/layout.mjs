@@ -42,7 +42,7 @@ export function personLd() {
       { '@type': 'EducationalOccupationalCredential', name: 'Novell networking certification', credentialCategory: 'certification', recognizedBy: { '@type': 'Organization', name: 'Standard Networks' } },
     ],
     homeLocation: { '@type': 'Place', name: SITE.location },
-    sameAs: [SITE.linkedin, SITE.github, SITE.company, SITE.book],
+    sameAs: [SITE.linkedin, SITE.github, SITE.company, SITE.book, SITE.x, SITE.medium, SITE.theorg],
   };
   if (SITE.email) p.email = SITE.email;
   return p;
