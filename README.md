@@ -8,19 +8,26 @@ I still build. Everything below is live, in production, and designed, shipped an
 
 ### Cloudverg Console
 
-[Cloudverg Console](https://cloudverg.com/products/console/) is one place to network, secure, watch and build infrastructure across clouds, offices and laptops. It runs a real, live setup across several regions. [Watch the ten minute demo](https://youtu.be/O629VyUkZgk).
+[Cloudverg Console](https://cloudverg.com/products/console/) is one agent and one console for small teams that run their own servers: the network, the rules, monitoring and on-call, server health, certificates, backups, deploys and audit evidence, in one place. It runs a real, live setup across several regions. [Watch the ten minute demo](https://youtu.be/O629VyUkZgk).
 
 | Product | What it does |
 |---|---|
+| [VergLaunch](https://console.cloudverg.com/docs/launch) | A free first-day checklist for a new company: DNS, email authentication, GitHub org rules, the private network and monitors, with guided steps for what must stay human. |
+| [VergAI](https://console.cloudverg.com/docs/vergai) | Watches every Verg product, finds issues and applies safe fixes on its own, starting in tell-me mode, with every action audited. |
 | [VergMesh](https://cloudverg.com/products/vergmesh/) | A private WireGuard network across clouds, offices and laptops. Keys never leave the machine. |
 | [VergShield](https://cloudverg.com/products/vergshield/) | One access policy compiled to nftables on every node, with tests, approval, expiring access and rollback. |
-| [VergMind](https://cloudverg.com/products/vergmind/) | Watches sites, certificates, cron jobs and private services, confirms a failure from a second place, then alerts and writes the postmortem. |
+| [VergMind](https://cloudverg.com/products/vergmind/) | Watches sites, certificates, cron jobs and private services, confirms a failure from a second place, then alerts, runs on-call and escalation, and writes the postmortem. Imports monitors from UptimeRobot and Better Stack and on-call from Opsgenie and PagerDuty. |
 | [VergVitals](https://cloudverg.com/products/vergvitals/) | Disk, memory, services, containers and updates from every server, with full-disk forecasts. |
 | [VergRail](https://cloudverg.com/products/vergrail/) | Real throughput, round trip and loss between nodes, and transfer plans with time and egress cost. |
+| [VergFit](https://cloudverg.com/products/vergfit/) | Whether each server is the right size, and what a smaller plan at Hetzner, Contabo, OVHcloud or DigitalOcean would save. |
 | [VergForge](https://cloudverg.com/products/vergforge/) | OpenTofu for six clouds and a recipe for any Linux server, with guardrails and planned address ranges. |
+| [VergCert](https://cloudverg.com/products/vergcert/) | Every certificate your names serve, renewal warnings, and a watch on the public certificate logs for your domains. |
+| [VergShip](https://cloudverg.com/products/vergship/) | Signed operations and sealed secrets on your servers. The console can run no command on its own. |
 | [VergKeep](https://cloudverg.com/products/vergkeep/) | Encrypted backups of PostgreSQL and folders, kept on two or more of your own machines, with restore tests that report what came back. |
 | [VergVault](https://cloudverg.com/products/vergvault/) | Git repositories kept on two or more of your own machines over the private network, copied every five minutes, never forced and never deleted, with weekly checks and a restore check on demand. |
-| [VergProof](https://cloudverg.com/products/vergproof/) | Audit evidence read from the live workspace and mapped to SOC 2, ISO 27001, PCI DSS, HIPAA, CIS and NIST CSF. |
+| [VergProof](https://cloudverg.com/products/vergproof/) | Audit evidence read from the live workspace and mapped to SOC 2, ISO 27001, PCI DSS, HIPAA, CIS and NIST CSF 2.0, with a public trust center. |
+
+Coming next, being built now: app deploys from git on your own servers with a health-gated switch and one-click rollback, Heroku import, one-click open-source business apps (VergApps), safe scoped access for AI coding agents (VergGate), and one-click onboarding and offboarding across Google Workspace, GitHub, Slack and your servers (VergCrew).
 
 Case study: [verg-console-case-study](https://github.com/markdeleapking/verg-console-case-study)
 
