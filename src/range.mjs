@@ -39,7 +39,7 @@ export const GALLERY_META = {
   SuddenGone: { slug: 'suddengone', img: 'suddengone-desktop-640.webp' },
   Coprsetr: { img: 'gal-coprsetr-640.webp' },
   CloudVerg: { img: 'gal-cloudverg-1200.webp' },
-  VergMesh: { img: 'gal-vergmesh-640.webp' }, VergShield: { img: 'gal-vergshield-640.webp' }, VergMind: { img: 'gal-vergmind-640.webp' }, VergVitals: { img: 'gal-vergvitals-640.webp' }, VergRail: { img: 'gal-vergrail-640.webp' }, VergForge: { img: 'gal-vergforge-640.webp' }, VergProof: { img: 'gal-vergproof-640.webp' }, VergVault: { img: null }, VergLaunch: { img: null }, VergAI: { img: null }, VergFit: { img: null }, VergCert: { img: null }, VergShip: { img: null }, VergKeep: { img: null }, VergCrew: { img: null }, VergGate: { img: null }, VergApps: { img: null },
+  VergMesh: { img: 'gal-vergmesh-640.webp' }, VergShield: { img: 'gal-vergshield-640.webp' }, VergMind: { img: 'gal-vergmind-640.webp' }, VergVitals: { img: 'gal-vergvitals-640.webp' }, VergRail: { img: 'gal-vergrail-640.webp' }, VergForge: { img: 'gal-vergforge-640.webp' }, VergProof: { img: 'gal-vergproof-640.webp' }, VergVault: { img: 'gal-vergvault-640.webp' }, VergLaunch: { img: 'gal-verglaunch-640.webp' }, VergAI: { img: 'gal-vergai-640.webp' }, VergFit: { img: 'gal-vergfit-640.webp' }, VergCert: { img: 'gal-vergcert-640.webp' }, VergShip: { img: 'gal-vergship-640.webp' }, VergKeep: { img: 'gal-vergkeep-640.webp' }, VergCrew: { img: 'gal-vergcrew-640.webp' }, VergGate: { img: 'gal-verggate-640.webp' }, VergApps: { img: 'gal-vergapps-640.webp' },
   WUUUH: { img: 'gal-wuuuh-640.webp' },
-  TaskFamily: { img: null }, StoryChoose: { img: null }, SupportMeet: { img: null }, Introworth: { img: null },
+  TaskFamily: { img: 'gal-taskfamily-640.webp' }, StoryChoose: { img: 'gal-storychoose-640.webp' }, SupportMeet: { img: 'gal-supportmeet-640.webp' }, Introworth: { img: 'gal-introworth-640.webp' },
 };

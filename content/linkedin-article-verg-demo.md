@@ -9,9 +9,9 @@ Cloudverg Console demo: a real setup across four countries
 ## Body
 I've spent a lot of my career watching teams run their servers with a handful of tools that don't know about each other. The VPN is one product, the firewall rules sit in a text file, uptime checks live somewhere else, and when an auditor shows up someone builds a spreadsheet by hand.
 
-That's the problem I wanted to fix with Cloudverg Console at CloudVerg. This week I recorded a ten minute walkthrough of it running on a real setup, with servers in Germany, France and Finland on two hosting providers, a Mac in the United States, and a set of public websites on top. Nothing in it is a mockup.
+That's the problem I wanted to fix with Cloudverg Console at CloudVerg. This week I recorded a seventeen minute walkthrough of it running on a real setup, with servers in Germany, France and Finland on two hosting providers, a Mac in the United States, and a set of public websites on top. Nothing in it is a mockup.
 
-You can watch it here: https://youtu.be/O629VyUkZgk
+You can watch it here: https://youtu.be/U62Or22ozy0
 
 Here's a quick tour of what's in it.
 
@@ -29,8 +29,30 @@ VergForge writes OpenTofu for a new cloud network whose gateway joins the mesh o
 
 VergProof turns all of this into audit evidence mapped to SOC 2, ISO 27001, HIPAA, PCI DSS and a few other frameworks. It also shows what's missing. The workspace in the video hasn't done its first access review yet, and it says so.
 
+That was the console as I first recorded it. Since then it has grown well past the network, the firewall and the monitors, and the video covers the rest too.
+
+VergLaunch is a free first-day checklist for a new company: DNS, email authentication, GitHub org rules, the private network and the first monitors, with guided steps for the parts that have to stay human.
+
+VergAI watches every product, finds issues and applies the safe fixes. It starts in tell-me mode, and every action it takes is written down.
+
+VergFit tells you whether each server is the right size, and what a smaller plan at Hetzner, Contabo, OVHcloud or DigitalOcean would save.
+
+VergCert keeps a list of every certificate your names serve, warns you before a renewal, and watches the public certificate logs for your domains.
+
+VergShip deploys apps from git onto your own servers with a health-gated switch and rollback, imports apps from Heroku using the Procfile and app.json, and carries signed operations and sealed secrets. The console can't run a command on its own.
+
+VergVault keeps your git repositories on two or more of your own machines, and checks them by restoring.
+
+VergKeep backs up Postgres databases and folders, encrypted, to another of your machines, and tests the restore.
+
+VergApps installs open-source business apps on your own servers in one click. Vaultwarden, Listmonk, Vikunja and Umami each come with a sign-in, a backup, a monitor and a certificate.
+
+VergCrew brings a person in or takes them out across Google Workspace, Microsoft 365, GitHub, Slack and your servers in one click, and leaves one record of what changed.
+
+VergGate gives AI coding agents scoped, logged, revocable access to the servers, logs and read-only database queries you allow, over MCP. You can take the access back at any time.
+
 I built these as one product because they share the same data. Open a server and you see its rules, its health and its checks in one place, and an incident already knows which change came right before it.
 
-There's a free plan, and new workspaces get 14 days of the Team plan without a card. I wrote up the walkthrough with chapter links here: https://cloudverg.com/insights/cloudverg-console-demo/
+You pick a size, add the products you need, or take the bundle. A size sets the limits and costs nothing on its own. Your first workspace gets 14 days of every product with no card. Prices are at cloudverg.com/pricing/console, and I wrote up the walkthrough with chapter links here: https://cloudverg.com/insights/cloudverg-console-demo/
 
 If you're running servers in more than one place, I'd like to know which tool you'd drop first.

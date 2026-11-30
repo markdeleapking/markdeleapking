@@ -14,7 +14,7 @@ import { essaysForCase, applySeo, closingHeading } from './links.mjs';
 const study = (slug) => STUDIES.find((s) => s.slug === slug);
 
 function img(name, w, h, alt, cls = '') {
-  return `<img${cls ? ` class="${cls}"` : ''} src="${asset(`img/${name}`)}" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+  return `<img${cls ? ` class="${cls}"` : ''} src="${asset(`img/${name}`)}" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy">`;
 }
 // Browser-style frame: decorative bar, rounded corners, soft glow (CSS).
 const frame = (inner, cls = '') => `<div class="frame${cls ? ' ' + cls : ''}"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>${inner}</div>`;
