@@ -44,7 +44,7 @@ What I bring:
 
 ## Experience (dates are the single truth; no overlaps)
 
-### CloudVerg · Founder and Principal Engineer · Jul 2023 to present
+### CloudVerg · Senior Leader · Jul 2023 to present
 Software company. I design, build and operate every product and the infrastructure underneath, working with AI agents as the engineering team.
 - Design, build and operate a portfolio of live products, including the Verg console (mesh networking, security, AI and infrastructure as code), ERPSav (multi-tenant cost recovery software), OneLifeVibe (single sign-on and an MCP gateway for AI assistants) and PersonalAgent (an AI agent in a sandboxed browser that a person can watch and take over).
 - Run engineering as an AI-native team: a planning model writes briefs and reviews the work of cheaper worker models; every change is tested, shipped in small batches and verified in production.
@@ -63,7 +63,7 @@ Software company. I design, build and operate every product and the infrastructu
 - Set delivery governance for regulated industrial customers: validation evidence, traceability and formal change control built into the pipeline.
 - Developed engineering managers and principal engineers through planned rotation and succession.
 
-### CloudVerg (technology advisory practice) · Founder and Principal Consultant · 2014 to 2018
+### CloudVerg (technology advisory practice) · Senior Leader · 2014 to 2018
 - Founded CloudVerg as a self-funded technology advisory practice: advised enterprise leaders on architecture, delivery and the recovery of troubled programs, until joining GE Digital in January 2019.
 
 ### Agennix (Agennix Incorporated; Agennix AG from 2009) · Senior Vice President, Technology · 2003 to 2014

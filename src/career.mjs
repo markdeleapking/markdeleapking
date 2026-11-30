@@ -21,7 +21,7 @@ export const HOME = {
 
 export const ROLES = [
   {
-    id: 'cloudverg', org: 'CloudVerg', role: 'Founder and Principal Engineer', dates: 'Jul 2023 to present', sector: 'Software company',
+    id: 'cloudverg', org: 'CloudVerg', role: 'Senior Leader', dates: 'Jul 2023 to present', sector: 'Software company',
     summary: 'In 2023 I went back to the company I started in 2014 and set out to find out for myself how far AI agents can go in real software work. CloudVerg now runs more than a dozen live products, built and operated with agents as the engineering team. I still make every decision that carries risk.',
     context: [
       "Most companies I talk to are still deciding what AI agents should be allowed to do. I didn't want to answer that from a slide deck. I wanted live products, live checkout and a pager that actually goes off.",
@@ -111,7 +111,7 @@ export const ROLES = [
     skills: ['Engineering leadership', 'Cloud migration', 'SRE and platform engineering', 'Budget ownership', 'Delivery governance', 'Global teams', 'Leadership development'],
   },
   {
-    id: 'advisory', org: 'CloudVerg (technology advisory practice)', role: 'Founder and Principal Consultant', dates: '2014 to 2018', sector: 'Technology advisory',
+    id: 'advisory', org: 'CloudVerg (technology advisory practice)', role: 'Senior Leader', dates: '2014 to 2018', sector: 'Technology advisory',
     summary: 'I started CloudVerg as a self-funded advisory practice. I advised enterprise leaders on architecture, delivery and getting troubled programs back on track, until I joined GE Digital in January 2019.',
     context: [
       "Leaders tend to call for outside help when a program is late or over budget, or stuck between vendors who each blame the other. Often someone inside already knows what's wrong, but saying it out loud has become political.",
@@ -348,10 +348,10 @@ export const BRIEF = {
   lede: 'A one-page summary for search firms, nominating committees and hiring leaders.',
   bio: 'Mark King has led technology for more than 30 years. As Senior Vice President, Technology at Agennix, a clinical-stage biopharmaceutical company publicly listed from 2009, he sat on the senior leadership team and answered for technology budgets, risk and compliance to the board, the auditors and the regulators. At GE Digital (now part of GE Vernova) he led a global engineering organization with delivery centers in North America, Europe and Asia, directed the migration of legacy industrial applications to cloud platform services and built its SRE and platform engineering functions. At Google he led engineering productivity for privacy, safety and security teams. Earlier he built and ran Sceptre, a software consultancy, profitably for seven years, and most recently he has been building live software products with AI agents as the engineering team.',
   scope: [
-    ['CloudVerg', 'Founder and Principal Engineer', 'Jul 2023 to present', 'More than a dozen live products, platform, security, payments and AI operations. AI spend cut by more than 70 percent with no feature switched off.'],
+    ['CloudVerg', 'Senior Leader', 'Jul 2023 to present', 'More than a dozen live products, platform, security, payments and AI operations. AI spend cut by more than 70 percent with no feature switched off.'],
     ['Google', 'Senior Engineering Leader (L7)', 'Dec 2022 to Jun 2023', 'Engineering productivity and reliability for privacy, safety and security teams; change failure rates down 35 percent.'],
     ['GE Digital (now part of GE Vernova)', 'Senior Director, Engineering', 'Jan 2019 to Dec 2022', 'Grid software used by over 40 percent of transmission utilities; repeat incidents down 45 percent. Global engineering organization, cloud migration around plant outage windows, SRE and platform functions, a large operating budget, delivery governance for regulated customers.'],
-    ['CloudVerg (technology advisory practice)', 'Founder and Principal Consultant', '2014 to 2018', 'Architecture, delivery and the recovery of troubled programs for enterprise leaders.'],
+    ['CloudVerg (technology advisory practice)', 'Senior Leader', '2014 to 2018', 'Architecture, delivery and the recovery of troubled programs for enterprise leaders.'],
     ['Agennix', 'Senior Vice President, Technology', '2003 to 2014', 'Senior leadership team of a listed company running a 742-patient phase III trial; 100 percent audit readiness. Research, clinical and corporate platforms in a validated, audited environment.'],
     ['Sceptre Pvt. Ltd.', 'Founder and Principal', '1996 to 2003', 'Software consultancy for more than 40 clients, profitable for seven years, repeat business above 85 percent.'],
   ],

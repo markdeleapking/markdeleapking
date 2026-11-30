@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "194b7952814060e2",
+  "hash": "d3fdd7c227d578a3",
   "modified": "2026-11-30"
  },
  "/work/": {
@@ -48,11 +48,11 @@
   "modified": "2026-11-30"
  },
  "/resume/": {
-  "hash": "a4db6d3b2e1aa6ac",
+  "hash": "9c56d5e91a3288ba",
   "modified": "2026-11-30"
  },
  "/about/": {
-  "hash": "b01261e28b1fde5f",
+  "hash": "faabf49dff9eed43",
   "modified": "2026-11-30"
  },
  "/contact/": {
@@ -60,7 +60,7 @@
   "modified": "2026-11-29"
  },
  "/experience/": {
-  "hash": "087b24f99b97fe01",
+  "hash": "9f8b11bbf38d56f5",
   "modified": "2026-11-30"
  },
  "/leadership/": {
@@ -72,7 +72,7 @@
   "modified": "2026-11-29"
  },
  "/writing/leading-ai-agents/": {
-  "hash": "58633bab45c4b052",
+  "hash": "fa25f09a8ef43edb",
   "modified": "2026-11-30"
  },
  "/writing/first-90-days/": {
@@ -88,19 +88,19 @@
   "modified": "2026-11-30"
  },
  "/writing/ai-spend-ceiling/": {
-  "hash": "e80b059b6afc7b54",
+  "hash": "3441e911393e2ab9",
   "modified": "2026-11-30"
  },
  "/writing/small-releases/": {
-  "hash": "5ad40d360c9800a7",
+  "hash": "26f31a9206c96494",
   "modified": "2026-11-30"
  },
  "/writing/security-you-can-keep/": {
-  "hash": "c2b3e0c73d5d5262",
+  "hash": "d6a17f8f4548a00f",
   "modified": "2026-11-30"
  },
  "/writing/program-recovery/": {
-  "hash": "eebfc03fe809c0fe",
+  "hash": "61666b6d6ad68951",
   "modified": "2026-11-30"
  },
  "/writing/board-technology-questions/": {
@@ -120,7 +120,7 @@
   "modified": "2026-11-30"
  },
  "/brief/": {
-  "hash": "983909240bd5f32f",
+  "hash": "676e654b2ed1846f",
   "modified": "2026-11-30"
  },
  "/speaking/": {
@@ -132,15 +132,15 @@
   "modified": "2026-11-29"
  },
  "/topics/ai/": {
-  "hash": "7c5cbe9c54d9e793",
-  "modified": "2026-11-29"
+  "hash": "c31b87714203c152",
+  "modified": "2026-11-30"
  },
  "/topics/security/": {
-  "hash": "1423ddc785fe9cfe",
+  "hash": "00d2cf97831be07b",
   "modified": "2026-11-30"
  },
  "/topics/reliability/": {
-  "hash": "49d69718d6715fba",
+  "hash": "2240daf06b021115",
   "modified": "2026-11-30"
  },
  "/topics/regulated/": {
@@ -148,7 +148,7 @@
   "modified": "2026-11-30"
  },
  "/topics/leadership/": {
-  "hash": "b5043d2a6dd6609f",
+  "hash": "f27b52405e96c037",
   "modified": "2026-11-30"
  },
  "/writing/numbers-i-watch/": {
