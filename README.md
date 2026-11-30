@@ -18,6 +18,7 @@ I still build. Everything below is live, in production, and designed, shipped an
 | [VergVitals](https://cloudverg.com/products/vergvitals/) | Disk, memory, services, containers and updates from every server, with full-disk forecasts. |
 | [VergRail](https://cloudverg.com/products/vergrail/) | Real throughput, round trip and loss between nodes, and transfer plans with time and egress cost. |
 | [VergForge](https://cloudverg.com/products/vergforge/) | OpenTofu for six clouds and a recipe for any Linux server, with guardrails and planned address ranges. |
+| [VergKeep](https://cloudverg.com/products/vergkeep/) | Encrypted backups of PostgreSQL and folders, kept on two or more of your own machines, with restore tests that report what came back. |
 | [VergProof](https://cloudverg.com/products/vergproof/) | Audit evidence read from the live workspace and mapped to SOC 2, ISO 27001, PCI DSS, HIPAA, CIS and NIST CSF. |
 
 Case study: [verg-console-case-study](https://github.com/markdeleapking/verg-console-case-study)
@@ -25,7 +26,7 @@ Case study: [verg-console-case-study](https://github.com/markdeleapking/verg-con
 ### Business software
 
 - [ERPSav](https://erpsav.com) finds money a business already overpaid on supplier invoices, leases, utilities, card fees and warranty claims, and helps get it back. Every amount comes from tested rules, never from a model. [Case study](https://github.com/markdeleapking/erpsav-case-study)
-- [Coprsetr](https://coprsetr.com) gives roadmaps, templates and live data for SOC 2, ISO 27001, GDPR, HIPAA, FedRAMP and other compliance programs.
+- [Coprsetr](https://coprsetr.com) gives roadmaps, templates and live data for SOC 2, ISO 27001, GDPR, HIPAA, FedRAMP and other compliance programs, plus a trust center that shows buyers where a company stands.
 
 ### Platforms and AI
 
