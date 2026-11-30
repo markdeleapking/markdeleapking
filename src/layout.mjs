@@ -71,6 +71,7 @@ export function render(page) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="msvalidate.01" content="408A4245CDF49B2BA29262F395C8AD1D">
 <title>${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
 ${page.path === '/404.html' ? '' : `<link rel="canonical" href="${url}">\n`}
