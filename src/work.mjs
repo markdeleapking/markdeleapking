@@ -9,7 +9,7 @@ export const STUDIES = [
     tag: 'AI leadership',
     img: null,
     problem: [
-      'Many teams meet AI agents as a faster autocomplete. I see it as a leadership question. Who plans, who builds, who checks, what may an agent do alone, and what does it cost? CloudVerg is founder-led and my engineering team is a set of agents, so I had to answer it in practice.',
+      'Many teams meet AI agents as a faster autocomplete. I see it as a leadership question. Who plans, who builds, who checks, what may an agent do alone, and what does it cost? At CloudVerg my engineering team is a set of agents, so I had to answer it in practice.',
       'Anyone who has led people knows how this goes wrong. Work starts with no clear goal. A report says "done" and nobody checks it. Expensive people end up doing cheap work, and two people deploy over each other. So I wrote an operating model that rules each of those out.',
     ],
     built: [
@@ -45,7 +45,7 @@ export const STUDIES = [
   {
     slug: 'running-the-fleet',
     title: 'Keeping a dozen live products steady',
-    kicker: 'A look at the mesh, the monitors, the deploy path and the cost ceilings that keep a founder-led platform calm.',
+    kicker: 'A look at the mesh, the monitors, the deploy path and the cost ceilings that keep a dozen live products calm.',
     desc: 'How Mark King runs a dozen live products with AI agents as the team, covering the WireGuard mesh, monitors, guarded deploys with rollback and AI spend caps.',
     tag: 'Reliability',
     img: null,

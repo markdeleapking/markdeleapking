@@ -21,11 +21,11 @@ export const HOME = {
 
 export const ROLES = [
   {
-    id: 'cloudverg', org: 'CloudVerg', role: 'Founder and Principal Engineer', dates: 'Jul 2023 to present', sector: 'Software company, founder-led',
+    id: 'cloudverg', org: 'CloudVerg', role: 'Founder and Principal Engineer', dates: 'Jul 2023 to present', sector: 'Software company',
     summary: 'In 2023 I went back to the company I started in 2014 and set out to find out for myself how far AI agents can go in real software work. CloudVerg now runs more than a dozen live products, built and operated with agents as the engineering team. I still make every decision that carries risk.',
     context: [
       "Most companies I talk to are still deciding what AI agents should be allowed to do. I didn't want to answer that from a slide deck. I wanted live products, live checkout and a pager that actually goes off.",
-      'CloudVerg is founder-led. I decide what we build, write the brief for each piece of work, review what comes back, approve anything risky and take the calls at night. The agents handle the volume, inside rules I wrote down.',
+      'I decide what we build, write the brief for each piece of work, review what comes back, approve anything risky and take the calls at night. The agents handle the volume, inside rules I wrote down.',
     ],
     mandate: [
       'Take each product from the first idea to a live product with checkout, support and someone on call, including pricing, security and growth.',

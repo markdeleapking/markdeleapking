@@ -66,7 +66,7 @@ export const EXPERIENCE = [
   {
     org: 'CloudVerg', role: 'Founder and Principal Engineer', dates: 'Jul 2023 to present', place: '',
     line: 'Designed, built and run a portfolio of live products and the infrastructure under them, with AI agents as the engineering team.',
-    intro: 'Founder-led software company. I run every product, from pricing through platform, security and support, with AI agents as the engineering team.',
+    intro: 'Hands-on product and engineering work: I build and run live software products, from pricing through platform, security and support, with AI agents as the engineering team.',
     bullets: [
       "Take products from idea to live checkout, among them the Verg console (mesh networking, security, AI and infrastructure as code), ERPSav (multi-tenant cost recovery software), OneLifeVibe (single sign-on and an MCP gateway for AI assistants) and PersonalAgent (an AI agent in a sandboxed browser that a person can watch and take over).",
       "Run engineering with AI agents. A planning model writes briefs and reviews the work of cheaper worker models, and every change is tested, shipped in small batches and verified in production.",
