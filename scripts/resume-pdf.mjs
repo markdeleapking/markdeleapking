@@ -22,7 +22,8 @@ const server = createServer((req, res) => {
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const port = server.address().port;
-const browser = await chromium.launch({ channel: 'chromium' });
+// Long launch timeout: on a busy Mac the headless browser can take minutes to start.
+const browser = await chromium.launch({ channel: 'chromium', timeout: 600000 });
 // Each print job: the page, the PDF name and the exact number of pages it must have.
 const JOBS = [
   { path: '/resume/', file: 'Mark-DeLeap-King-Resume.pdf', pages: 2 },
