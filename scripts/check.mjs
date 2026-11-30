@@ -324,7 +324,7 @@ console.log('dates: case studies show an updated date that matches Article dateM
 {
   const seen = new Map();
   const essayDirs = existsSync(join(DIST, 'writing')) ? readdirSync(join(DIST, 'writing')).filter((d) => existsSync(join(DIST, 'writing', d, 'index.html'))) : [];
-  for (const pg of ['index.html', 'work/index.html', 'range/index.html', 'resume/index.html', 'about/index.html', 'contact/index.html', 'experience/index.html', 'leadership/index.html', 'writing/index.html', 'advisory/index.html', 'now/index.html', 'brief/index.html', 'speaking/index.html', ...essayDirs.map((d) => `writing/${d}/index.html`)]) {
+  for (const pg of ['index.html', 'work/index.html', 'range/index.html', 'resume/index.html', 'about/index.html', 'contact/index.html', 'experience/index.html', 'leadership/index.html', 'writing/index.html', 'advisory/index.html', 'now/index.html', 'brief/index.html', 'speaking/index.html', 'interview/index.html', 'reference/index.html', ...essayDirs.map((d) => `writing/${d}/index.html`)]) {
     const h = readFileSync(join(DIST, pg), 'utf8');
     const og = (h.match(/<meta property="og:image" content="https:\/\/markdeleapking\.com([^"]+)"/) || [])[1];
     if (!og || !existsSync(join(DIST, og))) { bad(`${pg}: og:image missing or not on disk (${og})`); continue; }
@@ -695,6 +695,28 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
   if (!/Who it's for/.test(sp) || !/Start a conversation/.test(sp) || !/Working with me/.test(sp) || /\b(keynoted|spoke at|has spoken|past talks|previous talks|recent talks)\b/i.test(sp)) bad('speaking: who-it-is-for, actions missing or a past talk is claimed');
   // /llms.txt and the sitemap list both pages (the general loops cover every indexable page; this names them).
   for (const p of ['/brief/', '/speaking/']) if (!rd('llms.txt').includes(`(https://markdeleapking.com${p})`) || !rd('sitemap.xml').includes(`<loc>https://markdeleapking.com${p}</loc>`) || !rd('llms-full.txt').includes(`## Page: https://markdeleapking.com${p}\n`)) bad(`${p}: missing from llms.txt, llms-full.txt or the sitemap`);
+
+  // Interview and reference sheet: FAQ JSON-LD, 10 to 12 answers of 80 to 150 words each with a proof link, author box; one-page reference PDF; links in.
+  {
+    const iv = rd('interview/index.html'), rf = rd('reference/index.html');
+    const secs = [...iv.matchAll(/<section class="qa"[\s\S]*?<\/section>/g)].map((m) => m[0]);
+    if (secs.length < 10 || secs.length > 12) bad(`interview: ${secs.length} questions, want 10 to 12`);
+    for (const x of secs) {
+      const words = (x.match(/<\/h2><p>([\s\S]*?)<\/p>/) || ['', ''])[1].replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+      if (words < 80 || words > 150) bad(`interview: an answer has ${words} words (want 80 to 150)`);
+      if (!/<p class="qa-proof">[\s\S]*href="\/(?:experience|writing|work|leadership|advisory)\//.test(x)) bad('interview: an answer lacks a proof link');
+    }
+    const faq = lds(iv).find((o) => o['@type'] === 'FAQPage');
+    if (!faq || faq.mainEntity.length !== secs.length) bad('interview: FAQPage JSON-LD missing or not matching the questions');
+    if (!lds(iv).some((o) => o['@type'] === 'BreadcrumbList') || !/<aside class="authorbox"/.test(iv)) bad('interview: breadcrumb or author box missing');
+    if (/\b(gap|weakness|salary|why did you leave|laid off)\b/i.test(iv.replace(/<script[\s\S]*?<\/script>/g, ''))) bad('interview: off-limits topic word found');
+    if (!existsSync(join(DIST, 'Mark-King-Reference-Sheet.pdf'))) bad('reference PDF missing (run scripts/resume-pdf.mjs)');
+    else if (pdfPages('Mark-King-Reference-Sheet.pdf') !== 1) bad(`reference PDF has ${pdfPages('Mark-King-Reference-Sheet.pdf')} pages, want exactly 1`);
+    if ((rf.match(/class="rf-v"/g) || []).length !== 6 || (rf.match(/class="rf-role"/g) || []).length !== 6) bad('reference: want 6 results and 6 roles');
+    if (!/@page reference\{size:Letter/.test(css)) bad('css: reference print rules missing');
+    for (const [pg, h] of [['advisory/index.html', '/interview/'], ['resume/index.html', '/interview/'], ['resume/index.html', '/reference/'], ['brief/index.html', '/reference/'], ['index.html', '/interview/'], ['about/index.html', '/interview/']]) if (!rd(pg).includes(`href="${h}"`)) bad(`${pg}: no link to ${h}`);
+    for (const p of ['/interview/', '/reference/']) if (!rd('llms.txt').includes(`(https://markdeleapking.com${p})`) || !rd('sitemap.xml').includes(`<loc>https://markdeleapking.com${p}</loc>`) || !rd('llms-full.txt').includes(`## Page: https://markdeleapking.com${p}\n`)) bad(`${p}: missing from llms.txt, llms-full.txt or the sitemap`);
+  }
 
   // Case studies: each mapped closing heading is used, and the old shared heading is not reused where a mapped one exists.
   const { CLOSING_HEADING, CLOSING_DEFAULT } = await import('../src/links.mjs');

@@ -506,6 +506,39 @@ p{margin:0 0 4pt}
 .brief-table th:first-child,.brief-table td:first-child{padding-left:0}
 .brief-contact{margin-top:6pt!important}
 }
+/* interview and reference sheet */
+.qa{margin-block:2rem}
+.qa h2{font-size:clamp(1.25rem,3.6vw,1.6rem);margin-bottom:.6rem}
+.qa p{max-width:46rem}
+.qa-proof{font-size:.95rem}
+.qa-proof .lbl{display:block;margin-bottom:.15rem}
+.qa-proof a{display:inline-flex;align-items:center;min-height:1.75rem;margin-right:1rem}
+.rf-sec{margin-block:1.75rem}
+.rf-sec h2{font-size:clamp(1.3rem,4vw,1.7rem);margin-bottom:.6rem}
+.rf-roles,.rf-results,.rf-links{list-style:none;padding:0;margin:0}
+.rf-roles li,.rf-results li,.rf-links li{display:flex;flex-wrap:wrap;gap:.25rem .75rem;justify-content:space-between;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.rf-dates,.rf-o,.rf-url{color:var(--muted)}
+.rf-v{font-weight:800;min-width:3.5rem}
+.rf-results li{justify-content:flex-start}
+.rf-results .rf-o{margin-left:auto}
+.rf-links a{display:inline-flex;align-items:center;min-height:1.75rem}
+@media print{
+.reference{page:reference}
+@page reference{size:Letter;margin:.5in .6in}
+.reference .actions,.reference .rule,.reference .crumbs{display:none!important}
+.reference .page-head{padding:0 0 6pt;border-bottom:1.25pt solid #000;margin-bottom:8pt}
+.reference .eyebrow{font:700 22pt Arial,Helvetica,sans-serif;letter-spacing:0;text-transform:none;color:#000;margin:0}
+.reference h1{font:700 10.5pt Arial,Helvetica,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:2pt 0 4pt}
+.reference .lede{font:10pt/1.35 Arial,Helvetica,sans-serif;margin:0;max-width:none;color:#000}
+.rf-sec{margin:0 0 10pt;break-inside:avoid-page}
+.rf-sec h2{font:700 10.5pt Arial,Helvetica,sans-serif;text-transform:uppercase;letter-spacing:.07em;margin:0 0 4pt;padding-bottom:2pt;border-bottom:.75pt solid #000}
+.reference p{font-size:9.6pt;line-height:1.35;margin:0 0 3pt}
+.rf-roles li,.rf-results li,.rf-links li{font-size:9.6pt;padding:3pt 0;border-bottom:.5pt solid #999;break-inside:avoid}
+.rf-roles li:last-child,.rf-results li:last-child,.rf-links li:last-child{border-bottom:0}
+.rf-dates,.rf-o,.rf-url{color:#000}
+.rf-v{min-width:32pt}
+.reference .rf-contact{font-size:10pt}
+}
 /* phone header: brand and the seven links share lines, two rows at 375px; every link keeps a 28px-tall target */
 @media (max-width:39.99rem){
 .head-in{display:block;padding-block:.15rem}

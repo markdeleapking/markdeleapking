@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "379b09c3c3396e08",
+  "hash": "90f2e6efd43c8933",
   "modified": "2026-11-30"
  },
  "/work/": {
@@ -48,11 +48,11 @@
   "modified": "2026-11-30"
  },
  "/resume/": {
-  "hash": "9c56d5e91a3288ba",
+  "hash": "3504ca923e009361",
   "modified": "2026-11-30"
  },
  "/about/": {
-  "hash": "faabf49dff9eed43",
+  "hash": "f4256c6a7e33bc3b",
   "modified": "2026-11-30"
  },
  "/contact/": {
@@ -108,7 +108,7 @@
   "modified": "2026-11-30"
  },
  "/advisory/": {
-  "hash": "2f7727adefb41e7f",
+  "hash": "73eb7275a8d9367e",
   "modified": "2026-11-30"
  },
  "/now/": {
@@ -120,7 +120,7 @@
   "modified": "2026-11-30"
  },
  "/brief/": {
-  "hash": "676e654b2ed1846f",
+  "hash": "c6da0b0c0b3de11d",
   "modified": "2026-11-30"
  },
  "/speaking/": {
@@ -153,6 +153,14 @@
  },
  "/writing/numbers-i-watch/": {
   "hash": "1bf4a01f923e238d",
+  "modified": "2026-11-30"
+ },
+ "/interview/": {
+  "hash": "ea2e012a92b2bd2e",
+  "modified": "2026-11-30"
+ },
+ "/reference/": {
+  "hash": "7f5d6b5e792f0ae5",
   "modified": "2026-11-30"
  }
 }

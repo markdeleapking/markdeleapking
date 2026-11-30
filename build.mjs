@@ -179,7 +179,7 @@ ${EXPERIENCE.map((e) => `- ${e.role}, ${e.org}, ${e.dates}`).join('\n')}
 
 ## Pages
 
-${['/', '/experience/', '/leadership/', '/writing/', '/topics/', '/book/', '/advisory/', '/speaking/', '/now/', '/range/', '/resume/', '/brief/', '/about/', '/work/', '/contact/'].map(line).join('\n')}
+${['/', '/experience/', '/leadership/', '/writing/', '/topics/', '/book/', '/advisory/', '/speaking/', '/now/', '/range/', '/resume/', '/brief/', '/reference/', '/interview/', '/about/', '/work/', '/contact/'].map(line).join('\n')}
 
 ## Writing
 
@@ -205,6 +205,7 @@ ${SITE.email ? `\n## Contact\n\n- Email: ${SITE.email}\n` : ''}
 - [Writing and case studies feed (Atom)](${SITE.url}/feed.xml): new essays and updated case studies
 - [Full text (llms-full.txt)](${SITE.url}/llms-full.txt): every public page as plain Markdown in one file
 - [Executive brief (PDF)](${SITE.url}/Mark-DeLeap-King-Executive-Brief.pdf): the one-page brief for search firms and boards
+- [Reference sheet (PDF)](${SITE.url}/Mark-King-Reference-Sheet.pdf): the one-page reference sheet
 - [Contact card (vCard)](${SITE.url}/mark-deleap-king.vcf)
 `;
 writeFileSync(join(OUT, 'llms.txt'), llms);

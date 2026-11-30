@@ -33,6 +33,8 @@ const jobs = [
   ['advisory', card('Advisory', 'Working with me', 'Executive roles, advisory and board work. Mark King, executive and advisor, previously Google and GE Digital.', 112)],
   ['book', card('Book, 2025', 'Perceptions &amp; Realities', 'A practical book on how the beliefs we carry shape what we see. By Mark King.', 96)],
   ['brief', card('Executive brief', 'One page, for boards and search firms', 'Profile, scope of leadership, board skills matrix and credentials. Mark King, executive and advisor.', 84)],
+  ['interview', card('Interview', "Questions I'm often asked", 'How I lead, my first 90 days, AI, budgets, security and programs. Mark King, executive and advisor.', 92)],
+  ['reference', card('Reference sheet', 'One page, printable', 'Positioning, contact, every role with dates, six results and credentials. Mark King.', 96)],
   ['speaking', card('Speaking', 'Speaking and briefings', 'Talks for boards, leadership teams and engineering groups on leading AI agents, technology risk and AI spend. Mark King.', 100)],
   ['now', card('Now', "What I'm doing now", 'Mark King, executive and advisor, previously Google and GE Digital.', 100)],
 ];

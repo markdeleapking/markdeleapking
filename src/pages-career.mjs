@@ -1,12 +1,13 @@
 // Experience, leadership, writing, working-with-me and now pages. Copy lives in career.mjs and writing/*.mjs.
 import { esc } from './util.mjs';
 import { SITE, PRINCIPLES, WRITING, BIO_SHORT, LONG_BIO, EDUCATION } from './site.mjs';
-import { ROLES, LEADERSHIP, ADVISORY, NOW, BYLINE, BRIEF, SPEAKING } from './career.mjs';
+import { ROLES, LEADERSHIP, ADVISORY, NOW, BYLINE, BRIEF, SPEAKING, RESULTS } from './career.mjs';
+import { INTERVIEW } from './interview.mjs';
 import { ESSAYS, readMin, essayWords } from './writing.mjs';
 import { A, asset, breadcrumbLd } from './layout.mjs';
 import { STUDIES } from './work.mjs';
 import { essaysForRole, rolesForEssay, casesForEssay, TOPICS, topicsForEssay, topicsForCase } from './links.mjs';
-import { btn, sec, mail, slugify, longDate, BRIEF_PDF } from './ui.mjs';
+import { btn, sec, mail, slugify, longDate, BRIEF_PDF, REFERENCE_PDF } from './ui.mjs';
 
 const para = (p) => `<p>${esc(p)}</p>`;
 const points = (list) => `<ul class="points">${list.map(([h, t]) => `<li><strong>${esc(h)}</strong> ${esc(t)}</li>`).join('')}</ul>`;
@@ -136,7 +137,7 @@ export function advisory() {
 <div class="wrap offers">${offers}</div>
 <section class="wrap block engage" aria-labelledby="eng-h"><h2 id="eng-h">How an engagement runs</h2><ol class="steps">${ADVISORY.engagement.map(([h, t]) => `<li><strong>${esc(h)}</strong> ${esc(t)}</li>`).join('')}</ol></section>
 <section class="wrap block faq" aria-labelledby="faq-h"><h2 id="faq-h">Questions people ask</h2>${faq}</section>
-<section class="wrap block" aria-labelledby="adv-contact-h"><h2 id="adv-contact-h">Start a conversation</h2><p>A short note with the context is plenty.</p><p class="actions">${btn('/contact/', 'Send a message')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/experience/', 'Read my experience', 'secondary')}${btn('/brief/', 'Executive brief', 'secondary')}${btn('/speaking/', 'Speaking and briefings', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</section>`;
+<section class="wrap block" aria-labelledby="adv-contact-h"><h2 id="adv-contact-h">Start a conversation</h2><p>A short note with the context is plenty.</p><p class="actions">${btn('/contact/', 'Send a message')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/experience/', 'Read my experience', 'secondary')}${btn('/brief/', 'Executive brief', 'secondary')}${btn('/interview/', 'Questions I am asked', 'secondary')}${btn('/speaking/', 'Speaking and briefings', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</section>`;
   return {
     path: '/advisory/', title: 'Working with me | Mark King',
     description: 'Working with Mark King: executive roles, advisory and board work. What each looks like, who it fits, how an engagement runs and answers to common questions.',
@@ -212,6 +213,50 @@ ${authorBox()}
 // A WebPage entry that points at the Person, so crawlers tie the page to the profile.
 const personPageLd = (path, name, description) => ({ '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${SITE.url}${path}#webpage`, url: `${SITE.url}${path}`, name, description, inLanguage: 'en', about: { '@id': `${SITE.url}/#person` }, author: { '@id': `${SITE.url}/#person` }, isPartOf: { '@id': `${SITE.url}/#website` } });
 
+// ---------- Questions I'm often asked ----------
+export function interviewPage() {
+  const desc = 'Mark King answers the questions hiring panels and search firms ask executives: leadership, first 90 days, AI, budgets, security, programs and board work.';
+  const qs = INTERVIEW.qa.map(([q, a, links], i) => `<section class="qa" id="q${i + 1}" aria-labelledby="q${i + 1}-h"><h2 id="q${i + 1}-h">${esc(q)}</h2><p>${esc(a)}</p><p class="qa-proof"><span class="lbl">Where the proof is</span> ${links.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join(' ')}</p></section>`).join('\n');
+  const body = `<article class="wrap interview">
+${crumbs(["Questions I'm often asked"])}
+${head('Interview', "Questions I'm often asked", INTERVIEW.lede, `<p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/resume/', 'View resume', 'secondary')}${btn('/reference/', 'Reference sheet', 'secondary')}${btn('/advisory/', 'Working with me', 'secondary')}</p>`)}
+<div class="qa-list">${qs}</div>
+<div class="essay-end"><p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/experience/', 'Read my experience', 'secondary')}${btn('/leadership/', 'How I lead', 'secondary')}</p></div>
+${authorBox()}
+</article>`;
+  return {
+    path: '/interview/', title: "Questions I'm often asked | Mark King", description: desc,
+    current: '/advisory/', og: 'og/interview.png', body,
+    ld: [personPageLd('/interview/', "Questions I'm often asked", desc), breadcrumbLd([['Home', '/'], ["Questions I'm often asked", '/interview/']]), {
+      '@context': 'https://schema.org', '@type': 'FAQPage', '@id': `${SITE.url}/interview/#faq`, inLanguage: 'en',
+      about: { '@id': `${SITE.url}/#person` }, isPartOf: { '@id': `${SITE.url}/#website` },
+      mainEntity: INTERVIEW.qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    }],
+  };
+}
+
+// ---------- One-page reference sheet ----------
+export function referencePage() {
+  const desc = 'One-page reference sheet for Mark King: positioning, contact, every role with dates, six results and credentials. Print it or save it as a PDF.';
+  const roles = BRIEF.scope.map(([org, role, dates]) => `<li><span class="rf-role"><strong>${esc(role)}</strong>, ${esc(org)}</span><span class="rf-dates">${esc(dates)}</span></li>`).join('');
+  const results = RESULTS.map((r) => `<li><span class="rf-v">${esc(r.v)}</span> <span class="rf-l">${esc(r.l)}</span> <span class="rf-o">${esc(r.org)}</span></li>`).join('');
+  const body = `<article class="wrap reference">
+${crumbs(['Reference sheet'])}
+<header class="page-head hero-band"><p class="eyebrow">${esc(SITE.name)}</p><h1>Reference sheet</h1><span class="rule" aria-hidden="true"></span><p class="lede">${esc(SITE.titleLine)}</p>
+<p class="actions no-print">${btn(REFERENCE_PDF, 'Download PDF', 'primary', ' download')}${btn('/resume/', 'View resume', 'secondary')}${btn('/brief/', 'Executive brief', 'secondary')}${btn('/contact/', 'Start a conversation', 'secondary')}</p></header>
+<section class="rf-sec" aria-labelledby="rf-contact-h"><h2 id="rf-contact-h">Contact</h2><p class="rf-contact">${SITE.email ? `${mail()} | ` : ''}<a href="${SITE.linkedin}">${esc(SITE.linkedinShort)}</a> | <a href="${SITE.url}/">markdeleapking.com</a><span class="print-only-inline"> | ${esc(SITE.phone)}</span></p></section>
+<section class="rf-sec" aria-labelledby="rf-roles-h"><h2 id="rf-roles-h">Roles</h2><ul class="rf-roles">${roles}</ul></section>
+<section class="rf-sec" aria-labelledby="rf-res-h"><h2 id="rf-res-h">Results</h2><ul class="rf-results">${results}</ul></section>
+<section class="rf-sec" aria-labelledby="rf-cred-h"><h2 id="rf-cred-h">Credentials</h2><p>${esc(BRIEF.credentials)}</p></section>
+<section class="rf-sec rf-more" aria-labelledby="rf-more-h"><h2 id="rf-more-h">More</h2><ul class="rf-links"><li><a href="/resume/">Resume</a> <span class="rf-url">markdeleapking.com/resume/</span></li><li><a href="/brief/">Executive brief</a> <span class="rf-url">markdeleapking.com/brief/</span></li><li><a href="/experience/">Experience</a> <span class="rf-url">markdeleapking.com/experience/</span></li></ul></section>
+</article>`;
+  return {
+    path: '/reference/', title: 'Reference sheet | Mark King', description: desc,
+    current: '/resume/', og: 'og/reference.png', bodyClass: 'is-reference', body,
+    ld: [personPageLd('/reference/', 'Reference sheet', desc), breadcrumbLd([['Home', '/'], ['Reference sheet', '/reference/']])],
+  };
+}
+
 // ---------- Executive brief ----------
 export function briefPage() {
   const desc = 'One-page executive brief for Mark King: profile, scope of leadership, board skills matrix and credentials, for search firms and boards.';
@@ -220,7 +265,7 @@ export function briefPage() {
   const body = `<article class="wrap brief">
 ${crumbs(['Executive brief'])}
 <header class="page-head hero-band"><p class="eyebrow">${esc(SITE.name)}</p><h1>Executive brief</h1><span class="rule" aria-hidden="true"></span><p class="lede">${esc(BRIEF.lede)}</p>
-<p class="actions no-print">${btn(BRIEF_PDF, 'Download PDF', 'primary', ' download')}${btn('/resume/', 'View resume', 'secondary')}${btn('/contact/', 'Start a conversation', 'secondary')}</p></header>
+<p class="actions no-print">${btn(BRIEF_PDF, 'Download PDF', 'primary', ' download')}${btn('/resume/', 'View resume', 'secondary')}${btn('/reference/', 'Reference sheet', 'secondary')}${btn('/contact/', 'Start a conversation', 'secondary')}</p></header>
 <section class="brief-sec" aria-labelledby="br-bio-h"><h2 id="br-bio-h">Profile</h2><p>${esc(BRIEF.bio)}</p></section>
 <section class="brief-sec" aria-labelledby="br-scope-h"><h2 id="br-scope-h">Scope of leadership</h2><table class="brief-table scope"><thead><tr><th scope="col">Organization</th><th scope="col">Role</th><th scope="col">Dates</th><th scope="col">Scope</th></tr></thead><tbody>${scope}</tbody></table></section>
 <section class="brief-sec" aria-labelledby="br-matrix-h"><h2 id="br-matrix-h">Board skills matrix</h2><table class="brief-table matrix"><thead><tr><th scope="col">Area</th><th scope="col">Evidence</th></tr></thead><tbody>${matrix}</tbody></table></section>

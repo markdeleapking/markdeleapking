@@ -7,8 +7,8 @@ import { RANGE, RANGE_INTRO, tierOf, GALLERY_META } from './range.mjs';
 import { caseDates, monthYear } from './dates.mjs';
 import { HOME, ROLES, RESULTS, ABOUT_STORY } from './career.mjs';
 import { ESSAYS } from './writing.mjs';
-import { mail, btn, sec, longDate, BRIEF_PDF } from './ui.mjs';
-import { experience, leadership, writingIndex, essayPages, advisory, now, briefPage, speakingPage, essayCard, startHere, authorBox, bookPage, bookLine, itemListLd, topicPages, caseTopicsLine } from './pages-career.mjs';
+import { mail, btn, sec, longDate, BRIEF_PDF, REFERENCE_PDF } from './ui.mjs';
+import { experience, leadership, writingIndex, essayPages, advisory, now, briefPage, interviewPage, referencePage, speakingPage, essayCard, startHere, authorBox, bookPage, bookLine, itemListLd, topicPages, caseTopicsLine } from './pages-career.mjs';
 import { essaysForCase, applySeo, closingHeading } from './links.mjs';
 
 const study = (slug) => STUDIES.find((s) => s.slug === slug);
@@ -113,7 +113,7 @@ ${diagram({ id: 'pl', title: 'The platform underneath the products', desc: 'Peop
 </div>
 ${sec('03', 'lead', 'How I lead', `<p class="sec-lead">Six rules I hold to in every product and team. The full operating manual is one page away.</p><div class="strip"><ul>${PRINCIPLES.map(([h, t]) => `<li><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></div><p class="more-link"><a href="/leadership/">Read how I lead</a></p>`)}
 ${sec('04', 'writing', 'Writing', writing)}
-${sec('05', 'contact', 'Working together', `${ways ? `<ul class="cards cards-3 ways">${ways}</ul>` : ''}<div class="cta"><p class="mono-l">Say hello</p><p>A short note with the context is plenty.</p><p class="actions">${btn('/contact/', 'Start a conversation')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/advisory/', 'Working with me', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</div>`)}`;
+${sec('05', 'contact', 'Working together', `${ways ? `<ul class="cards cards-3 ways">${ways}</ul>` : ''}<div class="cta"><p class="mono-l">Say hello</p><p>A short note with the context is plenty.</p><p class="actions">${btn('/contact/', 'Start a conversation')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/advisory/', 'Working with me', 'secondary')}${btn('/interview/', 'Questions I am asked', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</div>`)}`;
   return {
     path: '/', title: 'Mark King | Executive, advisor: business, product, technology',
     description: 'Mark King, executive and advisor with 30+ years across business, product, technology, programs, process and security. Ex-Google, ex-GE Digital.',
@@ -211,7 +211,7 @@ export function resume() {
 <section><h2>Experience</h2>${jobs}</section>
 <section><h2>Education</h2><ul>${EDUCATION.map((x) => `<li>${esc(x)}</li>`).join('')}<li>Author, <em>Perceptions &amp; Realities</em> (2025)</li></ul></section>
 <section><h2>Skills</h2><p><strong>Leadership and architecture:</strong> ${esc(SKILLS_CORE.join(', '))}.</p><p><strong>Technologies and practices:</strong> ${esc(SKILLS_TOOLS.join(', '))}.</p></section>
-<div class="r-end no-print"><p class="actions"><a class="btn btn-primary" href="${SITE.pdf}" download>Download the PDF</a>${btn('/contact/', 'Start a conversation', 'secondary')}</p><p>Email: ${mail()}. A one-page version for search firms and boards is the <a href="/brief/">executive brief</a> (<a href="${BRIEF_PDF}" download>PDF</a>).</p></div>
+<div class="r-end no-print"><p class="actions"><a class="btn btn-primary" href="${SITE.pdf}" download>Download the PDF</a>${btn('/contact/', 'Start a conversation', 'secondary')}</p><p>Email: ${mail()}. A one-page version for search firms and boards is the <a href="/brief/">executive brief</a> (<a href="${BRIEF_PDF}" download>PDF</a>). There is also a <a href="/reference/">reference sheet</a> (<a href="${REFERENCE_PDF}" download>PDF</a>) and the <a href="/interview/">questions I am often asked</a>.</p></div>
 </article>`;
   return {
     path: '/resume/', title: 'Resume | Mark King', description: 'Resume of Mark King: executive across business, product, technology, programs, security and AI. CloudVerg, Google, GE Digital, Agennix. Download as PDF.',
@@ -231,7 +231,7 @@ export function about() {
 <p class="actions">${btn('/resume/', 'View resume')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/contact/', 'Send a message', 'secondary')}${SITE.email ? btn('mailto:' + esc(SITE.email), 'Email', 'secondary') : ''}</p></div>
 </div>
 <section class="wrap block"><h2>What I bring</h2><ul class="bring">${BRING.map(([h, t]) => `<li><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></section>
-<section class="wrap block" aria-labelledby="wt-h"><h2 id="wt-h">Working together</h2><p>I work with companies as an executive, as an advisor and on boards. What each looks like, and how to start, is on the <a href="/advisory/">working with me</a> page. I also speak with boards and leadership teams; see <a href="/speaking/">speaking and briefings</a>. If you would rather just talk, <a href="/contact/">start a conversation</a>.</p><p class="actions">${btn('/advisory/', 'Working with me')}${btn('/contact/', 'Start a conversation', 'secondary')}</p></section>
+<section class="wrap block" aria-labelledby="wt-h"><h2 id="wt-h">Working together</h2><p>I work with companies as an executive, as an advisor and on boards. What each looks like, and how to start, is on the <a href="/advisory/">working with me</a> page. I also speak with boards and leadership teams; see <a href="/speaking/">speaking and briefings</a>. If you would rather just talk, <a href="/contact/">start a conversation</a>.</p><p class="actions">${btn('/advisory/', 'Working with me')}${btn('/interview/', 'Questions I am asked', 'secondary')}${btn('/contact/', 'Start a conversation', 'secondary')}</p></section>
 <section class="wrap block"><h2>Education and credentials</h2><ul class="plain">${EDUCATION.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
 <section class="wrap block"><h2>Book</h2><p>${bookLine()}. <a href="/book/">About the book</a>, or <a href="${SITE.book}">find it on Amazon</a>.</p></section>
 <section class="wrap block" aria-labelledby="else-h"><h2 id="else-h">Where else to find me</h2><ul class="plain"><li><a href="${SITE.linkedin}" rel="me noopener">LinkedIn</a>: roles, posts and articles</li><li><a href="${SITE.github}" rel="me noopener">GitHub</a>: case studies and engineering samples</li><li><a href="${SITE.company}/about/" rel="me noopener">CloudVerg</a>: where I build products hands-on</li><li><a href="${SITE.book}" rel="me noopener">Amazon</a>: my book, Perceptions &amp; Realities</li><li><a href="${SITE.medium}" rel="me noopener">Medium</a>: essays</li><li><a href="${SITE.x}" rel="me noopener">X</a>: short notes</li><li><a href="${SITE.theorg}" rel="me noopener">The Org</a>: my place at CloudVerg</li></ul></section>
@@ -303,4 +303,4 @@ export function notFound() {
   };
 }
 
-export const allPages = () => [home(), experience(), leadership(), writingIndex(), ...essayPages(), ...topicPages(), advisory(), now(), briefPage(), speakingPage(), workIndex(), rangePage(), ...casePages(), bookPage(), resume(), about(), contact(), contactSent(), contactError(), notFound()].map(applySeo);
+export const allPages = () => [home(), experience(), leadership(), writingIndex(), ...essayPages(), ...topicPages(), advisory(), now(), briefPage(), interviewPage(), referencePage(), speakingPage(), workIndex(), rangePage(), ...casePages(), bookPage(), resume(), about(), contact(), contactSent(), contactError(), notFound()].map(applySeo);
