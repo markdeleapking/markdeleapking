@@ -106,7 +106,7 @@ const cardsOf = (cls) => [...homeHtml.matchAll(new RegExp(`<li class="${cls}[^"]
 const gcards = cardsOf('gcard'), vcards = cardsOf('vcard');
 const noLink = (list) => list.filter((c) => !/href="https:\/\//.test(c));
 if (gcards.length < 12 || noLink(gcards).length) bad(`gallery: ${gcards.length} cards, ${noLink(gcards).length} without an https link`);
-if (vcards.length !== 7 || noLink(vcards).length) bad(`Verg products: ${vcards.length} cards, ${noLink(vcards).length} without an https link`);
+if (vcards.length < 8 || noLink(vcards).length) bad(`Verg products: ${vcards.length} cards, ${noLink(vcards).length} without an https link`);
 console.log(`gallery: ${gcards.length} cards (tiers 2 and 3) and ${vcards.length} Verg product cards, all with an https link: ${!noLink(gcards).length && !noLink(vcards).length}`);
 const tiers = ['id="tier-1"', 'id="tier-2"', 'id="tier-3"'].map((t) => homeHtml.indexOf(t));
 if (tiers.some((i) => i < 0) || !(tiers[0] < tiers[1] && tiers[1] < tiers[2])) bad(`tiers out of order in home html: ${tiers.join(', ')}`);

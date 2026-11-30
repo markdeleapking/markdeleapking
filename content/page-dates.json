@@ -1,11 +1,11 @@
 {
  "/": {
-  "hash": "dc2a9be132f90aca",
+  "hash": "1b4dd46dce4849ca",
   "modified": "2026-11-30"
  },
  "/work/": {
-  "hash": "5137b35dffe7acd6",
-  "modified": "2026-11-29"
+  "hash": "4e22cd62af9a09da",
+  "modified": "2026-11-30"
  },
  "/range/": {
   "hash": "3de63a3f22a39027",
@@ -20,7 +20,7 @@
   "modified": "2026-11-30"
  },
  "/work/verg-console/": {
-  "hash": "ef13b761019a7c09",
+  "hash": "d05aeb28ff8425bd",
   "modified": "2026-11-30"
  },
  "/work/onelifevibe-platform/": {
@@ -112,8 +112,8 @@
   "modified": "2026-11-29"
  },
  "/now/": {
-  "hash": "43d240afd40901bc",
-  "modified": "2026-11-29"
+  "hash": "f6596e54410351ac",
+  "modified": "2026-11-30"
  },
  "/book/": {
   "hash": "712482ff6034a045",
@@ -136,16 +136,16 @@
   "modified": "2026-11-29"
  },
  "/topics/security/": {
-  "hash": "1fdb0ea9e4232e79",
-  "modified": "2026-11-29"
+  "hash": "1423ddc785fe9cfe",
+  "modified": "2026-11-30"
  },
  "/topics/reliability/": {
-  "hash": "99dd405db882a3af",
-  "modified": "2026-11-29"
+  "hash": "877126a3a933ea3a",
+  "modified": "2026-11-30"
  },
  "/topics/regulated/": {
-  "hash": "3febffcbc801e008",
-  "modified": "2026-11-29"
+  "hash": "b543196275e62edf",
+  "modified": "2026-11-30"
  },
  "/topics/leadership/": {
   "hash": "f5297728941eccbc",

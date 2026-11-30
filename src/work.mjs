@@ -87,8 +87,8 @@ export const STUDIES = [
   {
     slug: 'verg-console',
     title: 'Verg: networking, security and monitoring in one console',
-    kicker: 'Seven products on one platform for teams that run their own machines. They cover a WireGuard mesh, zero-trust policy, monitoring, server health, data-lane planning, cloud blueprints and compliance evidence.',
-    desc: 'The Verg console, with VergMesh, VergShield, VergMind, VergVitals, VergRail, VergForge and VergProof, tested on a Linux kernel and validated with OpenTofu.',
+    kicker: 'Products on one platform for teams that run their own machines. They cover a WireGuard mesh, zero-trust policy, monitoring, server health, data-lane planning, cloud blueprints, source code kept in more than one place and compliance evidence.',
+    desc: 'The Verg console: VergMesh, VergShield, VergMind, VergVitals, VergRail, VergForge, VergVault and VergProof, tested on a Linux kernel with OpenTofu.',
     tag: 'Platform',
     live: ['console.cloudverg.com', 'https://console.cloudverg.com'],
     img: null,
@@ -103,6 +103,7 @@ export const STUDIES = [
       ['VergVitals.', 'Server health read by the agent already on each machine: disk, memory, load and failed services. It forecasts a full disk days ahead, lists waiting security updates and restarts together, and exports to Prometheus and Grafana.'],
       ['VergRail.', 'Plans and measures lanes for moving large data between storage and the GPUs that need it. The agents measure latency, path MTU and throughput, and the plan follows what the path delivers, whatever the datasheet says.'],
       ['VergForge.', 'Blueprints that stand up a cloud network with a gateway already joined to the mesh. It picks an address range that can\'t collide, enforces guardrails (allowed clouds and regions, a monthly budget, required tags), prices the result and hands over OpenTofu you can read and run.'],
+      ['VergVault.', 'Keeps git repositories on two or more of your own Linux machines on the private mesh: a primary and copies, refreshed over the private network every 5 minutes by fast-forward only, never forced and never deleted. A diverged branch is left alone and reported. Push keys can run git and nothing else. A weekly git fsck runs on every copy, and stale, behind, diverged, damaged and mirror problems open VergMind incidents. Verify a restore clones every repository into a temporary folder, runs git fsck, matches it with the copy and deletes the clone. Push-only mirrors to GitHub or GitLab are built in.'],
       ['VergProof.', 'Compliance evidence read from what is running, mapped to SOC 2, ISO 27001, PCI DSS, HIPAA and the CIS Controls. Questionnaire answers come from the same facts, and access reviews finish with an evidence pack an auditor can check.'],
     ],
     diagram: {
