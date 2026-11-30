@@ -28,8 +28,7 @@ I still build. Everything below is live, in production, and designed, shipped an
 | [VergProof](https://cloudverg.com/products/vergproof/) | Audit evidence read from the live workspace and mapped to SOC 2, ISO 27001, PCI DSS, HIPAA, CIS and NIST CSF 2.0, with a public trust center. |
 | [VergCrew](https://cloudverg.com/products/vergcrew/) | One page to bring a person in or take them out across Google Workspace, Microsoft 365, GitHub, Slack and your own servers, with one record of what changed. |
 | [VergGate](https://cloudverg.com/products/verggate/) | Safe access for AI coding agents over MCP: each agent gets scoped, logged and revocable access to the servers, logs and read-only database queries you allow, off until you allow it. |
-
-Coming next, being built now: one-click open-source business apps (VergApps).
+| [VergApps](https://console.cloudverg.com/docs/apps) | Open-source business apps (Vaultwarden, Umami, Listmonk, Metabase, Twenty CRM) installed on your own servers with one click, each with single sign-on, a monitor, a certificate and backups. |
 
 Case study: [verg-console-case-study](https://github.com/markdeleapking/verg-console-case-study)
 
