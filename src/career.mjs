@@ -332,7 +332,7 @@ export const NOW = {
   updated: '2026-11-29',
   intro: "What I'm working on at the moment.",
   items: [
-    ['Building the Verg platform.', 'Products in one console for teams that run their own machines. They cover a private WireGuard network, access policy, monitoring, server health, transfer planning, infrastructure as code, source code kept in more than one place and compliance evidence.'],
+    ['Building the Verg platform.', 'Products in one console for teams that run their own machines. They cover a private WireGuard network, access policy, monitoring, server health, transfer planning, infrastructure as code, source code kept in more than one place, backups with restore tests and compliance evidence.'],
     ["Running CloudVerg's products.", "There are more than a dozen of them live, including ERPSav, Coprsetr, OneLifeVibe and PersonalAgent. AI agents do the engineering and I'm the one on call."],
     ['Writing.', 'Longer field guides on leading technology, bringing in AI agents safely, keeping security manageable and what boards should be asking. They go on the Writing page, and I post something shorter on LinkedIn most weeks.'],
     ['Meeting with boards and leadership teams.', 'Conversations about technology, security and AI at companies where they matter to the business.'],

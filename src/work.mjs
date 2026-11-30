@@ -87,7 +87,7 @@ export const STUDIES = [
   {
     slug: 'verg-console',
     title: 'Verg: networking, security and monitoring in one console',
-    kicker: 'Products on one platform for teams that run their own machines. They cover a WireGuard mesh, zero-trust policy, monitoring, server health, data-lane planning, cloud blueprints, source code kept in more than one place and compliance evidence.',
+    kicker: 'Products on one platform for teams that run their own machines. They cover a WireGuard mesh, zero-trust policy, monitoring, server health, data-lane planning, cloud blueprints, source code kept in more than one place, backups with restore tests and compliance evidence.',
     desc: 'The Verg console: VergMesh, VergShield, VergMind, VergVitals, VergRail, VergForge, VergVault and VergProof, tested on a Linux kernel with OpenTofu.',
     tag: 'Platform',
     live: ['console.cloudverg.com', 'https://console.cloudverg.com'],
