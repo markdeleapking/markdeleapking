@@ -1,7 +1,7 @@
 {
  "/": {
-  "hash": "76bf349c8cc01c16",
-  "modified": "2026-11-29"
+  "hash": "dc2a9be132f90aca",
+  "modified": "2026-11-30"
  },
  "/work/": {
   "hash": "5137b35dffe7acd6",
@@ -12,48 +12,48 @@
   "modified": "2026-11-29"
  },
  "/work/ai-native-engineering/": {
-  "hash": "63b1f3da31e105ee",
-  "modified": "2026-11-29"
+  "hash": "f4bc6c2e34010071",
+  "modified": "2026-11-30"
  },
  "/work/running-the-fleet/": {
-  "hash": "275c95f29d000fbc",
-  "modified": "2026-11-29"
+  "hash": "b745a69666809881",
+  "modified": "2026-11-30"
  },
  "/work/verg-console/": {
-  "hash": "2954b8076d499cd7",
-  "modified": "2026-11-29"
+  "hash": "ef13b761019a7c09",
+  "modified": "2026-11-30"
  },
  "/work/onelifevibe-platform/": {
-  "hash": "aec9d6ec9200c34e",
-  "modified": "2026-11-29"
+  "hash": "41199440dfe27707",
+  "modified": "2026-11-30"
  },
  "/work/personalagent/": {
-  "hash": "5e78138a86e56e3b",
-  "modified": "2026-11-29"
+  "hash": "1509fdfdfeaa33fb",
+  "modified": "2026-11-30"
  },
  "/work/erpsav/": {
-  "hash": "7669697532cad9c4",
-  "modified": "2026-11-29"
+  "hash": "9a34eea1a75e52f2",
+  "modified": "2026-11-30"
  },
  "/work/ai-senatus/": {
-  "hash": "d33908513ae73c54",
-  "modified": "2026-11-29"
+  "hash": "2682225fbf09a103",
+  "modified": "2026-11-30"
  },
  "/work/helpbless/": {
-  "hash": "6c031e19f295166d",
-  "modified": "2026-11-29"
+  "hash": "6e2509a10f1c8554",
+  "modified": "2026-11-30"
  },
  "/work/suddengone/": {
-  "hash": "8c108eeda5bfd76c",
-  "modified": "2026-11-29"
+  "hash": "85fff51de37d2712",
+  "modified": "2026-11-30"
  },
  "/resume/": {
-  "hash": "b64354b045383abd",
-  "modified": "2026-11-29"
+  "hash": "3c6959a9f36fb9f6",
+  "modified": "2026-11-30"
  },
  "/about/": {
-  "hash": "a5075c7d44f63cfb",
-  "modified": "2026-11-29"
+  "hash": "ea8e7d2ec5047c24",
+  "modified": "2026-11-30"
  },
  "/contact/": {
   "hash": "8fe3bfe730e5489a",
@@ -72,40 +72,40 @@
   "modified": "2026-11-29"
  },
  "/writing/leading-ai-agents/": {
-  "hash": "c70e0157aa475f07",
-  "modified": "2026-11-29"
+  "hash": "b23f77bd858d505e",
+  "modified": "2026-11-30"
  },
  "/writing/first-90-days/": {
-  "hash": "7ddb502a8492508c",
-  "modified": "2026-11-29"
+  "hash": "d54fce8bc5016e40",
+  "modified": "2026-11-30"
  },
  "/writing/regulated-technology/": {
-  "hash": "8beee74cc45031ca",
-  "modified": "2026-11-29"
+  "hash": "5d7123b95a90d99e",
+  "modified": "2026-11-30"
  },
  "/writing/industrial-cloud-migration/": {
-  "hash": "474b1a4bd481d696",
-  "modified": "2026-11-29"
+  "hash": "b3cfa22c9b6ffff3",
+  "modified": "2026-11-30"
  },
  "/writing/ai-spend-ceiling/": {
-  "hash": "7fedb124d7374747",
-  "modified": "2026-11-29"
+  "hash": "a9da49f7d3ef05ea",
+  "modified": "2026-11-30"
  },
  "/writing/small-releases/": {
-  "hash": "94d4b26dd9c064e1",
-  "modified": "2026-11-29"
+  "hash": "117306ad77336c72",
+  "modified": "2026-11-30"
  },
  "/writing/security-you-can-keep/": {
-  "hash": "ff47039ac2c79165",
-  "modified": "2026-11-29"
+  "hash": "0ea5fbfa83920ed0",
+  "modified": "2026-11-30"
  },
  "/writing/program-recovery/": {
-  "hash": "8c804bc4ad0f8d5b",
-  "modified": "2026-11-29"
+  "hash": "a6359a140cf0ee52",
+  "modified": "2026-11-30"
  },
  "/writing/board-technology-questions/": {
-  "hash": "5c3254dad0526ffb",
-  "modified": "2026-11-29"
+  "hash": "67b225f58e7baf55",
+  "modified": "2026-11-30"
  },
  "/advisory/": {
   "hash": "0f09b47b94a8d60d",
@@ -116,12 +116,12 @@
   "modified": "2026-11-29"
  },
  "/book/": {
-  "hash": "f353b4961f4a5860",
-  "modified": "2026-11-29"
+  "hash": "712482ff6034a045",
+  "modified": "2026-11-30"
  },
  "/brief/": {
-  "hash": "9081f6b2048574ba",
-  "modified": "2026-11-29"
+  "hash": "8e46a7f852af1c80",
+  "modified": "2026-11-30"
  },
  "/speaking/": {
   "hash": "87f584fffdee0267",
@@ -152,7 +152,7 @@
   "modified": "2026-11-29"
  },
  "/writing/numbers-i-watch/": {
-  "hash": "82259d83132ed06b",
-  "modified": "2026-11-29"
+  "hash": "5eeea8edfd88bd92",
+  "modified": "2026-11-30"
  }
 }

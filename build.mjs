@@ -158,7 +158,7 @@ mkdirSync(join(OUT, '.well-known'), { recursive: true });
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
 
 const pg = (path) => pages.find((p) => p.path === path);
-const line = (path) => `- [${pg(path).title.replace(/ \| Mark DeLeap King$/, '')}](${SITE.url}${path}): ${pg(path).description}`;
+const line = (path) => `- [${pg(path).title.replace(/ \| Mark King$/, '')}](${SITE.url}${path}): ${pg(path).description}`;
 const llms = `# ${SITE.name}
 
 > ${SITE.titleLine} Based in the United States and open to roles in any US city or remote.

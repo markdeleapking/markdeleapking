@@ -71,12 +71,12 @@ for (const [p, ts] of Object.entries(types)) if (/^\/writing\/[^/]+\/index\.html
 for (const p of ['/experience/index.html', '/leadership/index.html', '/writing/index.html', '/advisory/index.html', '/now/index.html']) if (!(types[p] || []).includes('BreadcrumbList')) bad(`${p}: missing BreadcrumbList`);
 const home = JSON.parse(readFileSync(join(DIST, 'index.html'), 'utf8').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 const person = home.mainEntity;
-if (person.name !== 'Mark DeLeap King' || person.alternateName || person.jobTitle !== 'Founder, CloudVerg' || person.worksFor.url !== 'https://cloudverg.com' || !Array.isArray(person.alumniOf) || person.alumniOf[0].name !== 'SPPU University' || person.sameAs.length !== 4 || !person.sameAs.includes('https://github.com/markdeleapking')) bad('home Person fields differ from the brief');
+if (person.name !== 'Mark King' || person.alternateName !== 'Mark DeLeap King' || person.familyName !== 'King' || person.jobTitle !== 'Founder, CloudVerg' || person.worksFor.url !== 'https://cloudverg.com' || !Array.isArray(person.alumniOf) || person.alumniOf[0].name !== 'SPPU University' || person.sameAs.length !== 4 || !person.sameAs.includes('https://github.com/markdeleapking')) bad('home Person fields differ from the brief');
 console.log(`json-ld: ${ld} blocks parsed`);
 
 // 4. Banned strings in everything text-like.
 const textFiles = files.filter((f) => ['.html', '.xml', '.txt', '.svg', '.css'].includes(extname(f)));
-const rules = [['em dash', /—/], ['en dash', /–/], ['Kubernetes', /Kubernetes/i], ['14-person', /14-person/i], ['pilot tenants', /pilot tenants/i], ['GTM engineering', /GTM engineering/i], ['250 (team size)', /\b250\b/], ['$370', /\$370/], ['AI Senatus', /AI Senatus/], ['AI senators', /AI senators/i], ['publicly traded', /publicly traded/i], ['Patent', /Patent/], ['alternateName', /alternateName/], ['team of five', /team of five/i], ['real checkouts', /real checkouts/i], ['payroll', /without a payroll|no payroll/i], ['$100', /\$100/], ['only employee', /only employee/i], ['Savitribai', /Savitribai/i], ['layoff', /layoff|laid off|position eliminated/i], ['solo framing', /\bsolo\b|as one person|one-person|only person on call/i], ['city', /Bay Area|San Francisco|Mumbai|San Ramon|Tracy/i], ['IPv4 address', /\b(?:\d{1,3}\.){3}\d{1,3}\b/], ['hostname/internal', /(?:contabo|hetzner|tailscale|\.internal\b|ssh )/i], ['personal email', /(?<!samarth\.mark)@(?:gmail|outlook|hotmail)\./i]];
+const rules = [['em dash', /—/], ['en dash', /–/], ['Kubernetes', /Kubernetes/i], ['14-person', /14-person/i], ['pilot tenants', /pilot tenants/i], ['GTM engineering', /GTM engineering/i], ['250 (team size)', /\b250\b/], ['$370', /\$370/], ['AI Senatus', /AI Senatus/], ['AI senators', /AI senators/i], ['publicly traded', /publicly traded/i], ['Patent', /Patent/], ['team of five', /team of five/i], ['real checkouts', /real checkouts/i], ['payroll', /without a payroll|no payroll/i], ['$100', /\$100/], ['only employee', /only employee/i], ['Savitribai', /Savitribai/i], ['layoff', /layoff|laid off|position eliminated/i], ['solo framing', /\bsolo\b|as one person|one-person|only person on call/i], ['city', /Bay Area|San Francisco|Mumbai|San Ramon|Tracy/i], ['IPv4 address', /\b(?:\d{1,3}\.){3}\d{1,3}\b/], ['hostname/internal', /(?:contabo|hetzner|tailscale|\.internal\b|ssh )/i], ['personal email', /(?<!samarth\.mark)@(?:gmail|outlook|hotmail)\./i]];
 for (const [name, re] of rules) {
   const hit = textFiles.filter((f) => re.test(readFileSync(f, 'utf8')));
   console.log(`grep ${name}: ${hit.length ? 'FOUND in ' + hit.map(rel).join(', ') : 'none'}`);
@@ -234,7 +234,7 @@ console.log('dates: case studies show an updated date that matches Article dateM
   const v = readFileSync(join(DIST, 'mark-deleap-king.vcf'), 'utf8');
   const lines = v.split('\r\n');
   if (!v.endsWith('\r\n') || /[^\r]\n/.test(v)) bad('vcf: lines must end with CRLF');
-  for (const need of ['BEGIN:VCARD', 'VERSION:3.0', 'FN:Mark DeLeap King', 'N:King;Mark;DeLeap;;', 'END:VCARD']) if (!lines.includes(need)) bad(`vcf: missing ${need}`);
+  for (const need of ['BEGIN:VCARD', 'VERSION:3.0', 'FN:Mark King', 'N:King;Mark;DeLeap;;', 'END:VCARD']) if (!lines.includes(need)) bad(`vcf: missing ${need}`);
   if (!lines.some((l) => l.startsWith('URL:https://markdeleapking.com/'))) bad('vcf: no site URL');
   if (lines.some((l) => Buffer.byteLength(l) > 75)) bad('vcf: a line exceeds 75 octets (not folded)');
   const unfolded = v.replace(/\r\n /g, '');
@@ -260,7 +260,7 @@ console.log('dates: case studies show an updated date that matches Article dateM
   const slugs = readdirSync(join(DIST, 'work')).filter((d) => existsSync(join(DIST, 'work', d, 'index.html')));
   const essays = existsSync(join(DIST, 'writing')) ? readdirSync(join(DIST, 'writing')).filter((d) => existsSync(join(DIST, 'writing', d, 'index.html'))) : [];
   if (!f.startsWith('<?xml') || !f.includes('xmlns="http://www.w3.org/2005/Atom"') || !/<link rel="self"/.test(f)) bad('feed: missing Atom basics');
-  if (!f.includes('<title>Mark DeLeap King: writing and case studies</title>')) bad('feed: title must be "Mark DeLeap King: writing and case studies"');
+  if (!f.includes('<title>Mark King: writing and case studies</title>')) bad('feed: title must be "Mark King: writing and case studies"');
   if (entries.length !== slugs.length + essays.length) bad(`feed: ${entries.length} entries for ${slugs.length} case studies and ${essays.length} essays`);
   for (const e of entries) {
     const [, kind, slug] = e.match(/<id>https:\/\/markdeleapking\.com\/(work|writing)\/([^/]+)\/<\/id>/) || [];
@@ -358,7 +358,7 @@ console.log('dates: case studies show an updated date that matches Article dateM
   const sm = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
   for (const [, loc] of sm.matchAll(/<loc>([^<]+)<\/loc>/g)) if (!full.includes(`## Page: ${loc}\n`)) bad(`llms-full: missing ${loc}`);
   if (/<[a-z][^>]*>/i.test(full)) bad('llms-full: HTML tags left in the text');
-  if (!full.includes('## Mark DeLeap King') || !full.includes('VergProof')) bad('llms-full: expected content missing');
+  if (!full.includes('## Mark King') || !full.includes('VergProof')) bad('llms-full: expected content missing');
   if (!readFileSync(join(DIST, 'llms.txt'), 'utf8').includes('/llms-full.txt')) bad('llms.txt: no link to llms-full.txt');
   console.log(`llms-full: ${(full.length / 1024).toFixed(0)} KB covering every sitemap page`);
 }
@@ -562,7 +562,7 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
     const a = box(rd(pg));
     const first = BYLINE.split('.')[0];
     if (!a) { bad(`${pg}: no author box`); continue; }
-    if (!/<img src="[^"]+" width="\d+" height="\d+" alt="Mark DeLeap King"/.test(a) || !a.includes('Mark DeLeap King</a>') || !a.includes(first)) bad(`${pg}: author box lacks photo, name or bio`);
+    if (!/<img src="[^"]+" width="\d+" height="\d+" alt="Mark King"/.test(a) || !a.includes('Mark King</a>') || !a.includes(first)) bad(`${pg}: author box lacks photo, name or bio`);
     for (const h of ['/experience/', '/about/', SITE.linkedin]) if (!a.includes(`href="${h}"`)) bad(`${pg}: author box does not link ${h}`);
     if (!a.includes('rel="author"')) bad(`${pg}: author box name link lacks rel=author`);
     if (!a.includes(`<p>${BYLINE.replace(/&/g, '&amp;')}</p>`)) bad(`${pg}: author box does not carry the short BYLINE`);
@@ -639,7 +639,7 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
     const h = readFileSync(f, 'utf8'); if (/<meta name="robots" content="noindex">/.test(h)) continue;
     const t = (h.match(/<title>([^<]+)<\/title>/) || [])[1].replace(/&amp;/g, '&'), d = (h.match(/<meta name="description" content="([^"]+)"/) || [])[1].replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
     tn++;
-    if (!/Mark DeLeap King/.test(t)) bad(`${rel(f)}: title lacks the name`);
+    if (!/Mark King/.test(t)) bad(`${rel(f)}: title lacks the name`);
     if (t.length > 62) bad(`${rel(f)}: title is ${t.length} characters`);
     if (d.length < 120 || d.length > 160) bad(`${rel(f)}: description is ${d.length} characters (want 120 to 160)`);
   }

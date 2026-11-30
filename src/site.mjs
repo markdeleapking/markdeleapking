@@ -1,7 +1,8 @@
 // Site-wide facts. Career copy comes only from content/profile.md.
 export const SITE = {
   url: 'https://markdeleapking.com',
-  name: 'Mark DeLeap King',
+  name: 'Mark King',
+  fullName: 'Mark DeLeap King', // legal full name; the book is published under it
   titleLine: 'Technology executive with more than 30 years across product, programs, engineering, IT, security, AI and operations. Founder of CloudVerg. Previously Google and GE Digital. Board and advisory.',
   jobTitle: 'Founder, CloudVerg',
   location: 'United States',

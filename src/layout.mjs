@@ -12,6 +12,12 @@ export function personLd() {
     '@type': 'Person',
     '@id': `${SITE.url}/#person`,
     name: SITE.name,
+    // One person, two spellings: the name used every day and the full name the book carries.
+    alternateName: SITE.fullName,
+    givenName: 'Mark',
+    additionalName: 'DeLeap',
+    familyName: 'King',
+    disambiguatingDescription: 'Technology executive and founder of CloudVerg, previously at Google and GE Digital',
     url: `${SITE.url}/`,
     image: `${SITE.url}${asset('img/mark-480.webp')}`,
     jobTitle: 'Founder, CloudVerg',
@@ -86,7 +92,7 @@ ${robots}<meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="alternate" type="application/atom+xml" title="Mark DeLeap King: writing and case studies" href="/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="Mark King: writing and case studies" href="/feed.xml">
 <link rel="stylesheet" href="${asset('site.css')}">
 ${(page.ld || []).map(ldTag).join('\n')}
 </head>

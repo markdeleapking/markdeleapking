@@ -79,7 +79,7 @@ export function home() {
 <p class="currently"><span class="lbl">Currently</span>${esc(HOME.currently)}</p>
 <p class="actions">${btn('/experience/', 'Experience')}${btn('/writing/', 'Writing', 'secondary')}${btn('/advisory/', 'Working with me', 'secondary')}${btn('/resume/', 'Resume', 'secondary')}</p>
 </div>
-<figure class="hero-photo"><div class="ring"><img src="${asset('img/mark-480.webp')}" srcset="${asset('img/mark-240.webp')} 240w, ${asset('img/mark-480.webp')} 480w" sizes="(min-width: 48rem) 22rem, 70vw" width="480" height="480" alt="Mark DeLeap King" fetchpriority="high" decoding="async"></div></figure>
+<figure class="hero-photo"><div class="ring"><img src="${asset('img/mark-480.webp')}" srcset="${asset('img/mark-240.webp')} 240w, ${asset('img/mark-480.webp')} 480w" sizes="(min-width: 48rem) 22rem, 70vw" width="480" height="480" alt="Mark King" fetchpriority="high" decoding="async"></div></figure>
 </section>
 <section class="wrap glance" aria-labelledby="glance-h"><h2 id="glance-h" class="mono-l">Career at a glance</h2><ul>${glance}</ul><p class="more-link"><a href="/experience/">Full experience</a></p></section>
 <section class="wrap proof-band" aria-label="At a glance"><ul class="proofs">${HOME.proof.map(([v, l]) => `<li><span class="pv">${esc(v)}</span><span class="pl">${esc(l)}</span></li>`).join('')}</ul></section>
@@ -115,10 +115,10 @@ ${sec('03', 'lead', 'How I lead', `<p class="sec-lead">Six rules I hold to in ev
 ${sec('04', 'writing', 'Writing', writing)}
 ${sec('05', 'contact', 'Working together', `${ways ? `<ul class="cards cards-3 ways">${ways}</ul>` : ''}<div class="cta"><p class="mono-l">Say hello</p><p>A short note with the context is plenty.</p><p class="actions">${btn('/contact/', 'Start a conversation')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/advisory/', 'Working with me', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</div>`)}`;
   return {
-    path: '/', title: 'Mark DeLeap King | Technology executive, founder and advisor',
-    description: 'Mark DeLeap King: technology executive with more than 30 years across product, programs, engineering, IT, security, AI and operations. Founder of CloudVerg, advisor, previously Google and GE Digital.',
+    path: '/', title: 'Mark King | Technology executive and founder of CloudVerg',
+    description: 'Mark King: technology executive with more than 30 years across product, programs, engineering, IT, security, AI and operations. Founder of CloudVerg, advisor, previously Google and GE Digital.',
     current: '/', og: 'og/home.png', bodyClass: 'is-home', body,
-    ld: [profilePageLd(`${SITE.url}/`, 'Mark DeLeap King', SITE.titleLine), websiteLd()],
+    ld: [profilePageLd(`${SITE.url}/`, 'Mark King', SITE.titleLine), websiteLd()],
   };
 }
 
@@ -126,8 +126,8 @@ export function rangePage() {
   const body = `<div class="wrap page-head hero-band"><p class="eyebrow">Disciplines and proof</p><h1>Range</h1><span class="rule" aria-hidden="true"></span><p class="lede">${esc(RANGE_INTRO)}</p></div>
 <div class="wrap block">${rangeCards(true)}<p class="actions">${btn('/work/', 'See the case studies')}${btn('/resume/', 'View resume', 'secondary')}${btn('/contact/', 'Send a message', 'secondary')}</p></div>`;
   return {
-    path: '/range/', title: 'Range | Mark DeLeap King',
-    description: 'Every discipline Mark DeLeap King has run, with proof: engineering leadership, AI, reliability, security, product, program delivery, IT, growth and more.',
+    path: '/range/', title: 'Range | Mark King',
+    description: 'Every discipline Mark King has run, with proof: engineering leadership, AI, reliability, security, product, program delivery, IT, growth and more.',
     current: '/range/', og: 'og/range.png', body,
     ld: [breadcrumbLd([['Home', '/'], ['Range', '/range/']])],
   };
@@ -139,10 +139,10 @@ export function workIndex() {
   const body = `<div class="wrap page-head hero-band"><p class="eyebrow">Case studies</p><h1>Work</h1><span class="rule" aria-hidden="true"></span><p class="lede">Case studies of products I designed, built and run, and of the way I run them. Each one covers the problem, what I built, the architecture, the trade-offs and what it shows about how I lead.</p></div>
 <div class="wrap block">${WORK_GROUPS.map(([h, slugs]) => `<h2 class="grp">${h}</h2><ul class="cards cards-wide">${slugs.map((x) => card(study(x))).join('')}</ul>`).join('')}</div>`;
   return {
-    path: '/work/', title: 'Work: case studies | Mark DeLeap King',
-    description: 'Case studies by Mark DeLeap King: AI-native engineering, running a platform with AI agents as the team, the Verg console, OneLifeVibe, PersonalAgent, ERPSav and more.',
+    path: '/work/', title: 'Work: case studies | Mark King',
+    description: 'Case studies by Mark King: AI-native engineering, running a platform with AI agents as the team, the Verg console, OneLifeVibe, PersonalAgent, ERPSav and more.',
     current: '/work/', og: 'og/work.png', body,
-    ld: [breadcrumbLd([['Home', '/'], ['Work', '/work/']]), itemListLd('Case studies by Mark DeLeap King', ORDER.map((x) => [`/work/${x}/`, study(x).title]))],
+    ld: [breadcrumbLd([['Home', '/'], ['Work', '/work/']]), itemListLd('Case studies by Mark King', ORDER.map((x) => [`/work/${x}/`, study(x).title]))],
   };
 }
 
@@ -153,7 +153,7 @@ function caseBody(s, idx) {
   const next = study(ORDER[(idx + 1) % ORDER.length]);
   return `<article class="wrap case">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a></nav>
-<p class="print-only print-src">Mark DeLeap King · markdeleapking.com/work/${s.slug}/ · linkedin.com/in/markdeleap</p>
+<p class="print-only print-src">Mark King · markdeleapking.com/work/${s.slug}/ · linkedin.com/in/markdeleap</p>
 <header class="page-head hero-band">
 <p class="eyebrow">${esc(s.tag)}</p>
 <h1>${esc(s.title)}</h1>
@@ -184,7 +184,7 @@ export function casePages() {
     const url = `${SITE.url}/work/${s.slug}/`;
     const words = [s.problem, s.built, s.decisions, s.leads].flat(2).join(' ').split(/\s+/).filter(Boolean).length;
     return {
-      path: `/work/${s.slug}/`, title: `${s.title} | Mark DeLeap King`, description: s.desc, current: '/work/', type: 'article', og: `og/case-${s.slug}.png`,
+      path: `/work/${s.slug}/`, title: `${s.title} | Mark King`, description: s.desc, current: '/work/', type: 'article', og: `og/case-${s.slug}.png`,
       body: caseBody(s, idx), study: s,
       ld: [{
         '@context': 'https://schema.org', '@type': 'Article', '@id': `${url}#article`, headline: s.title, description: s.desc, url,
@@ -214,7 +214,7 @@ export function resume() {
 <div class="r-end no-print"><p class="actions"><a class="btn btn-primary" href="${SITE.pdf}" download>Download the PDF</a>${btn('/contact/', 'Start a conversation', 'secondary')}</p><p>Email: ${mail()}. A one-page version for search firms and boards is the <a href="/brief/">executive brief</a> (<a href="${BRIEF_PDF}" download>PDF</a>).</p></div>
 </article>`;
   return {
-    path: '/resume/', title: 'Resume | Mark DeLeap King', description: 'Resume of Mark DeLeap King: technology executive across product, programs, engineering, IT, security and AI. CloudVerg, Google, GE Digital, Agennix. Download as PDF.',
+    path: '/resume/', title: 'Resume | Mark King', description: 'Resume of Mark King: technology executive across product, programs, engineering, IT, security and AI. CloudVerg, Google, GE Digital, Agennix. Download as PDF.',
     current: '/resume/', og: 'og/resume.png', bodyClass: 'is-resume', body,
     ld: [breadcrumbLd([['Home', '/'], ['Resume', '/resume/']])],
   };
@@ -223,24 +223,26 @@ export function resume() {
 // ---------- About ----------
 const bio = (label, paras) => `<details class="bio"><summary>${label}</summary><div class="bio-text">${paras.map((p) => `<p>${esc(p)}</p>`).join('')}</div></details>`;
 export function about() {
-  const body = `<div class="wrap page-head hero-band"><p class="eyebrow">About</p><h1>About Mark DeLeap King</h1><span class="rule" aria-hidden="true"></span><p class="lede">${esc(SITE.titleLine)}</p></div>
+  const body = `<div class="wrap page-head hero-band"><p class="eyebrow">About</p><h1>About Mark King</h1><span class="rule" aria-hidden="true"></span><p class="lede">${esc(SITE.titleLine)}</p></div>
 <div class="wrap about">
-<figure class="portrait"><img src="${asset('img/mark-480.webp')}" srcset="${asset('img/mark-240.webp')} 240w, ${asset('img/mark-480.webp')} 480w" sizes="(min-width: 48rem) 15rem, 12rem" width="480" height="480" alt="Mark DeLeap King" decoding="async"></figure>
+<figure class="portrait"><img src="${asset('img/mark-480.webp')}" srcset="${asset('img/mark-240.webp')} 240w, ${asset('img/mark-480.webp')} 480w" sizes="(min-width: 48rem) 15rem, 12rem" width="480" height="480" alt="Mark King" decoding="async"></figure>
 <div class="about-text">${ABOUT_STORY.map((p) => `<p>${esc(p)}</p>`).join('')}
+<p class="muted">My full name is ${esc(SITE.fullName)}, and that is the name on my book. Day to day I go by Mark King.</p>
 <p class="actions">${btn('/resume/', 'View resume')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/contact/', 'Send a message', 'secondary')}${SITE.email ? btn('mailto:' + esc(SITE.email), 'Email', 'secondary') : ''}</p></div>
 </div>
 <section class="wrap block"><h2>What I bring</h2><ul class="bring">${BRING.map(([h, t]) => `<li><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></section>
 <section class="wrap block" aria-labelledby="wt-h"><h2 id="wt-h">Working together</h2><p>I work with companies as an executive, as an advisor and on boards. What each looks like, and how to start, is on the <a href="/advisory/">working with me</a> page. I also speak with boards and leadership teams; see <a href="/speaking/">speaking and briefings</a>. If you would rather just talk, <a href="/contact/">start a conversation</a>.</p><p class="actions">${btn('/advisory/', 'Working with me')}${btn('/contact/', 'Start a conversation', 'secondary')}</p></section>
 <section class="wrap block"><h2>Education and credentials</h2><ul class="plain">${EDUCATION.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
 <section class="wrap block"><h2>Book</h2><p>${bookLine()}. <a href="/book/">About the book</a>, or <a href="${SITE.book}">find it on Amazon</a>.</p></section>
+<section class="wrap block" aria-labelledby="else-h"><h2 id="else-h">Where else to find me</h2><ul class="plain"><li><a href="${SITE.linkedin}" rel="me noopener">LinkedIn</a>: roles, posts and articles</li><li><a href="${SITE.github}" rel="me noopener">GitHub</a>: case studies and engineering samples</li><li><a href="${SITE.company}/about/" rel="me noopener">CloudVerg</a>: the company I founded</li><li><a href="${SITE.book}" rel="me noopener">Amazon</a>: my book, Perceptions &amp; Realities</li></ul></section>
 <section class="wrap block"><h2>Writing</h2><ul class="plain">${WRITING.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul><p><a href="/writing/">All essays and articles</a></p></section>
 <section class="wrap block bios" id="bios" aria-labelledby="bios-h"><h2 id="bios-h">Bios for introductions</h2><p class="muted">Three lengths, ready to copy for a program, a panel or an introduction.</p>${bio('Short', [SITE.titleLine])}${bio('Medium', [BIO_SHORT])}${bio('Long', LONG_BIO)}<p>For search firms and boards, the one-page <a href="/brief/">executive brief</a> (<a href="${BRIEF_PDF}" download>PDF</a>) covers the same ground.</p></section>
 <section class="wrap block"><h2>Company</h2><p>I founded and run <a href="${SITE.company}">CloudVerg</a>, a software company that builds and operates the products described in the <a href="/work/">case studies</a>.</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</section>`;
   return {
-    path: '/about/', title: 'About Mark DeLeap King | Technology executive and founder of CloudVerg',
-    description: 'About Mark DeLeap King: more than 30 years of technology leadership, SVP at a listed biopharmaceutical company, GE Digital and Google, then founder of CloudVerg, running live products with AI agents.',
+    path: '/about/', title: 'About Mark King | Technology executive and founder of CloudVerg',
+    description: 'About Mark King: more than 30 years of technology leadership, SVP at a listed biopharmaceutical company, GE Digital and Google, then founder of CloudVerg, running live products with AI agents.',
     current: '/about/', og: 'og/about.png', body,
-    ld: [profilePageLd(`${SITE.url}/about/`, 'About Mark DeLeap King', LONG_BIO[0]), breadcrumbLd([['Home', '/'], ['About', '/about/']])],
+    ld: [profilePageLd(`${SITE.url}/about/`, 'About Mark King', LONG_BIO[0]), breadcrumbLd([['Home', '/'], ['About', '/about/']])],
   };
 }
 
@@ -265,28 +267,28 @@ ${f('c-message', 'Message <span class="req">(required)</span>', '<textarea id="c
 ${SITE.email ? `<li><h2>Email</h2><p>${mail()}</p></li>` : ''}
 </ul></aside></div>`;
   return {
-    path: '/contact/', title: 'Contact Mark DeLeap King', description: 'Contact Mark DeLeap King with a message form, by LinkedIn message or through the CloudVerg contact page.',
+    path: '/contact/', title: 'Contact Mark King', description: 'Contact Mark King with a message form, by LinkedIn message or through the CloudVerg contact page.',
     current: '/contact/', og: 'og/contact.png', body, ld: [breadcrumbLd([['Home', '/'], ['Contact', '/contact/']])],
   };
 }
 
 export function contactSent() {
   return {
-    path: '/contact/sent/', title: 'Message sent | Mark DeLeap King', description: 'Your message was sent to Mark DeLeap King.', noindex: true, current: '/contact/',
+    path: '/contact/sent/', title: 'Message sent | Mark King', description: 'Your message was sent to Mark King.', noindex: true, current: '/contact/',
     body: `<div class="wrap page-head hero-band"><p class="eyebrow">Message sent</p><h1>Thank you</h1><span class="rule" aria-hidden="true"></span><p class="lede">Thank you. I reply within two working days.</p><p>While you wait:</p><ul class="nf-list"><li><a href="/mark-deleap-king.vcf" download type="text/vcard">Save my contact card</a>: name, title, site and LinkedIn in your address book</li><li><a href="/resume/">Download the resume</a>: two pages, also as a PDF</li><li><a href="/work/verg-console/">Read the Verg platform case study</a>: the work I would talk about first</li></ul><p class="actions">${btn('/', 'Home')}${btn(SITE.linkedin, 'Connect on LinkedIn', 'secondary')}</p></div>`,
   };
 }
 
 export function contactError() {
   return {
-    path: '/contact/error/', title: 'Message not sent | Mark DeLeap King', description: 'Your message could not be sent. Try again or use LinkedIn.', noindex: true, current: '/contact/',
+    path: '/contact/error/', title: 'Message not sent | Mark King', description: 'Your message could not be sent. Try again or use LinkedIn.', noindex: true, current: '/contact/',
     body: `<div class="wrap page-head hero-band"><p class="eyebrow">Message not sent</p><h1>That did not go through</h1><span class="rule" aria-hidden="true"></span><p class="lede">Your message could not be sent. A required field may have been empty or invalid, or too many messages came from your connection in a short time.</p><p>Please go back and try again in a little while, or message me on LinkedIn.</p><p class="actions">${btn('/contact/', 'Back to the form')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}</p></div>`,
   };
 }
 
 export function notFound() {
   return {
-    path: '/404.html', title: 'Page not found | Mark DeLeap King', description: 'That page does not exist. Go to the home page, the case studies or the resume.', noindex: true,
+    path: '/404.html', title: 'Page not found | Mark King', description: 'That page does not exist. Go to the home page, the case studies or the resume.', noindex: true,
     body: `<div class="wrap page-head"><p class="eyebrow">Error 404</p><h1>That page is not here</h1><p class="lede">The link may be old or mistyped. These are the pages most people come for:</p>
 <ul class="nf-list">
 <li><a href="/work/verg-console/">The Verg platform case study</a>: networking, security and monitoring in one console</li>

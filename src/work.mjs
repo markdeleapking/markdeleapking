@@ -5,7 +5,7 @@ export const STUDIES = [
     slug: 'ai-native-engineering',
     title: 'Leading AI agents as an engineering team',
     kicker: 'I lead engineering at CloudVerg with a team of AI agents. A planner writes the briefs, workers do most of the work, and the risky decisions stay with me.',
-    desc: 'Mark DeLeap King on leading AI agents as an engineering team, with written briefs, planner and worker models, review, cost routing and limits on what agents do alone.',
+    desc: 'Mark King on leading AI agents as an engineering team, with written briefs, planner and worker models, review, cost routing and limits on what agents do alone.',
     tag: 'AI leadership',
     img: null,
     problem: [
@@ -46,7 +46,7 @@ export const STUDIES = [
     slug: 'running-the-fleet',
     title: 'Keeping a dozen live products steady',
     kicker: 'A look at the mesh, the monitors, the deploy path and the cost ceilings that keep a founder-led platform calm.',
-    desc: 'How Mark DeLeap King runs a dozen live products with AI agents as the team, covering the WireGuard mesh, monitors, guarded deploys with rollback and AI spend caps.',
+    desc: 'How Mark King runs a dozen live products with AI agents as the team, covering the WireGuard mesh, monitors, guarded deploys with rollback and AI spend caps.',
     tag: 'Reliability',
     img: null,
     problem: [
