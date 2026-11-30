@@ -116,7 +116,7 @@ ${sec('04', 'writing', 'Writing', writing)}
 ${sec('05', 'contact', 'Working together', `${ways ? `<ul class="cards cards-3 ways">${ways}</ul>` : ''}<div class="cta"><p class="mono-l">Say hello</p><p>A short note with the context is plenty.</p><p class="actions">${btn('/contact/', 'Start a conversation')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/advisory/', 'Working with me', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</div>`)}`;
   return {
     path: '/', title: 'Mark King | Executive, advisor: business, product, technology',
-    description: 'Mark King, executive and advisor with 30+ years across business, product, technology, programs, process and security. Board work. Founder of CloudVerg.',
+    description: 'Mark King, executive and advisor with 30+ years across business, product, technology, programs, process and security. Ex-Google, ex-GE Digital.',
     current: '/', og: 'og/home.png', bodyClass: 'is-home', body,
     ld: [profilePageLd(`${SITE.url}/`, 'Mark King', SITE.titleLine), websiteLd()],
   };
@@ -239,8 +239,8 @@ export function about() {
 <section class="wrap block bios" id="bios" aria-labelledby="bios-h"><h2 id="bios-h">Bios for introductions</h2><p class="muted">Three lengths, ready to copy for a program, a panel or an introduction.</p>${bio('Short', [SITE.titleLine])}${bio('Medium', [BIO_SHORT])}${bio('Long', LONG_BIO)}<p>For search firms and boards, the one-page <a href="/brief/">executive brief</a> (<a href="${BRIEF_PDF}" download>PDF</a>) covers the same ground.</p></section>
 <section class="wrap block"><h2>Company</h2><p>I founded and run <a href="${SITE.company}">CloudVerg</a>, a software company that builds and operates the products described in the <a href="/work/">case studies</a>.</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</section>`;
   return {
-    path: '/about/', title: 'About Mark King | Executive, advisor and founder of CloudVerg',
-    description: 'About Mark King: more than 30 years of technology leadership, SVP at a listed biopharmaceutical company, GE Digital and Google, then founder of CloudVerg, running live products with AI agents.',
+    path: '/about/', title: 'About Mark King | Executive and advisor',
+    description: 'About Mark King: more than 30 years of technology leadership, SVP at a listed biopharmaceutical company, GE Digital and Google, and recent hands-on work building live products with AI agents.',
     current: '/about/', og: 'og/about.png', body,
     ld: [profilePageLd(`${SITE.url}/about/`, 'About Mark King', LONG_BIO[0]), breadcrumbLd([['Home', '/'], ['About', '/about/']])],
   };

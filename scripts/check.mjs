@@ -71,7 +71,7 @@ for (const [p, ts] of Object.entries(types)) if (/^\/writing\/[^/]+\/index\.html
 for (const p of ['/experience/index.html', '/leadership/index.html', '/writing/index.html', '/advisory/index.html', '/now/index.html']) if (!(types[p] || []).includes('BreadcrumbList')) bad(`${p}: missing BreadcrumbList`);
 const home = JSON.parse(readFileSync(join(DIST, 'index.html'), 'utf8').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 const person = home.mainEntity;
-if (person.name !== 'Mark King' || person.alternateName !== 'Mark DeLeap King' || person.familyName !== 'King' || person.jobTitle !== 'Founder, CloudVerg' || person.worksFor.url !== 'https://cloudverg.com' || !Array.isArray(person.alumniOf) || person.alumniOf[0].name !== 'SPPU University' || person.sameAs.length !== 7 || !person.sameAs.includes('https://x.com/markdeleapking') || !person.sameAs.includes('https://github.com/markdeleapking')) bad('home Person fields differ from the brief');
+if (person.name !== 'Mark King' || person.alternateName !== 'Mark DeLeap King' || person.familyName !== 'King' || person.jobTitle !== 'Executive and advisor' || person.worksFor.url !== 'https://cloudverg.com' || !Array.isArray(person.alumniOf) || person.alumniOf[0].name !== 'SPPU University' || person.sameAs.length !== 7 || !person.sameAs.includes('https://x.com/markdeleapking') || !person.sameAs.includes('https://github.com/markdeleapking')) bad('home Person fields differ from the brief');
 console.log(`json-ld: ${ld} blocks parsed`);
 
 // 4. Banned strings in everything text-like.

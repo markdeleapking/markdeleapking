@@ -4,7 +4,7 @@
 
 export const HOME = {
   positioning: "I've spent my career helping companies grow: shaping the product, running the programs and processes that deliver it, and keeping the technology and the business secure. These days that includes running CloudVerg, where AI agents are the engineering team. I review their work and hold the budget.",
-  currently: 'Running CloudVerg, building the Verg platform and writing about leadership, security and AI.',
+  currently: 'Building products with AI agents, writing about leadership, security and AI, and talking with companies about executive roles.',
   proof: [
     ['30+', 'years leading technology'],
     ['SVP', 'Technology at a publicly listed company'],
@@ -341,7 +341,7 @@ export const NOW = {
 };
 
 // Short byline for the author box on essays and case studies (the full bio stays on /about/ and /resume/).
-export const BYLINE = 'Mark King is an executive and advisor with more than 30 years across business, product, technology, programs, process and security. He was Senior Vice President, Technology at a publicly listed biopharmaceutical company, led a global engineering organization at GE Digital and engineering productivity for privacy, safety and security teams at Google, and founded CloudVerg.';
+export const BYLINE = 'Mark King is an executive and advisor with more than 30 years across business, product, technology, programs, process and security. He was Senior Vice President, Technology at a publicly listed biopharmaceutical company, led a global engineering organization at GE Digital and engineering productivity for privacy, safety and security teams at Google, and most recently built live software products with AI agents at CloudVerg.';
 
 // One-page executive brief for search firms, boards and hiring leaders (web page and PDF).
 export const BRIEF = {

@@ -3,8 +3,8 @@ export const SITE = {
   url: 'https://markdeleapking.com',
   name: 'Mark King',
   fullName: 'Mark DeLeap King', // legal full name; the book is published under it
-  titleLine: 'Executive and advisor with more than 30 years across business, product, technology, programs, process, security, AI and operations. Board and advisory. Founder of CloudVerg. Previously Google and GE Digital.',
-  jobTitle: 'Founder, CloudVerg',
+  titleLine: 'Executive and advisor with more than 30 years across business, product, technology, programs, process, security, AI and operations. Previously Google, GE Digital and Senior Vice President, Technology at a listed biopharmaceutical company. Board and advisory.',
+  jobTitle: 'Executive and advisor',
   location: 'United States',
   linkedin: 'https://www.linkedin.com/in/markdeleap/',
   linkedinShort: 'linkedin.com/in/markdeleap',

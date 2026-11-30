@@ -41,8 +41,8 @@ export const casesForEssay = (slug) => Object.keys(CASE_ESSAYS).filter((c) => CA
 // The on-page headline and summary keep their full wording.
 const N = ' | Mark King';
 export const SEO = {
-  '/': { description: 'Mark King, executive and advisor with 30+ years across business, product, technology, programs, process and security. Board work. Founder of CloudVerg.' },
-  '/about/': { title: 'About Mark King, executive and advisor', description: 'Mark King has led technology for more than 30 years: SVP at a listed biopharmaceutical company, GE Digital, Google, and now founder of CloudVerg.' },
+  '/': { description: 'Mark King, executive and advisor with 30+ years across business, product, technology, programs, process and security. Ex-Google, ex-GE Digital.' },
+  '/about/': { title: 'About Mark King, executive and advisor', description: 'Mark King has led technology for more than 30 years: SVP at a listed biopharmaceutical company, GE Digital, Google, and now building products at CloudVerg.' },
   '/advisory/': { description: 'Working with Mark King: executive roles, advisory and board work. What each looks like, who it fits, how an engagement runs and common questions.' },
   '/contact/': { description: 'Contact Mark King with the message form, by LinkedIn or through the CloudVerg contact page. Executive roles, advisory work and introductions are welcome.' },
   '/now/': { description: 'What Mark King is working on and thinking about right now: running CloudVerg, writing about leadership and AI, and talking with companies and boards.' },
