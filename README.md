@@ -1,6 +1,6 @@
 ## Mark King
 
-Technology executive with more than 30 years across product, programs, engineering, IT, security, AI and operations. Founder of [CloudVerg](https://cloudverg.com/). Previously Google and GE Digital. Board and advisory.
+Executive and advisor with more than 30 years across business, product, technology, programs, process, security, AI and operations. Previously Google, GE Digital and Senior Vice President, Technology at a listed biopharmaceutical company. Board and advisory. Most recently building live products hands-on at [CloudVerg](https://cloudverg.com/).
 
 I still build. Everything below is live, in production, and designed, shipped and operated by me with AI agents as the engineering team.
 
@@ -18,6 +18,7 @@ I still build. Everything below is live, in production, and designed, shipped an
 | [VergVitals](https://cloudverg.com/products/vergvitals/) | Disk, memory, services, containers and updates from every server, with full-disk forecasts. |
 | [VergRail](https://cloudverg.com/products/vergrail/) | Real throughput, round trip and loss between nodes, and transfer plans with time and egress cost. |
 | [VergForge](https://cloudverg.com/products/vergforge/) | OpenTofu for six clouds and a recipe for any Linux server, with guardrails and planned address ranges. |
+| [VergKeep](https://cloudverg.com/products/vergkeep/) | Encrypted backups of PostgreSQL and folders, kept on two or more of your own machines, with restore tests that report what came back. |
 | [VergVault](https://cloudverg.com/products/vergvault/) | Git repositories kept on two or more of your own machines over the private network, copied every five minutes, never forced and never deleted, with weekly checks and a restore check on demand. |
 | [VergProof](https://cloudverg.com/products/vergproof/) | Audit evidence read from the live workspace and mapped to SOC 2, ISO 27001, PCI DSS, HIPAA, CIS and NIST CSF. |
 
