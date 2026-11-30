@@ -39,7 +39,7 @@ export const GALLERY_META = {
   SuddenGone: { slug: 'suddengone', img: 'suddengone-desktop-640.webp' },
   Coprsetr: { img: 'gal-coprsetr-640.webp' },
   CloudVerg: { img: 'gal-cloudverg-1200.webp' },
-  VergMesh: { img: 'gal-vergmesh-640.webp' }, VergShield: { img: 'gal-vergshield-640.webp' }, VergMind: { img: 'gal-vergmind-640.webp' }, VergVitals: { img: 'gal-vergvitals-640.webp' }, VergRail: { img: 'gal-vergrail-640.webp' }, VergForge: { img: 'gal-vergforge-640.webp' }, VergProof: { img: 'gal-vergproof-640.webp' }, VergVault: { img: null }, VergKeep: { img: null },
+  VergMesh: { img: 'gal-vergmesh-640.webp' }, VergShield: { img: 'gal-vergshield-640.webp' }, VergMind: { img: 'gal-vergmind-640.webp' }, VergVitals: { img: 'gal-vergvitals-640.webp' }, VergRail: { img: 'gal-vergrail-640.webp' }, VergForge: { img: 'gal-vergforge-640.webp' }, VergProof: { img: 'gal-vergproof-640.webp' }, VergVault: { img: null }, VergLaunch: { img: null }, VergAI: { img: null }, VergFit: { img: null }, VergCert: { img: null }, VergShip: { img: null }, VergKeep: { img: null },
   WUUUH: { img: 'gal-wuuuh-640.webp' },
   TaskFamily: { img: null }, StoryChoose: { img: null }, SupportMeet: { img: null }, Introworth: { img: null },
 };
