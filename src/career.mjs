@@ -8,9 +8,9 @@ export const HOME = {
   proof: [
     ['30+', 'years leading technology'],
     ['SVP', 'Technology at a publicly listed company'],
-    ['2', 'companies founded'],
+    ['20+', 'years in senior leadership roles'],
     ['3', 'continents of delivery centers led at GE Digital'],
-    ['12+', 'live products I run today'],
+    ['12+', 'live products built hands-on with AI agents'],
   ],
   ways: [
     { h: 'Executive roles', t: "Leading technology, product and programs, security and operations, or AI. I've led a founding team, a listed company's technology and a global engineering organization.", href: '/advisory/#executive' },
@@ -346,7 +346,7 @@ export const BYLINE = 'Mark King is an executive and advisor with more than 30 y
 // One-page executive brief for search firms, boards and hiring leaders (web page and PDF).
 export const BRIEF = {
   lede: 'A one-page summary for search firms, nominating committees and hiring leaders.',
-  bio: 'Mark King has led technology for more than 30 years. As Senior Vice President, Technology at Agennix, a clinical-stage biopharmaceutical company publicly listed from 2009, he sat on the senior leadership team and answered for technology budgets, risk and compliance to the board, the auditors and the regulators. At GE Digital (now part of GE Vernova) he led a global engineering organization with delivery centers in North America, Europe and Asia, directed the migration of legacy industrial applications to cloud platform services and built its SRE and platform engineering functions. At Google he led engineering productivity for privacy, safety and security teams. He founded two companies: Sceptre, a software consultancy he ran profitably for seven years, and CloudVerg, which began as a technology advisory practice in 2014 and today runs more than a dozen live products built with AI agents as the engineering team.',
+  bio: 'Mark King has led technology for more than 30 years. As Senior Vice President, Technology at Agennix, a clinical-stage biopharmaceutical company publicly listed from 2009, he sat on the senior leadership team and answered for technology budgets, risk and compliance to the board, the auditors and the regulators. At GE Digital (now part of GE Vernova) he led a global engineering organization with delivery centers in North America, Europe and Asia, directed the migration of legacy industrial applications to cloud platform services and built its SRE and platform engineering functions. At Google he led engineering productivity for privacy, safety and security teams. Earlier he built and ran Sceptre, a software consultancy, profitably for seven years, and most recently he has been building live software products with AI agents as the engineering team.',
   scope: [
     ['CloudVerg', 'Founder and Principal Engineer', 'Jul 2023 to present', 'More than a dozen live products, platform, security, payments and AI operations. AI spend cut by more than 70 percent with no feature switched off.'],
     ['Google', 'Senior Engineering Leader (L7)', 'Dec 2022 to Jun 2023', 'Engineering productivity and reliability for privacy, safety and security teams; change failure rates down 35 percent.'],
@@ -356,7 +356,7 @@ export const BRIEF = {
     ['Sceptre Pvt. Ltd.', 'Founder and Principal', '1996 to 2003', 'Software consultancy for more than 40 clients, profitable for seven years, repeat business above 85 percent.'],
   ],
   matrix: [
-    ['Technology and digital strategy', 'SVP, Technology; Senior Director, Engineering; founder of two companies'],
+    ['Technology and digital strategy', 'SVP, Technology; Senior Director, Engineering; Senior Engineering Leader at Google'],
     ['Cybersecurity and resilience', 'Identity, zero trust, incident management, SRE functions at GE Digital and CloudVerg'],
     ['AI governance and adoption', 'Runs AI agents as an engineering team with spending limits and human approval for risky actions'],
     ['Regulated industries', 'Validated life sciences systems; formal change control for regulated industrial customers'],

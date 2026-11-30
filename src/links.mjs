@@ -138,7 +138,7 @@ export const TOPICS = [
   {
     slug: 'leadership', title: 'Technology leadership and governance',
     description: 'Mark King on leading technology: the first 90 days, rescuing programs, questions for a board, and how he sets direction and leads people.',
-    intro: "I judge myself by how well the people around me do. I have led technology as a Senior Vice President, led a global engineering organization, founded two companies and worked with boards on technology, security and AI. This is how I set direction, run programs and answer to a CEO and a board.",
+    intro: "I judge myself by how well the people around me do. I have led technology as a Senior Vice President, led a global engineering organization, built and ran a profitable consultancy and worked with boards on technology, security and AI. This is how I set direction, run programs and answer to a CEO and a board.",
     essays: ['first-90-days', 'program-recovery', 'board-technology-questions', 'numbers-i-watch'],
     cases: [],
     roles: ['agennix', 'ge-digital', 'advisory', 'sceptre'],
