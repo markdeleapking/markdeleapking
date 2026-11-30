@@ -22,12 +22,12 @@ I still build. Everything below is live, in production, and designed, shipped an
 | [VergFit](https://cloudverg.com/products/vergfit/) | Whether each server is the right size, and what a smaller plan at Hetzner, Contabo, OVHcloud or DigitalOcean would save. |
 | [VergForge](https://cloudverg.com/products/vergforge/) | OpenTofu for six clouds and a recipe for any Linux server, with guardrails and planned address ranges. |
 | [VergCert](https://cloudverg.com/products/vergcert/) | Every certificate your names serve, renewal warnings, and a watch on the public certificate logs for your domains. |
-| [VergShip](https://cloudverg.com/products/vergship/) | Signed operations and sealed secrets on your servers. The console can run no command on its own. |
+| [VergShip](https://cloudverg.com/products/vergship/) | Deploys apps from git onto your own servers with a health-checked switch and one-command rollback, plus signed operations and sealed secrets. The console can run no command on its own. |
 | [VergKeep](https://cloudverg.com/products/vergkeep/) | Encrypted backups of PostgreSQL and folders, kept on two or more of your own machines, with restore tests that report what came back. |
 | [VergVault](https://cloudverg.com/products/vergvault/) | Git repositories kept on two or more of your own machines over the private network, copied every five minutes, never forced and never deleted, with weekly checks and a restore check on demand. |
 | [VergProof](https://cloudverg.com/products/vergproof/) | Audit evidence read from the live workspace and mapped to SOC 2, ISO 27001, PCI DSS, HIPAA, CIS and NIST CSF 2.0, with a public trust center. |
 
-Coming next, being built now: app deploys from git on your own servers with a health-gated switch and one-click rollback, Heroku import, one-click open-source business apps (VergApps), safe scoped access for AI coding agents (VergGate), and one-click onboarding and offboarding across Google Workspace, GitHub, Slack and your servers (VergCrew).
+Coming next, being built now: Heroku import into VergShip, one-click open-source business apps (VergApps), safe scoped access for AI coding agents (VergGate), and one-click onboarding and offboarding across Google Workspace, GitHub, Slack and your servers (VergCrew).
 
 Case study: [verg-console-case-study](https://github.com/markdeleapking/verg-console-case-study)
 
