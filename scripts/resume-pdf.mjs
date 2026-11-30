@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join, extname } from 'node:path';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
-const require = createRequire(existsSync('/Users/meehirr/Projects/node_modules/playwright') ? '/Users/meehirr/Projects/node_modules/' : join(ROOT, 'node_modules/'));
+const require = createRequire(process.env.MDK_PW_DIR ? process.env.MDK_PW_DIR.replace(/\/?$/, '/') : existsSync('/Users/meehirr/Projects/node_modules/playwright') ? '/Users/meehirr/Projects/node_modules/' : join(ROOT, 'node_modules/'));
 const { chromium } = require('playwright');
 const types = { '.html': 'text/html', '.css': 'text/css', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png' };
 
@@ -23,7 +23,7 @@ const server = createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const port = server.address().port;
 // Long launch timeout: on a busy Mac the headless browser can take minutes to start.
-const browser = await chromium.launch({ channel: 'chromium', timeout: 600000 });
+const browser = await chromium.launch({ channel: process.env.MDK_PW_CHANNEL || 'chromium', timeout: 600000 });
 // Each print job: the page, the PDF name and the exact number of pages it must have.
 const JOBS = [
   { path: '/resume/', file: 'Mark-DeLeap-King-Resume.pdf', pages: 2 },

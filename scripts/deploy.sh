@@ -2,10 +2,17 @@
 # Deploys the committed, pushed HEAD of main to markdeleapking.com (host alias "cloudverg").
 #   scripts/deploy.sh            deploy
 #   scripts/deploy.sh rollback   switch back to the previous release
+#   scripts/deploy.sh --build-only   build, PDFs and checks on the build VM, copy dist/ to a temp folder, stop (no upload)
+# The build, the PDFs (Playwright + headless Chrome) and scripts/check.mjs run on the apps VM (ssh alias "ws", MDK_BUILD_HOST),
+# never on the Mac. The Mac only exports the commit, ships the source out and the finished dist/ back, then uploads it.
+# LOCAL_BUILD=1 builds on this machine instead (emergencies only).
 # Builds from a clean export of the commit (never the working tree), uploads a new release folder,
 # switches the "current" symlink atomically and keeps the last 5 releases.
 set -eu
 HOST=${MDK_HOST:-cloudverg}
+BUILD_HOST=${MDK_BUILD_HOST:-ws}
+BUILD_ONLY=0
+[ "${1:-}" = "--build-only" ] && BUILD_ONLY=1
 APP=/var/www/markdeleapking
 cd "$(dirname "$0")/.."
 
@@ -24,8 +31,30 @@ fi
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 git archive "$SHA" | tar -x -C "$TMP"
-(cd "$TMP" && nice node build.mjs && nice node scripts/resume-pdf.mjs && node scripts/check.mjs >/dev/null)
+if [ "${LOCAL_BUILD:-0}" = 1 ]; then
+  echo "LOCAL_BUILD=1: building on this machine"
+  (cd "$TMP" && nice node build.mjs && nice node scripts/resume-pdf.mjs && node scripts/check.mjs >/dev/null)
+else
+  # Remote build: ship the exported source to a per-run folder on the build VM, build there, pull dist/ back.
+  # Playwright is installed once per VM in ~/.cache/mdk-pw (no sudo); PDFs use the VM's system Chrome.
+  RB=.wsrun/mdk-$(echo "$SHA" | cut -c1-8)-$$
+  T0=$(date +%s)
+  trap 'rm -rf "$TMP"; ssh "$BUILD_HOST" "rm -rf $RB" >/dev/null 2>&1 || true' EXIT
+  ssh "$BUILD_HOST" "mkdir -p $RB && ( [ -d ~/.cache/mdk-pw/node_modules/playwright ] || { mkdir -p ~/.cache/mdk-pw && cd ~/.cache/mdk-pw && { [ -f package.json ] || npm init -y >/dev/null; } && nice npm i --no-audit --no-fund playwright@1.64 >/dev/null; } )"
+  git archive "$SHA" | ssh "$BUILD_HOST" "tar -x -C $RB"
+  ssh "$BUILD_HOST" "set -e; cd $RB; export MDK_PW_DIR=\$HOME/.cache/mdk-pw MDK_PW_CHANNEL=chrome
+    nice -n 5 node build.mjs && nice -n 5 node scripts/resume-pdf.mjs && node scripts/check.mjs >/dev/null"
+  rm -rf "$TMP/dist"
+  rsync -az "$BUILD_HOST:$RB/dist/" "$TMP/dist/"
+  echo "remote build on $BUILD_HOST done in $(( $(date +%s) - T0 ))s"
+fi
 echo "$SHA" > "$TMP/dist/REVISION"
+if [ "$BUILD_ONLY" = 1 ]; then
+  OUT=${MDK_BUILD_OUT:-${TMPDIR:-/tmp}/mdk-build-$(echo "$SHA" | cut -c1-8)}
+  rm -rf "$OUT"; cp -R "$TMP/dist" "$OUT"
+  echo "build-only: dist copied to $OUT (nothing uploaded)"
+  exit 0
+fi
 
 REL=$(date -u +%Y%m%d%H%M%S)-$(echo "$SHA" | cut -c1-8)
 rsync -az --delete "$TMP/dist/" "$HOST:$APP/releases/$REL/"
