@@ -87,7 +87,7 @@ export const STUDIES = [
   {
     slug: 'verg-console',
     title: 'Verg: networking, security and monitoring in one console',
-    kicker: 'Products on one platform for teams that run their own machines. They cover a first-day setup checklist, an assistant that finds and fixes issues, a WireGuard mesh, zero-trust policy, monitoring and on-call, server health, data-lane planning, server sizing, cloud blueprints, certificates, signed operations, source code kept in more than one place, backups with restore tests and compliance evidence.',
+    kicker: 'Products on one platform for teams that run their own machines. They cover a first-day setup checklist, an assistant that finds and fixes issues, a WireGuard mesh, zero-trust policy, monitoring and on-call, server health, data-lane planning, server sizing, cloud blueprints, certificates, signed operations, source code kept in more than one place, backups with restore tests, compliance evidence, one-step onboarding and offboarding of people, and scoped access for AI coding agents.',
     desc: 'The Verg console: network, access policy, on-call, server health, certificates, backups and audit evidence, tested on a Linux kernel with OpenTofu.',
     tag: 'Platform',
     live: ['console.cloudverg.com', 'https://console.cloudverg.com'],
@@ -95,7 +95,7 @@ export const STUDIES = [
     problem: [
       'A team that runs its own machines often ends up with a VPN tool, a firewall rule set, an uptime service, a spreadsheet for data transfers and some infrastructure code. None of them knows about the others, and when something breaks nobody can say which change caused it. The people on call pay for that.',
       'I know that kind of fleet well, so I built one console that treats the network, the rules, the monitoring and the changes as one system. It is a real multi-region setup, with servers in several countries and a laptop in one mesh.',
-      'Being built now and not yet available: one-click open-source business apps (VergApps), safe access for AI coding agents (VergGate) and one-step onboarding and offboarding of people (VergCrew).',
+      'Being built now and not yet available: one-click open-source business apps (VergApps).',
     ],
     built: [
       ['VergLaunch.', 'A free first-day checklist for a new company: DNS, email authentication, GitHub organization rules, a private network and monitors, with guided steps for the parts that must stay with a person.'],
@@ -112,6 +112,8 @@ export const STUDIES = [
       ['VergVault.', 'Keeps git repositories on two or more of your own Linux machines on the private mesh: a primary and copies, refreshed over the private network every 5 minutes by fast-forward only, never forced and never deleted. A diverged branch is left alone and reported. Push keys can run git and nothing else. A weekly git fsck runs on every copy, and stale, behind, diverged, damaged and mirror problems open VergMind incidents. Verify a restore clones every repository into a temporary folder, runs git fsck, matches it with the copy and deletes the clone. Push-only mirrors to GitHub or GitLab are built in.'],
       ['VergKeep.', 'Backups of PostgreSQL databases (one dump per database, native or Docker) and folders on Linux machines. Copies stay on two or more of your own machines, reached over the private mesh. Each backup is encrypted with a key made on the source that never leaves it, so the console never holds it. It keeps daily, weekly and monthly copies with a 7-day hold on the storage machines, opens a VergMind incident when a backup is late or fails, and restores copies into a throwaway server or folder with no network on a schedule or on demand, reporting the tables, rows or files that came back.'],
       ['VergProof.', 'Compliance evidence read from what is running, mapped to SOC 2, ISO 27001, PCI DSS, HIPAA and the CIS Controls. Questionnaire answers come from the same facts, and access reviews finish with an evidence pack an auditor can check.'],
+      ['VergCrew.', 'One page to bring a person in or take them out across Google Workspace, Microsoft 365, GitHub, Slack and your own servers, with one record of what changed.'],
+      ['VergGate.', 'Safe access for AI coding agents over MCP: each agent gets scoped, logged and revocable access to the servers, logs and read-only database queries you allow, off until you allow it.'],
     ],
     diagram: {
       title: 'How the console and the agents fit together',
