@@ -1,40 +1,36 @@
 # LinkedIn article: Cloudverg Console demo (draft 2026-11-26)
 
-Author: Mark DeLeap King (linkedin.com/in/markdeleap). Cover image: promo-video/explainer/out/vergdemo-thumb.jpg.
-Rules: author name Mark King (owner 2026-11-26); no em dashes, no city, no headcount, no dollar figures, human voice. Links filled in after upload.
+Author: Mark King (linkedin.com/in/markdeleap). Cover image: promo-video/explainer/out/vergdemo-thumb.jpg.
+Rules: author name Mark King (owner 2026-11-26); no em dashes, no AI patterns (owner 2026-11-29: plain human voice, contractions, no slogans, no bold labels), no city, no headcount, no dollar figures, human voice. Links: CloudVerg -> https://cloudverg.com/, Cloudverg Console -> /products/console/, each product -> /products/<name>/ (owner 2026-11-29). Never say it runs on or inside the author's own company (owner 2026-11-29); describe a real, live multi-region setup.
 
 ## Title
-I filmed a full demo of Cloudverg Console inside the workspace that runs my own company
+Cloudverg Console demo: a real setup across four countries
 
 ## Body
-Most companies I have worked with run their network with five tools that never talk to each other. A VPN. Firewall rules written by hand. An uptime checker. A server dashboard. And a spreadsheet that someone updates the week before the audit.
+I've spent a lot of my career watching teams run their servers with a handful of tools that don't know about each other. The VPN is one product, the firewall rules sit in a text file, uptime checks live somewhere else, and when an auditor shows up someone builds a spreadsheet by hand.
 
-Each tool knows a slice. None of them can tell you that an outage started four minutes after a firewall rule changed. None of them can show an auditor the access you really run, rather than the access someone wrote down.
+That's the problem I wanted to fix with Cloudverg Console at CloudVerg. This week I recorded a ten minute walkthrough of it running on a real setup, with servers in Germany, France and Finland on two hosting providers, a Mac in the United States, and a set of public websites on top. Nothing in it is a mockup.
 
-That gap is why I built Cloudverg Console, and this week I recorded a full demo of it. Not in a staged account: in the workspace that runs CloudVerg itself, with servers in Germany, France and Finland, my own Mac, and every website we operate.
+You can watch it here: https://youtu.be/O629VyUkZgk
 
-Watch it here: https://youtu.be/_-X0x16xgEg
+Here's a quick tour of what's in it.
 
-Here is what you will see, product by product.
+VergMesh connects the machines into one private WireGuard network. Each machine creates its own keys, so the console only ever sees the public half. Servers join with one command and phones join by scanning a QR code. If two machines can't reach each other directly, traffic goes through a hub and the log says why.
 
-**VergMesh, the private network.** Servers, laptops and phones join one WireGuard network. Every node makes its own keys on the machine, so the console only ever holds public keys and cannot read traffic. A server joins with one command; a phone joins with a link and a QR code. Each node gets a setup checklist that says exactly what is left to do. When two machines cannot connect directly, the mesh routes them through a hub and writes down why.
+VergShield is the firewall policy. You write the rules in plain text and put tests next to them, things like "the worker never gets SSH on the mail server". If a change breaks a test, it won't publish. You can run it in watch mode first to see what would be blocked before you turn enforcement on.
 
-**VergShield, who may reach what.** One short policy in words a person can read, with tests underneath: statements that must stay true, like "the worker never gets a shell on the mail server". If an edit breaks a test, publishing is refused. The policy compiles into nftables on every node, starts in watch mode, then enforces. There is a simulator, rules suggested from dropped traffic, temporary access that closes itself, a daily exposure scan from the internet, one click rollback and a zero trust posture score against the CISA maturity model.
+VergMind watches websites, ports, certificates, DNS and backup check-ins, from outside and from inside the network. When something goes wrong, the incident page shows what changed in the half hour before it, which is usually where the answer is.
 
-**VergMind, monitoring that explains.** Websites, APIs, ports, certificates, DNS and check-ins from backups, from outside and from inside the private network. Every node measures every other node every thirty seconds. When something breaks, the incident lists what changed in the thirty minutes before it. In my experience that one list saves more time in an outage than any dashboard.
+VergVitals tracks disk, memory, load and pending updates on each server without installing anything extra. In the video it flags a disk that will fill up in about five days.
 
-**VergVitals, server health with nothing extra to install.** Disk, memory, load, failed services, pending updates and restarts, worst first, with a forecast. In the film it warns that my own Mac's disk will be full in about five days. It is right: that is the machine this film was rendered on.
+VergRail measures the real path between two machines before you move a lot of data, so you know how long a big copy will take and what the egress will cost.
 
-**VergRail, big data on a measured path.** For training data headed to GPUs or database copies between regions: real throughput, round trip, loss, the packet size that fits, and what the move will cost in egress before you start.
+VergForge writes OpenTofu for a new cloud network whose gateway joins the mesh on first boot, and it picks an address range that doesn't clash with anything you already run.
 
-**VergForge, cloud networks as code.** Readable OpenTofu for a new network, firewall, gateway and routes, in an address range that collides with nothing you already run. The gateway joins the mesh on first boot. Six clouds, plus any Linux server.
+VergProof turns all of this into audit evidence mapped to SOC 2, ISO 27001, HIPAA, PCI DSS and a few other frameworks. It also shows what's missing. The workspace in the video hasn't done its first access review yet, and it says so.
 
-**VergProof, audit evidence from what you really run.** Twenty seven controls checked against live facts and mapped to SOC 2, ISO 27001, PCI DSS, HIPAA, CIS, NIST CSF 2.0 and the CISA performance goals. It is honest: my own workspace has not signed its first access review yet, so it says "not met" and shows how to fix it. Questionnaire answers, signed access reviews, an evidence pack with a hash of every file, and read-only auditor links.
+I built these as one product because they share the same data. Open a server and you see its rules, its health and its checks in one place, and an incident already knows which change came right before it.
 
-The part I care about most is that it is one system. Open any server and you see its rules, its health, the checks that watch it and the data lanes that use it on a single page. The incident knows the change that came before it. The audit evidence is read from the same facts you operate on.
+There's a free plan, and new workspaces get 14 days of the Team plan without a card. I wrote up the walkthrough with chapter links here: https://cloudverg.com/insights/cloudverg-console-demo/
 
-Every plan includes all seven products, there is a free plan, and a new workspace gets fourteen days of the Team plan with no card. The written walkthrough with chapter links is on our site: https://cloudverg.com/insights/cloudverg-console-demo/
-
-If you run servers across more than one cloud or office, I would like to hear which of those five tools you would retire first.
-
-#DevOps #NetworkSecurity #ZeroTrust #SRE #PlatformEngineering #WireGuard #SOC2
+If you're running servers in more than one place, I'd like to know which tool you'd drop first.
