@@ -17,7 +17,7 @@ export function personLd() {
     givenName: 'Mark',
     additionalName: 'DeLeap',
     familyName: 'King',
-    disambiguatingDescription: 'Technology executive and founder of CloudVerg, previously at Google and GE Digital',
+    disambiguatingDescription: 'Executive and advisor across business, product, technology, programs and security; founder of CloudVerg, previously at Google and GE Digital',
     url: `${SITE.url}/`,
     image: `${SITE.url}${asset('img/mark-480.webp')}`,
     jobTitle: 'Founder, CloudVerg',
@@ -28,8 +28,8 @@ export function personLd() {
     // The occupation as a standard code, so search engines and AI agents can match the profile to executive roles.
     hasOccupation: {
       '@type': 'Occupation',
-      name: 'Technology executive',
-      description: 'Product, programs, engineering, IT, security, AI and operations. Board and advisory.',
+      name: 'Executive and advisor',
+      description: 'Business, product, technology, programs, process, security, AI and operations. Board and advisory.',
       occupationalCategory: { '@type': 'CategoryCode', codeValue: '11-3021.00', name: 'Computer and Information Systems Managers', inCodeSet: { '@type': 'CategoryCodeSet', name: 'O*NET-SOC', url: 'https://www.onetcenter.org/taxonomy.html' } },
       skills: SKILLS_CORE.join(', '),
     },
@@ -110,7 +110,7 @@ ${page.body}
 </main>
 <footer class="site-foot">
 <div class="wrap foot-in">
-<p><strong>${SITE.name}</strong><br>Technology executive across product, programs, engineering, IT, security, AI and operations. Board and advisory.</p>
+<p><strong>${SITE.name}</strong><br>Executive and advisor across business, product, technology, programs, process, security, AI and operations. Board and advisory.</p>
 <ul>
 <li><a href="${SITE.linkedin}" rel="me">LinkedIn</a></li>
 <li><a href="${SITE.github}" rel="me">GitHub</a></li>

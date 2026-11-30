@@ -41,12 +41,12 @@ export const casesForEssay = (slug) => Object.keys(CASE_ESSAYS).filter((c) => CA
 // The on-page headline and summary keep their full wording.
 const N = ' | Mark King';
 export const SEO = {
-  '/': { description: 'Mark King is a technology executive with 30+ years in product, programs, engineering, IT, security and AI. Founder of CloudVerg and advisor, ex-Google.' },
-  '/about/': { title: 'About Mark King, technology executive', description: 'Mark King has led technology for more than 30 years: SVP at a listed biopharmaceutical company, GE Digital, Google, and now founder of CloudVerg.' },
+  '/': { description: 'Mark King, executive and advisor with 30+ years across business, product, technology, programs, process and security. Board work. Founder of CloudVerg.' },
+  '/about/': { title: 'About Mark King, executive and advisor', description: 'Mark King has led technology for more than 30 years: SVP at a listed biopharmaceutical company, GE Digital, Google, and now founder of CloudVerg.' },
   '/advisory/': { description: 'Working with Mark King: executive roles, advisory and board work. What each looks like, who it fits, how an engagement runs and common questions.' },
   '/contact/': { description: 'Contact Mark King with the message form, by LinkedIn or through the CloudVerg contact page. Executive roles, advisory work and introductions are welcome.' },
   '/now/': { description: 'What Mark King is working on and thinking about right now: running CloudVerg, writing about leadership and AI, and talking with companies and boards.' },
-  '/resume/': { description: 'Resume of Mark King, technology executive across product, programs, engineering, IT, security and AI. CloudVerg, Google, GE Digital, Agennix.' },
+  '/resume/': { description: 'Resume of Mark King, executive across business, product, technology, programs, security and AI. CloudVerg, Google, GE Digital, Agennix.' },
   '/work/': { title: 'Case studies by Mark King', description: 'Case studies by Mark King: AI-native engineering, running a platform with AI agents, the Verg console, OneLifeVibe, PersonalAgent, ERPSav and more.' },
   '/work/ai-native-engineering/': { description: 'Mark King on leading AI agents as an engineering team: briefs, planner and worker models, review, cost routing and limits on what agents do alone.' },
   '/work/running-the-fleet/': { description: 'How Mark King runs a dozen live products with AI agents as the team: a private mesh, monitors, guarded deploys with rollback and spend caps on AI.' },

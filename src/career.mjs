@@ -341,7 +341,7 @@ export const NOW = {
 };
 
 // Short byline for the author box on essays and case studies (the full bio stays on /about/ and /resume/).
-export const BYLINE = 'Mark King is a technology executive with more than 30 years in technology leadership. He was Senior Vice President, Technology at a publicly listed biopharmaceutical company, led a global engineering organization at GE Digital and engineering productivity for privacy, safety and security teams at Google, and founded CloudVerg.';
+export const BYLINE = 'Mark King is an executive and advisor with more than 30 years across business, product, technology, programs, process and security. He was Senior Vice President, Technology at a publicly listed biopharmaceutical company, led a global engineering organization at GE Digital and engineering productivity for privacy, safety and security teams at Google, and founded CloudVerg.';
 
 // One-page executive brief for search firms, boards and hiring leaders (web page and PDF).
 export const BRIEF = {
