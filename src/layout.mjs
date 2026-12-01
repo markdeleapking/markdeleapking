@@ -94,6 +94,7 @@ ${robots}<meta name="color-scheme" content="light dark">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="alternate" type="application/atom+xml" title="Mark King: writing and case studies" href="/feed.xml">
+<link rel="alternate" type="application/json" title="The record as data (JSON Resume)" href="/resume.json">
 <link rel="stylesheet" href="${asset('site.css')}">
 ${(page.ld || []).map(ldTag).join('\n')}
 </head>

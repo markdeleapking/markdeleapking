@@ -4,6 +4,7 @@ import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, ex
 import { dirname, join, extname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, BIO_SHORT, LOOKING_FOR, EXPERIENCE } from './src/site.mjs';
+import { resumeJson } from './src/resumejson.mjs';
 import { A, render } from './src/layout.mjs';
 import { allPages } from './src/pages.mjs';
 import { STUDIES, ORDER } from './src/work.mjs';
@@ -207,8 +208,11 @@ ${SITE.email ? `\n## Contact\n\n- Email: ${SITE.email}\n` : ''}
 - [Executive brief (PDF)](${SITE.url}/Mark-DeLeap-King-Executive-Brief.pdf): the one-page brief for search firms and boards
 - [Reference sheet (PDF)](${SITE.url}/Mark-King-Reference-Sheet.pdf): the one-page reference sheet
 - [Contact card (vCard)](${SITE.url}/mark-deleap-king.vcf)
+- [The record as data (JSON Resume)](${SITE.url}/resume.json)
 `;
 writeFileSync(join(OUT, 'llms.txt'), llms);
+// Machine-readable record for hiring tools and AI agents (JSON Resume format).
+writeFileSync(join(OUT, 'resume.json'), JSON.stringify(resumeJson(), null, 2) + '\n');
 
 // llms-full.txt (llmstxt.org): the visible text of every indexable page as Markdown, generated from the built HTML.
 {

@@ -120,7 +120,17 @@ console.log(`home weight: ${(weight / 1024).toFixed(0)} KB (html + css + ${imgRe
 if (weight > 650 * 1024) bad('home page over 650 KB');
 
 // 6. Required files and the contact constant.
-for (const p of ['404.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'favicon.svg', 'og/home.png', 'og/generic.png', 'og/case-verg-console.png', 'Mark-DeLeap-King-Resume.pdf', 'Mark-DeLeap-King-Executive-Brief.pdf']) if (!existsSync(join(DIST, p))) bad(`missing ${p}`);
+for (const p of ['404.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'resume.json', 'favicon.svg', 'og/home.png', 'og/generic.png', 'og/case-verg-console.png', 'Mark-DeLeap-King-Resume.pdf', 'Mark-DeLeap-King-Executive-Brief.pdf']) if (!existsSync(join(DIST, p))) bad(`missing ${p}`);
+
+// resume.json (JSON Resume): valid JSON, six roles, the full name, no placeholder values left undefinable.
+{
+  const rj = JSON.parse(readFileSync(join(DIST, 'resume.json'), 'utf8'));
+  if (rj.schemaVersion !== 'v1.0.0' || rj.basics?.name !== 'Mark DeLeap King' || !rj.basics?.url) bad('resume.json: basics wrong');
+  if (!Array.isArray(rj.work) || rj.work.length !== 6 || !rj.work.every((w) => w.name && w.position && w.startDate)) bad('resume.json: work entries incomplete');
+  if (rj.work[0].position !== 'Senior Leader' || rj.work[0].endDate) bad('resume.json: current role wrong');
+  if (!Array.isArray(rj.education) || rj.education.length < 5) bad('resume.json: education missing');
+  if (!JSON.stringify(rj).includes('/mark-king.jpg')) bad('resume.json: portrait missing');
+}
 const robots = readFileSync(join(DIST, 'robots.txt'), 'utf8');
 if (/Disallow:\s*\S/.test(robots)) bad('robots.txt disallows something');
 const isIndexable = (f) => !f.endsWith('404.html') && !/<meta name="robots" content="noindex">/.test(readFileSync(f, 'utf8'));
