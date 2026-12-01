@@ -11,6 +11,7 @@ import { STUDIES, ORDER } from './src/work.mjs';
 import { caseDates } from './src/dates.mjs';
 import { ESSAYS } from './src/writing.mjs';
 import { TOPICS } from './src/links.mjs';
+import { PROOF } from './src/content/proof.mjs';
 
 // The one place to set a public contact address. Leave empty until the owner chooses one:
 // when non-empty it renders a mailto link on home, about and contact, and adds email to the JSON-LD.
@@ -85,7 +86,8 @@ cpSync(join(ROOT, 'api/contact.php'), join(OUT, 'api/contact.php'));
 
 const today = new Date().toISOString().slice(0, 10);
 const indexable = pages.filter((p) => !p.noindex);
-writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${indexable.map((p) => `<url><loc>${SITE.url}${p.path}</loc><lastmod>${pageDates[p.path]?.modified || today}</lastmod>${p.path === '/' || p.path === '/about/' ? `<image:image><image:loc>${SITE.url}/mark-king.jpg</image:loc></image:image>` : ''}</url>`).join('\n')}\n</urlset>\n`);
+const feedLocs = ['/work.json', '/work/feed.xml'].map((p) => `<url><loc>${SITE.url}${p}</loc><lastmod>${PROOF[0].date}</lastmod></url>`).join('\n');
+writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${indexable.map((p) => `<url><loc>${SITE.url}${p.path}</loc><lastmod>${pageDates[p.path]?.modified || today}</lastmod>${p.path === '/' || p.path === '/about/' ? `<image:image><image:loc>${SITE.url}/mark-king.jpg</image:loc></image:image>` : ''}</url>`).join('\n')}\n${feedLocs}\n</urlset>\n`);
 
 // Every crawler is welcome, AI crawlers included.
 // IndexNow key file (Bing and other IndexNow engines); the key is public by design.
@@ -143,6 +145,32 @@ writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify({
   writeFileSync(join(OUT, 'feed.xml'), `<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>${x(SITE.name)}: writing and case studies</title><subtitle>${x(SITE.titleLine)}</subtitle><link rel="self" type="application/atom+xml" href="${SITE.url}/feed.xml"/><link rel="alternate" type="text/html" href="${SITE.url}/writing/"/><id>${SITE.url}/feed.xml</id><updated>${stamp(newest)}</updated><author><name>${x(SITE.name)}</name><uri>${SITE.url}/</uri></author>\n${entries}\n</feed>\n`);
 }
 
+// Proof of work: one list (src/content/proof.mjs) renders /proof/, /work.json (JSON Feed 1.1) and /work/feed.xml (Atom).
+// Generating all three at build time is what keeps the page and the feeds in step.
+{
+  const newest = PROOF[0].date;
+  writeFileSync(join(OUT, 'work.json'), JSON.stringify({
+    version: 'https://jsonfeed.org/version/1.1',
+    title: 'Mark King: proof of work',
+    home_page_url: `${SITE.url}/proof/`,
+    feed_url: `${SITE.url}/work.json`,
+    description: 'A dated record of the work Mark King has shipped, with a link to each live page.',
+    language: 'en',
+    items: PROOF.map((e) => ({
+      id: `${SITE.url}/proof/#${e.id}`,
+      url: e.url,
+      title: e.title,
+      content_text: e.what,
+      summary: e.what,
+      date_published: `${e.date}T00:00:00Z`,
+      tags: e.tags,
+    })),
+  }, null, 1) + '\n');
+  const x = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const entries = PROOF.map((e) => `<entry><title>${x(e.title)}</title><link rel="alternate" type="text/html" href="${x(e.url)}"/><id>${SITE.url}/proof/#${e.id}</id><published>${e.date}T00:00:00Z</published><updated>${e.date}T00:00:00Z</updated><summary>${x(e.what)}</summary>${e.tags.map((t) => `<category term="${x(t)}"/>`).join('')}</entry>`).join('\n');
+  writeFileSync(join(OUT, 'work/feed.xml'), `<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>Mark King: proof of work</title><subtitle>${x('A dated record of the work Mark King has shipped, with a link to each live page.')}</subtitle><link rel="self" type="application/atom+xml" href="${SITE.url}/work/feed.xml"/><link rel="alternate" type="text/html" href="${SITE.url}/proof/"/><id>${SITE.url}/work/feed.xml</id><updated>${newest}T00:00:00Z</updated><author><name>${x(SITE.name)}</name><uri>${SITE.url}/</uri></author>\n${entries}\n</feed>\n`);
+}
+
 // Speculation rules (delivered by the Speculation-Rules response header, so no inline script and no CSP change):
 // prerender same-origin pages when the visitor shows intent (hover or pointer down). Files and the form endpoint are excluded.
 writeFileSync(join(OUT, 'speculation.json'), JSON.stringify({
@@ -180,7 +208,7 @@ ${EXPERIENCE.map((e) => `- ${e.role}, ${e.org}, ${e.dates}`).join('\n')}
 
 ## Pages
 
-${['/', '/experience/', '/leadership/', '/writing/', '/topics/', '/book/', '/advisory/', '/speaking/', '/now/', '/range/', '/resume/', '/brief/', '/reference/', '/interview/', '/about/', '/work/', '/contact/'].map(line).join('\n')}
+${['/', '/experience/', '/leadership/', '/writing/', '/topics/', '/book/', '/advisory/', '/speaking/', '/now/', '/range/', '/resume/', '/brief/', '/reference/', '/interview/', '/about/', '/work/', '/proof/', '/contact/'].map(line).join('\n')}
 
 ## Writing
 
@@ -204,6 +232,8 @@ ${SITE.email ? `\n## Contact\n\n- Email: ${SITE.email}\n` : ''}
 ## Feeds
 
 - [Writing and case studies feed (Atom)](${SITE.url}/feed.xml): new essays and updated case studies
+- [Proof of work (JSON Feed)](${SITE.url}/work.json): a dated record of shipped work, with links to the live pages
+- [Proof of work (Atom)](${SITE.url}/work/feed.xml): the same record as an Atom feed
 - [Full text (llms-full.txt)](${SITE.url}/llms-full.txt): every public page as plain Markdown in one file
 - [Executive brief (PDF)](${SITE.url}/Mark-DeLeap-King-Executive-Brief.pdf): the one-page brief for search firms and boards
 - [Reference sheet (PDF)](${SITE.url}/Mark-King-Reference-Sheet.pdf): the one-page reference sheet

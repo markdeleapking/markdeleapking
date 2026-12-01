@@ -349,6 +349,7 @@ console.log('dates: case studies show an updated date that matches Article dateM
   const dates = JSON.parse(readFileSync(join(DIST, '..', 'content', 'page-dates.json'), 'utf8'));
   const sm = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
   for (const [, loc, mod] of sm.matchAll(/<loc>https:\/\/markdeleapking\.com([^<]*)<\/loc><lastmod>([^<]+)<\/lastmod>/g)) {
+    if (loc === '/work.json' || loc === '/work/feed.xml') continue; // feeds follow the newest proof date, not page-dates.json
     if (!dates[loc] || dates[loc].modified !== mod) bad(`sitemap: ${loc} lastmod ${mod} differs from page-dates.json`);
   }
   for (const [pg, path] of [['index.html', '/'], ['about/index.html', '/about/']]) {
@@ -366,7 +367,7 @@ console.log('dates: case studies show an updated date that matches Article dateM
 {
   const full = readFileSync(join(DIST, 'llms-full.txt'), 'utf8');
   const sm = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
-  for (const [, loc] of sm.matchAll(/<loc>([^<]+)<\/loc>/g)) if (!full.includes(`## Page: ${loc}\n`)) bad(`llms-full: missing ${loc}`);
+  for (const [, loc] of sm.matchAll(/<loc>([^<]+)<\/loc>/g)) if (!/\.(json|xml)$/.test(loc) && !full.includes(`## Page: ${loc}\n`)) bad(`llms-full: missing ${loc}`);
   if (/<[a-z][^>]*>/i.test(full)) bad('llms-full: HTML tags left in the text');
   if (!full.includes('## Mark King') || !full.includes('VergProof')) bad('llms-full: expected content missing');
   if (!readFileSync(join(DIST, 'llms.txt'), 'utf8').includes('/llms-full.txt')) bad('llms.txt: no link to llms-full.txt');
@@ -811,6 +812,60 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
     }
   }
   console.log(`fragments: ${n} in-site anchors resolve`);
+}
+
+// Proof of work: one list drives the /proof/ page, /work.json (JSON Feed 1.1) and /work/feed.xml (Atom), and they agree.
+{
+  const { PROOF } = await import('../src/content/proof.mjs');
+  const iso = /^\d{4}-\d{2}-\d{2}$/;
+  const httpsUrl = /^https:\/\/[^/\s]+\.[^\s]+$/;
+  const ids = new Set();
+  if (PROOF.length < 8 || PROOF.length > 12) bad(`proof: ${PROOF.length} entries, want 8 to 12`);
+  for (const e of PROOF) {
+    if (!e.id || ids.has(e.id)) bad(`proof: duplicate or missing id ${e.id}`);
+    ids.add(e.id);
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(e.id)) bad(`proof: id ${e.id} is not a slug`);
+    if (!iso.test(e.date) || isNaN(Date.parse(e.date))) bad(`proof: ${e.id} date ${e.date} is not ISO`);
+    if (!e.title || e.title.length > 80) bad(`proof: ${e.id} title missing or over 80 chars`);
+    if (!e.what || !/^[^.!?]+\.$/.test(e.what.trim()) || /[.!?]\s+\S/.test(e.what.trim())) bad(`proof: ${e.id} what must be one sentence`);
+    if (!httpsUrl.test(e.url)) bad(`proof: ${e.id} url is not absolute https`);
+    if (!Array.isArray(e.tags) || !e.tags.length) bad(`proof: ${e.id} tags missing`);
+    for (const t of e.tags) if (!/^[a-z0-9 -]+$/.test(t)) bad(`proof: ${e.id} tag ${t} is not plain words`);
+    if (/[–—]/.test(JSON.stringify(e))) bad(`proof: ${e.id} contains an en or em dash`);
+  }
+  for (let i = 1; i < PROOF.length; i++) if (PROOF[i - 1].date < PROOF[i].date) bad(`proof: not sorted newest first at ${PROOF[i].id}`);
+
+  for (const p of ['proof/index.html', 'work.json', 'work/feed.xml']) if (!existsSync(join(DIST, p))) bad(`proof: missing ${p}`);
+  const page = readFileSync(join(DIST, 'proof', 'index.html'), 'utf8');
+  for (const e of PROOF) {
+    if (!page.includes(`<time datetime="${e.date}">`)) bad(`proof page: no <time> for ${e.id}`);
+    if (!page.includes(`href="${e.url}"`)) bad(`proof page: no live link for ${e.id}`);
+  }
+  if (!page.includes('Last updated <time datetime="' + PROOF[0].date + '">')) bad('proof page: last updated line is not the newest entry');
+  if (!page.includes('href="/work.json"') || !page.includes('href="/work/feed.xml"')) bad('proof page: feed alternates missing');
+
+  const jf = JSON.parse(readFileSync(join(DIST, 'work.json'), 'utf8'));
+  if (jf.version !== 'https://jsonfeed.org/version/1.1' || !jf.title || !jf.home_page_url || !jf.feed_url) bad('work.json: header wrong');
+  if (!Array.isArray(jf.items) || jf.items.length !== PROOF.length) bad(`work.json: ${jf.items?.length} items for ${PROOF.length} entries`);
+  else for (const [i, it] of jf.items.entries()) {
+    for (const k of ['id', 'url', 'title', 'content_text', 'date_published', 'tags']) if (!it[k] || (Array.isArray(it[k]) && !it[k].length)) bad(`work.json: item ${it.id} lacks ${k}`);
+    if (it.url !== PROOF[i].url || it.content_text !== PROOF[i].what) bad(`work.json: item ${i + 1} differs from the list`);
+  }
+
+  const atom = readFileSync(join(DIST, 'work', 'feed.xml'), 'utf8');
+  const entries = [...atom.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map((m) => m[1]);
+  if (!atom.startsWith('<?xml') || !atom.includes('xmlns="http://www.w3.org/2005/Atom"') || !/<link rel="self"/.test(atom)) bad('work feed: Atom basics missing');
+  if (entries.length !== PROOF.length) bad(`work feed: ${entries.length} entries for ${PROOF.length} items`);
+  for (const e of entries) {
+    const href = (e.match(/<link rel="alternate"[^>]*href="([^"]+)"/) || [])[1];
+    if (!PROOF.some((p) => p.url === href)) bad(`work feed: entry ${href} is not a proof url`);
+  }
+
+  const lds = [...page.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const il = lds.find((o) => o['@type'] === 'ItemList');
+  if (!il || il.itemListElement.length !== PROOF.length) bad('proof page: ItemList missing or wrong length');
+  else for (const x of il.itemListElement) if (x['@type'] !== 'CreativeWork' || !x.name || !x.url || !x.datePublished) bad('proof page: ItemList item malformed');
+  console.log(`proof: ${PROOF.length} entries, page, work.json and work/feed.xml all agree`);
 }
 
 console.log(`files: ${files.length} in dist`);

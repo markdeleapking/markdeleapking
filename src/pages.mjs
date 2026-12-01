@@ -10,6 +10,7 @@ import { ESSAYS } from './writing.mjs';
 import { mail, btn, sec, longDate, BRIEF_PDF, REFERENCE_PDF } from './ui.mjs';
 import { experience, leadership, writingIndex, essayPages, advisory, now, briefPage, interviewPage, referencePage, speakingPage, essayCard, startHere, authorBox, bookPage, bookLine, itemListLd, topicPages, caseTopicsLine } from './pages-career.mjs';
 import { essaysForCase, applySeo, closingHeading } from './links.mjs';
+import { PROOF } from './content/proof.mjs';
 
 const study = (slug) => STUDIES.find((s) => s.slug === slug);
 
@@ -130,6 +131,42 @@ export function rangePage() {
     description: 'Every discipline Mark King has run, with proof: engineering leadership, AI, reliability, security, product, program delivery, IT, growth and more.',
     current: '/range/', og: 'og/range.png', body,
     ld: [breadcrumbLd([['Home', '/'], ['Range', '/range/']])],
+  };
+}
+
+// ---------- Proof of work ----------
+export function proofPage() {
+  const newest = PROOF[0].date;
+  const groups = [];
+  for (const e of PROOF) {
+    const key = e.date.slice(0, 7);
+    let g = groups.find((x) => x.key === key);
+    if (!g) { g = { key, label: monthYear(`${key}-01`), items: [] }; groups.push(g); }
+    g.items.push(e);
+  }
+  const timeline = groups.map((g) => `<section aria-labelledby="pm-${g.key}"><h2 id="pm-${g.key}">${g.label}</h2><ol class="timeline">${g.items.map((e) => `<li><p class="when"><time datetime="${e.date}">${longDate(e.date)}</time></p><div class="tl-b"><h3><a href="${esc(e.url)}">${esc(e.title)}</a></h3><p>${esc(e.what)}</p><p class="muted proof-tags">${e.tags.map((t) => esc(t)).join(' / ')}</p></div></li>`).join('')}</ol></section>`).join('');
+  const body = `<div class="wrap page-head hero-band"><p class="eyebrow">Proof of work</p><h1>Proof of work</h1><span class="rule" aria-hidden="true"></span><p class="lede">A dated record of the work I have shipped, with a link to each live page. The page and the feeds are built from the same list, so they always agree.</p></div>
+<div class="wrap block">
+<p class="muted">Last updated <time datetime="${newest}">${longDate(newest)}</time>. Follow it with the <a href="/work.json">JSON Feed</a> or the <a href="/work/feed.xml">Atom feed</a>.</p>
+${timeline}
+<p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/work/', 'Read the case studies', 'secondary')}</p>
+</div>`;
+  return {
+    path: '/proof/', title: 'Proof of work | Mark King',
+    description: 'A dated record of the work Mark King has shipped: what each piece does, when it went live and a link you can open. The same list drives the JSON and Atom feeds.',
+    current: '/proof/', og: 'og/generic.png', body,
+    alternates: [
+      { type: 'application/feed+json', title: 'Mark King: proof of work (JSON Feed)', href: '/work.json' },
+      { type: 'application/atom+xml', title: 'Mark King: proof of work (Atom)', href: '/work/feed.xml' },
+    ],
+    ld: [
+      breadcrumbLd([['Home', '/'], ['Proof of work', '/proof/']]),
+      {
+        '@context': 'https://schema.org', '@type': 'ItemList', name: 'Proof of work', itemListOrder: 'https://schema.org/ItemListOrderDescending',
+        numberOfItems: PROOF.length,
+        itemListElement: PROOF.map((e, i) => ({ '@type': 'CreativeWork', position: i + 1, name: e.title, url: e.url, datePublished: e.date })),
+      },
+    ],
   };
 }
 
@@ -303,4 +340,4 @@ export function notFound() {
   };
 }
 
-export const allPages = () => [home(), experience(), leadership(), writingIndex(), ...essayPages(), ...topicPages(), advisory(), now(), briefPage(), interviewPage(), referencePage(), speakingPage(), workIndex(), rangePage(), ...casePages(), bookPage(), resume(), about(), contact(), contactSent(), contactError(), notFound()].map(applySeo);
+export const allPages = () => [home(), experience(), leadership(), writingIndex(), ...essayPages(), ...topicPages(), advisory(), now(), briefPage(), interviewPage(), referencePage(), speakingPage(), workIndex(), rangePage(), proofPage(), ...casePages(), bookPage(), resume(), about(), contact(), contactSent(), contactError(), notFound()].map(applySeo);
