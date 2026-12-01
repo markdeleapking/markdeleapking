@@ -92,9 +92,9 @@ export const PROOF = [
   },
   {
     id: 'vergmind-migrate-desk',
-    date: '2026-11-29',
-    title: 'Move on-call off Opsgenie and Grafana OnCall',
-    what: 'A page that takes an on-call export from Opsgenie, Heroku or Grafana OnCall and shows what moves to the console and what needs a person.',
+    date: '2026-11-30',
+    title: 'Migration desk for Opsgenie, Heroku and Grafana OnCall',
+    what: 'A desk that reads an Opsgenie export or a Heroku app manifest and shows what moves to the console and what needs a person.',
     url: 'https://console.cloudverg.com/docs/migrate',
     tags: ['monitoring', 'migration'],
   },
