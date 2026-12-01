@@ -1,6 +1,6 @@
 ## Mark King
 
-Executive and advisor with more than 30 years across business, product, technology, programs, process, security, AI and operations. Previously Google, GE Digital and Senior Vice President, Technology at a listed biopharmaceutical company. Board and advisory. Most recently building live products hands-on at [CloudVerg](https://cloudverg.com/).
+Senior leader with more than 30 years across business, product, technology, programs, process, security, AI and operations. Previously Google, GE Digital and Senior Vice President, Technology at a listed biopharmaceutical company. Board and advisory. Most recently building live products hands-on at [CloudVerg](https://cloudverg.com/).
 
 I still build. Everything below is live, in production, and designed, shipped and operated by me with AI agents as the engineering team.
 
