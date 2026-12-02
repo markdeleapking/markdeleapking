@@ -26,9 +26,8 @@ I still build. Everything below is live, in production, and designed, shipped an
 | [VergKeep](https://cloudverg.com/products/vergkeep/) | Encrypted backups of PostgreSQL and folders, kept on two or more of your own machines, with restore tests that report what came back. |
 | [VergVault](https://cloudverg.com/products/vergvault/) | Git repositories kept on two or more of your own machines over the private network, copied every five minutes, never forced and never deleted, with weekly checks and a restore check on demand. |
 | [VergProof](https://cloudverg.com/products/vergproof/) | Audit evidence read from the live workspace and mapped to SOC 2, ISO 27001, PCI DSS, HIPAA, CIS and NIST CSF 2.0, with a public trust center. |
-| [VergCrew](https://cloudverg.com/products/vergcrew/) | One page to bring a person in or take them out across Google Workspace, Microsoft 365, GitHub, Slack and your own servers, with one record of what changed. |
-| [VergGate](https://cloudverg.com/products/verggate/) | Safe access for AI coding agents over MCP: each agent gets scoped, logged and revocable access to the servers, logs and read-only database queries you allow, off until you allow it. |
-| [VergApps](https://console.cloudverg.com/docs/apps) | Open-source business apps (Vaultwarden, Umami, Listmonk, Metabase, Twenty CRM) installed on your own servers with one click, each with single sign-on, a monitor, a certificate and backups. |
+
+Coming next, being built now: one-click open-source business apps (VergApps), safe scoped access for AI coding agents (VergGate), and one-click onboarding and offboarding across Google Workspace, GitHub, Slack and your servers (VergCrew).
 
 Case study: [verg-console-case-study](https://github.com/markdeleapking/verg-console-case-study)
 
@@ -47,7 +46,7 @@ Case study: [verg-console-case-study](https://github.com/markdeleapking/verg-con
 
 [HelpBLESS](https://helpbless.com) ([case study](https://github.com/markdeleapking/helpbless-case-study)) ·
 [SuddenGone](https://suddengone.com) ([case study](https://github.com/markdeleapking/suddengone-case-study)) ·
-[SupportMeet](https://supportmeet.com) ·
+[SupportMeet](https://supportmeet.com) ([case study](https://github.com/markdeleapking/supportmeet-case-study)) ·
 [WUUUH](https://wuuuh.com) ·
 [TaskFamily](https://taskfamily.com) ·
 [StoryChoose](https://storychoose.com) ·
