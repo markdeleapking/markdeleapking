@@ -15,6 +15,7 @@ for u in $urls; do n=$((n+1)); c=$(code "$u"); [ "$c" = 200 ] || bad "$u $c"; do
 
 typ() { t=$(hdr "$B$1" | grep -i '^content-type:' | cut -d' ' -f2- ); case "$t" in "$2"*) ;; *) bad "$1 type '$t' (want $2)";; esac; }
 typ /llms.txt text/plain
+typ /agents.md text/markdown
 typ /llms-full.txt text/plain
 typ /feed.xml application/atom+xml
 typ /manifest.webmanifest application/manifest+json

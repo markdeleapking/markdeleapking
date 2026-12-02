@@ -120,7 +120,7 @@ console.log(`home weight: ${(weight / 1024).toFixed(0)} KB (html + css + ${imgRe
 if (weight > 650 * 1024) bad('home page over 650 KB');
 
 // 6. Required files and the contact constant.
-for (const p of ['404.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'resume.json', 'favicon.svg', 'og/home.png', 'og/generic.png', 'og/case-verg-console.png', 'Mark-DeLeap-King-Resume.pdf', 'Mark-DeLeap-King-Executive-Brief.pdf']) if (!existsSync(join(DIST, p))) bad(`missing ${p}`);
+for (const p of ['404.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'agents.md', 'resume.json', 'favicon.svg', 'og/home.png', 'og/generic.png', 'og/case-verg-console.png', 'Mark-DeLeap-King-Resume.pdf', 'Mark-DeLeap-King-Executive-Brief.pdf']) if (!existsSync(join(DIST, p))) bad(`missing ${p}`);
 
 // resume.json (JSON Resume): valid JSON, six roles, the full name, no placeholder values left undefinable.
 {

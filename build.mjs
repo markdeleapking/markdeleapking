@@ -241,6 +241,31 @@ ${SITE.email ? `\n## Contact\n\n- Email: ${SITE.email}\n` : ''}
 - [The record as data (JSON Resume)](${SITE.url}/resume.json)
 `;
 writeFileSync(join(OUT, 'llms.txt'), llms);
+// AGENTS.md (agents.md): the short guide for coding agents, the same facts as /llms.txt. Plain Markdown.
+writeFileSync(join(OUT, 'agents.md'), `# Mark King - ${SITE.url}
+
+> Executive and advisor with more than 30 years across business, product, technology, programs, process, security, AI and operations, open to roles in any US city or remote.
+
+## What this site is
+Mark King's own site: experience that goes back to Google, GE Digital and a publicly listed biopharmaceutical company, what he can help with, selected work with live proof, and how to get in touch. The proof feed lists shipped items, each linking to a page that answers.
+
+## What an agent can do here
+- Read the profile, experience and areas of help in /llms.txt.
+- Read proof of work at /proof/ as a dated timeline, /work.json as JSON Feed 1.1 and /work/feed.xml as Atom.
+- Read machine surfaces: /llms.txt and /sitemap.xml.
+- Contact details are on /contact, and availability is stated plainly there.
+
+## What needs a person
+- Hiring, interviews, offers and introductions belong to people. Agents can summarise the experience and the proof items and link to the contact page.
+
+## Facts to keep straight
+- Based in the United States, open to any US city or remote.
+- Use the titles and dates exactly as /llms.txt states them, not a summary.
+- The proof feed lists real shipped items, each linking to a live page.
+
+## Contact
+See /contact.
+`);
 // Machine-readable record for hiring tools and AI agents (JSON Resume format).
 writeFileSync(join(OUT, 'resume.json'), JSON.stringify(resumeJson(), null, 2) + '\n');
 
