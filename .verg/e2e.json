@@ -8,6 +8,14 @@
       "dev_server": "http://localhost:4148",
       "result": "green",
       "notes": "80bc42a full pass on ws: build + PDFs + scripts/check.mjs ALL CHECKS PASSED (158 files, 219 anchors, feeds agree), contact.php tests 56/56 (hostile/unwritable cases), pages 200 with lang+viewport, unknown path 404, llms.txt/agents.md/resume.json/sitemap/feeds 200; media 33/33 ok"
+    },
+    {
+      "at": "2026-12-06T05:54:52.796Z",
+      "commit": "90c86f78aa4af3b8bbc4bccb7493f222d710235d",
+      "patch": "b230a6e661da9ca03718c6b498ae6a9372b48933",
+      "dev_server": "http://10.213.0.7:3265",
+      "result": "green",
+      "notes": "one pass on 90c86f7 (shop at /shop via the fleet shop): / /shop /shop/sitemap.xml 200 through the proxy; creative on ws Chrome: 375 px no sideways scroll, one main, labelled nav, 24 px targets, 16 px fields, search as you type, button contrast 4.65, hostile query runs nothing, no console errors, keyboard reaches search and a card with visible focus, slow line 1151 ms; product pages need live keys (404 in dev by design), checked in prod; media 34/34 ok; verify ok (bash ~/Projects/.tools/merch-kit/scripts)"
     }
   ]
 }
