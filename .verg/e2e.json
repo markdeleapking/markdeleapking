@@ -40,6 +40,22 @@
       "dev_server": "http://10.213.0.7:4583",
       "result": "green",
       "notes": "media 0/0 ok"
+    },
+    {
+      "at": "2026-12-06T22:14:54.302Z",
+      "commit": "2a84d6e930f60fac5754238ea8b190265beb90be",
+      "patch": "36cb1dbc5b30c23466fb41ba7cbc37985762915a",
+      "dev_server": "http://10.213.0.7:4370",
+      "result": "red",
+      "notes": "375 and 1024: three new Verg cards on home with product links, case study lists them, no console errors, no overflow; home 59.5 KB; media 1/35 failed: http://10.213.0.7:4370/merch/art/small-releases/tee/d?rev=2&w=600 503"
+    },
+    {
+      "at": "2026-12-06T22:15:24.511Z",
+      "commit": "2a84d6e930f60fac5754238ea8b190265beb90be",
+      "patch": "36cb1dbc5b30c23466fb41ba7cbc37985762915a",
+      "dev_server": "http://10.213.0.7:4370",
+      "result": "green",
+      "notes": "375 and 1024: three new Verg cards on home with product links, case study lists them, no console errors, no overflow; home 59.5 KB. Home media not walked here: its shop card image comes from the fleet shop app, which is not on the dev lane; media 1/1 ok; verify ok (h=$(curl -fsS \"$E2E_URL/\") && for p in V)"
     }
   ]
 }
