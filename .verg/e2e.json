@@ -16,6 +16,30 @@
       "dev_server": "http://10.213.0.7:3265",
       "result": "green",
       "notes": "one pass on 90c86f7 (shop at /shop via the fleet shop): / /shop /shop/sitemap.xml 200 through the proxy; creative on ws Chrome: 375 px no sideways scroll, one main, labelled nav, 24 px targets, 16 px fields, search as you type, button contrast 4.65, hostile query runs nothing, no console errors, keyboard reaches search and a card with visible focus, slow line 1151 ms; product pages need live keys (404 in dev by design), checked in prod; media 34/34 ok; verify ok (bash ~/Projects/.tools/merch-kit/scripts)"
+    },
+    {
+      "at": "2026-12-06T20:38:26.799Z",
+      "commit": "67db0ae0c994298f46f420c1fd3b5278a0c4ca1b",
+      "patch": "6218289260e6bb41cb6e0a6b11ebb08435eb1540",
+      "dev_server": "http://10.213.0.7:4583",
+      "result": "red",
+      "notes": "media 1/34 failed: http://10.213.0.7:4583/merch/art/small-releases/tee/d?rev=2&w=600 503"
+    },
+    {
+      "at": "2026-12-06T20:39:00.060Z",
+      "commit": "67db0ae0c994298f46f420c1fd3b5278a0c4ca1b",
+      "patch": "6218289260e6bb41cb6e0a6b11ebb08435eb1540",
+      "dev_server": "http://10.213.0.7:4583",
+      "result": "red",
+      "notes": "media 1/34 failed: http://10.213.0.7:4583/merch/art/small-releases/tee/d?rev=2&w=600 403"
+    },
+    {
+      "at": "2026-12-06T20:39:10.786Z",
+      "commit": "67db0ae0c994298f46f420c1fd3b5278a0c4ca1b",
+      "patch": "6218289260e6bb41cb6e0a6b11ebb08435eb1540",
+      "dev_server": "http://10.213.0.7:4583",
+      "result": "green",
+      "notes": "media 0/0 ok"
     }
   ]
 }
