@@ -51,6 +51,7 @@ Format: `- Name, url, one line :: bullet | bullet | bullet (image source)`. Thre
 - VergMail, https://cloudverg.com/products/vergmail/, Checks a domain's MX, SPF and DMARC and says what to fix. :: Read over DNS, with no API key | A fuller audit adds DKIM, MTA-STS and BIMI (designed card)
 - VergCache, https://cloudverg.com/products/vergcache/, Purges Cloudflare's edge cache after a deploy, with your own token. :: A whole site or only the paths that changed | Reads, adds and removes Cache Rules (designed card)
 - VergPerf, https://cloudverg.com/products/vergperf/, Measures what a visitor really gets from production. :: Time to first byte and whether the edge caches the page | Page weight and images without srcset (designed card)
+- VergAI Command, https://cloudverg.com/products/vergcommand/, Test, build, deploy and rollback from one work board, run by small runners on your own machines. It comes with VergAI. :: Built-in pipelines need no AI credit | Rules and approvals decide what starts next (designed card)
 Under the tier: every product runs in one console (https://console.cloudverg.com), and the Verg case study is /work/verg-console/.
 
 ### tier 2: Business software
