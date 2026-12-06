@@ -34,4 +34,8 @@ done
 r=$(curl -s -o /dev/null --max-time 20 -w '%{redirect_url}' -X POST --data-urlencode website=trap --data-urlencode name=Smoke --data-urlencode email=smoke@example.com --data-urlencode topic=other --data-urlencode message=smoke "$B/api/contact.php")
 case "$r" in */contact/sent/) ;; *) bad "contact honeypot post went to '$r'";; esac
 
+# The shop is its own app (fleet-shop); a shop outage is reported here but never rolls the static site back.
+sc=$(code "$B/shop"); sh_=$(curl -s --max-time 20 "$B/api/merch/health")
+case "$sh_" in *'"site":"markdeleapking"'*) echo "shop: /shop $sc, $sh_" ;; *) echo "smoke WARN shop: /shop $sc, health '$sh_'" ;; esac
+
 [ $fail = 0 ] && echo "smoke ok: $n sitemap URLs, 8 file types, 5 headers, 404, form endpoint" || exit 1

@@ -67,7 +67,7 @@ if ! cmp -s markdeleapking.conf.new markdeleapking.conf 2>/dev/null; then
 else rm markdeleapking.conf.new; fi
 chown -R root:root $APP/releases/$REL
 ln -sfn $APP/releases/$REL $APP/current.new && mv -T $APP/current.new $APP/current
-a2enmod -q headers expires rewrite deflate >/dev/null 2>&1 || true
+a2enmod -q headers expires rewrite deflate proxy proxy_http >/dev/null 2>&1 || true
 a2ensite -q markdeleapking >/dev/null
 if ! apache2ctl configtest >/dev/null 2>&1; then
   [ -f markdeleapking.conf.prev ] && cp markdeleapking.conf.prev markdeleapking.conf

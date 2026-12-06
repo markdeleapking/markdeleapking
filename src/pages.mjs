@@ -61,6 +61,10 @@ function rangeCards(detail = false) {
   return `<ul class="range${detail ? ' range-wide' : ''}">${RANGE.map((r) => `<li class="rcard"><${h}>${esc(r.discipline)}</${h}><p class="what">${esc(r.what)}</p>${detail ? proof(r) : ''}</li>`).join('')}</ul>`;
 }
 
+// The Working Notes shop (the fleet shop app serves /shop on this domain): one compact card, no script, no price that
+// could go stale.
+const shopFeature = () => sec('', 'shop', 'The Working Notes', `<a class="shop-card" href="/shop"><span class="shop-art"><img src="/merch/art/small-releases/tee/d?rev=2&amp;w=600" width="600" height="750" alt="Small releases, shipped often, on a tee" loading="lazy"></span><span class="shop-copy"><strong>Small releases, shipped often.</strong><span>The rules I work by, on tees, hoodies, mugs and journals. Made when you order.</span><span class="more">See the shop</span></span></a>`);
+
 export function home() {
   const timeline = ROLES.map((r) => `<li><p class="when">${esc(r.dates)}</p><div class="tl-b"><h3>${esc(r.role)}</h3><p class="org">${esc(r.org)}</p><p>${esc(r.summary)}</p><p class="tl-more"><a href="/experience/#${esc(r.id)}">Read about this role<span class="sr"> at ${esc(r.org)}</span></a></p></div></li>`).join('');
   const yrs = (d) => { const y = d.match(/\d{4}/g) || []; return /present/i.test(d) ? `${y[0]} to present` : y.length > 1 && y[0] !== y.at(-1) ? `${y[0]} to ${y.at(-1)}` : d; };
@@ -114,6 +118,7 @@ ${diagram({ id: 'pl', title: 'The platform underneath the products', desc: 'Peop
 </div>
 ${sec('03', 'lead', 'How I lead', `<p class="sec-lead">Six rules I hold to in every product and team. The full operating manual is one page away.</p><div class="strip"><ul>${PRINCIPLES.map(([h, t]) => `<li><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></div><p class="more-link"><a href="/leadership/">Read how I lead</a></p>`)}
 ${sec('04', 'writing', 'Writing', writing)}
+${shopFeature()}
 ${sec('05', 'contact', 'Working together', `${ways ? `<ul class="cards cards-3 ways">${ways}</ul>` : ''}<div class="cta"><p class="mono-l">Say hello</p><p>A short note with the context is plenty.</p><p class="actions">${btn('/contact/', 'Start a conversation')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/advisory/', 'Working with me', 'secondary')}${btn('/interview/', 'Questions I am asked', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</div>`)}`;
   return {
     path: '/', title: 'Mark King | Executive, advisor: business, product, technology',

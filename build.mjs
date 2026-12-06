@@ -186,7 +186,7 @@ mkdirSync(join(OUT, '.well-known'), { recursive: true });
   const exp = new Date(Date.now() + 300 * 86400000).toISOString().replace(/\.\d{3}Z$/, '.000Z');
   writeFileSync(join(OUT, '.well-known', 'security.txt'), `Contact: ${SITE.url}/contact/\nExpires: ${exp}\nPreferred-Languages: en\nCanonical: ${SITE.url}/.well-known/security.txt\nPolicy: ${SITE.url}/contact/\n`);
 }
-writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
+writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\nSitemap: ${SITE.url}/shop/sitemap.xml\n`);
 
 const pg = (path) => pages.find((p) => p.path === path);
 const line = (path) => `- [${pg(path).title.replace(/ \| Mark King$/, '')}](${SITE.url}${path}): ${pg(path).description}`;

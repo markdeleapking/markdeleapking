@@ -555,3 +555,14 @@ nav a{min-height:1.75rem;padding:0 .38rem;font-size:.875rem;line-height:1.75rem}
 .topics-line{max-width:68ch;margin-top:2rem;display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center;font-size:.95rem}
 .topics-line .lbl{color:var(--muted);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
 .topics-line a{display:inline-flex;align-items:center;min-height:2.25rem}
+
+/* The Working Notes shop on the home page: one card, art on the design's tint, text beside it on wide screens. */
+.shop-card{margin-top:1.2rem;display:grid;grid-template-columns:minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:18px;background:var(--surf);color:var(--text);text-decoration:none;overflow:hidden;max-width:56rem}
+.shop-card:hover{border-color:var(--g1)}
+.shop-art{display:block;background:#f2f0fb;aspect-ratio:4/5;max-height:26rem}
+.shop-art img{display:block;width:100%;height:100%;object-fit:contain;padding:1.2rem}
+.shop-copy{display:flex;flex-direction:column;gap:.55rem;padding:1.3rem 1.4rem 1.5rem;justify-content:center}
+.shop-copy strong{font-size:1.35rem;letter-spacing:-.01em}
+.shop-copy span{color:var(--muted)}
+.shop-copy .more{color:var(--link);font-weight:700}
+@media (min-width:44rem){.shop-card{grid-template-columns:minmax(0,22rem) minmax(0,1fr)}.shop-art{max-height:none}}

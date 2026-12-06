@@ -5,7 +5,7 @@ import { SITE, KNOWS_ABOUT, SKILLS_CORE } from './site.mjs';
 export const A = {};
 export const asset = (n) => { if (!A[n]) throw new Error(`unknown asset ${n}`); return A[n]; };
 
-const NAV = [['/experience/', 'Experience'], ['/work/', 'Work'], ['/proof/', 'Proof of work'], ['/leadership/', 'Leadership'], ['/writing/', 'Writing'], ['/advisory/', 'Working with me'], ['/about/', 'About'], ['/contact/', 'Contact']];
+const NAV = [['/experience/', 'Experience'], ['/work/', 'Work'], ['/proof/', 'Proof of work'], ['/leadership/', 'Leadership'], ['/writing/', 'Writing'], ['/advisory/', 'Working with me'], ['/about/', 'About'], ['/shop', 'Shop'], ['/contact/', 'Contact']];
 
 export function personLd() {
   const p = {
