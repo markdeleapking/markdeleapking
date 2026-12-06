@@ -1,6 +1,6 @@
 ## Mark King
 
-Senior leader with more than 30 years across business, product, technology, programs, process, security, AI and operations. Previously Google, GE Digital and Senior Vice President, Technology at a listed biopharmaceutical company. Board and advisory. Most recently building live products hands-on at [CloudVerg](https://cloudverg.com/).
+Executive and advisor with more than 30 years across business, product, technology, programs, process, security, AI and operations. Previously Google, GE Digital and Senior Vice President, Technology at a listed biopharmaceutical company. Board and advisory. Most recently building live products hands-on at [CloudVerg](https://cloudverg.com/).
 
 I still build. Everything below is live, in production, and designed, shipped and operated by me with AI agents as the engineering team.
 
@@ -12,7 +12,7 @@ I still build. Everything below is live, in production, and designed, shipped an
 
 | Product | What it does |
 |---|---|
-| [VergLaunch](https://console.cloudverg.com/docs/launch) | A free first-day checklist for a new company: DNS, email authentication, GitHub org rules, the private network and monitors, with guided steps for what must stay human. |
+| [VergLaunch](https://console.cloudverg.com/docs/launch) | A first-day checklist for a new company: DNS, email authentication, GitHub org rules, the private network and monitors, with guided steps for what must stay human. |
 | [VergAI](https://console.cloudverg.com/docs/vergai) | Watches every Verg product, finds issues and applies safe fixes on its own, starting in tell-me mode, with every action audited. |
 | [VergMesh](https://cloudverg.com/products/vergmesh/) | A private WireGuard network across clouds, offices and laptops. Keys never leave the machine. |
 | [VergShield](https://cloudverg.com/products/vergshield/) | One access policy compiled to nftables on every node, with tests, approval, expiring access and rollback. |
@@ -26,8 +26,12 @@ I still build. Everything below is live, in production, and designed, shipped an
 | [VergKeep](https://cloudverg.com/products/vergkeep/) | Encrypted backups of PostgreSQL and folders, kept on two or more of your own machines, with restore tests that report what came back. |
 | [VergVault](https://cloudverg.com/products/vergvault/) | Git repositories kept on two or more of your own machines over the private network, copied every five minutes, never forced and never deleted, with weekly checks and a restore check on demand. |
 | [VergProof](https://cloudverg.com/products/vergproof/) | Audit evidence read from the live workspace and mapped to SOC 2, ISO 27001, PCI DSS, HIPAA, CIS and NIST CSF 2.0, with a public trust center. |
-
-Coming next, being built now: one-click open-source business apps (VergApps), safe scoped access for AI coding agents (VergGate), and one-click onboarding and offboarding across Google Workspace, GitHub, Slack and your servers (VergCrew).
+| [VergCrew](https://cloudverg.com/products/vergcrew/) | Brings a person in or takes them out across Google Workspace, Microsoft 365, GitHub, Slack and your servers, with one record of what changed. |
+| [VergGate](https://cloudverg.com/products/verggate/) | Scoped, logged and revocable access for AI coding agents over MCP to the servers, logs and read-only queries you allow. |
+| [VergApps](https://cloudverg.com/products/vergapps/) | Open-source business apps installed on your own servers, each with single sign-on, a monitor, a certificate and backups. |
+| [VergMail](https://cloudverg.com/products/vergmail/) | Checks a domain's mail setup over DNS and says what to fix: MX, SPF and DMARC, each marked pass, warn or fail. |
+| [VergCache](https://cloudverg.com/products/vergcache/) | Purges Cloudflare's edge cache for a site after a deploy and manages its cache rules, from your own computer with your own token. |
+| [VergPerf](https://cloudverg.com/products/vergperf/) | Measures what a visitor really gets from production with no browser: time to first byte, edge caching, page weight over the wire. |
 
 Case study: [verg-console-case-study](https://github.com/markdeleapking/verg-console-case-study)
 
