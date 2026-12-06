@@ -1,5 +1,5 @@
 {
-  "site": "",
+  "site": "markdeleapking",
   "rounds": [
     {
       "at": "2026-12-06T03:29:00.599Z",
@@ -56,6 +56,14 @@
       "dev_server": "http://10.213.0.7:4370",
       "result": "green",
       "notes": "375 and 1024: three new Verg cards on home with product links, case study lists them, no console errors, no overflow; home 59.5 KB. Home media not walked here: its shop card image comes from the fleet shop app, which is not on the dev lane; media 1/1 ok; verify ok (h=$(curl -fsS \"$E2E_URL/\") && for p in V)"
+    },
+    {
+      "at": "2026-12-06T23:57:24.529Z",
+      "commit": "3b7ca9601e23f9f801e21f18a2c6d9770b164b99",
+      "patch": "2371effa4c334fe5640e093a3acf180aef991713",
+      "dev_server": "http://10.213.0.7:4577",
+      "result": "green",
+      "notes": "VergAI Command card on home with its product link and the case study line saying it comes with VergAI; 375 and 1024, no overflow, no console errors; home 60.2 KB inside the budget. Home media not walked here: its shop card image comes from the fleet shop app, which the dev lane does not run; media 1/1 ok; verify ok (/Users/meehirr/Projects/.tools/ws-run . )"
     }
   ]
 }
