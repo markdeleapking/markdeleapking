@@ -623,8 +623,8 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
     const n = (wsec.match(new RegExp(`href="/writing/${d}/"`, 'g')) || []).length;
     if (n !== 1) bad(`home: essay ${d} appears ${n} times in the writing section (want once)`);
   }
-  // 58 KB since the shop card (2026-12-05); the hard limit stays 60 KB.
-  if (Buffer.byteLength(hm) > 58 * 1024) bad('home: html over 58 KB (hard limit is 60 KB)');
+  // 59 KB since the VergMail, VergCache and VergPerf cards (2026-12-06); 58 KB since the shop card (2026-12-05); the hard limit stays 60 KB.
+  if (Buffer.byteLength(hm) > 59 * 1024) bad('home: html over 59 KB (hard limit is 60 KB)');
 
   // Internal links: role <-> essays, case study -> essays.
   const exp = rd('experience/index.html');

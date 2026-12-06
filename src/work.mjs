@@ -97,7 +97,7 @@ export const STUDIES = [
       'I know that kind of fleet well, so I built one console that treats the network, the rules, the monitoring and the changes as one system. It is a real multi-region setup, with servers in several countries and a laptop in one mesh.',
     ],
     built: [
-      ['VergLaunch.', 'A free first-day checklist for a new company: DNS, email authentication, GitHub organization rules, a private network and monitors, with guided steps for the parts that must stay with a person.'],
+      ['VergLaunch.', 'A first-day checklist for a new company: DNS, email authentication, GitHub organization rules, a private network and monitors, with guided steps for the parts that must stay with a person.'],
       ['VergAI.', 'Watches every Verg product, finds issues and applies safe fixes on its own. It starts in a tell-me mode, and every action is audited.'],
       ['VergAI Command.', 'The work board behind the console: runbooks of ordered steps, rules that start work from events, and small runners on machines you control. Tests, builds, deploys, checks and rollbacks run with no session open and no AI credit, and the board keeps the record and the delivery numbers.'],
       ['VergMesh.', 'WireGuard mesh networks. An agent on every machine fetches a plan and applies it. Machines behind NAT dial out, and a device can join with a link or a QR code, with its keys made in the browser.'],
@@ -115,6 +115,9 @@ export const STUDIES = [
       ['VergCrew.', 'One page to bring a person in or take them out across Google Workspace, Microsoft 365, GitHub, Slack and your own servers, with one record of what changed.'],
       ['VergGate.', 'Safe access for AI coding agents over MCP: each agent gets scoped, logged and revocable access to the servers, logs and read-only database queries you allow, off until you allow it.'],
       ['VergApps.', 'Open-source business apps (Vaultwarden, Umami, Listmonk, Metabase, Twenty CRM) installed on your own servers with one click, each with single sign-on, a monitor, a certificate and backups.'],
+      ['VergMail.', 'Checks a domain\'s mail setup over DNS and says what to fix: MX, SPF and DMARC, each marked pass, warn or fail. A fuller audit adds DKIM, MTA-STS, TLS reporting and BIMI.'],
+      ['VergCache.', 'Purges Cloudflare\'s edge cache for a site after a deploy, the whole site or only the paths that changed, and reads, adds and removes its Cache Rules. Every command runs on your own computer with your own token, and an optional shared Redis lets several apps on one server share a cache.'],
+      ['VergPerf.', 'Measures what a visitor really gets from production, with no browser: time to first byte, whether the edge caches the page, a Vary header that defeats the cache, page weight over the wire, images without srcset and whether hashed assets are cached.'],
     ],
     diagram: {
       title: 'How the console and the agents fit together',
