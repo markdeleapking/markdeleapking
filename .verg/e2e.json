@@ -1,0 +1,13 @@
+{
+  "site": "",
+  "rounds": [
+    {
+      "at": "2026-12-06T03:29:00.599Z",
+      "commit": "80bc42a4cce0adab8c21bf746c7557bf2def03cd",
+      "patch": "93a9a499d2ad1ba39cbfd0c459774e25d3c96ada",
+      "dev_server": "http://localhost:4148",
+      "result": "green",
+      "notes": "80bc42a full pass on ws: build + PDFs + scripts/check.mjs ALL CHECKS PASSED (158 files, 219 anchors, feeds agree), contact.php tests 56/56 (hostile/unwritable cases), pages 200 with lang+viewport, unknown path 404, llms.txt/agents.md/resume.json/sitemap/feeds 200; media 33/33 ok"
+    }
+  ]
+}
