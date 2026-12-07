@@ -112,6 +112,14 @@
       "dev_server": "http://10.213.0.8:4447",
       "result": "green",
       "notes": "Five guides and /faq/ added; footer gains FAQ and Guides links on every page. All 200 on the verg dev server; axe 0, CLS 0, no small targets at 390 and desktop (verg a11y); no horizontal overflow at 390; check.mjs clean apart from PDFs the deploy builds; geo answerPageIssues empty for all five, hubs linked from home, llms-full lists them, FAQPage parses. Home 200 at 60374 bytes; its media round needs the separate shop dev server (merch art 503 on dev, 200 on prod), so home is not in this round's media scan.; media 6/6 ok"
+    },
+    {
+      "at": "2026-12-07T10:03:36.312Z",
+      "commit": "5d3ff1431bb7a8aa0fddcbd0e43ecdd4f8e30f72",
+      "patch": "6c3a3d95bdbc8f127d996806a00457bab15e3475",
+      "dev_server": "http://10.213.0.7:4312",
+      "result": "green",
+      "notes": "Turnstile test keys under the real /contact/ CSP: widget loads only after touch, Chromium desktop+phone sends, no token refused; media 0/0 ok"
     }
   ]
 }
