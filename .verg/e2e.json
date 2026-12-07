@@ -64,6 +64,38 @@
       "dev_server": "http://10.213.0.7:4577",
       "result": "green",
       "notes": "VergAI Command card on home with its product link and the case study line saying it comes with VergAI; 375 and 1024, no overflow, no console errors; home 60.2 KB inside the budget. Home media not walked here: its shop card image comes from the fleet shop app, which the dev lane does not run; media 1/1 ok; verify ok (/Users/meehirr/Projects/.tools/ws-run . )"
+    },
+    {
+      "at": "2026-12-07T00:58:37.669Z",
+      "commit": "e5e4143b9840d2b62b52e675c9ec7e36e9291d1d",
+      "patch": "4910a205a90b6335bcf16e049a9fe9857a9826da",
+      "dev_server": "http://10.213.0.7:4447",
+      "result": "red",
+      "notes": "VergAI Plan named as a bullet on the VergAI card and as an entry in the Verg console case study; 375 and 1024, no overflow, no console errors; home 60302 bytes, inside the budget; media 1/35 failed: http://10.213.0.7:4447/merch/art/small-releases/tee/d?rev=2&w=600 503; verify ok (/Users/meehirr/Projects/.tools/ws-run . )"
+    },
+    {
+      "at": "2026-12-07T00:59:14.235Z",
+      "commit": "e5e4143b9840d2b62b52e675c9ec7e36e9291d1d",
+      "patch": "4910a205a90b6335bcf16e049a9fe9857a9826da",
+      "dev_server": "http://10.213.0.7:4447",
+      "result": "red",
+      "notes": "VergAI Plan named as a bullet on the VergAI card and as an entry in the Verg console case study; 375 and 1024, no overflow, no console errors; home 60302 bytes, inside the budget; media 1/35 failed: http://10.213.0.7:4447/merch/art/small-releases/tee/d?rev=2&w=600 503; verify ok (/Users/meehirr/Projects/.tools/ws-run . )"
+    },
+    {
+      "at": "2026-12-07T00:59:55.207Z",
+      "commit": "e5e4143b9840d2b62b52e675c9ec7e36e9291d1d",
+      "patch": "4910a205a90b6335bcf16e049a9fe9857a9826da",
+      "dev_server": "http://10.213.0.7:4447",
+      "result": "red",
+      "notes": "VergAI Plan named as a bullet on the VergAI card and as an entry in the Verg console case study; 375 and 1024, no overflow, no console errors; home 60302 bytes, inside the budget; media 1/35 failed: http://10.213.0.7:4447/merch/art/small-releases/tee/d?rev=2&w=600 503; verify ok (/Users/meehirr/Projects/.tools/ws-run . )"
+    },
+    {
+      "at": "2026-12-07T01:00:56.160Z",
+      "commit": "e5e4143b9840d2b62b52e675c9ec7e36e9291d1d",
+      "patch": "4910a205a90b6335bcf16e049a9fe9857a9826da",
+      "dev_server": "http://10.213.0.7:4447",
+      "result": "green",
+      "notes": "VergAI Plan named as a bullet on the VergAI card (home) and as an entry in the Verg console case study; both checked at 375 and 1024 in a browser, no overflow, no console errors; home 60302 bytes, inside the budget. Home media not walked here: its shop card image comes from the fleet shop app, which the dev lane does not run (200 on prod); media 1/1 ok; verify ok (/Users/meehirr/Projects/.tools/ws-run . )"
     }
   ]
 }
