@@ -4,6 +4,8 @@ import { SITE, PRINCIPLES, WRITING, BIO_SHORT, LONG_BIO, EDUCATION } from './sit
 import { ROLES, LEADERSHIP, ADVISORY, NOW, BYLINE, BRIEF, SPEAKING, RESULTS } from './career.mjs';
 import { INTERVIEW } from './interview.mjs';
 import { ESSAYS, readMin, essayWords } from './writing.mjs';
+import { GUIDES, guideWords, guideMin } from './guides.mjs';
+import { FAQ } from './faq.mjs';
 import { A, asset, breadcrumbLd } from './layout.mjs';
 import { STUDIES } from './work.mjs';
 import { essaysForRole, rolesForEssay, casesForEssay, TOPICS, topicsForEssay, topicsForCase } from './links.mjs';
@@ -352,3 +354,77 @@ ${head('Topics', 'Topics', lede)}
   };
 }
 export const topicPages = () => [topicsIndex(), ...TOPICS.map(topicHub)];
+
+// ---------- Guides: one question per page, answered from the work ----------
+const guideCard = (g) => `<li class="card"><a href="/guides/${g.slug}/"><span class="tag">${esc(g.tag)}</span><h3>${esc(g.title)}</h3><p>${esc(g.description)}</p><span class="meta mono"><time datetime="${g.modified || g.published}">${longDate(g.modified || g.published)}</time><span class="dot" aria-hidden="true">/</span>${guideMin(g)} min read</span></a></li>`;
+
+export function guidesIndex() {
+  const desc = 'Practical guides by Mark King, each answering one question from his own work: private networks for small fleets, AI spend, safe deploys and AI agents.';
+  const body = `${head('Guides from the work', 'Guides', 'Each guide answers one question I get asked by engineers, founders and hiring managers, with the way I actually do it at CloudVerg and what went wrong along the way.')}
+<div class="wrap block"><h2 class="grp">All guides</h2><ul class="cards cards-3">${GUIDES.map(guideCard).join('')}</ul>
+<p class="actions">${btn('/writing/', 'Read the essays')}${btn('/work/', 'Read the case studies', 'secondary')}${btn('/faq/', 'Questions recruiters ask', 'secondary')}</p></div>`;
+  return {
+    path: '/guides/', title: 'Guides | Mark King', description: desc, current: '/writing/', og: A['og/guides.png'] ? 'og/guides.png' : 'og/generic.png', body,
+    ld: [breadcrumbLd([['Home', '/'], ['Guides', '/guides/']]), itemListLd('Guides by Mark King', GUIDES.map((g) => [`/guides/${g.slug}/`, g.title]))],
+  };
+}
+
+function guideBody(g, idx) {
+  const ids = []; const idOf = (h) => { let s = slugify(h), n = 2; const b = s; while (ids.includes(s)) s = `${b}-${n++}`; ids.push(s); return s; };
+  const secs = g.sections.map((s) => ({ id: idOf(s.h), ...s }));
+  const block = (b) => (b.p ? `<p>${esc(b.p)}</p>` : b.ul ? `<ul>${b.ul.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : b.ol ? `<ol>${b.ol.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : b.h3 ? `<h3>${esc(b.h3)}</h3>` : '');
+  const next = GUIDES[(idx + 1) % GUIDES.length], prev = GUIDES[(idx + GUIDES.length - 1) % GUIDES.length];
+  const related = (g.related || []).length ? `<section class="related" aria-labelledby="rel-h"><h2 id="rel-h">Related</h2><ul class="plain">${g.related.map(([t, h]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul></section>` : '';
+  const date = g.modified || g.published;
+  return `<article class="wrap essay">
+${crumbs(['Guides', '/guides/'])}
+<p class="print-only print-src">Mark King · markdeleapking.com/guides/${g.slug}/ · linkedin.com/in/markdeleap</p>
+<header class="page-head hero-band"><p class="eyebrow">${esc(g.tag)}</p><h1>${esc(g.title)}</h1><span class="rule" aria-hidden="true"></span><p class="lede">${esc(g.summary)}</p><p class="muted case-meta">Updated <time datetime="${date}">${longDate(date)}</time> · ${guideMin(g)} min read</p></header>
+<aside class="inshort" aria-labelledby="short-h"><h2 id="short-h">The short answer</h2><p class="muted">${esc(g.question)}</p><ul>${g.takeaways.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></aside>
+${secs.length >= 4 ? toc('In this guide', secs.map((s) => [s.id, s.h])) : ''}
+<div class="prose">${secs.map((s) => `<section id="${s.id}" aria-labelledby="${s.id}-h"><h2 id="${s.id}-h">${esc(s.h)}</h2>${s.blocks.map(block).join('')}</section>`).join('\n')}</div>
+${related}
+${GUIDES.length > 1 ? `<nav class="pager" aria-label="More guides"><a href="/guides/${prev.slug}/"><span>Previous</span>${esc(prev.title)}</a><a href="/guides/${next.slug}/"><span>Next</span>${esc(next.title)}</a></nav>` : ''}
+<div class="essay-end"><p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/guides/', 'All guides', 'secondary')}</p></div>
+${authorBox()}
+</article>`;
+}
+
+export function guidePages() {
+  return GUIDES.map((g, idx) => {
+    const url = `${SITE.url}/guides/${g.slug}/`;
+    const og = A[`og/guide-${g.slug}.png`] ? `og/guide-${g.slug}.png` : 'og/generic.png';
+    return {
+      path: `/guides/${g.slug}/`, title: `${g.short || g.title} | Mark King`, description: g.description, current: '/writing/', type: 'article', og, body: guideBody(g, idx),
+      ld: [{
+        '@context': 'https://schema.org', '@type': 'TechArticle', '@id': `${url}#article`, headline: g.title, alternativeHeadline: g.question, description: g.description, url,
+        mainEntityOfPage: url, inLanguage: 'en', datePublished: g.published, dateModified: g.modified || g.published, articleSection: g.tag, keywords: g.tag, wordCount: guideWords(g),
+        about: { '@type': 'Thing', name: g.tag }, isPartOf: { '@id': `${SITE.url}/#website` }, image: `${SITE.url}${asset(og)}`,
+        author: { '@id': `${SITE.url}/#person`, '@type': 'Person', name: SITE.name, url: `${SITE.url}/` },
+        publisher: { '@type': 'Person', name: SITE.name, '@id': `${SITE.url}/#person` },
+      }, breadcrumbLd([['Home', '/'], ['Guides', '/guides/'], [g.title, `/guides/${g.slug}/`]])],
+    };
+  });
+}
+
+// ---------- FAQ for recruiters and search firms ----------
+export function faqPage() {
+  const desc = 'Mark King answers what recruiters and search firms ask first: the roles he fits, where he can work, his experience, what he built and how to reach him.';
+  const link = ([h, t]) => `<a href="${h}"${h.startsWith('http') ? ' rel="me"' : ''}>${esc(t)}</a>`;
+  const qs = FAQ.qa.map(([q, ps, links], i) => `<section class="qa" id="faq-${i + 1}" aria-labelledby="faq-${i + 1}-h"><h2 id="faq-${i + 1}-h">${esc(q)}</h2>${ps.map(para).join('')}<p class="qa-proof"><span class="lbl">More</span> ${links.map(link).join(' ')}</p></section>`).join('\n');
+  const body = `<article class="wrap interview">
+${crumbs(['FAQ'])}
+${head('FAQ', 'Frequently asked questions', FAQ.lede, `<p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/resume/', 'View resume', 'secondary')}${btn('/interview/', 'Interview questions', 'secondary')}</p>`)}
+<div class="qa-list">${qs}</div>
+<div class="essay-end"><p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/experience/', 'Read my experience', 'secondary')}${btn('/guides/', 'Guides from the work', 'secondary')}</p></div>
+${authorBox()}
+</article>`;
+  return {
+    path: '/faq/', title: 'FAQ | Mark King', description: desc, current: '/advisory/', og: A['og/faq.png'] ? 'og/faq.png' : 'og/generic.png', body,
+    ld: [personPageLd('/faq/', 'Frequently asked questions', desc), breadcrumbLd([['Home', '/'], ['FAQ', '/faq/']]), {
+      '@context': 'https://schema.org', '@type': 'FAQPage', '@id': `${SITE.url}/faq/#faq`, inLanguage: 'en', dateModified: FAQ.updated,
+      about: { '@id': `${SITE.url}/#person` }, isPartOf: { '@id': `${SITE.url}/#website` },
+      mainEntity: FAQ.qa.map(([q, ps]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: ps.join(' ') } })),
+    }],
+  };
+}

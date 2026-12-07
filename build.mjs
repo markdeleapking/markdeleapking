@@ -10,6 +10,7 @@ import { allPages } from './src/pages.mjs';
 import { STUDIES, ORDER } from './src/work.mjs';
 import { caseDates } from './src/dates.mjs';
 import { ESSAYS } from './src/writing.mjs';
+import { GUIDES } from './src/guides.mjs';
 import { TOPICS } from './src/links.mjs';
 import { PROOF } from './src/content/proof.mjs';
 
@@ -208,11 +209,15 @@ ${EXPERIENCE.map((e) => `- ${e.role}, ${e.org}, ${e.dates}`).join('\n')}
 
 ## Pages
 
-${['/', '/experience/', '/leadership/', '/writing/', '/topics/', '/book/', '/advisory/', '/speaking/', '/now/', '/range/', '/resume/', '/brief/', '/reference/', '/interview/', '/about/', '/work/', '/proof/', '/contact/'].map(line).join('\n')}
+${['/', '/experience/', '/leadership/', '/writing/', '/topics/', '/book/', '/advisory/', '/speaking/', '/now/', '/range/', '/resume/', '/brief/', '/reference/', '/interview/', '/faq/', '/guides/', '/about/', '/work/', '/proof/', '/contact/'].map(line).join('\n')}
 
 ## Writing
 
 ${ESSAYS.length ? ESSAYS.map((e) => line(`/writing/${e.slug}/`)).join('\n') : `- [All writing](${SITE.url}/writing/): essays and articles`}
+
+## Guides
+
+${GUIDES.map((g) => line(`/guides/${g.slug}/`)).join('\n')}
 
 ## Topics
 

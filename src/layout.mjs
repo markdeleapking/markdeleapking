@@ -122,6 +122,8 @@ ${page.body}
 <li><a href="/brief/">Executive brief</a></li>
 <li><a href="/reference/">Reference sheet</a></li>
 <li><a href="/interview/">Questions I am asked</a></li>
+<li><a href="/faq/">FAQ</a></li>
+<li><a href="/guides/">Guides</a></li>
 <li><a href="/topics/">Topics</a></li>
 <li><a href="/speaking/">Speaking</a></li>
 <li><a href="/proof/">Proof of work</a></li>
