@@ -9,9 +9,9 @@ Cloudverg Console demo: a real setup across four countries
 ## Body
 I've spent a lot of my career watching teams run their servers with a handful of tools that don't know about each other. The VPN is one product, the firewall rules sit in a text file, uptime checks live somewhere else, and when an auditor shows up someone builds a spreadsheet by hand.
 
-That's the problem I wanted to fix with Cloudverg Console at CloudVerg. This week I recorded a seventeen minute walkthrough of it running on a real setup, with servers in Germany, France and Finland on two hosting providers, a Mac in the United States, and a set of public websites on top. Nothing in it is a mockup.
+That's the problem I wanted to fix with Cloudverg Console at CloudVerg. This week I recorded a eighteen minute walkthrough of it running on a real setup, with servers in Germany, France and Finland on two hosting providers, a Mac in the United States, and a set of public websites on top. Nothing in it is a mockup.
 
-You can watch it here: https://youtu.be/U62Or22ozy0
+You can watch it here: https://youtu.be/Tp7oLKHAabU
 
 Here's a quick tour of what's in it.
 
