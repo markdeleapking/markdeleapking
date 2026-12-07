@@ -131,6 +131,30 @@ check('handler does not use mbstring', !preg_match('/\\bmb_\\w+\\s*\\(/', (strin
 [$s, $to] = mdk_handle($good, $ctx, ['data' => '/proc/nonexistent/mdk'] + $cfg);
 check('unwritable data dir goes to error', $s === 303 && $to === '/contact/error/');
 
+// Cloudflare Turnstile: stands aside until a key pair is set, then it is enforced.
+[$d, $c] = fresh();
+[$s] = mdk_handle($good, $ctx, $c);
+check('turnstile not configured: post goes through', $s === 303 && lines($d) === 1);
+[$d, $c] = fresh();
+[$s, $to] = mdk_handle($good, $ctx, ['ts_required' => true] + $c);
+check('turnstile required but not configured: refused', $to === '/contact/error/' && lines($d) === 0);
+[$d, $c] = fresh();
+$c = ['ts_site' => 'k', 'ts_secret' => 's'] + $c;
+[$s, $to] = mdk_handle($good, $ctx, $c);
+check('turnstile configured, no token: refused and nothing stored', $to === '/contact/error/' && lines($d) === 0);
+[$s, $to] = mdk_handle(['cf-turnstile-response' => 'tok'] + $good, $ctx + ['ts_fetch' => fn() => ['success' => true, 'hostname' => 'markdeleapking.com']], $c);
+check('turnstile configured, good token for this site: stored', $to === '/contact/sent/' && lines($d) === 1);
+[$d2, $c2] = fresh(); $c2 = ['ts_site' => 'k', 'ts_secret' => 's'] + $c2;
+[$s, $to] = mdk_handle(['cf-turnstile-response' => 'tok'] + $good, $ctx + ['ts_fetch' => fn() => ['success' => true, 'hostname' => 'www.markdeleapking.com']], $c2);
+check('turnstile accepts the www host', $to === '/contact/sent/');
+[$d3, $c3] = fresh(); $c3 = ['ts_site' => 'k', 'ts_secret' => 's'] + $c3;
+[$s, $to] = mdk_handle(['cf-turnstile-response' => 'tok'] + $good, $ctx + ['ts_fetch' => fn() => ['success' => true, 'hostname' => 'evil.example']], $c3);
+check('turnstile refuses a token solved on another site', $to === '/contact/error/' && lines($d3) === 0);
+[$s, $to] = mdk_handle(['cf-turnstile-response' => 'tok'] + $good, $ctx + ['ts_fetch' => fn() => ['success' => false, 'error-codes' => ['invalid-input-response']]], $c3);
+check('turnstile refuses a failed check', $to === '/contact/error/');
+[$s, $to] = mdk_handle(['cf-turnstile-response' => 'tok'] + $good, $ctx + ['ts_fetch' => fn() => null], $c3);
+check('turnstile refuses when Cloudflare is unreachable', $to === '/contact/error/');
+
 foreach (glob(sys_get_temp_dir() . '/mdk-test-*') ?: [] as $d) { foreach (glob($d . '/*') ?: [] as $f) @unlink($f); @rmdir($d); }
 
 echo "\n$pass passed, $fail failed\n";

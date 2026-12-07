@@ -1,0 +1,38 @@
+// Contact form human check: Cloudflare Turnstile, interaction-only (most people never see anything).
+// Loads only on /contact/, and only when someone touches the form. With no key configured the form works as before.
+(function () {
+  var form = document.querySelector('form.cform');
+  if (!form) return;
+  var slot = form.querySelector('[data-ts]');
+  var state = 'idle';
+  var held = null;
+  function token() { var i = form.querySelector('input[name="cf-turnstile-response"]'); return i ? i.value : ''; }
+  function release() { var h = held; held = null; if (h) { clearTimeout(h); form.submit(); } }
+  function start() {
+    if (state !== 'idle' || !slot) return;
+    state = 'loading';
+    fetch('/api/contact.php?config=1', { credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (c) {
+      if (!c || !c.siteKey) { state = 'off'; release(); return; }
+      var s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      s.async = true;
+      s.onload = function () {
+        window.turnstile.render(slot, {
+          sitekey: c.siteKey, action: 'contact', appearance: 'interaction-only', size: 'flexible',
+          callback: function () { state = 'ready'; release(); }
+        });
+      };
+      s.onerror = function () { state = 'off'; release(); };
+      document.head.appendChild(s);
+    }).catch(function () { state = 'off'; release(); });
+  }
+  form.addEventListener('focusin', start);
+  form.addEventListener('pointerdown', start);
+  form.addEventListener('submit', function (e) {
+    if (state === 'off' || token()) return;
+    // No token yet: hold the send, let the check finish, then send it for real.
+    e.preventDefault();
+    start();
+    if (!held) held = setTimeout(function () { state = 'off'; release(); }, 20000);
+  });
+})();

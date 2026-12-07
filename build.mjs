@@ -33,6 +33,10 @@ const css = minCss(readFileSync(join(ROOT, 'src/assets/site.css'), 'utf8'));
 const cssName = `/assets/site.${hash(css)}.css`;
 writeFileSync(join(OUT, cssName), css);
 A['site.css'] = cssName;
+// The contact form's human check (loaded on /contact/ only).
+const contactJs = readFileSync(join(ROOT, 'src/assets/js/contact.js'));
+A['contact.js'] = `/assets/contact.${hash(contactJs)}.js`;
+writeFileSync(join(OUT, A['contact.js']), contactJs);
 for (const f of readdirSync(join(ROOT, 'src/assets/img'))) {
   const buf = readFileSync(join(ROOT, 'src/assets/img', f));
   const name = `/assets/${basename(f, extname(f))}.${hash(buf)}${extname(f)}`;

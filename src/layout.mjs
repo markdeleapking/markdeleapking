@@ -134,7 +134,8 @@ ${page.body}
 </ul>
 </div>
 </footer>
-</body>
+${page.script ? `<script src="${asset(page.script)}" defer></script>
+` : ''}</body>
 </html>
 `;
 }

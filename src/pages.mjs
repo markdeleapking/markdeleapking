@@ -298,6 +298,7 @@ ${f('c-email', 'Email <span class="req">(required)</span>', '<input id="c-email"
 ${f('c-company', 'Company <span class="opt">(optional)</span>', '<input id="c-company" name="company" type="text" maxlength="160" autocomplete="organization" autocapitalize="words" enterkeyhint="next">')}
 ${f('c-topic', 'What is this about?', '<select id="c-topic" name="topic"><option value="role">An executive role</option><option value="advisory">A board or advisory role</option><option value="introduction">An introduction</option><option value="speaking">Speaking or writing</option><option value="other">Something else</option></select>')}
 ${f('c-message', 'Message <span class="req">(required)</span>', '<textarea id="c-message" name="message" required rows="7" maxlength="4000" autocapitalize="sentences" aria-describedby="c-message-h"></textarea>', 'Up to 4000 characters.')}
+<div data-ts></div>
 <p class="actions"><button class="btn btn-primary" type="submit">Send message</button></p>
 <p class="muted">Your message goes straight to me.</p>
 </form>`;
@@ -310,7 +311,7 @@ ${SITE.email ? `<li><h2>Email</h2><p>${mail()}</p></li>` : ''}
 </ul></aside></div>`;
   return {
     path: '/contact/', title: 'Contact Mark King', description: 'Contact Mark King with a message form, by LinkedIn message or through the CloudVerg contact page.',
-    current: '/contact/', og: 'og/contact.png', body, ld: [breadcrumbLd([['Home', '/'], ['Contact', '/contact/']])],
+    current: '/contact/', og: 'og/contact.png', script: 'contact.js', body, ld: [breadcrumbLd([['Home', '/'], ['Contact', '/contact/']])],
   };
 }
 
@@ -324,7 +325,7 @@ export function contactSent() {
 export function contactError() {
   return {
     path: '/contact/error/', title: 'Message not sent | Mark King', description: 'Your message could not be sent. Try again or use LinkedIn.', noindex: true, current: '/contact/',
-    body: `<div class="wrap page-head hero-band"><p class="eyebrow">Message not sent</p><h1>That did not go through</h1><span class="rule" aria-hidden="true"></span><p class="lede">Your message could not be sent. A required field may have been empty or invalid, or too many messages came from your connection in a short time.</p><p>Please go back and try again in a little while, or message me on LinkedIn.</p><p class="actions">${btn('/contact/', 'Back to the form')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}</p></div>`,
+    body: `<div class="wrap page-head hero-band"><p class="eyebrow">Message not sent</p><h1>That did not go through</h1><span class="rule" aria-hidden="true"></span><p class="lede">Your message could not be sent. A required field may have been empty or invalid, the quick human check did not finish, or too many messages came from your connection in a short time.</p><p>Please go back and try again in a little while, or message me on LinkedIn.</p><p class="actions">${btn('/contact/', 'Back to the form')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}</p></div>`,
   };
 }
 

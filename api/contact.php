@@ -8,6 +8,8 @@ declare(strict_types=1);
 //   MDK_NOTIFY_TO  address that receives the notification
 //   MDK_MAIL_FROM  From address of the notification
 //   MDK_SMTP_HOST, MDK_SMTP_PORT, MDK_SMTP_USER, MDK_SMTP_PASS  submission server (STARTTLS, verified certificate)
+//   MDK_TURNSTILE_SITE_KEY, MDK_TURNSTILE_SECRET_KEY  Cloudflare Turnstile human check on the form. Enforced once both are set;
+//                  until then the check stands aside, unless MDK_TURNSTILE_REQUIRED=1 (then a missing key refuses every post).
 //   MDK_OUTBOX_DIR an existing mail queue directory on this host (one JSON file per message, sent by that
 //                  queue's own retry timer). When set, it is used instead of SMTP, so no mail password lives here.
 
@@ -42,6 +44,9 @@ function mdk_config(?string $file = null): array {
         'smtp_user' => $get('MDK_SMTP_USER'),
         'smtp_pass' => $get('MDK_SMTP_PASS'),
         'outbox' => rtrim($get('MDK_OUTBOX_DIR'), '/'),
+        'ts_site' => $get('MDK_TURNSTILE_SITE_KEY'),
+        'ts_secret' => $get('MDK_TURNSTILE_SECRET_KEY'),
+        'ts_required' => $get('MDK_TURNSTILE_REQUIRED') === '1',
         'per_hour' => 5,
         'per_day' => 20,
     ];
@@ -95,6 +100,32 @@ function mdk_rate_ok(string $dir, string $ip, int $perHour, int $perDay, int $no
     } finally {
         fclose($fp);
     }
+}
+
+/**
+ * Cloudflare Turnstile. Returns true when the visitor passed, or when no key pair is set and it is not required.
+ * Checks success and that the token was solved on this site. $fetch is a test seam: (secret, token, ip) => decoded answer or null.
+ */
+function mdk_turnstile_ok(array $cfg, string $token, string $ip, ?callable $fetch = null): bool {
+    $site = $cfg['ts_site'] ?? ''; $secret = $cfg['ts_secret'] ?? '';
+    if ($site === '' || $secret === '') {
+        if (!empty($cfg['ts_required'])) error_log('markdeleapking contact: turnstile refused (not configured)');
+        return empty($cfg['ts_required']);
+    }
+    if ($token === '' || strlen($token) > 2100) { error_log('markdeleapking contact: turnstile refused (no token)'); return false; }
+    $fetch ??= function (string $secret, string $token, string $ip): ?array {
+        $body = http_build_query(['secret' => $secret, 'response' => $token] + ($ip !== '' ? ['remoteip' => $ip] : []));
+        $ctx = stream_context_create(['http' => ['method' => 'POST', 'header' => "Content-Type: application/x-www-form-urlencoded\r\n", 'content' => $body, 'timeout' => 8, 'ignore_errors' => true]]);
+        $raw = @file_get_contents('https://challenges.cloudflare.com/turnstile/v0/siteverify', false, $ctx);
+        $j = is_string($raw) ? json_decode($raw, true) : null;
+        return is_array($j) ? $j : null;
+    };
+    $res = $fetch($secret, $token, $ip);
+    if (!is_array($res) || ($res['success'] ?? false) !== true) { error_log('markdeleapking contact: turnstile refused (' . (is_array($res) ? implode(',', (array) ($res['error-codes'] ?? ['fail'])) : 'unreachable') . ')'); return false; }
+    if (preg_match('/^1x0{31}AA$|^[23]x0{31}AA$/', $secret) === 1) return true; // Cloudflare's published test secrets answer with a made-up host
+    $host = preg_replace('/^www\./', '', (string) ($res['hostname'] ?? ''));
+    if ($host !== 'markdeleapking.com') { error_log('markdeleapking contact: turnstile refused (host ' . $host . ')'); return false; }
+    return true;
 }
 
 /** Appends one JSON line to messages.jsonl under an exclusive lock. */
@@ -282,6 +313,10 @@ function mdk_handle(array $post, array $ctx, array $cfg): array {
     $trap = $post['website'] ?? '';
     if (!is_string($trap) || $trap !== '') return [303, MDK_SENT];
 
+    // Human check (Cloudflare Turnstile): before anything is validated, stored or mailed.
+    $tsToken = $post['cf-turnstile-response'] ?? '';
+    if (!mdk_turnstile_ok($cfg, is_string($tsToken) ? $tsToken : '', (string) ($ctx['ip'] ?? ''), $ctx['ts_fetch'] ?? null)) return [303, MDK_ERROR];
+
     $name = mdk_field($post, 'name', 120);
     $email = mdk_field($post, 'email', 200);
     $company = mdk_field($post, 'company', 160);
@@ -321,6 +356,14 @@ if (!defined('MDK_TEST')) {
         error_log('markdeleapking contact: ' . $e->getMessage());
         $go(303, MDK_ERROR);
     });
+    if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && ($_GET['config'] ?? '') === '1') {
+        // The public widget key, read at run time so adding it needs no rebuild. Nothing else is ever answered to a GET.
+        $c = mdk_config();
+        header('Content-Type: application/json');
+        header('Cache-Control: public, max-age=300');
+        echo json_encode(['siteKey' => ($c['ts_site'] !== '' && $c['ts_secret'] !== '') ? $c['ts_site'] : '']);
+        exit;
+    }
     if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') $go(405);
     if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 16384) $go(303, MDK_ERROR);
     [$status, $to] = mdk_handle($_POST, [
