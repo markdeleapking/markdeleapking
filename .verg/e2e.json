@@ -136,6 +136,14 @@
       "dev_server": "http://10.213.0.8:4148",
       "result": "green",
       "notes": "7eeb2a6: Apache vhost change only (CSP allows the Cloudflare Web Analytics beacon on every page). Static pages unchanged since the green round on 8bf906c; pages 200, OLV placeholders mount, no console errors. CSP itself is checked on prod after ship (dev server sends no Apache headers). Shop images served by a stub.; media 34/34 ok"
+    },
+    {
+      "at": "2026-12-09T08:57:05.852Z",
+      "commit": "f2bf6e65168cbab15a7b0887496fa1a063f5ec59",
+      "patch": "f56ff098678dc2f20da676e8816625b8d7109e3a",
+      "dev_server": "http://10.213.0.8:4148",
+      "result": "green",
+      "notes": "Smoke CSP pin only; home, guides, writing and contact load with the OLV placeholders and no markup change; media 34/34 ok"
     }
   ]
 }
