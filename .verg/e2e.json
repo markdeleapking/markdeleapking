@@ -128,6 +128,14 @@
       "dev_server": "http://10.213.0.8:4148",
       "result": "green",
       "notes": "8bf906c: OLV partners strip and ad slot mount on home and reading pages; house card and strip removal when the frame is refused (dev origin is not a frame ancestor); no console errors; 375px no overflow; AdSense meta on every page; Funding Choices and adsbygoogle load on /guides/, none on /contact/; check.mjs shows only the PDF-not-built failures that exist without the PDF step; shop images served by a stub (shop app not part of this change); media 34/34 ok"
+    },
+    {
+      "at": "2026-12-09T08:06:04.065Z",
+      "commit": "7eeb2a6e77f2ce8e78e6698d752a2b7dc35d2ca2",
+      "patch": "26c88690254576e44d64320d4ecabd38846c9497",
+      "dev_server": "http://10.213.0.8:4148",
+      "result": "green",
+      "notes": "7eeb2a6: Apache vhost change only (CSP allows the Cloudflare Web Analytics beacon on every page). Static pages unchanged since the green round on 8bf906c; pages 200, OLV placeholders mount, no console errors. CSP itself is checked on prod after ship (dev server sends no Apache headers). Shop images served by a stub.; media 34/34 ok"
     }
   ]
 }
