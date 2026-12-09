@@ -5,6 +5,16 @@ import { SITE, KNOWS_ABOUT, SKILLS_CORE } from './site.mjs';
 export const A = {};
 export const asset = (n) => { if (!A[n]) throw new Error(`unknown asset ${n}`); return A[n]; };
 
+// OneLifeVibe network placements and AdSense (owner order 2026-12-08). The frames and ads are mounted by assets/js/ads.js.
+export const ADSENSE_CLIENT = 'ca-pub-9935541520505198';
+// Pages with original reading content. Home gets the OLV home ad; never ads on the pages that sell my time, the book, the resume, contact or errors.
+const ADS_RE = /^\/(writing|guides|topics|work|faq|interview|reference|range|proof)\//;
+const NO_PARTNERS = /^\/(contact\/|404\.html)/;
+// Placeholders stay tiny (home is near its size budget); assets/js/ads.js adds the site key, label and frame. Path comes from location.
+const partners = (pos) => `<aside class="olv olv-p wrap" data-olv="p" data-pos="${pos}"></aside>`;
+const adSlot = (slot) => `<aside class="olv olv-a wrap" data-olv="a" data-slot="${slot}"></aside>`;
+export const olvHome = () => ({ ad: adSlot('home'), partners: partners('home') });
+
 const NAV = [['/experience/', 'Experience'], ['/work/', 'Work'], ['/proof/', 'Proof of work'], ['/leadership/', 'Leadership'], ['/writing/', 'Writing'], ['/advisory/', 'Working with me'], ['/about/', 'About'], ['/shop', 'Shop'], ['/contact/', 'Contact']];
 
 export function personLd() {
@@ -23,6 +33,7 @@ export function personLd() {
     jobTitle: 'Executive and advisor',
     description: SITE.titleLine,
     worksFor: { '@type': 'Organization', name: 'CloudVerg', url: SITE.company },
+    memberOf: { '@id': 'https://onelifevibe.com/#org' },
     alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'SPPU University' }, { '@type': 'Organization', name: 'GE Digital' }, { '@type': 'Organization', name: 'Google' }, { '@type': 'Organization', name: 'Agennix' }],
     knowsAbout: KNOWS_ABOUT,
     // The occupation as a standard code, so search engines and AI agents can match the profile to executive roles.
@@ -65,6 +76,10 @@ export function render(page) {
   const url = `${SITE.url}${page.path === '/404.html' ? '/' : page.path}`;
   const og = `${SITE.url}${asset(page.og || 'og/generic.png')}`;
   const robots = page.noindex ? '<meta name="robots" content="noindex">' : '';
+  const adsOn = ADS_RE.test(page.path);
+  const isHome = page.path === '/';
+  const showFootPartners = !isHome && !NO_PARTNERS.test(page.path);
+  const useOlv = isHome || adsOn || showFootPartners;
   const nav = NAV.map(([h, t]) => `<li><a href="${h}"${page.current === h ? ' aria-current="page"' : ''}>${t}</a></li>`).join('');
   return `<!doctype html>
 <html lang="en">
@@ -72,6 +87,7 @@ export function render(page) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="msvalidate.01" content="408A4245CDF49B2BA29262F395C8AD1D">
+<meta name="google-adsense-account" content="${ADSENSE_CLIENT}">
 <title>${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
 ${page.path === '/404.html' ? '' : `<link rel="canonical" href="${url}">\n`}
@@ -109,8 +125,10 @@ ${(page.ld || []).map(ldTag).join('\n')}
 </header>
 <main id="main">
 ${page.body}
+${adsOn ? adSlot('inline') : ''}
 </main>
 <footer class="site-foot">
+${showFootPartners ? partners('footer') : ''}
 <div class="wrap foot-in">
 <p><strong>${SITE.name}</strong><br>Executive and advisor across business, product, technology, programs, process, security, AI and operations. Board and advisory.</p>
 <ul>
@@ -135,6 +153,8 @@ ${page.body}
 </div>
 </footer>
 ${page.script ? `<script src="${asset(page.script)}" defer></script>
+` : ''}${useOlv ? `<script src="${asset('ads.js')}" defer></script>
+` : ''}${adsOn ? `<script src="${asset('adsense.js')}" defer></script>
 ` : ''}</body>
 </html>
 `;

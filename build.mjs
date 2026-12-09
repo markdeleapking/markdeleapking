@@ -5,7 +5,7 @@ import { dirname, join, extname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, BIO_SHORT, LOOKING_FOR, EXPERIENCE } from './src/site.mjs';
 import { resumeJson } from './src/resumejson.mjs';
-import { A, render } from './src/layout.mjs';
+import { A, render, asset } from './src/layout.mjs';
 import { allPages } from './src/pages.mjs';
 import { STUDIES, ORDER } from './src/work.mjs';
 import { caseDates } from './src/dates.mjs';
@@ -37,6 +37,13 @@ A['site.css'] = cssName;
 const contactJs = readFileSync(join(ROOT, 'src/assets/js/contact.js'));
 A['contact.js'] = `/assets/contact.${hash(contactJs)}.js`;
 writeFileSync(join(OUT, A['contact.js']), contactJs);
+// OneLifeVibe placements and the AdSense loader (public content pages only; ADSENSE_OFF kill switch is in the Apache vhost).
+const adsJs = readFileSync(join(ROOT, 'src/assets/js/ads.js'));
+A['ads.js'] = `/assets/ads.${hash(adsJs)}.js`;
+writeFileSync(join(OUT, A['ads.js']), adsJs);
+const adsenseJs = readFileSync(join(ROOT, 'src/assets/js/adsense.js'));
+A['adsense.js'] = `/assets/adsense.${hash(adsenseJs)}.js`;
+writeFileSync(join(OUT, A['adsense.js']), adsenseJs);
 for (const f of readdirSync(join(ROOT, 'src/assets/img'))) {
   const buf = readFileSync(join(ROOT, 'src/assets/img', f));
   const name = `/assets/${basename(f, extname(f))}.${hash(buf)}${extname(f)}`;
@@ -92,7 +99,7 @@ cpSync(join(ROOT, 'api/contact.php'), join(OUT, 'api/contact.php'));
 const today = new Date().toISOString().slice(0, 10);
 const indexable = pages.filter((p) => !p.noindex);
 const feedLocs = ['/work.json', '/work/feed.xml'].map((p) => `<url><loc>${SITE.url}${p}</loc><lastmod>${PROOF[0].date}</lastmod></url>`).join('\n');
-writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${indexable.map((p) => `<url><loc>${SITE.url}${p.path}</loc><lastmod>${pageDates[p.path]?.modified || today}</lastmod>${p.path === '/' || p.path === '/about/' ? `<image:image><image:loc>${SITE.url}/mark-king.jpg</image:loc></image:image>` : ''}</url>`).join('\n')}\n${feedLocs}\n</urlset>\n`);
+writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${indexable.map((p) => `<url><loc>${SITE.url}${p.path}</loc><lastmod>${pageDates[p.path]?.modified || today}</lastmod>${p.path === '/' || p.path === '/about/' ? `<image:image><image:loc>${SITE.url}/mark-king.jpg</image:loc></image:image>` : (p.og && !/generic|home/.test(p.og) ? `<image:image><image:loc>${SITE.url}${asset(p.og)}</image:loc></image:image>` : '')}</url>`).join('\n')}\n${feedLocs}\n</urlset>\n`);
 
 // Every crawler is welcome, AI crawlers included.
 // IndexNow key file (Bing and other IndexNow engines); the key is public by design.
@@ -191,7 +198,12 @@ mkdirSync(join(OUT, '.well-known'), { recursive: true });
   const exp = new Date(Date.now() + 300 * 86400000).toISOString().replace(/\.\d{3}Z$/, '.000Z');
   writeFileSync(join(OUT, '.well-known', 'security.txt'), `Contact: ${SITE.url}/contact/\nExpires: ${exp}\nPreferred-Languages: en\nCanonical: ${SITE.url}/.well-known/security.txt\nPolicy: ${SITE.url}/contact/\n`);
 }
-writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\nSitemap: ${SITE.url}/shop/sitemap.xml\n`);
+// Sitemap index: the pages sitemap (real per-page lastmod from content/page-dates.json, hero images) plus the shop's own.
+const lastPage = Object.values(pageDates).map((d) => d.modified).sort().pop() || today;
+writeFileSync(join(OUT, 'sitemap-index.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<sitemap><loc>${SITE.url}/sitemap.xml</loc><lastmod>${lastPage}</lastmod></sitemap>\n<sitemap><loc>${SITE.url}/shop/sitemap.xml</loc></sitemap>\n</sitemapindex>\n`);
+// AdSense: the publisher's authorized seller line (also on every page as the google-adsense-account meta).
+writeFileSync(join(OUT, 'ads.txt'), 'google.com, pub-9935541520505198, DIRECT, f08c47fec0942fa0\n');
+writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap-index.xml\nSitemap: ${SITE.url}/sitemap.xml\nSitemap: ${SITE.url}/shop/sitemap.xml\n`);
 
 const pg = (path) => pages.find((p) => p.path === path);
 const line = (path) => `- [${pg(path).title.replace(/ \| Mark King$/, '')}](${SITE.url}${path}): ${pg(path).description}`;
@@ -261,7 +273,7 @@ Mark King's own site: experience that goes back to Google, GE Digital and a publ
 ## What an agent can do here
 - Read the profile, experience and areas of help in /llms.txt.
 - Read proof of work at /proof/ as a dated timeline, /work.json as JSON Feed 1.1 and /work/feed.xml as Atom.
-- Read machine surfaces: /llms.txt and /sitemap.xml.
+- Read machine surfaces: /llms.txt and /sitemap-index.xml.
 - Contact details are on /contact, and availability is stated plainly there.
 
 ## What needs a person

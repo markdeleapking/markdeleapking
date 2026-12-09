@@ -624,7 +624,8 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
     if (n !== 1) bad(`home: essay ${d} appears ${n} times in the writing section (want once)`);
   }
   // 59 KB since the VergMail, VergCache and VergPerf cards (2026-12-06); 58 KB since the shop card (2026-12-05); the hard limit stays 60 KB.
-  if (Buffer.byteLength(hm) > 59 * 1024) bad('home: html over 59 KB (hard limit is 60 KB)');
+  // 60 KB since the OneLifeVibe partner strip and ad slot placeholders (2026-12-08); the home page is still one request of compressed HTML.
+  if (Buffer.byteLength(hm) > 60 * 1024) bad('home: html over 60 KB');
 
   // Internal links: role <-> essays, case study -> essays.
   const exp = rd('experience/index.html');

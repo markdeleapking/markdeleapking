@@ -566,3 +566,14 @@ nav a{min-height:1.75rem;padding:0 .38rem;font-size:.875rem;line-height:1.75rem}
 .shop-copy span{color:var(--muted)}
 .shop-copy .more{color:var(--link);font-weight:700}
 @media (min-width:44rem){.shop-card{grid-template-columns:minmax(0,22rem) minmax(0,1fr)}.shop-art{max-height:none}}
+/* OneLifeVibe network placements: heights are reserved so nothing shifts when the frame loads (wide, narrow at 520px and below). */
+.olv{width:100%;margin-block:1.25rem}
+.olv-p{height:56px;margin-block:0}
+.olv-a{height:160px}
+.olv-f{display:block;width:100%;height:100%;border:0;color-scheme:normal;visibility:hidden}
+.olv.ready .olv-f{visibility:visible}
+@media (max-width:520px){.olv-p{height:80px}.olv-a{height:200px}}
+footer .olv-p{margin-top:1.25rem}
+.olv-house{box-sizing:border-box;height:100%;display:flex;flex-direction:column;justify-content:center;gap:.25rem;padding:1rem 1.25rem;border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none;overflow:hidden}
+.olv-house span{color:var(--muted);font-size:.95rem}
+@media print{.olv{display:none!important}}

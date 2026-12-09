@@ -2,7 +2,7 @@ import { esc } from './util.mjs';
 import { SITE, BIO_SHORT, LONG_BIO, LOOKING_FOR, BRING, PRINCIPLES, EXPERIENCE, EDUCATION, SKILLS_CORE, SKILLS_TOOLS, WRITING } from './site.mjs';
 import { STUDIES, ORDER, FEATURED } from './work.mjs';
 import { diagram } from './diagram.mjs';
-import { asset, profilePageLd, websiteLd, breadcrumbLd } from './layout.mjs';
+import { asset, profilePageLd, websiteLd, breadcrumbLd, olvHome } from './layout.mjs';
 import { RANGE, RANGE_INTRO, tierOf, GALLERY_META } from './range.mjs';
 import { caseDates, monthYear } from './dates.mjs';
 import { HOME, ROLES, RESULTS, ABOUT_STORY } from './career.mjs';
@@ -86,7 +86,9 @@ export function home() {
 </div>
 <figure class="hero-photo"><div class="ring"><img src="${asset('img/mark-480.webp')}" srcset="${asset('img/mark-240.webp')} 240w, ${asset('img/mark-480.webp')} 480w" sizes="(min-width: 48rem) 22rem, 70vw" width="480" height="480" alt="Mark King" fetchpriority="high" decoding="async"></div></figure>
 </section>
+${olvHome().ad}
 <section class="wrap glance" aria-labelledby="glance-h"><h2 id="glance-h" class="mono-l">Career at a glance</h2><ul>${glance}</ul><p class="more-link"><a href="/experience/">Full experience</a></p></section>
+${olvHome().partners}
 <section class="wrap proof-band" aria-label="At a glance"><ul class="proofs">${HOME.proof.map(([v, l]) => `<li><span class="pv">${esc(v)}</span><span class="pl">${esc(l)}</span></li>`).join('')}</ul></section>
 <nav class="wrap onpage" aria-label="On this page"><span class="mono-l">On this page</span><ul><li><a href="#career">Career</a></li><li><a href="#results">Results</a></li><li><a href="#products">Selected work</a></li><li><a href="#range">Range</a></li><li><a href="#agents">How I run AI agents</a></li><li><a href="#platform">Platform</a></li><li><a href="#lead">How I lead</a></li><li><a href="#writing">Writing</a></li><li><a href="#contact">Working together</a></li></ul></nav>
 ${sec('01', 'career', 'Career', `<ol class="timeline">${timeline}</ol><p class="more-link"><a href="/experience/">Full experience</a><span class="sep" aria-hidden="true">/</span><a href="/resume/">Resume</a></p>`)}
