@@ -120,6 +120,14 @@
       "dev_server": "http://10.213.0.7:4312",
       "result": "green",
       "notes": "Turnstile test keys under the real /contact/ CSP: widget loads only after touch, Chromium desktop+phone sends, no token refused; media 0/0 ok"
+    },
+    {
+      "at": "2026-12-09T07:22:25.878Z",
+      "commit": "8bf906c7073382c3279d23d37090ea9eeccc6a8a",
+      "patch": "5f3e20c6ced5a095c9a6ca84f88992b90a324f8d",
+      "dev_server": "http://10.213.0.8:4148",
+      "result": "green",
+      "notes": "8bf906c: OLV partners strip and ad slot mount on home and reading pages; house card and strip removal when the frame is refused (dev origin is not a frame ancestor); no console errors; 375px no overflow; AdSense meta on every page; Funding Choices and adsbygoogle load on /guides/, none on /contact/; check.mjs shows only the PDF-not-built failures that exist without the PDF step; shop images served by a stub (shop app not part of this change); media 34/34 ok"
     }
   ]
 }
