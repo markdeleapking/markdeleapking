@@ -25,8 +25,8 @@ typ /.well-known/security.txt text/plain
 typ /Mark-DeLeap-King-Resume.pdf application/pdf
 
 h=$(hdr "$B/")
-for want in "content-security-policy: default-src 'self'; script-src 'none'" "strict-transport-security: max-age=" "cross-origin-opener-policy: same-origin" "x-content-type-options: nosniff" "speculation-rules:"; do
-  echo "$h" | grep -qi "^$want" || bad "home missing header: $want"
+for want in "content-security-policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com;" "content-security-policy:.*frame-src https://onelifevibe.com https://ads.onelifevibe.com" "strict-transport-security: max-age=" "cross-origin-opener-policy: same-origin" "x-content-type-options: nosniff" "speculation-rules:"; do
+  echo "$h" | grep -qiE "^$want" || bad "home missing header: $want"
 done
 
 [ "$(code "$B/no-such-page-$$")" = 404 ] || bad "unknown URL does not return 404"
