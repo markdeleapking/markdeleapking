@@ -121,7 +121,8 @@ const imgRefs = [...new Set([...homeHtml.matchAll(/<img[^>]*\ssrc="([^"]+)"/g)].
 const weight = statSync(join(DIST, 'index.html')).size + statSync(join(DIST, cssRef)).size + imgRefs.reduce((n, u) => n + statSync(join(DIST, u)).size, 0);
 console.log(`home weight: ${(weight / 1024).toFixed(0)} KB (html + css + ${imgRefs.length} images, all lazy except the portrait)`);
 // 850 KB since every fleet site got a card with a screenshot (2026-12-09); the images are lazy, so the first view is unchanged.
-if (weight > 850 * 1024) bad('home page over 850 KB');
+// 900 KB since the last four Verg cards got screenshots too (2026-12-09).
+if (weight > 900 * 1024) bad('home page over 900 KB');
 
 // 6. Required files and the contact constant.
 for (const p of ['404.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'agents.md', 'resume.json', 'favicon.svg', 'og/home.png', 'og/generic.png', 'og/case-verg-console.png', 'Mark-DeLeap-King-Resume.pdf', 'Mark-DeLeap-King-Executive-Brief.pdf']) if (!existsSync(join(DIST, p))) bad(`missing ${p}`);
