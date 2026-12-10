@@ -176,6 +176,14 @@
       "dev_server": "http://10.213.0.8:4375",
       "result": "green",
       "notes": "SEO pass on top of dec14a2: snippet widths ok on 9 pages, one H1 each, JSON-LD parses (Person alternateName list, ContactPage, ProfilePage), new links 200, phone and desktop first screen checked, check.mjs unchanged at 13 PDF-only problems; media 45/45 ok"
+    },
+    {
+      "at": "2026-12-10T06:03:46.067Z",
+      "commit": "702bc136f57ea70f5a6a957905a09b1b0505a5fc",
+      "patch": "e90441f0d2e0d04e2fef8515fd8aeb628e2b6d32",
+      "dev_server": "http://10.213.0.8:4212",
+      "result": "green",
+      "notes": "media 40/40 ok"
     }
   ]
 }
