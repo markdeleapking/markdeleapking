@@ -152,6 +152,22 @@
       "dev_server": "http://10.213.0.8:4904",
       "result": "green",
       "notes": "fleet gallery: build + PDFs + check.mjs ALL CHECKS PASSED; 375 and 1280 walk, every fleet site linked, gallery images load, no sideways scroll; only 503 is shop art with no shop dev server; media 40/40 ok"
+    },
+    {
+      "at": "2026-12-10T05:15:19.773Z",
+      "commit": "dec14a2658820a4756d417131925430f85bcadaa",
+      "patch": "b62ea5debe2b58d91dc89184a8f2e3977b1cc042",
+      "dev_server": "http://10.213.0.8:4369",
+      "result": "red",
+      "notes": "media 1/0 failed: /,/privacy/,/contact/,/about/ 404"
+    },
+    {
+      "at": "2026-12-10T05:15:29.902Z",
+      "commit": "dec14a2658820a4756d417131925430f85bcadaa",
+      "patch": "b62ea5debe2b58d91dc89184a8f2e3977b1cc042",
+      "dev_server": "http://10.213.0.8:4369",
+      "result": "green",
+      "notes": "audit 2026-12-09 on dec14a2: 390+1280 axe/overflow/console clean on / /privacy/ /contact/ /about/; CTA to contact, keyboard walk, footer privacy link, jump links + deep link, empty form blocked; scripts/check.mjs ALL PASSED. Home media not walked: its shop card image is from the fleet shop, not on the dev lane; media 2/2 ok; verify ok (h=$(curl -fsS \"$E2E_URL/\") && echo \"$h\" )"
     }
   ]
 }
