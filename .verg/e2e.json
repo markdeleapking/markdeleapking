@@ -144,6 +144,14 @@
       "dev_server": "http://10.213.0.8:4148",
       "result": "green",
       "notes": "Smoke CSP pin only; home, guides, writing and contact load with the OLV placeholders and no markup change; media 34/34 ok"
+    },
+    {
+      "at": "2026-12-10T04:35:17.173Z",
+      "commit": "0956cfa490891983c8e98483cac8e196eccee587",
+      "patch": "21b5462452f2c2a1b293a54acae718227ad216f8",
+      "dev_server": "http://10.213.0.8:4904",
+      "result": "green",
+      "notes": "fleet gallery: build + PDFs + check.mjs ALL CHECKS PASSED; 375 and 1280 walk, every fleet site linked, gallery images load, no sideways scroll; only 503 is shop art with no shop dev server; media 40/40 ok"
     }
   ]
 }
