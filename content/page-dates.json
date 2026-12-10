@@ -1,7 +1,7 @@
 {
  "/": {
-  "hash": "970a2d5c99bad896",
-  "modified": "2026-12-09"
+  "hash": "e383921641f138e1",
+  "modified": "2026-12-10"
  },
  "/work/": {
   "hash": "d6a3e826aba089c4",
@@ -194,5 +194,9 @@
  "/faq/": {
   "hash": "30f911de1b2688e1",
   "modified": "2026-12-09"
+ },
+ "/privacy/": {
+  "hash": "9f3c4873f6ac4e98",
+  "modified": "2026-12-10"
  }
 }

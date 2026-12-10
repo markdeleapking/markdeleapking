@@ -80,9 +80,10 @@ export function home() {
 <h1 id="top" class="hero-name">${SITE.name}</h1>
 <span class="rule" aria-hidden="true"></span>
 <p class="lede">${esc(SITE.titleLine)}</p>
+<p class="actions hero-actions">${btn('/contact/', 'Get in touch')}${btn('/experience/', 'Experience', 'secondary')}${btn('/resume/', 'Resume', 'secondary')}${btn('/writing/', 'Writing', 'secondary')}${btn('/advisory/', 'Working with me', 'secondary')}</p>
 <p class="hero-sub">${esc(HOME.positioning)}</p>
 <p class="currently"><span class="lbl">Currently</span>${esc(HOME.currently)}</p>
-<p class="actions">${btn('/experience/', 'Experience')}${btn('/writing/', 'Writing', 'secondary')}${btn('/advisory/', 'Working with me', 'secondary')}${btn('/resume/', 'Resume', 'secondary')}</p>
+<p class="hero-elsewhere"><a href="${SITE.linkedin}" rel="me">LinkedIn</a><a href="${SITE.github}" rel="me">GitHub</a><a href="/mark-deleap-king.vcf" download type="text/vcard">Save my contact card</a></p>
 </div>
 <figure class="hero-photo"><div class="ring"><img src="${asset('img/mark-480.webp')}" srcset="${asset('img/mark-240.webp')} 240w, ${asset('img/mark-480.webp')} 480w" sizes="(min-width: 48rem) 22rem, 70vw" width="480" height="480" alt="Mark King" fetchpriority="high" decoding="async"></div></figure>
 </section>
@@ -92,7 +93,7 @@ ${olvHome().partners}
 <section class="wrap proof-band" aria-label="At a glance"><ul class="proofs">${HOME.proof.map(([v, l]) => `<li><span class="pv">${esc(v)}</span><span class="pl">${esc(l)}</span></li>`).join('')}</ul></section>
 <nav class="wrap onpage" aria-label="On this page"><span class="mono-l">On this page</span><ul><li><a href="#career">Career</a></li><li><a href="#results">Results</a></li><li><a href="#products">Selected work</a></li><li><a href="#range">Range</a></li><li><a href="#agents">How I run AI agents</a></li><li><a href="#platform">Platform</a></li><li><a href="#lead">How I lead</a></li><li><a href="#writing">Writing</a></li><li><a href="#contact">Working together</a></li></ul></nav>
 ${sec('01', 'career', 'Career', `<ol class="timeline">${timeline}</ol><p class="more-link"><a href="/experience/">Full experience</a><span class="sep" aria-hidden="true">/</span><a href="/resume/">Resume</a></p>`)}
-${sec('', 'results', 'Results', `<p class="sec-lead">A few of the numbers behind the roles. The details are on the experience page.</p><ul class="results">${RESULTS.map((r) => `<li><a href="/experience/#${r.id}" aria-label="${esc(`${r.v} ${r.l}, at ${r.org}`)}"><span class="pv" aria-hidden="true">${esc(r.v)}</span><span class="pl" aria-hidden="true">${esc(r.l)}</span><span class="rl" aria-hidden="true">${esc(r.org)}</span></a></li>`).join('')}</ul><p class="more-link"><a href="/experience/">See every role in detail</a></p>`)}
+${sec('', 'results', 'Results', `<p class="sec-lead">A few of the numbers behind the roles. The details are on the experience page.</p><ul class="results">${RESULTS.map((r) => `<li><a href="/experience/#${r.id}"><span class="pv">${esc(r.v)}</span> <span class="pl">${esc(r.l)}</span> <span class="rl">${esc(r.org)}</span></a></li>`).join('')}</ul><p class="more-link"><a href="/experience/">See every role in detail</a></p>`)}
 ${sec('02', 'products', 'Selected work', `<p class="sec-lead">Designed, built and run by me. Each opens the live site.</p>${showcase()}<p class="more-link"><a href="/work/">All case studies</a></p>`)}
 ${sec('', 'range', 'Range', `<p class="sec-lead">${esc(RANGE_INTRO)}</p>${rangeCards()}<p class="more-link"><a href="/range/">See the proof for every discipline</a></p>`)}
 <div class="wrap duo">
@@ -317,6 +318,22 @@ ${SITE.email ? `<li><h2>Email</h2><p>${mail()}</p></li>` : ''}
   };
 }
 
+export function privacy() {
+  const h = (t, ...ps) => `<h2>${t}</h2>${ps.map((x) => `<p>${x}</p>`).join('')}`;
+  return {
+    path: '/privacy/', title: 'Privacy | Mark King', description: 'What markdeleapking.com collects when you read a page, send a message or order from the shop, why it is needed, and how long it is kept.',
+    body: `<div class="wrap page-head hero-band"><p class="eyebrow">Privacy</p><h1>Privacy</h1><span class="rule" aria-hidden="true"></span><p class="lede">There are no accounts here. This is everything the site collects and why.</p></div>
+<div class="wrap block prose">
+${h('The contact form', 'When you send a message I get your name, email address, company if you give it, and what you wrote. I use it to reply to you.', 'The server also notes your IP address and browser to stop spam. Those two are removed after 30 days, and the whole message is deleted after a year. Cloudflare Turnstile checks that a person is sending the form.')}
+${h('Visit counts', 'Cloudflare Web Analytics counts page views and loading speed. It sets no cookies and does not follow you to other sites.')}
+${h('Ads', 'Some reading pages show Google ads. Google and its partners may use cookies to choose them, and where the law asks for your consent you are asked first. You can change what Google shows you in <a href="https://adssettings.google.com/">Google ad settings</a>, and read <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites like this one</a>.', 'Partner and sponsor boxes from OneLifeVibe load in a closed frame that cannot read this page.')}
+${h('The shop', 'If you order, you pay by PayPal or card through the payment provider, so card numbers never reach this site. Your name and delivery address go to the printer who makes and ships your order.')}
+${h('Your choices', 'To see, correct or delete anything you have sent me, use the <a href="/contact/">contact form</a> or write to <a href="mailto:hello@markdeleapking.com">hello@markdeleapking.com</a>. I do not sell your details to anyone.')}
+</div>`,
+    ld: [breadcrumbLd([['Home', '/'], ['Privacy', '/privacy/']])],
+  };
+}
+
 export function contactSent() {
   return {
     path: '/contact/sent/', title: 'Message sent | Mark King', description: 'Your message was sent to Mark King.', noindex: true, current: '/contact/',
@@ -348,4 +365,4 @@ export function notFound() {
   };
 }
 
-export const allPages = () => [home(), experience(), leadership(), writingIndex(), ...essayPages(), guidesIndex(), ...guidePages(), ...topicPages(), faqPage(), advisory(), now(), briefPage(), interviewPage(), referencePage(), speakingPage(), workIndex(), rangePage(), proofPage(), ...casePages(), bookPage(), resume(), about(), contact(), contactSent(), contactError(), notFound()].map(applySeo);
+export const allPages = () => [home(), experience(), leadership(), writingIndex(), ...essayPages(), guidesIndex(), ...guidePages(), ...topicPages(), faqPage(), advisory(), now(), briefPage(), interviewPage(), referencePage(), speakingPage(), workIndex(), rangePage(), proofPage(), ...casePages(), bookPage(), resume(), about(), contact(), privacy(), contactSent(), contactError(), notFound()].map(applySeo);

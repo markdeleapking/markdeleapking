@@ -148,6 +148,7 @@ ${showFootPartners ? partners('footer') : ''}
 <li><a href="/range/">Range</a></li>
 <li><a href="/book/">Book</a></li>
 <li><a href="/feed.xml">Writing feed</a></li>
+<li><a href="/privacy/">Privacy</a></li>
 <li><a href="/llms.txt">llms.txt</a></li>
 </ul>
 </div>

@@ -577,3 +577,25 @@ footer .olv-p{margin-top:1.25rem}
 .olv-house{box-sizing:border-box;height:100%;display:flex;flex-direction:column;justify-content:center;gap:.25rem;padding:1rem 1.25rem;border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none;overflow:hidden}
 .olv-house span{color:var(--muted);font-size:.95rem}
 @media print{.olv{display:none!important}}
+
+/* Home hero: the main action sits right under the one-line summary; on phones the photo moves up beside the name. */
+.hero .hero-actions{margin:0 0 1.4rem}
+.hero-elsewhere{display:flex;flex-wrap:wrap;gap:0 1.25rem;margin:.9rem 0 0;font-size:.95rem}
+.hero-elsewhere a{display:inline-flex;align-items:center;min-height:2.25rem}
+@media (max-width:39.99rem){
+.hero{padding-top:1.25rem;gap:0}
+.hero-photo{position:absolute;top:1.25rem;right:1.25rem;width:4.75rem}
+.hero-photo .ring{padding:2px;border-radius:50%;box-shadow:none}
+.hero-photo .ring img{border-radius:50%}
+.hero h1.hero-name{min-height:4.75rem;display:flex;align-items:center;margin-bottom:0}
+.hero .rule{margin:.6rem 0 .9rem}
+.hero .lede{font-size:1.05rem;line-height:1.5}
+.hero .hero-actions{gap:.5rem}
+.hero .hero-actions .btn{min-height:2.75rem;padding-inline:1rem}
+.hero .hero-actions .btn-primary{flex:1 0 100%}
+}
+@media print{.hero-elsewhere{display:none}}
+/* The home page is long: sections below the fold skip layout and paint until they come near. */
+@media screen{.is-home main>section.sec,.is-home main>.duo{content-visibility:auto;contain-intrinsic-size:auto 56rem}}
+/* Smooth scrolling lands in the wrong place while those sections are still unsized, so home jumps straight there. */
+html:has(>body.is-home){scroll-behavior:auto}
