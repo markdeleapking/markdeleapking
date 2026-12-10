@@ -168,6 +168,14 @@
       "dev_server": "http://10.213.0.8:4369",
       "result": "green",
       "notes": "audit 2026-12-09 on dec14a2: 390+1280 axe/overflow/console clean on / /privacy/ /contact/ /about/; CTA to contact, keyboard walk, footer privacy link, jump links + deep link, empty form blocked; scripts/check.mjs ALL PASSED. Home media not walked: its shop card image is from the fleet shop, not on the dev lane; media 2/2 ok; verify ok (h=$(curl -fsS \"$E2E_URL/\") && echo \"$h\" )"
+    },
+    {
+      "at": "2026-12-10T05:26:54.322Z",
+      "commit": "bb5f890b3d1bfcd944eadbe872fb819a80fb5606",
+      "patch": "e8871679cdc53fbd715d3ce113c6401b2216ef56",
+      "dev_server": "http://10.213.0.8:4375",
+      "result": "green",
+      "notes": "SEO pass on top of dec14a2: snippet widths ok on 9 pages, one H1 each, JSON-LD parses (Person alternateName list, ContactPage, ProfilePage), new links 200, phone and desktop first screen checked, check.mjs unchanged at 13 PDF-only problems; media 45/45 ok"
     }
   ]
 }
