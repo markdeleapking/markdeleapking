@@ -41,10 +41,10 @@ export const casesForEssay = (slug) => Object.keys(CASE_ESSAYS).filter((c) => CA
 // The on-page headline and summary keep their full wording.
 const N = ' | Mark King';
 export const SEO = {
-  '/': { description: 'Mark King, executive and advisor with 30+ years across business, product, technology, programs, process and security. Ex-Google, ex-GE Digital.' },
-  '/about/': { title: 'About Mark King, executive and advisor', description: 'Mark King has led technology for more than 30 years: SVP at a listed biopharmaceutical company, GE Digital, Google, and now building products at CloudVerg.' },
-  '/advisory/': { description: 'Working with Mark King: executive roles, advisory and board work. What each looks like, who it fits, how an engagement runs and common questions.' },
-  '/contact/': { description: 'Contact Mark King with the message form, by LinkedIn or through the CloudVerg contact page. Executive roles, advisory work and introductions are welcome.' },
+  '/': { description: 'Mark Deleap King (Mark King), executive and advisor, 30+ years in business, product, technology, programs, security. Ex-Google, ex-GE Digital.' },
+  '/about/': { title: 'About Mark Deleap King | Executive and technology advisor', description: 'Mark Deleap King, also known as Mark King, has led technology for 30+ years: a listed biopharma company, GE Digital, Google and CloudVerg.' },
+  '/advisory/': { title: `Technology advisor for boards and regulated firms${N}`, description: 'Technology advisor for boards and regulated companies, including biopharma: executive roles, advisory and board work, how it runs.' },
+  '/contact/': { description: 'Contact Mark King by message form, LinkedIn or the CloudVerg contact page. Executive roles, advisory work and introductions are welcome.' },
   '/now/': { description: 'What Mark King is working on and thinking about right now: running CloudVerg, writing about leadership and AI, and talking with companies and boards.' },
   '/resume/': { description: 'Resume of Mark King, executive across business, product, technology, programs, security and AI. CloudVerg, Google, GE Digital, Agennix.' },
   '/work/': { title: 'Case studies by Mark King', description: 'Case studies by Mark King: AI-native engineering, running a platform with AI agents, the Verg console, OneLifeVibe, PersonalAgent, ERPSav and more.' },
@@ -59,12 +59,13 @@ export const SEO = {
   '/work/helpbless/': { title: `HelpBLESS: mutual aid for anyone${N}` },
   '/writing/numbers-i-watch/': { title: `Numbers I watch in engineering${N}` },
   '/writing/ai-spend-ceiling/': { title: `Putting a ceiling on AI spend${N}`, description: 'One gateway, a cap per product, traffic lanes, the cheapest model that holds quality, fallbacks, caching and alerts, so AI cost has a ceiling and features stay.' },
-  '/writing/board-technology-questions/': { title: `Technology questions for a board${N}` },
-  '/writing/first-90-days/': { title: `Leading technology: the first 90 days${N}` },
+  '/writing/board-technology-questions/': { title: `Technology questions every board should ask${N}` },
+  '/writing/first-90-days/': { title: `First 90 days as a CTO or head of technology${N}` },
   '/writing/industrial-cloud-migration/': { title: `Moving industrial software to the cloud${N}` },
   '/writing/leading-ai-agents/': { title: `A field guide to leading AI agents${N}` },
   '/writing/program-recovery/': { title: `Rescuing a technology program${N}` },
   '/writing/regulated-technology/': { title: `Running technology in an audited company${N}` },
+  '/guides/cut-ai-spend-gateway/': { title: `Cut AI coding agent spend with a budget gateway${N}` },
   '/writing/small-releases/': { title: `Small releases and one-command rollback${N}` },
 };
 export function applySeo(page) {

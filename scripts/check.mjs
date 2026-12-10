@@ -73,7 +73,7 @@ for (const [p, ts] of Object.entries(types)) if (/^\/writing\/[^/]+\/index\.html
 for (const p of ['/experience/index.html', '/leadership/index.html', '/writing/index.html', '/advisory/index.html', '/now/index.html']) if (!(types[p] || []).includes('BreadcrumbList')) bad(`${p}: missing BreadcrumbList`);
 const home = JSON.parse(readFileSync(join(DIST, 'index.html'), 'utf8').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 const person = home.mainEntity;
-if (person.name !== 'Mark King' || person.alternateName !== 'Mark DeLeap King' || person.familyName !== 'King' || person.jobTitle !== 'Executive and advisor' || person.worksFor.url !== 'https://cloudverg.com' || !Array.isArray(person.alumniOf) || person.alumniOf[0].name !== 'SPPU University' || person.sameAs.length !== 7 || !person.sameAs.includes('https://x.com/markdeleapking') || !person.sameAs.includes('https://github.com/markdeleapking')) bad('home Person fields differ from the brief');
+if (person.name !== 'Mark King' || !Array.isArray(person.alternateName) || !person.alternateName.includes('Mark DeLeap King') || !person.alternateName.includes('Mark Deleap King') || person.familyName !== 'King' || person.jobTitle !== 'Executive and advisor' || person.worksFor.url !== 'https://cloudverg.com' || !Array.isArray(person.alumniOf) || person.alumniOf[0].name !== 'SPPU University' || person.sameAs.length !== 7 || !person.sameAs.includes('https://x.com/markdeleapking') || !person.sameAs.includes('https://github.com/markdeleapking')) bad('home Person fields differ from the brief');
 console.log(`json-ld: ${ld} blocks parsed`);
 
 // 4. Banned strings in everything text-like.
@@ -657,7 +657,7 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
     const h = readFileSync(f, 'utf8'); if (/<meta name="robots" content="noindex">/.test(h)) continue;
     const t = (h.match(/<title>([^<]+)<\/title>/) || [])[1].replace(/&amp;/g, '&'), d = (h.match(/<meta name="description" content="([^"]+)"/) || [])[1].replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
     tn++;
-    if (!/Mark King/.test(t)) bad(`${rel(f)}: title lacks the name`);
+    if (!/Mark (Deleap )?King/.test(t)) bad(`${rel(f)}: title lacks the name`);
     if (t.length > 62) bad(`${rel(f)}: title is ${t.length} characters`);
     if (d.length < 120 || d.length > 160) bad(`${rel(f)}: description is ${d.length} characters (want 120 to 160)`);
   }

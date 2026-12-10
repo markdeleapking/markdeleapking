@@ -2,7 +2,7 @@ export default {
   slug: 'board-technology-questions',
   order: 9,
   title: 'Questions a board should ask about technology, security and AI',
-  description: 'A working list of board questions on technology spend, cyber risk, AI governance, data, vendors and key people, with what good and weak answers sound like.',
+  description: 'Board questions on technology spend, cyber risk, AI governance, data, vendors and key people, with what good and weak answers sound like.',
   published: '2026-11-29',
   tag: 'Board and governance',
   summary: `Directors can oversee technology well without being technical. They need good questions and a way to tell a solid answer from an evasive one. The questions below cover strategy and spend, cyber risk, AI, data, vendors and key people, with what to listen for in each answer.`,

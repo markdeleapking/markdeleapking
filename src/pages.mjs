@@ -119,13 +119,13 @@ ${diagram({ id: 'pl', title: 'The platform underneath the products', desc: 'Peop
 <ul class="caps"><li>One sign-on across the network, and an MCP gateway so AI assistants can act with a person's permission.</li><li>Products publish signed events to a shared fabric instead of calling each other.</li><li>A private mesh underneath, with monitors and a public status page watching everything.</li></ul>
 <p class="more-link"><a href="/work/running-the-fleet/">How I run the fleet</a> <span class="sep" aria-hidden="true">/</span> <a href="/work/onelifevibe-platform/">The sign-on and gateway</a></p></section>
 </div>
-${sec('03', 'lead', 'How I lead', `<p class="sec-lead">Six rules I hold to in every product and team. The full operating manual is one page away.</p><div class="strip"><ul>${PRINCIPLES.map(([h, t]) => `<li><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></div><p class="more-link"><a href="/leadership/">Read how I lead</a></p>`)}
+${sec('03', 'lead', 'How I lead', `<p class="sec-lead">Six rules I hold to in every product and team. The full operating manual is one page away.</p><div class="strip"><ul>${PRINCIPLES.map(([h, t]) => `<li><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></div><p class="more-link"><a href="/leadership/">Read how I lead</a></p><p class="more-link">Related reading: <a href="/writing/board-technology-questions/">technology questions every board should ask</a><span class="sep" aria-hidden="true">/</span><a href="/writing/first-90-days/">the first 90 days as a CTO or head of technology</a><span class="sep" aria-hidden="true">/</span><a href="/guides/cut-ai-spend-gateway/">cut AI coding agent spend with a budget gateway</a></p>`)}
 ${sec('04', 'writing', 'Writing', writing)}
 ${shopFeature()}
 ${sec('05', 'contact', 'Working together', `${ways ? `<ul class="cards cards-3 ways">${ways}</ul>` : ''}<div class="cta"><p class="mono-l">Say hello</p><p>A short note with the context is plenty.</p><p class="actions">${btn('/contact/', 'Start a conversation')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/advisory/', 'Working with me', 'secondary')}${btn('/interview/', 'Questions I am asked', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</div>`)}`;
   return {
-    path: '/', title: 'Mark King | Executive, advisor: business, product, technology',
-    description: 'Mark King, executive and advisor with 30+ years across business, product, technology, programs, process and security. Ex-Google, ex-GE Digital.',
+    path: '/', title: 'Mark Deleap King | Executive and technology advisor',
+    description: 'Mark Deleap King, also known as Mark King: executive and advisor with 30+ years across business, product, technology, programs and security. Ex-Google, ex-GE Digital.',
     current: '/', og: 'og/home.png', bodyClass: 'is-home', body,
     ld: [profilePageLd(`${SITE.url}/`, 'Mark King', SITE.titleLine), websiteLd()],
   };
@@ -261,14 +261,14 @@ export function resume() {
   return {
     path: '/resume/', title: 'Resume | Mark King', description: 'Resume of Mark King: executive across business, product, technology, programs, security and AI. CloudVerg, Google, GE Digital, Agennix. Download as PDF.',
     current: '/resume/', og: 'og/resume.png', bodyClass: 'is-resume', body,
-    ld: [breadcrumbLd([['Home', '/'], ['Resume', '/resume/']])],
+    ld: [profilePageLd(`${SITE.url}/resume/`, 'Resume of Mark Deleap King', 'Resume of Mark King, executive across business, product, technology, programs, security and AI.'), breadcrumbLd([['Home', '/'], ['Resume', '/resume/']])],
   };
 }
 
 // ---------- About ----------
 const bio = (label, paras) => `<details class="bio"><summary>${label}</summary><div class="bio-text">${paras.map((p) => `<p>${esc(p)}</p>`).join('')}</div></details>`;
 export function about() {
-  const body = `<div class="wrap page-head hero-band"><p class="eyebrow">About</p><h1>About Mark King</h1><span class="rule" aria-hidden="true"></span><p class="lede">${esc(SITE.titleLine)}</p></div>
+  const body = `<div class="wrap page-head hero-band"><p class="eyebrow">About</p><h1>About ${SITE.fullNameTitle}</h1><span class="rule" aria-hidden="true"></span><p class="lede">${esc(SITE.titleLine)}</p></div>
 <div class="wrap about">
 <figure class="portrait"><img src="${asset('img/mark-480.webp')}" srcset="${asset('img/mark-240.webp')} 240w, ${asset('img/mark-480.webp')} 480w" sizes="(min-width: 48rem) 15rem, 12rem" width="480" height="480" alt="Mark King" decoding="async"></figure>
 <div class="about-text">${ABOUT_STORY.map((p) => `<p>${esc(p)}</p>`).join('')}
@@ -284,10 +284,10 @@ export function about() {
 <section class="wrap block bios" id="bios" aria-labelledby="bios-h"><h2 id="bios-h">Bios for introductions</h2><p class="muted">Three lengths, ready to copy for a program, a panel or an introduction.</p>${bio('Short', [SITE.titleLine])}${bio('Medium', [BIO_SHORT])}${bio('Long', LONG_BIO)}<p>For search firms and boards, the one-page <a href="/brief/">executive brief</a> (<a href="${BRIEF_PDF}" download>PDF</a>) covers the same ground.</p></section>
 <section class="wrap block"><h2>Recent work</h2><p>Most recently I have been building products hands-on at <a href="${SITE.company}">CloudVerg</a>, the software company behind the products in the <a href="/work/">case studies</a>.</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</section>`;
   return {
-    path: '/about/', title: 'About Mark King | Executive and advisor',
-    description: 'About Mark King: more than 30 years of technology leadership, SVP at a listed biopharmaceutical company, GE Digital and Google, and recent hands-on work building live products with AI agents.',
+    path: '/about/', title: 'About Mark Deleap King | Executive and technology advisor',
+    description: 'About Mark Deleap King, also known as Mark King: more than 30 years of technology leadership at a listed biopharmaceutical company, GE Digital and Google.',
     current: '/about/', og: 'og/about.png', body,
-    ld: [profilePageLd(`${SITE.url}/about/`, 'About Mark King', LONG_BIO[0]), breadcrumbLd([['Home', '/'], ['About', '/about/']])],
+    ld: [profilePageLd(`${SITE.url}/about/`, 'About Mark Deleap King', LONG_BIO[0]), breadcrumbLd([['Home', '/'], ['About', '/about/']])],
   };
 }
 
@@ -313,8 +313,8 @@ ${f('c-message', 'Message <span class="req">(required)</span>', '<textarea id="c
 ${SITE.email ? `<li><h2>Email</h2><p>${mail()}</p></li>` : ''}
 </ul></aside></div>`;
   return {
-    path: '/contact/', title: 'Contact Mark King', description: 'Contact Mark King with a message form, by LinkedIn message or through the CloudVerg contact page.',
-    current: '/contact/', og: 'og/contact.png', script: 'contact.js', body, ld: [breadcrumbLd([['Home', '/'], ['Contact', '/contact/']])],
+    path: '/contact/', title: 'Contact Mark King', description: 'Contact Mark King with a message form, by LinkedIn message or through the CloudVerg contact page. Executive roles, advisory work and introductions are welcome.',
+    current: '/contact/', og: 'og/contact.png', script: 'contact.js', body, ld: [{ '@context': 'https://schema.org', '@type': 'ContactPage', '@id': `${SITE.url}/contact/#page`, url: `${SITE.url}/contact/`, name: 'Contact Mark King', inLanguage: 'en', isPartOf: { '@id': `${SITE.url}/#website` }, mainEntity: { '@id': `${SITE.url}/#person` } }, breadcrumbLd([['Home', '/'], ['Contact', '/contact/']])],
   };
 }
 

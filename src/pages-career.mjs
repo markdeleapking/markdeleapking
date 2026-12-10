@@ -141,8 +141,8 @@ export function advisory() {
 <section class="wrap block faq" aria-labelledby="faq-h"><h2 id="faq-h">Questions people ask</h2>${faq}</section>
 <section class="wrap block" aria-labelledby="adv-contact-h"><h2 id="adv-contact-h">Start a conversation</h2><p>A short note with the context is plenty.</p><p class="actions">${btn('/contact/', 'Send a message')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/experience/', 'Read my experience', 'secondary')}${btn('/brief/', 'Executive brief', 'secondary')}${btn('/interview/', 'Questions I am asked', 'secondary')}${btn('/speaking/', 'Speaking and briefings', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</section>`;
   return {
-    path: '/advisory/', title: 'Working with me | Mark King',
-    description: 'Working with Mark King: executive roles, advisory and board work. What each looks like, who it fits, how an engagement runs and answers to common questions.',
+    path: '/advisory/', title: 'Technology advisor for boards and regulated firms | Mark King',
+    description: 'Technology advisor for boards and regulated companies, including biopharma: executive roles, advisory and board work, how an engagement runs, common questions.',
     current: '/advisory/', og: 'og/advisory.png', body,
     ld: [breadcrumbLd([['Home', '/'], ['Working with me', '/advisory/']]), {
       '@context': 'https://schema.org', '@type': 'FAQPage',
