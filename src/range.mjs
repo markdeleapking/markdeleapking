@@ -26,7 +26,7 @@ export const GALLERY = [];
 }
 export const tierOf = (n) => GALLERY.filter((g) => g.tier === n);
 const counts = [1, 2, 3].map((n) => tierOf(n).length);
-if (RANGE.length < 14 || !RANGE_INTRO || counts[0] < 9 || counts[1] !== 2 || counts[2] !== 10) throw new Error(`range.md parse: ${RANGE.length} rows, tiers ${counts.join('/')} (expected 9 or more/2/10)`);
+if (RANGE.length < 14 || !RANGE_INTRO || counts[0] < 9 || counts[1] !== 2 || counts[2] !== 17) throw new Error(`range.md parse: ${RANGE.length} rows, tiers ${counts.join('/')} (expected 9 or more/2/17)`);
 if (tierOf(1).slice(1).some((g) => g.bullets.length < 2 || !g.url.startsWith('https://'))) throw new Error('every Verg product needs 2 or more bullets and an https link');
 
 // Case study per product, and the image to show (null = designed text card).
@@ -41,5 +41,6 @@ export const GALLERY_META = {
   CloudVerg: { img: 'gal-cloudverg-1200.webp' },
   VergMesh: { img: 'gal-vergmesh-640.webp' }, VergShield: { img: 'gal-vergshield-640.webp' }, VergMind: { img: 'gal-vergmind-640.webp' }, VergVitals: { img: 'gal-vergvitals-640.webp' }, VergRail: { img: 'gal-vergrail-640.webp' }, VergForge: { img: 'gal-vergforge-640.webp' }, VergProof: { img: 'gal-vergproof-640.webp' }, VergVault: { img: 'gal-vergvault-640.webp' }, VergLaunch: { img: 'gal-verglaunch-640.webp' }, VergAI: { img: 'gal-vergai-640.webp' }, VergFit: { img: 'gal-vergfit-640.webp' }, VergCert: { img: 'gal-vergcert-640.webp' }, VergShip: { img: 'gal-vergship-640.webp' }, VergKeep: { img: 'gal-vergkeep-640.webp' }, VergCrew: { img: 'gal-vergcrew-640.webp' }, VergGate: { img: 'gal-verggate-640.webp' }, VergApps: { img: 'gal-vergapps-640.webp' }, VergMail: {}, VergCache: {}, VergPerf: {}, 'VergAI Command': {},
   WUUUH: { img: 'gal-wuuuh-640.webp' },
+  BuzzANY: { img: 'gal-buzzany-640.webp' }, Breviax: { img: 'gal-breviax-640.webp' }, HopSMS: { img: 'gal-hopsms-640.webp' }, SupportOLD: { img: 'gal-supportold-640.webp' }, '6on7': { img: 'gal-6on7-640.webp' }, AstroDIOS: { img: 'gal-astrodios-640.webp' }, Soclasica: { img: 'gal-soclasica-640.webp' },
   TaskFamily: { img: 'gal-taskfamily-640.webp' }, StoryChoose: { img: 'gal-storychoose-640.webp' }, SupportMeet: { img: 'gal-supportmeet-640.webp' }, Introworth: { img: 'gal-introworth-640.webp' },
 };

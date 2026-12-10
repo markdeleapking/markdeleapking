@@ -58,7 +58,7 @@ Under the tier: every product runs in one console (https://console.cloudverg.com
 - Coprsetr, https://coprsetr.com, A free map through compliance, privacy, security and trust. :: Roadmaps for SOC 2, ISO 27001, GDPR and more: who does what, which decisions come first, and where the official rule lives | Templates and worked examples for every deliverable, free to read with no account (fresh screenshot)
 - ERPSav, https://erpsav.com, Cost recovery ERP: finds money a business already overpaid. :: Recovery modules for supplier payments, lease charges, utilities and telecom, card fees, warranty claims, late payment interest and VAT reclaim | Every figure comes from tested rules, never from a model, and every finding becomes a case with a letter ready to send (github-showcase/erpsav-case-study/screenshots)
 
-### tier 3: Community platforms
+### tier 3: Community and consumer products
 - OneLifeVibe, https://onelifevibe.com, One account across a network of independent sites, with an MCP gateway for AI assistants. (github-showcase/onelifevibe-platform/screenshots)
 - PersonalAgent, https://personalagent.onelifevibe.com, An AI agent with its own sandboxed browser. (github-showcase/personalagent-case-study/screenshots)
 - HelpBLESS, https://helpbless.com, Mutual aid for anyone, anywhere. (github-showcase/helpbless-case-study/screenshots)
@@ -69,5 +69,12 @@ Under the tier: every product runs in one console (https://console.cloudverg.com
 - StoryChoose, https://storychoose.com, Personalised bedtime stories with a voice for every character. (designed tile)
 - SuddenGone, https://suddengone.com, A sealed family hand-off, encrypted in the browser. (github-showcase/suddengone-case-study/screenshots)
 - Introworth, https://introworth.com, Paid messages for your attention. (designed tile)
-Do not include: 6on7 (dating), AstroDIOS (astrology), Soclasica (store). They do not help a hiring manager.
+- BuzzANY, https://buzzany.com, A page for every person, so you can message anyone without a phone number or email. (fresh screenshot)
+- Breviax, https://breviax.com, Long documentaries on money, technology and science, each with its sources and a full transcript. (fresh screenshot)
+- HopSMS, https://hopsms.com, Online phone numbers for verification codes and texts, so your real number stays private. (fresh screenshot)
+- SupportOLD, https://supportold.com, Check-ins, medications and appointments, shared by every sibling caring for a parent. (fresh screenshot)
+- 6on7, https://6on7.com, Dating for people who want a real relationship, with safety built in. (fresh screenshot)
+- AstroDIOS, https://astrodios.com, Astrology, numerology and tarot in one daily guide based on your birth details. (fresh screenshot)
+- Soclasica, https://soclasica.com, Women's fashion, shoes, bags, jewellery and beauty with tracked delivery. (fresh screenshot)
+Every fleet site is listed here (owner 2026-12-09: each site appears everywhere the fleet is listed).
 Fresh screenshots: one page each, public home page only, signed out, one browser page at a time, hide cookie or promo bars, never capture a real member's post or name.
