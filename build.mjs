@@ -207,7 +207,7 @@ writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SI
 
 const pg = (path) => pages.find((p) => p.path === path);
 const line = (path) => `- [${pg(path).title.replace(/ \| Mark King$/, '')}](${SITE.url}${path}): ${pg(path).description}`;
-const llms = `# ${SITE.fullNameTitle} (${SITE.name})
+const llms = `# ${SITE.fullName} (${SITE.name})
 
 > ${SITE.titleLine} Based in the United States and open to roles in any US city or remote.
 

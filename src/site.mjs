@@ -3,7 +3,6 @@ export const SITE = {
   url: 'https://markdeleapking.com',
   name: 'Mark King',
   fullName: 'Mark DeLeap King', // legal full name; the book is published under it
-  fullNameTitle: 'Mark Deleap King', // the spelling people type into search
   titleLine: 'Executive and advisor with more than 30 years across business, product, technology, programs, process, security, AI and operations. Previously Google, GE Digital and Senior Vice President, Technology at a listed biopharmaceutical company. Board and advisory.',
   jobTitle: 'Executive and advisor',
   location: 'United States',

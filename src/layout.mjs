@@ -23,7 +23,7 @@ export function personLd() {
     '@id': `${SITE.url}/#person`,
     name: SITE.name,
     // One person, two spellings: the name used every day and the full name the book carries.
-    alternateName: [SITE.fullName, SITE.fullNameTitle],
+    alternateName: SITE.fullName,
     givenName: 'Mark',
     additionalName: 'DeLeap',
     familyName: 'King',
@@ -130,7 +130,7 @@ ${adsOn ? adSlot('inline') : ''}
 <footer class="site-foot">
 ${showFootPartners ? partners('footer') : ''}
 <div class="wrap foot-in">
-<p><strong>${SITE.fullNameTitle}</strong><br>Also known as ${SITE.name}. Executive and advisor across business, product, technology, programs, process, security, AI and operations. Board and advisory.</p>
+<p><strong>${SITE.fullName}</strong><br>Also known as ${SITE.name}. Executive and advisor across business, product, technology, programs, process, security, AI and operations. Board and advisory.</p>
 <ul>
 <li><a href="${SITE.linkedin}" rel="me">LinkedIn</a></li>
 <li><a href="${SITE.github}" rel="me">GitHub</a></li>

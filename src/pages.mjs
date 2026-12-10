@@ -124,8 +124,8 @@ ${sec('04', 'writing', 'Writing', writing)}
 ${shopFeature()}
 ${sec('05', 'contact', 'Working together', `${ways ? `<ul class="cards cards-3 ways">${ways}</ul>` : ''}<div class="cta"><p class="mono-l">Say hello</p><p>A short note with the context is plenty.</p><p class="actions">${btn('/contact/', 'Start a conversation')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/advisory/', 'Working with me', 'secondary')}${btn('/interview/', 'Questions I am asked', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</div>`)}`;
   return {
-    path: '/', title: 'Mark Deleap King | Executive and technology advisor',
-    description: 'Mark Deleap King, also known as Mark King: executive and advisor with 30+ years across business, product, technology, programs and security. Ex-Google, ex-GE Digital.',
+    path: '/', title: 'Mark DeLeap King | Executive and technology advisor',
+    description: 'Mark DeLeap King, also known as Mark King: executive and advisor with 30+ years across business, product, technology, programs and security. Ex-Google, ex-GE Digital.',
     current: '/', og: 'og/home.png', bodyClass: 'is-home', body,
     ld: [profilePageLd(`${SITE.url}/`, 'Mark King', SITE.titleLine), websiteLd()],
   };
@@ -261,14 +261,14 @@ export function resume() {
   return {
     path: '/resume/', title: 'Resume | Mark King', description: 'Resume of Mark King: executive across business, product, technology, programs, security and AI. CloudVerg, Google, GE Digital, Agennix. Download as PDF.',
     current: '/resume/', og: 'og/resume.png', bodyClass: 'is-resume', body,
-    ld: [profilePageLd(`${SITE.url}/resume/`, 'Resume of Mark Deleap King', 'Resume of Mark King, executive across business, product, technology, programs, security and AI.'), breadcrumbLd([['Home', '/'], ['Resume', '/resume/']])],
+    ld: [profilePageLd(`${SITE.url}/resume/`, 'Resume of Mark DeLeap King', 'Resume of Mark King, executive across business, product, technology, programs, security and AI.'), breadcrumbLd([['Home', '/'], ['Resume', '/resume/']])],
   };
 }
 
 // ---------- About ----------
 const bio = (label, paras) => `<details class="bio"><summary>${label}</summary><div class="bio-text">${paras.map((p) => `<p>${esc(p)}</p>`).join('')}</div></details>`;
 export function about() {
-  const body = `<div class="wrap page-head hero-band"><p class="eyebrow">About</p><h1>About ${SITE.fullNameTitle}</h1><span class="rule" aria-hidden="true"></span><p class="lede">${esc(SITE.titleLine)}</p></div>
+  const body = `<div class="wrap page-head hero-band"><p class="eyebrow">About</p><h1>About ${SITE.fullName}</h1><span class="rule" aria-hidden="true"></span><p class="lede">${esc(SITE.titleLine)}</p></div>
 <div class="wrap about">
 <figure class="portrait"><img src="${asset('img/mark-480.webp')}" srcset="${asset('img/mark-240.webp')} 240w, ${asset('img/mark-480.webp')} 480w" sizes="(min-width: 48rem) 15rem, 12rem" width="480" height="480" alt="Mark King" decoding="async"></figure>
 <div class="about-text">${ABOUT_STORY.map((p) => `<p>${esc(p)}</p>`).join('')}
@@ -284,10 +284,10 @@ export function about() {
 <section class="wrap block bios" id="bios" aria-labelledby="bios-h"><h2 id="bios-h">Bios for introductions</h2><p class="muted">Three lengths, ready to copy for a program, a panel or an introduction.</p>${bio('Short', [SITE.titleLine])}${bio('Medium', [BIO_SHORT])}${bio('Long', LONG_BIO)}<p>For search firms and boards, the one-page <a href="/brief/">executive brief</a> (<a href="${BRIEF_PDF}" download>PDF</a>) covers the same ground.</p></section>
 <section class="wrap block"><h2>Recent work</h2><p>Most recently I have been building products hands-on at <a href="${SITE.company}">CloudVerg</a>, the software company behind the products in the <a href="/work/">case studies</a>.</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</section>`;
   return {
-    path: '/about/', title: 'About Mark Deleap King | Executive and technology advisor',
-    description: 'About Mark Deleap King, also known as Mark King: more than 30 years of technology leadership at a listed biopharmaceutical company, GE Digital and Google.',
+    path: '/about/', title: 'About Mark DeLeap King | Executive and technology advisor',
+    description: 'About Mark DeLeap King, also known as Mark King: more than 30 years of technology leadership at a listed biopharmaceutical company, GE Digital and Google.',
     current: '/about/', og: 'og/about.png', body,
-    ld: [profilePageLd(`${SITE.url}/about/`, 'About Mark Deleap King', LONG_BIO[0]), breadcrumbLd([['Home', '/'], ['About', '/about/']])],
+    ld: [profilePageLd(`${SITE.url}/about/`, 'About Mark DeLeap King', LONG_BIO[0]), breadcrumbLd([['Home', '/'], ['About', '/about/']])],
   };
 }
 
