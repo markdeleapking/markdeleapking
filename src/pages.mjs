@@ -11,6 +11,7 @@ import { mail, btn, sec, longDate, BRIEF_PDF, REFERENCE_PDF } from './ui.mjs';
 import { experience, leadership, writingIndex, essayPages, advisory, now, briefPage, interviewPage, referencePage, speakingPage, essayCard, startHere, authorBox, bookPage, bookLine, itemListLd, topicPages, caseTopicsLine, guidesIndex, guidePages, faqPage } from './pages-career.mjs';
 import { essaysForCase, applySeo, closingHeading } from './links.mjs';
 import { PROOF } from './content/proof.mjs';
+import { stage, photo, icon } from './visual.mjs';
 
 const study = (slug) => STUDIES.find((s) => s.slug === slug);
 
@@ -65,6 +66,9 @@ function rangeCards(detail = false) {
 // could go stale.
 const shopFeature = () => sec('', 'shop', 'The Working Notes', `<a class="shop-card" href="/shop"><span class="shop-art"><img src="/merch/art/small-releases/tee/d?rev=2&amp;w=600" width="600" height="750" alt="Small releases, shipped often, on a tee" loading="lazy"></span><span class="shop-copy"><strong>Small releases, shipped often.</strong><span>The rules I work by, on tees, hoodies, mugs and journals. Made when you order.</span><span class="more">See the shop</span></span></a>`);
 
+// Puts a photograph inside the n-th list item so long runs of text keep a picture on screen.
+const withPhotos = (html, at, names) => { let i = 0; return html.replace(/<\/li>/g, (end) => { const k = at.indexOf(++i); return k < 0 ? end : `<figure class="band-photo inline-photo">${photo(names[k], '', '(min-width: 40rem) 24rem, 100vw')}</figure>${end}`; }); };
+
 export function home() {
   const timeline = ROLES.map((r) => `<li><p class="when">${esc(r.dates)}</p><div class="tl-b"><h3>${esc(r.role)}</h3><p class="org">${esc(r.org)}</p><p>${esc(r.summary)}</p><p class="tl-more"><a href="/experience/#${esc(r.id)}">Read about this role<span class="sr"> at ${esc(r.org)}</span></a></p></div></li>`).join('');
   const yrs = (d) => { const y = d.match(/\d{4}/g) || []; return /present/i.test(d) ? `${y[0]} to present` : y.length > 1 && y[0] !== y.at(-1) ? `${y[0]} to ${y.at(-1)}` : d; };
@@ -72,9 +76,9 @@ export function home() {
   const more = ESSAYS.filter((e) => !startHere().includes(e));
   const wband = `<div class="wband">${more.length ? `<section aria-labelledby="wb-new-h"><h3 id="wb-new-h">More essays</h3><ul class="plain">${more.map((e) => `<li><a href="/writing/${e.slug}/">${esc(e.title)}</a> <span class="muted">${esc(e.tag)}</span></li>`).join('')}</ul></section>` : ''}<section aria-labelledby="wb-li-h"><h3 id="wb-li-h">Articles on LinkedIn</h3><ul class="plain">${WRITING.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul></section><section aria-labelledby="wb-bk-h"><h3 id="wb-bk-h">Book</h3><p>${bookLine()}. A practical book on how the beliefs we carry shape what we see.</p><p><a href="/book/">About the book</a></p></section></div>`;
   const writing = ESSAYS.length
-    ? `<p class="sec-lead">Essays on leading technology, products, programs, security and AI, written from the work.</p><ul class="cards cards-3">${startHere().map(essayCard).join('')}</ul>${wband}<p class="more-link"><a href="/writing/">All writing</a></p>`
+    ? `<p class="sec-lead">Essays on leading technology, products, programs, security and AI, written from the work.</p><ul class="cards cards-3">${startHere().map((e, i) => essayCard(e).replace(/^<li([^>]*)>/, `<li$1>${photo(['ph-notes', 'ph-writing', 'ph-team'][i % 3], '')}`)).join('')}</ul>${wband}<p class="more-link"><a href="/writing/">All writing</a></p>`
     : `<p class="sec-lead">Articles on leading technology, written from the work.</p>${wband}<p class="more-link"><a href="/writing/">All writing</a></p>`;
-  const ways = HOME.ways.map((w) => `<li class="card"><a href="${esc(w.href)}"><h3>${esc(w.h)}</h3><p>${esc(w.t)}</p><span class="more">Read more<span class="sr"> about ${esc(w.h)}</span></span></a></li>`).join('');
+  const ways = HOME.ways.map((w, i) => `<li class="card"><a href="${esc(w.href)}">${icon(['compass', 'shield', 'users'][i % 3])}<h3>${esc(w.h)}</h3><p>${esc(w.t)}</p><span class="more">Read more<span class="sr"> about ${esc(w.h)}</span></span></a></li>`).join('');
   const body = `<section class="hero wrap" aria-labelledby="top">
 <div class="hero-text stagger">
 <h1 id="top" class="hero-name">${SITE.name}</h1>
@@ -85,17 +89,18 @@ export function home() {
 <p class="currently"><span class="lbl">Currently</span>${esc(HOME.currently)}</p>
 <p class="hero-elsewhere"><a href="${SITE.linkedin}" rel="me">LinkedIn</a><a href="${SITE.github}" rel="me">GitHub</a><a href="/mark-deleap-king.vcf" download type="text/vcard">Save my contact card</a></p>
 </div>
-<figure class="hero-photo"><div class="ring"><img src="${asset('img/mark-480.webp')}" srcset="${asset('img/mark-240.webp')} 240w, ${asset('img/mark-480.webp')} 480w" sizes="(min-width: 48rem) 22rem, 70vw" width="480" height="480" alt="Mark King" fetchpriority="high" decoding="async"></div></figure>
+<figure class="hero-photo"><div class="ring"><img src="${asset('img/mark-480.webp')}" srcset="${asset('img/mark-240.webp')} 240w, ${asset('img/mark-480.webp')} 480w" sizes="(min-width: 48rem) 22rem, 70vw" width="480" height="480" alt="Mark King" decoding="async"></div></figure>
+${stage()}
 </section>
 ${olvHome().ad}
 <section class="wrap glance" aria-labelledby="glance-h"><h2 id="glance-h" class="mono-l">Career at a glance</h2><ul>${glance}</ul><p class="more-link"><a href="/experience/">Full experience</a></p></section>
 ${olvHome().partners}
 <section class="wrap proof-band" aria-label="At a glance"><ul class="proofs">${HOME.proof.map(([v, l]) => `<li><span class="pv">${esc(v)}</span><span class="pl">${esc(l)}</span></li>`).join('')}</ul></section>
 <nav class="wrap onpage" aria-label="On this page"><span class="mono-l">On this page</span><ul><li><a href="#career">Career</a></li><li><a href="#results">Results</a></li><li><a href="#products">Selected work</a></li><li><a href="#range">Range</a></li><li><a href="#agents">How I run AI agents</a></li><li><a href="#platform">Platform</a></li><li><a href="#lead">How I lead</a></li><li><a href="#writing">Writing</a></li><li><a href="#contact">Working together</a></li></ul></nav>
-${sec('01', 'career', 'Career', `<ol class="timeline">${timeline}</ol><p class="more-link"><a href="/experience/">Full experience</a><span class="sep" aria-hidden="true">/</span><a href="/resume/">Resume</a></p>`)}
+${sec('01', 'career', 'Career', `<figure class="band-photo">${photo('ph-review', 'A team reviewing work around a long table', '(min-width: 56rem) 70rem, 100vw')}</figure><ol class="timeline">${withPhotos(timeline, [2, 5], ['ph-writing', 'ph-notes'])}</ol><p class="more-link"><a href="/experience/">Full experience</a><span class="sep" aria-hidden="true">/</span><a href="/resume/">Resume</a></p>`)}
 ${sec('', 'results', 'Results', `<p class="sec-lead">A few of the numbers behind the roles. The details are on the experience page.</p><ul class="results">${RESULTS.map((r) => `<li><a href="/experience/#${r.id}"><span class="pv">${esc(r.v)}</span> <span class="pl">${esc(r.l)}</span> <span class="rl">${esc(r.org)}</span></a></li>`).join('')}</ul><p class="more-link"><a href="/experience/">See every role in detail</a></p>`)}
 ${sec('02', 'products', 'Selected work', `<p class="sec-lead">Designed, built and run by me. Each opens the live site.</p>${showcase()}<p class="more-link"><a href="/work/">All case studies</a></p>`)}
-${sec('', 'range', 'Range', `<p class="sec-lead">${esc(RANGE_INTRO)}</p>${rangeCards()}<p class="more-link"><a href="/range/">See the proof for every discipline</a></p>`)}
+${sec('', 'range', 'Range', `<p class="sec-lead">${esc(RANGE_INTRO)}</p>${withPhotos(rangeCards(), [3, 7, 11, 15], ['ph-notes', 'ph-team', 'ph-writing', 'ph-table'])}<p class="more-link"><a href="/range/">See the proof for every discipline</a></p>`)}
 <div class="wrap duo">
 <section class="sec bento" id="agents" aria-labelledby="agents-h"><header class="sec-h"><h2 id="agents-h">How I run AI agents as an engineering team</h2></header>
 ${diagram({ id: 'ag', title: 'How AI agents work as an engineering team', desc: 'A person sets the goal. A planner writes briefs. Workers build. The planner reviews. Tests and health checks gate the release. Then it ships and is measured.', layers: [
@@ -119,10 +124,10 @@ ${diagram({ id: 'pl', title: 'The platform underneath the products', desc: 'Peop
 <ul class="caps"><li>One sign-on across the network, and an MCP gateway so AI assistants can act with a person's permission.</li><li>Products publish signed events to a shared fabric instead of calling each other.</li><li>A private mesh underneath, with monitors and a public status page watching everything.</li></ul>
 <p class="more-link"><a href="/work/running-the-fleet/">How I run the fleet</a> <span class="sep" aria-hidden="true">/</span> <a href="/work/onelifevibe-platform/">The sign-on and gateway</a></p></section>
 </div>
-${sec('03', 'lead', 'How I lead', `<p class="sec-lead">Six rules I hold to in every product and team. The full operating manual is one page away.</p><div class="strip"><ul>${PRINCIPLES.map(([h, t]) => `<li><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></div><p class="more-link"><a href="/leadership/">Read how I lead</a></p><p class="more-link">Related reading: <a href="/writing/board-technology-questions/">technology questions every board should ask</a><span class="sep" aria-hidden="true">/</span><a href="/writing/first-90-days/">the first 90 days as a CTO or head of technology</a><span class="sep" aria-hidden="true">/</span><a href="/guides/cut-ai-spend-gateway/">cut AI coding agent spend with a budget gateway</a></p>`)}
+${sec('03', 'lead', 'How I lead', `<p class="sec-lead">Six rules I hold to in every product and team. The full operating manual is one page away.</p><figure class="band-photo">${photo('ph-table', 'Colleagues in discussion at a shared table', '(min-width: 56rem) 70rem, 100vw')}</figure><div class="strip"><ul>${PRINCIPLES.map(([h, t]) => `<li><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></div><p class="more-link"><a href="/leadership/">Read how I lead</a></p><p class="more-link">Related reading: <a href="/writing/board-technology-questions/">technology questions every board should ask</a><span class="sep" aria-hidden="true">/</span><a href="/writing/first-90-days/">the first 90 days as a CTO or head of technology</a><span class="sep" aria-hidden="true">/</span><a href="/guides/cut-ai-spend-gateway/">cut AI coding agent spend with a budget gateway</a></p>`)}
 ${sec('04', 'writing', 'Writing', writing)}
 ${shopFeature()}
-${sec('05', 'contact', 'Working together', `${ways ? `<ul class="cards cards-3 ways">${ways}</ul>` : ''}<div class="cta"><p class="mono-l">Say hello</p><p>A short note with the context is plenty.</p><p class="actions">${btn('/contact/', 'Start a conversation')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/advisory/', 'Working with me', 'secondary')}${btn('/interview/', 'Questions I am asked', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</div>`)}`;
+${sec('05', 'contact', 'Working together', `${ways ? `<ul class="cards cards-3 ways">${ways}</ul>` : ''}<figure class="band-photo">${photo('ph-workshop', 'A working session with laptops and notes', '(min-width: 56rem) 70rem, 100vw')}</figure><div class="cta"><p class="mono-l">Say hello</p><p>A short note with the context is plenty.</p><p class="actions">${btn('/contact/', 'Start a conversation')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/advisory/', 'Working with me', 'secondary')}${btn('/interview/', 'Questions I am asked', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</div>`)}`;
   return {
     path: '/', title: 'Mark DeLeap King | Executive and technology advisor',
     description: 'Mark DeLeap King, also known as Mark King: executive and advisor with 30+ years across business, product, technology, programs and security. Ex-Google, ex-GE Digital.',

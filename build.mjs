@@ -50,6 +50,8 @@ for (const f of readdirSync(join(ROOT, 'src/assets/img'))) {
   writeFileSync(join(OUT, name), buf);
   A[`img/${f}`] = name;
 }
+mkdirSync(join(OUT, 'assets/font'), { recursive: true });
+cpSync(join(ROOT, 'src/assets/font'), join(OUT, 'assets/font'), { recursive: true });
 // Open Graph images are fixed URLs: other sites cache them by address.
 mkdirSync(join(OUT, 'og'), { recursive: true });
 for (const f of readdirSync(join(ROOT, 'src/assets/og'))) {

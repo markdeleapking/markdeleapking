@@ -51,7 +51,7 @@ for (const f of htmls) {
   if (!/<meta property="og:image" content="https:\/\/markdeleapking\.com\//.test(h) || !/name="twitter:card"/.test(h)) bad(`${r}: missing social tags`);
   for (const m of h.matchAll(/<img\b[^>]*>/g)) if (!/ width="\d+"/.test(m[0]) || !/ height="\d+"/.test(m[0]) || !/ alt="/.test(m[0])) bad(`${r}: img without width, height or alt`);
   if (!/<main\b/.test(h) || !/<header\b/.test(h) || !/<footer\b/.test(h) || !/<nav\b/.test(h)) bad(`${r}: missing landmark`);
-  if (statSync(f).size > 64 * 1024) bad(`${r}: html over 64 KB`);
+  if (statSync(f).size > (r === '/index.html' ? 80 : 64) * 1024) bad(`${r}: html over limit`);
 }
 console.log(`pages: ${htmls.length} checked for one h1, title, description, canonical, social tags, image sizes, landmarks`);
 
@@ -119,10 +119,11 @@ const cssRef = homeHtml.match(/href="(\/assets\/site\.[^"]+\.css)"/)[1];
 // The shop card's art (/merch/) is served lazily by the shop app, not from dist; it is weighed on the live page.
 const imgRefs = [...new Set([...homeHtml.matchAll(/<img[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1]))].filter((u) => !u.startsWith('/merch/'));
 const weight = statSync(join(DIST, 'index.html')).size + statSync(join(DIST, cssRef)).size + imgRefs.reduce((n, u) => n + statSync(join(DIST, u)).size, 0);
-console.log(`home weight: ${(weight / 1024).toFixed(0)} KB (html + css + ${imgRefs.length} images, all lazy except the portrait)`);
+console.log(`home weight: ${(weight / 1024).toFixed(0)} KB (html + css + ${imgRefs.length} images, all lazy except the portrait and hero screen)`);
 // 850 KB since every fleet site got a card with a screenshot (2026-12-09); the images are lazy, so the first view is unchanged.
 // 900 KB since the last four Verg cards got screenshots too (2026-12-09).
-if (weight > 900 * 1024) bad('home page over 900 KB');
+// 1300 KB since the round 2 screens and photographs (2026-12-11); browsers fetch the smaller AVIF, lazily except the hero screen.
+if (weight > 1300 * 1024) bad('home page over 1300 KB');
 
 // 6. Required files and the contact constant.
 for (const p of ['404.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'agents.md', 'resume.json', 'favicon.svg', 'og/home.png', 'og/generic.png', 'og/case-verg-console.png', 'Mark-DeLeap-King-Resume.pdf', 'Mark-DeLeap-King-Executive-Brief.pdf']) if (!existsSync(join(DIST, p))) bad(`missing ${p}`);
@@ -169,11 +170,11 @@ const php = files.filter((f) => f.endsWith('.php')).map(rel);
 if (php.length !== 1 || php[0] !== '/api/contact.php') bad(`unexpected php files in dist: ${php.join(', ')}`);
 console.log(`contact: form ok, php files in dist: ${php.join(', ')}, result pages noindex and unlisted`);
 
-// The hero portrait is the largest contentful paint on phone and desktop: it must be fetched first and never lazy.
+// The first product screen is the largest contentful paint on phone and desktop: it must be fetched first and never lazy.
 {
   const home = readFileSync(join(DIST, 'index.html'), 'utf8');
-  const hero = (home.match(/<figure class="hero-photo">[\s\S]*?<img[^>]*>/) || [''])[0];
-  if (!/fetchpriority="high"/.test(hero) || /loading="lazy"/.test(hero)) bad('hero portrait must have fetchpriority="high" and no loading="lazy"');
+  const hero = (home.match(/<figure class="view">[\s\S]*?<img[^>]*>/) || [''])[0];
+  if (!/fetchpriority="high"/.test(hero) || /loading="lazy"/.test(hero)) bad('hero screen must have fetchpriority="high" and no loading="lazy"');
   if ((home.match(/fetchpriority="high"/g) || []).length !== 1) bad('exactly one fetchpriority="high" image on the home page');
   console.log('lcp: hero portrait fetched with high priority');
 }
@@ -628,7 +629,8 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
   // 59 KB since the VergMail, VergCache and VergPerf cards (2026-12-06); 58 KB since the shop card (2026-12-05); the hard limit stays 60 KB.
   // 60 KB since the OneLifeVibe partner strip and ad slot placeholders (2026-12-08); the home page is still one request of compressed HTML.
   // 64 KB since the full fleet gallery (2026-12-09).
-  if (Buffer.byteLength(hm) > 64 * 1024) bad('home: html over 64 KB');
+  // 80 KB since the round 2 screen switcher and photographs (2026-12-11).
+  if (Buffer.byteLength(hm) > 80 * 1024) bad('home: html over 80 KB');
 
   // Internal links: role <-> essays, case study -> essays.
   const exp = rd('experience/index.html');

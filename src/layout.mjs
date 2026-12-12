@@ -1,4 +1,5 @@
 import { esc } from './util.mjs';
+import { footCta } from './visual.mjs';
 import { SITE, KNOWS_ABOUT, SKILLS_CORE } from './site.mjs';
 
 // Filled by build.mjs: logical asset name -> hashed public URL.
@@ -92,8 +93,8 @@ export function render(page) {
 <meta name="description" content="${esc(page.description)}">
 ${page.path === '/404.html' ? '' : `<link rel="canonical" href="${url}">\n`}
 ${robots}<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f6f6fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a0b10" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12100e" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="${page.type || 'website'}">
 <meta property="og:site_name" content="${SITE.name}">
 <meta property="og:title" content="${esc(page.title)}">
@@ -112,6 +113,9 @@ ${robots}<meta name="color-scheme" content="light dark">
 <link rel="alternate" type="application/atom+xml" title="Mark King: writing and case studies" href="/feed.xml">
 <link rel="alternate" type="application/json" title="The record as data (JSON Resume)" href="/resume.json">
 ${(page.alternates || []).map((a) => `<link rel="alternate" type="${a.type}" title="${esc(a.title)}" href="${a.href}">`).join('\n')}
+<link rel="preload" href="/assets/font/spectral-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/font/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/font/figtree-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${asset('site.css')}">
 ${(page.ld || []).map(ldTag).join('\n')}
 </head>
@@ -127,6 +131,7 @@ ${(page.ld || []).map(ldTag).join('\n')}
 ${page.body}
 ${adsOn ? adSlot('inline') : ''}
 </main>
+${isHome ? footCta() : ''}
 <footer class="site-foot">
 ${showFootPartners ? partners('footer') : ''}
 <div class="wrap foot-in">
