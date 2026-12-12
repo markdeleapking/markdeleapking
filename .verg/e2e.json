@@ -192,6 +192,14 @@
       "dev_server": "http://10.213.0.8:4212",
       "result": "green",
       "notes": "media 40/40 ok"
+    },
+    {
+      "at": "2026-12-12T05:24:51.616Z",
+      "commit": "9ae77e10c65635755095a0db2bcdb570a08d916d",
+      "patch": "18a772a1295ce00da0af7204a6b9265d54e0581f",
+      "dev_server": "http://10.213.0.8:4671",
+      "result": "green",
+      "notes": "home round 2: phone 390 and desktop 1440, stage inside gutter, 4 screens switch, no overflow; build, PDFs and check.mjs all passed; shop art proxied from production; media 40/40 ok; verify ok (curl -sf -o /dev/null $E2E_URL/Mark-DeLe)"
     }
   ]
 }
