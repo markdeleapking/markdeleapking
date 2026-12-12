@@ -2,9 +2,10 @@
 import { asset } from './layout.mjs';
 import { esc } from './util.mjs';
 
-export function picture(set, { sizes, w, h, alt = '', priority = false }) {
+export function picture(set, { sizes, w, h, alt = '', priority = false, phone }) {
   const list = (ext) => set.map(([name, width]) => `${asset(`img/${name}.${ext}`)} ${width}w`).join(', ');
-  return `<picture><source type="image/avif" srcset="${list('avif')}" sizes="${sizes}"><img src="${asset(`img/${set[0][0]}.webp`)}" srcset="${list('webp')}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
+  const small = phone ? ['avif', 'webp'].map((ext) => `<source media="(max-width:47.99rem)" type="image/${ext}" srcset="${asset(`img/${phone[0]}.${ext}`)}" width="${phone[1]}" height="${phone[2]}">`).join('') : '';
+  return `<picture>${small}<source type="image/avif" srcset="${list('avif')}" sizes="${sizes}"><img src="${asset(`img/${set[0][0]}.webp`)}" srcset="${list('webp')}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
 }
 
 export const photo = (name, alt, sizes = '(min-width: 56rem) 34rem, 100vw') => picture([[`${name}-640`, 640], [`${name}-1200`, 1200]], { sizes, w: 1200, h: 750, alt });
@@ -19,7 +20,7 @@ const SCREENS = [
 export function stage() {
   const inputs = SCREENS.map((s, i) => `<input class="sr" type="radio" name="screen" id="screen-${s.id}"${i ? '' : ' checked'}>`).join('');
   const tabs = SCREENS.map((s) => `<label for="screen-${s.id}">${s.label}</label>`).join('');
-  const views = SCREENS.map((s, i) => `<figure class="view"><div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>${picture([[`${s.id}-desktop-640`, 640], [`${s.id}-desktop-1200`, 1200]], { sizes: '(min-width: 62rem) 58vw, 100vw', w: 1200, h: 750, alt: `${s.label} home screen`, priority: i === 0 })}</div><figcaption>${s.line} <a href="${s.url}" rel="noopener" target="_blank">Open it<span class="sr">: ${s.label} (new tab)</span></a></figcaption></figure>`).join('');
+  const views = SCREENS.map((s, i) => `<figure class="view"><div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>${picture([[`${s.id}-desktop-640`, 640], [`${s.id}-desktop-1200`, 1200]], { sizes: '(min-width: 62rem) 58vw, 100vw', w: 1200, h: 750, alt: `${s.label} home screen`, priority: i === 0, phone: [`${s.id}-mobile-420`, 420, s.id === 'erpsav' ? 840 : 910] })}</div><figcaption>${s.line} <a href="${s.url}" rel="noopener" target="_blank">Open it<span class="sr">: ${s.label} (new tab)</span></a></figcaption></figure>`).join('');
   return `<fieldset class="stage"><legend class="sr">Pick a product to see its screen</legend>${inputs}<div class="tabs">${tabs}</div>${views}</fieldset>`;
 }
 

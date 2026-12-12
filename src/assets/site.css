@@ -608,12 +608,12 @@ html:has(>body.is-home){scroll-behavior:auto}
 @media screen{
 picture{display:block}
 .is-home .hero{max-width:96rem;grid-template-columns:minmax(0,1fr);gap:1rem}
-.stage{border:0;margin:0 -1.25rem;padding:0;min-width:0;order:0}
-.stage .tabs{display:flex;gap:.4rem;overflow-x:auto;padding:.4rem 1.25rem}
+.stage{border:0;margin:0;padding:0;min-width:0;order:0}
+.stage .tabs{display:flex;gap:.4rem;overflow-x:auto;padding:.4rem 0}
 .stage label{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .9rem;border-radius:99px;border:2px solid var(--line);background:var(--surf);font-weight:600;font-size:.9rem;cursor:pointer;white-space:nowrap}
 .stage .view{display:none;margin:0}
 .stage .view img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:left top}
-.stage figcaption{padding:.5rem 1.25rem 0;font-size:.95rem;color:var(--muted)}
+.stage figcaption{padding:.5rem 0 0;font-size:.95rem;color:var(--muted)}
 .stage .frame{border-radius:14px}
 #screen-erpsav:checked~.view:nth-of-type(1),#screen-helpbless:checked~.view:nth-of-type(2),#screen-suddengone:checked~.view:nth-of-type(3),#screen-ai-senatus:checked~.view:nth-of-type(4){display:block}
 #screen-erpsav:checked~.tabs [for=screen-erpsav],#screen-helpbless:checked~.tabs [for=screen-helpbless],#screen-suddengone:checked~.tabs [for=screen-suddengone],#screen-ai-senatus:checked~.tabs [for=screen-ai-senatus]{background:var(--copper);border-color:var(--copper);color:#fff}
@@ -644,6 +644,9 @@ picture{display:block}
 .hero h1.hero-name{order:-2;padding-right:5.5rem}
 .hero .rule{order:-1;margin:0}
 .hero .stage{order:0}
+.stage .view img{aspect-ratio:1;object-position:center top}
+.stage .tabs{gap:.3rem}
+.stage label{flex:1 0 auto;justify-content:center;padding:0 .45rem;font-size:.8rem}
 .hero .lede,.hero .hero-actions,.hero .hero-sub,.hero .currently,.hero .hero-elsewhere{order:1}
 }
 @media screen and (min-width:62rem){
@@ -652,7 +655,6 @@ picture{display:block}
 .is-home .hero-text{grid-area:text}
 .is-home .stage{grid-area:stage;margin:0}
 .is-home .stage .view img{aspect-ratio:8/6.2}
-.is-home .stage .tabs,.is-home .stage figcaption{padding-inline:0}
 }
 @supports (animation-timeline:view()){@media screen and (prefers-reduced-motion:no-preference){.band-photo img,.card picture img{animation:drift linear both;animation-timeline:view()}}}
 @keyframes drift{from{transform:scale(1.12)}to{transform:scale(1)}}
