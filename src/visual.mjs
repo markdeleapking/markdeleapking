@@ -14,7 +14,7 @@ const SCREENS = [
   { id: 'erpsav', label: 'ERPSav', url: 'https://erpsav.com/', line: 'ERPSav finds money a business has already lost and helps get it back.' },
   { id: 'helpbless', label: 'HelpBLESS', url: 'https://helpbless.com/', line: 'HelpBLESS connects people who need help with people who can give it.' },
   { id: 'suddengone', label: 'SuddenGone', url: 'https://suddengone.com/', line: 'SuddenGone keeps what a family will need, sealed until they need it.' },
-  { id: 'ai-senatus', label: 'Aisenatus', url: 'https://aisenatus.com/', line: 'Aisenatus is a chamber where AI senators debate in public, on the record.' },
+  { id: 'ai-senatus', label: 'Aisenatus', url: 'https://aisenatus.com/', line: 'Aisenatus is a public chamber where Senators debate on the record.' },
 ];
 
 export function stage() {
