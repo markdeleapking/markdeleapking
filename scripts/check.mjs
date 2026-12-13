@@ -395,7 +395,7 @@ console.log('dates: case studies show an updated date that matches Article dateM
   for (const pg of finish) {
     const h = readFileSync(join(DIST, pg), 'utf8');
     const main = (h.match(/<main[\s\S]*?<\/main>/) || [''])[0];
-    if (!/class="btn[^"]*" href="\/contact\/"/.test(main)) bad(`${pg}: no contact button in the page body`);
+    if (!/class="btn[^"]*" href="\/contact\/(\?topic=[a-z]+)?"/.test(main)) bad(`${pg}: no contact button in the page body`);
   }
   console.log(`cta: ${finish.length} pages end with a contact button`);
 }

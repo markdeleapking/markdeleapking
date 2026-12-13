@@ -77,7 +77,7 @@ export function writingIndex() {
 <h2 class="grp">Elsewhere</h2><ul class="plain elsewhere">${WRITING.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a> <span class="muted">on LinkedIn</span></li>`).join('')}<li>Book: ${bookLine()}, also <a href="${SITE.book}">on Amazon</a></li></ul>
 <p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/topics/', 'Browse by topic', 'secondary')}${btn('/work/', 'Read the case studies', 'secondary')}${btn('/speaking/', 'Speaking and briefings', 'secondary')}</p></div>`;
   return {
-    path: '/writing/', title: 'Writing | Mark King',
+    path: '/writing/', title: 'Writing on AI, security and technology leadership | Mark King',
     description: 'Essays by Mark King on leading technology, products, programs, security and AI, written from the work. Plus articles on LinkedIn and his book.',
     current: '/writing/', og: 'og/writing.png', body,
     ld: [breadcrumbLd([['Home', '/'], ['Writing', '/writing/']]), itemListLd('Essays by Mark King', ESSAYS.map((e) => [`/writing/${e.slug}/`, e.title]))],
@@ -132,7 +132,7 @@ export function essayPages() {
 
 // ---------- Working with me ----------
 export function advisory() {
-  const offers = ADVISORY.offers.map((o) => `<section class="offer" id="${esc(o.id)}" aria-labelledby="${esc(o.id)}-h"><h2 id="${esc(o.id)}-h">${esc(o.h)}</h2><h3>Who it's for</h3><p>${esc(o.who)}</p><h3>What it covers</h3><ul class="plain">${o.what.map((w) => `<li>${esc(w)}</li>`).join('')}</ul><h3>How it works</h3><p>${esc(o.how)}</p></section>`).join('\n');
+  const offers = ADVISORY.offers.map((o) => `<section class="offer" id="${esc(o.id)}" aria-labelledby="${esc(o.id)}-h"><h2 id="${esc(o.id)}-h">${esc(o.h)}</h2><h3>Who it's for</h3><p>${esc(o.who)}</p><h3>What it covers</h3><ul class="plain">${o.what.map((w) => `<li>${esc(w)}</li>`).join('')}</ul><h3>How it works</h3><p>${esc(o.how)}</p><p class="actions">${btn(`/contact/?topic=${o.id === 'executive' ? 'role' : 'advisory'}`, o.id === 'executive' ? 'Talk about a role' : 'Describe your situation', 'secondary')}</p></section>`).join('\n');
   const faq = ADVISORY.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><div class="ans"><p>${esc(a)}</p></div></details>`).join('');
   const body = `${head('Executive roles, advisory and board work', 'Working with me', '', ADVISORY.intro.map((p, i) => `<p class="${i ? 'intro-p' : 'lede'}">${esc(p)}</p>`).join(''))}
 <div class="wrap">${toc('Ways to work together', ADVISORY.offers.map((o) => [o.id, o.h]))}</div>
@@ -162,7 +162,7 @@ ${points(NOW.items)}
 <p class="muted small">This is a <a href="https://nownownow.com/about" rel="noopener">now page</a>.</p>
 </div>`;
   return {
-    path: '/now/', title: 'Now | Mark King',
+    path: '/now/', title: 'What I am working on now | Mark King',
     description: "What Mark King is working on and thinking about right now.",
     current: '/now/', og: 'og/now.png', body,
     ld: [breadcrumbLd([['Home', '/'], ['Now', '/now/']])],
@@ -289,10 +289,10 @@ export function speakingPage() {
     if (!e) throw new Error(`speaking: no essay ${t.essay}`);
     return `<li class="card topic"><h3>${esc(t.h)}</h3><p>${esc(t.t)}</p><p class="who"><span class="lbl">Who it's for</span>${esc(t.who)}</p><p class="topic-link"><a class="more" href="/writing/${e.slug}/">Read the essay<span class="sr">: ${esc(e.title)}</span></a></p></li>`;
   }).join('');
-  const body = `${head('Speaking', 'Speaking and briefings', SPEAKING.intro[0], `<p class="intro-p">${esc(SPEAKING.intro[1])}</p><p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/advisory/', 'Working with me', 'secondary')}</p>`)}
+  const body = `${head('Speaking', 'Speaking and briefings', SPEAKING.intro[0], `<p class="intro-p">${esc(SPEAKING.intro[1])}</p><p class="actions">${btn('/contact/?topic=speaking', 'Start a conversation')}${btn('/advisory/', 'Working with me', 'secondary')}</p>`)}
 <section class="wrap block" aria-labelledby="sp-topics-h"><h2 id="sp-topics-h">Topics</h2><ul class="cards cards-3 topics">${topics}</ul></section>
 <section class="wrap block" aria-labelledby="sp-formats-h"><h2 id="sp-formats-h">Formats</h2>${points(SPEAKING.formats)}</section>
-<section class="wrap block" aria-labelledby="sp-ask-h"><h2 id="sp-ask-h">Ask me to speak</h2><p>Tell me about the audience and the date, and I will suggest a topic and a format. The contact form has a Speaking or writing option.</p><p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/advisory/', 'Working with me', 'secondary')}${btn('/writing/', 'Read the writing', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</section>`;
+<section class="wrap block" aria-labelledby="sp-ask-h"><h2 id="sp-ask-h">Ask me to speak</h2><p>Tell me about the audience and the date, and I will suggest a topic and a format. The contact form has a Speaking or writing option.</p><p class="actions">${btn('/contact/?topic=speaking', 'Start a conversation')}${btn('/advisory/', 'Working with me', 'secondary')}${btn('/writing/', 'Read the writing', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</section>`;
   return {
     path: '/speaking/', title: 'Speaking and briefings | Mark King', description: desc,
     current: '/advisory/', og: 'og/speaking.png', body,
@@ -345,7 +345,7 @@ ${head('Topics', 'Topics', lede)}
 <p class="actions">${btn('/writing/', 'All writing', 'secondary')}${btn('/work/', 'Case studies', 'secondary')}${btn('/experience/', 'Experience', 'secondary')}</p></div>`;
   const desc = 'Mark King by subject: AI agents, security and identity, reliability and releases, regulated industries, and technology leadership and governance.';
   return {
-    path: '/topics/', title: 'Topics | Mark King', description: desc, current: '/writing/', og: 'og/topics.png', body,
+    path: '/topics/', title: 'Topics: AI, security, reliability and leadership | Mark King', description: desc, current: '/writing/', og: 'og/topics.png', body,
     ld: [
       { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${SITE.url}/topics/#page`, url: `${SITE.url}/topics/`, name: 'Topics', description: desc, inLanguage: 'en', isPartOf: { '@id': `${SITE.url}/#website` }, author: { '@id': `${SITE.url}/#person` }, mainEntity: { '@id': `${SITE.url}/topics/#list` } },
       breadcrumbLd([['Home', '/'], ['Topics', '/topics/']]),
@@ -364,7 +364,7 @@ export function guidesIndex() {
 <div class="wrap block"><h2 class="grp">All guides</h2><ul class="cards cards-3">${GUIDES.map(guideCard).join('')}</ul>
 <p class="actions">${btn('/writing/', 'Read the essays')}${btn('/work/', 'Read the case studies', 'secondary')}${btn('/faq/', 'Questions recruiters ask', 'secondary')}</p></div>`;
   return {
-    path: '/guides/', title: 'Guides | Mark King', description: desc, current: '/writing/', og: A['og/guides.png'] ? 'og/guides.png' : 'og/generic.png', body,
+    path: '/guides/', title: 'Guides for running a small engineering fleet | Mark King', description: desc, current: '/writing/', og: A['og/guides.png'] ? 'og/guides.png' : 'og/generic.png', body,
     ld: [breadcrumbLd([['Home', '/'], ['Guides', '/guides/']]), itemListLd('Guides by Mark King', GUIDES.map((g) => [`/guides/${g.slug}/`, g.title]))],
   };
 }
@@ -420,7 +420,7 @@ ${head('FAQ', 'Frequently asked questions', FAQ.lede, `<p class="actions">${btn(
 ${authorBox()}
 </article>`;
   return {
-    path: '/faq/', title: 'FAQ | Mark King', description: desc, current: '/advisory/', og: A['og/faq.png'] ? 'og/faq.png' : 'og/generic.png', body,
+    path: '/faq/', title: 'Questions on hiring and working with Mark King', description: desc, current: '/advisory/', og: A['og/faq.png'] ? 'og/faq.png' : 'og/generic.png', body,
     ld: [personPageLd('/faq/', 'Frequently asked questions', desc), breadcrumbLd([['Home', '/'], ['FAQ', '/faq/']]), {
       '@context': 'https://schema.org', '@type': 'FAQPage', '@id': `${SITE.url}/faq/#faq`, inLanguage: 'en', dateModified: FAQ.updated,
       about: { '@id': `${SITE.url}/#person` }, isPartOf: { '@id': `${SITE.url}/#website` },

@@ -4,6 +4,23 @@
   var form = document.querySelector('form.cform');
   if (!form) return;
   var slot = form.querySelector('[data-ts]');
+  // Deep links such as /contact/?topic=advisory preselect the topic, and each topic shows what a useful first note holds.
+  var topic = form.querySelector('#c-topic');
+  var msg = form.querySelector('#c-message');
+  var hints = {
+    role: 'The role, who it reports to, and what has to be true in the first year.',
+    advisory: 'The decision or problem in front of you, who is involved, and the date it needs to be settled.',
+    introduction: 'Who you would like me to meet, why, and what a good outcome looks like.',
+    speaking: 'The audience, the date and place, and the question you want the room to leave with.',
+    other: 'A few lines on what you have in mind.'
+  };
+  if (topic && msg) {
+    var wanted = new URLSearchParams(location.search).get('topic');
+    if (wanted && hints[wanted]) topic.value = wanted;
+    var show = function () { msg.placeholder = hints[topic.value] || hints.other; };
+    topic.addEventListener('change', show);
+    show();
+  }
   var state = 'idle';
   var held = null;
   function token() { var i = form.querySelector('input[name="cf-turnstile-response"]'); return i ? i.value : ''; }

@@ -140,7 +140,7 @@ export function rangePage() {
   const body = `<div class="wrap page-head hero-band"><p class="eyebrow">Disciplines and proof</p><h1>Range</h1><span class="rule" aria-hidden="true"></span><p class="lede">${esc(RANGE_INTRO)}</p></div>
 <div class="wrap block">${rangeCards(true)}<p class="actions">${btn('/work/', 'See the case studies')}${btn('/resume/', 'View resume', 'secondary')}${btn('/contact/', 'Send a message', 'secondary')}</p></div>`;
   return {
-    path: '/range/', title: 'Range | Mark King',
+    path: '/range/', title: 'Range of work across business and technology | Mark King',
     description: 'Every discipline Mark King has run, with proof: engineering leadership, AI, reliability, security, product, program delivery, IT, growth and more.',
     current: '/range/', og: 'og/range.png', body,
     ld: [breadcrumbLd([['Home', '/'], ['Range', '/range/']])],
@@ -264,7 +264,7 @@ export function resume() {
 <div class="r-end no-print"><p class="actions"><a class="btn btn-primary" href="${SITE.pdf}" download>Download the PDF</a>${btn('/contact/', 'Start a conversation', 'secondary')}</p><p>Email: ${mail()}. A one-page version for search firms and boards is the <a href="/brief/">executive brief</a> (<a href="${BRIEF_PDF}" download>PDF</a>). There is also a <a href="/reference/">reference sheet</a> (<a href="${REFERENCE_PDF}" download>PDF</a>), the <a href="/interview/">questions I am often asked</a>, and the whole record as data for hiring tools (<a href="/resume.json">resume.json</a>).</p></div>
 </article>`;
   return {
-    path: '/resume/', title: 'Resume | Mark King', description: 'Resume of Mark King: executive across business, product, technology, programs, security and AI. CloudVerg, Google, GE Digital, Agennix. Download as PDF.',
+    path: '/resume/', title: 'Resume: technology and security executive | Mark King', description: 'Resume of Mark King: executive across business, product, technology, programs, security and AI. CloudVerg, Google, GE Digital, Agennix. Download as PDF.',
     current: '/resume/', og: 'og/resume.png', bodyClass: 'is-resume', body,
     ld: [profilePageLd(`${SITE.url}/resume/`, 'Resume of Mark DeLeap King', 'Resume of Mark King, executive across business, product, technology, programs, security and AI.'), breadcrumbLd([['Home', '/'], ['Resume', '/resume/']])],
   };
@@ -305,7 +305,7 @@ ${f('c-name', 'Name <span class="req">(required)</span>', '<input id="c-name" na
 ${f('c-email', 'Email <span class="req">(required)</span>', '<input id="c-email" name="email" type="email" required maxlength="200" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-describedby="c-email-h">', 'I use it only to reply.')}
 ${f('c-company', 'Company <span class="opt">(optional)</span>', '<input id="c-company" name="company" type="text" maxlength="160" autocomplete="organization" autocapitalize="words" enterkeyhint="next">')}
 ${f('c-topic', 'What is this about?', '<select id="c-topic" name="topic"><option value="role">An executive role</option><option value="advisory">A board or advisory role</option><option value="introduction">An introduction</option><option value="speaking">Speaking or writing</option><option value="other">Something else</option></select>')}
-${f('c-message', 'Message <span class="req">(required)</span>', '<textarea id="c-message" name="message" required rows="7" maxlength="4000" autocapitalize="sentences" aria-describedby="c-message-h"></textarea>', 'Up to 4000 characters.')}
+${f('c-message', 'Message <span class="req">(required)</span>', '<textarea id="c-message" name="message" required rows="7" maxlength="4000" autocapitalize="sentences" aria-describedby="c-message-h" placeholder="The role, who it reports to, and what has to be true in the first year."></textarea>', 'Up to 4000 characters.')}
 <div data-ts></div>
 <p class="actions"><button class="btn btn-primary" type="submit">Send message</button></p>
 <p class="muted">Your message goes straight to me.</p>
@@ -326,7 +326,7 @@ ${SITE.email ? `<li><h2>Email</h2><p>${mail()}</p></li>` : ''}
 export function privacy() {
   const h = (t, ...ps) => `<h2>${t}</h2>${ps.map((x) => `<p>${x}</p>`).join('')}`;
   return {
-    path: '/privacy/', title: 'Privacy | Mark King', description: 'What markdeleapking.com collects when you read a page, send a message or order from the shop, why it is needed, and how long it is kept.',
+    path: '/privacy/', title: 'Privacy policy | Mark King', description: 'What markdeleapking.com collects when you read a page, send a message or order from the shop, why it is needed, and how long it is kept.',
     body: `<div class="wrap page-head hero-band"><p class="eyebrow">Privacy</p><h1>Privacy</h1><span class="rule" aria-hidden="true"></span><p class="lede">There are no accounts here. This is everything the site collects and why.</p></div>
 <div class="wrap block prose">
 ${h('The contact form', 'When you send a message I get your name, email address, company if you give it, and what you wrote. I use it to reply to you.', 'The server also notes your IP address and browser to stop spam. Those two are removed after 30 days, and the whole message is deleted after a year. Cloudflare Turnstile checks that a person is sending the form.')}
