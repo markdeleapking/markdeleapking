@@ -296,7 +296,7 @@ export function speakingPage() {
   const topics = SPEAKING.topics.map((t) => {
     const e = ESSAYS.find((x) => x.slug === t.essay);
     if (!e) throw new Error(`speaking: no essay ${t.essay}`);
-    return `<li class="card topic"><h3>${esc(t.h)}</h3><p>${esc(t.t)}</p><p class="who"><span class="lbl">Who it's for</span>${esc(t.who)}</p><p class="topic-link"><a class="more" href="/writing/${e.slug}/">Read the essay<span class="sr">: ${esc(e.title)}</span></a></p></li>`;
+    return `<li class="card topic"><h3>${esc(t.h)}</h3><p>${esc(t.t)}</p><p class="who"><span class="lbl">Who it's for</span>${esc(t.who)}</p><p class="topic-link"><a class="more" href="/writing/${e.slug}/">Read the essay<span class="sr">: ${esc(e.title)}</span></a></p><p class="topic-ask"><a class="more" href="${askHref('speaking', `/writing/${e.slug}/`)}">Ask me to give this talk<span class="sr">: ${esc(t.h)}</span></a></p></li>`;
   }).join('');
   const body = `${head('Speaking', 'Speaking and briefings', SPEAKING.intro[0], `<p class="intro-p">${esc(SPEAKING.intro[1])}</p><p class="actions">${btn('/contact/?topic=speaking', 'Start a conversation')}${btn('/advisory/', 'Working with me', 'secondary')}</p>`)}
 <section class="wrap block" aria-labelledby="sp-topics-h"><h2 id="sp-topics-h">Topics</h2><ul class="cards cards-3 topics">${topics}</ul></section>
@@ -305,7 +305,11 @@ export function speakingPage() {
   return {
     path: '/speaking/', title: 'Speaking and briefings | Mark King', description: desc,
     current: '/advisory/', og: 'og/speaking.png', body,
-    ld: [personPageLd('/speaking/', 'Speaking and briefings', desc), breadcrumbLd([['Home', '/'], ['Speaking and briefings', '/speaking/']])],
+    ld: [personPageLd('/speaking/', 'Speaking and briefings', desc), breadcrumbLd([['Home', '/'], ['Speaking and briefings', '/speaking/']]), {
+      '@context': 'https://schema.org', '@type': 'Service', '@id': `${SITE.url}/speaking/#service`, url: `${SITE.url}/speaking/`, name: 'Speaking and briefings',
+      serviceType: 'Speaking and briefings', description: SPEAKING.intro.join(' '), provider: { '@id': `${SITE.url}/#person` },
+      hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Talk topics', itemListElement: SPEAKING.topics.map((t) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: t.h, description: t.t } })) },
+    }],
   };
 }
 
@@ -371,7 +375,8 @@ export function guidesIndex() {
   const desc = 'Practical guides by Mark King, each answering one question from his own work: private networks for small fleets, AI spend, safe deploys and AI agents.';
   const body = `${head('Guides from the work', 'Guides', 'Each guide answers one question I get asked by engineers, founders and hiring managers, with the way I actually do it at CloudVerg and what went wrong along the way.')}
 <div class="wrap block"><h2 class="grp">All guides</h2><ul class="cards cards-3">${GUIDES.map(guideCard).join('')}</ul>
-<p class="actions">${btn('/writing/', 'Read the essays')}${btn('/work/', 'Read the case studies', 'secondary')}${btn('/faq/', 'Questions recruiters ask', 'secondary')}</p></div>`;
+<p class="actions">${btn('/writing/', 'Read the essays')}${btn('/work/', 'Read the case studies', 'secondary')}${btn('/faq/', 'Questions recruiters ask', 'secondary')}</p></div>
+<section class="wrap block end" aria-labelledby="g-ask-h"><h2 id="g-ask-h">Stuck on one of these?</h2><p class="end-lead">If your team is working through one of these questions, send me a short note on what you run and where it gets stuck.</p><p class="actions">${btn('/contact/?topic=advisory', 'Describe your setup')}${btn('/advisory/', 'Working with me', 'secondary')}</p></section>`;
   return {
     path: '/guides/', title: 'Guides for running a small engineering fleet | Mark King', description: desc, current: '/writing/', og: A['og/guides.png'] ? 'og/guides.png' : 'og/generic.png', body,
     ld: [breadcrumbLd([['Home', '/'], ['Guides', '/guides/']]), itemListLd('Guides by Mark King', GUIDES.map((g) => [`/guides/${g.slug}/`, g.title]))],

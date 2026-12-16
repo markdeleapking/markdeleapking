@@ -744,6 +744,10 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
   const topics = (sp.match(/<li class="card topic">/g) || []).length;
   const reads = [...sp.matchAll(/href="\/writing\/([a-z0-9-]+)\/">Read the essay/g)].map((m) => m[1]);
   if (topics < 4 || reads.length !== topics) bad(`speaking: ${topics} topics but ${reads.length} Read the essay links`);
+  const asksSp = (sp.match(/href="\/contact\/\?topic=speaking&amp;from=\/writing\/[a-z0-9-]+\/">Ask me to give this talk/g) || []).length;
+  if (asksSp !== topics) bad(`speaking: ${topics} topics but ${asksSp} Ask me to give this talk links`);
+  if (!/"@type":"Service","@id":"https:\/\/markdeleapking.com\/speaking\/#service"/.test(sp)) bad('speaking: no Service JSON-LD');
+  if (!/href="\/contact\/\?topic=advisory">Describe your setup/.test(rd('guides/index.html'))) bad('/guides/: no Describe your setup link');
   for (const d of reads) if (!existsSync(join(DIST, 'writing', d, 'index.html'))) bad(`speaking: essay ${d} does not exist`);
   if (!/Who it's for/.test(sp) || !/Start a conversation/.test(sp) || !/Working with me/.test(sp) || /\b(keynoted|spoke at|has spoken|past talks|previous talks|recent talks)\b/i.test(sp)) bad('speaking: who-it-is-for, actions missing or a past talk is claimed');
   // /llms.txt and the sitemap list both pages (the general loops cover every indexable page; this names them).
