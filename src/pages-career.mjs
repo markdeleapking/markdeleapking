@@ -11,7 +11,7 @@ import { STUDIES } from './work.mjs';
 import { essaysForRole, rolesForEssay, casesForEssay, TOPICS, topicsForEssay, topicsForCase } from './links.mjs';
 import { btn, sec, mail, slugify, longDate, BRIEF_PDF, REFERENCE_PDF } from './ui.mjs';
 
-// Essay and guide endings: the contact form opens on the right topic and names the piece the reader came from.
+// Essay, guide and case study endings: the contact form opens on the right topic and names the piece the reader came from.
 const askHref = (topic, from) => `/contact/?topic=${topic}&amp;from=${from}`;
 const askEnd = (from, lead, more = '') => `<div class="essay-end"><p class="end-lead">${esc(lead)}</p><p class="actions">${btn(askHref('advisory', from), 'Ask me about this')}${more}</p></div>`;
 const para = (p) => `<p>${esc(p)}</p>`;

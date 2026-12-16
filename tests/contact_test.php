@@ -168,6 +168,8 @@ foreach (['https://evil.example/x/', "/writing/a/\r\nBcc: x@example.com", '/writ
     if ($to !== '/contact/sent/' || $last['ref'] !== '') $ok = false;
 }
 check('bad ref is dropped and the message still goes through', $ok);
+[$s, $to] = mdk_handle(['ref' => '/work/helpbless/'] + $good, $ctx, $c4);
+check('ref from a case study is stored', $to === '/contact/sent/' && json_decode(array_slice(file($d4 . '/messages.jsonl'), -1)[0], true)['ref'] === '/work/helpbless/');
 check('no ref means no Came from line', !str_contains(mdk_notice_text(['ref' => ''] + $r4), 'Came from'));
 
 foreach (glob(sys_get_temp_dir() . '/mdk-test-*') ?: [] as $d) { foreach (glob($d . '/*') ?: [] as $f) @unlink($f); @rmdir($d); }

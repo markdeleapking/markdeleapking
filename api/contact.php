@@ -182,7 +182,7 @@ function mdk_hdr(string $v): string {
 
 /** The essay or guide the sender came from: a site path like /writing/first-90-days/, or '' when absent or malformed. */
 function mdk_ref($v): string {
-    return is_string($v) && preg_match('#^/(writing|guides)/[a-z0-9-]{1,80}/$#', $v) ? $v : '';
+    return is_string($v) && preg_match('#^/(writing|guides|work)/[a-z0-9-]{1,80}/$#', $v) ? $v : '';
 }
 
 /** One "Came from" line for the notification, or nothing. */

@@ -395,7 +395,7 @@ console.log('dates: case studies show an updated date that matches Article dateM
   for (const pg of finish) {
     const h = readFileSync(join(DIST, pg), 'utf8');
     const main = (h.match(/<main[\s\S]*?<\/main>/) || [''])[0];
-    if (!/class="btn[^"]*" href="\/contact\/(\?topic=[a-z]+(&amp;from=\/(writing|guides)\/[a-z0-9-]+\/)?)?"/.test(main)) bad(`${pg}: no contact button in the page body`);
+    if (!/class="btn[^"]*" href="\/contact\/(\?topic=[a-z]+(&amp;from=\/(writing|guides|work)\/[a-z0-9-]+\/)?)?"/.test(main)) bad(`${pg}: no contact button in the page body`);
   }
   console.log(`cta: ${finish.length} pages end with a contact button`);
   // Essay and guide endings: "Ask me about this" names the piece, and the contact form knows its title.
@@ -413,7 +413,13 @@ console.log('dates: case studies show an updated date that matches Article dateM
       asks++;
     }
   }
-  console.log(`ask: ${asks} essays and guides end with Ask me about this`);
+  for (const d of readdirSync(join(DIST, 'work')).filter((x) => existsSync(join(DIST, 'work', x, 'index.html')))) {
+    const from = `/work/${d}/`;
+    if (!readFileSync(join(DIST, 'work', d, 'index.html'), 'utf8').includes(`href="/contact/?topic=advisory&amp;from=${from}">Ask me about this build</a>`)) bad(`${from}: no Ask me about this build link`);
+    else if (!pieces[from]) bad(`${from}: missing from the contact form's data-pieces`);
+    else asks++;
+  }
+  console.log(`ask: ${asks} essays, guides and case studies end with an ask link`);
   // /advisory/: advisory and board work as Service JSON-LD from the person, one per offer section.
   const adv = readFileSync(join(DIST, 'advisory', 'index.html'), 'utf8');
   const lds = [...adv.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => { try { const j = JSON.parse(m[1]); return Array.isArray(j) ? j : [j]; } catch { bad('/advisory/: JSON-LD does not parse'); return []; } });

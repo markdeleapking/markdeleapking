@@ -16,8 +16,8 @@ Live: https://markdeleapking.com. Deploy: `verg ship markdeleapking` or a ship-v
 
 ## Contact deep links
 - `/contact/?topic=role|advisory|introduction|speaking|other` preselects the topic and sets the message prompt.
-- Essay and guide endings link `/contact/?topic=advisory&from=/writing/SLUG/` ("Ask me about this"). The form names the piece from
-  `data-pieces` and posts its path as `ref`; the handler keeps only `/writing|guides/slug/` paths and adds a "Came from" line to the notice.
+- Essay and guide endings link `/contact/?topic=advisory&from=/writing/SLUG/` ("Ask me about this"); case studies link `from=/work/SLUG/` ("Ask me about this build"). The form names the piece from
+  `data-pieces` and posts its path as `ref`; the handler keeps only `/writing|guides|work/slug/` paths and adds a "Came from" line to the notice.
 - Topics in the form must match `MDK_TOPICS` in the handler (check.mjs enforces it).
 
 ## Rules
