@@ -414,6 +414,16 @@ console.log('dates: case studies show an updated date that matches Article dateM
     }
   }
   console.log(`ask: ${asks} essays and guides end with Ask me about this`);
+  // /advisory/: advisory and board work as Service JSON-LD from the person, one per offer section.
+  const adv = readFileSync(join(DIST, 'advisory', 'index.html'), 'utf8');
+  const lds = [...adv.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => { try { const j = JSON.parse(m[1]); return Array.isArray(j) ? j : [j]; } catch { bad('/advisory/: JSON-LD does not parse'); return []; } });
+  const svcs = lds.filter((x) => x['@type'] === 'Service');
+  for (const id of ['advisory', 'board']) {
+    const sv = svcs.find((x) => x['@id'] === `https://markdeleapking.com/advisory/#${id}`);
+    if (!sv) bad(`/advisory/: no Service JSON-LD for #${id}`);
+    else if (!sv.provider || sv.provider['@id'] !== 'https://markdeleapking.com/#person' || !(sv.hasOfferCatalog?.itemListElement || []).length || !adv.includes(`id="${id}"`)) bad(`/advisory/: Service #${id} lacks provider, offers or its section`);
+  }
+  console.log(`services: ${svcs.length} Service entries on /advisory/`);
 }
 
 // Links that open a new tab say so to screen readers (WCAG technique G201), and keep rel=noopener.

@@ -150,7 +150,13 @@ export function advisory() {
     ld: [breadcrumbLd([['Home', '/'], ['Working with me', '/advisory/']]), {
       '@context': 'https://schema.org', '@type': 'FAQPage',
       mainEntity: ADVISORY.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
-    }],
+    }, ...ADVISORY.offers.filter((o) => o.id !== 'executive').map((o) => ({
+      // Advisory and board work as services Mark provides; executive roles are jobs, not a service, so they stay out.
+      '@context': 'https://schema.org', '@type': 'Service', '@id': `${SITE.url}/advisory/#${o.id}`, url: `${SITE.url}/advisory/#${o.id}`,
+      name: o.h, serviceType: o.h, description: `${o.who} ${o.how}`, provider: { '@id': `${SITE.url}/#person` },
+      audience: { '@type': 'BusinessAudience', audienceType: o.who },
+      hasOfferCatalog: { '@type': 'OfferCatalog', name: o.h, itemListElement: o.what.map((w) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: w } })) },
+    }))],
   };
 }
 
