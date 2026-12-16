@@ -133,6 +133,8 @@ ${sec('05', 'contact', 'Working together', `${ways ? `<ul class="cards cards-3 w
     path: '/', title: 'Mark DeLeap King | Executive and technology advisor',
     description: 'Mark DeLeap King, also known as Mark King: executive and advisor with 30+ years across business, product, technology, programs and security. Ex-Google, ex-GE Digital.',
     current: '/', og: 'og/home.png', bodyClass: 'is-home', body,
+    // The first product screen is the largest paint on every screen size: start fetching it before the fonts and the stylesheet finish.
+    headExtra: `<link rel="preload" as="image" type="image/avif" href="${asset('img/erpsav-mobile-420.avif')}" media="(max-width:47.99rem)" fetchpriority="high">\n<link rel="preload" as="image" type="image/avif" imagesrcset="${asset('img/erpsav-desktop-640.avif')} 640w, ${asset('img/erpsav-desktop-1200.avif')} 1200w" imagesizes="(min-width: 62rem) 58vw, 100vw" media="(min-width:48rem)" fetchpriority="high">`,
     ld: [profilePageLd(`${SITE.url}/`, 'Mark King', SITE.titleLine), websiteLd()],
   };
 }

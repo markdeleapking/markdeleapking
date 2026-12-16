@@ -113,6 +113,7 @@ ${robots}<meta name="color-scheme" content="light dark">
 <link rel="alternate" type="application/atom+xml" title="Mark King: writing and case studies" href="/feed.xml">
 <link rel="alternate" type="application/json" title="The record as data (JSON Resume)" href="/resume.json">
 ${(page.alternates || []).map((a) => `<link rel="alternate" type="${a.type}" title="${esc(a.title)}" href="${a.href}">`).join('\n')}
+${page.headExtra || ''}
 <link rel="preload" href="/assets/font/spectral-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/font/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/font/figtree-600.woff2" as="font" type="font/woff2" crossorigin>
