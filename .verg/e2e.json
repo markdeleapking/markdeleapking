@@ -216,6 +216,14 @@
       "dev_server": "http://10.213.0.8:4463",
       "result": "green",
       "notes": "media 40/40 ok"
+    },
+    {
+      "at": "2026-12-16T08:17:37.387Z",
+      "commit": "9b3e38e21dba226c062257945663b2e8244e21d5",
+      "patch": "fd08a93db673d6a794d38888db8becc381ffe80f",
+      "dev_server": "http://10.213.0.8:4463",
+      "result": "green",
+      "notes": "9b3e38e on batch dev: build ok; check.mjs all non-PDF checks pass incl. ask 15/15 and cta 28 (PDFs not built: lane lacks Playwright); php tests 68/68 incl. ref keep/drop; verg a11y phone axe 0 on contact deep link, essay, guide, advisory, CLS 0; desktop probe: ?from=/writing/first-90-days/ preselects advisory, names the essay, ref set; unknown from ignored; console clean; media 40/40 ok"
     }
   ]
 }
