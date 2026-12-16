@@ -77,13 +77,18 @@ export function writingIndex() {
   const all = ESSAYS.length ? `<h2 class="grp">${ESSAYS.length > 3 ? 'All essays' : 'Essays'}</h2><ul class="cards cards-3">${ESSAYS.map(essayCard).join('')}</ul>` : '';
   const body = `${head('Essays and field notes', 'Writing', 'Essays on leading technology, products, programs, security and AI, written from the work. If you are new here, start with the first three.', `<p class="muted"><a href="/feed.xml">Subscribe with the Atom feed</a></p>`)}
 <div class="wrap block">${start}${all}
+<div class="cta"><p class="mono-l">Working on something like this?</p><p>If one of these essays matches a problem you have, tell me about it. I read every message myself and reply within two working days.</p><p class="actions">${btn('/contact/?topic=advisory', 'Describe your setup')}${btn('/contact/?topic=role', 'Talk about a role', 'secondary')}${btn('/contact/?topic=speaking', 'Invite me to speak', 'secondary')}</p></div>
 <h2 class="grp">Elsewhere</h2><ul class="plain elsewhere">${WRITING.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a> <span class="muted">on LinkedIn</span></li>`).join('')}<li>Book: ${bookLine()}, also <a href="${SITE.book}">on Amazon</a></li></ul>
 <p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/topics/', 'Browse by topic', 'secondary')}${btn('/work/', 'Read the case studies', 'secondary')}${btn('/speaking/', 'Speaking and briefings', 'secondary')}</p></div>`;
   return {
     path: '/writing/', title: 'Writing on AI, security and technology leadership | Mark King',
     description: 'Essays by Mark King on leading technology, products, programs, security and AI, written from the work. Plus articles on LinkedIn and his book.',
     current: '/writing/', og: 'og/writing.png', body,
-    ld: [breadcrumbLd([['Home', '/'], ['Writing', '/writing/']]), itemListLd('Essays by Mark King', ESSAYS.map((e) => [`/writing/${e.slug}/`, e.title]))],
+    ld: [
+      { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${SITE.url}/writing/#page`, url: `${SITE.url}/writing/`, name: 'Writing by Mark King', description: 'Essays on leading technology, products, programs, security and AI, written from the work.', inLanguage: 'en', isPartOf: { '@id': `${SITE.url}/#website` }, author: { '@id': `${SITE.url}/#person` }, mainEntity: { '@id': `${SITE.url}/writing/#list` } },
+      breadcrumbLd([['Home', '/'], ['Writing', '/writing/']]),
+      { ...itemListLd('Essays by Mark King', ESSAYS.map((e) => [`/writing/${e.slug}/`, e.title])), '@id': `${SITE.url}/writing/#list` },
+    ],
   };
 }
 
