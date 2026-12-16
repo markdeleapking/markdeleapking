@@ -430,7 +430,7 @@ export function guidePages() {
 
 // ---------- Roles I fit: a page for recruiters and hiring managers ----------
 export function rolesPage() {
-  const desc = 'Which technology leadership roles Mark King fits, for each one the matching work, what he would do first and where the proof is. Start with the role you are filling.';
+  const desc = 'Which technology leadership roles Mark King fits. For each one: the matching work, what he would do first and where the proof is. Start with your role.';
   const cards = ROLEFIT.roles.map((r) => `<section class="offer" id="${esc(r.id)}" aria-labelledby="${esc(r.id)}-h"><h2 id="${esc(r.id)}-h">${esc(r.h)}</h2><h3>Where I fit</h3><p>${esc(r.fit)}</p><h3>Work that matches</h3><ul class="plain">${r.did.map((d) => `<li>${esc(d)}</li>`).join('')}</ul><h3>What I would do first</h3><p>${esc(r.first)}</p><p class="qa-proof"><span class="lbl">Proof</span> ${r.links.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join(' ')}</p><p class="actions">${btn('/contact/?topic=role', 'Talk about this role', 'secondary')}</p></section>`).join('\n');
   const body = `${head('For recruiters and hiring managers', 'Roles I fit', ROLEFIT.lede, `<p class="actions">${btn('/contact/?topic=role', 'Send me a role')}${btn('/resume/', 'View resume', 'secondary')}${btn('/brief/', 'Executive brief', 'secondary')}</p>`)}
 <div class="wrap">${toc('Find your role', ROLEFIT.roles.map((r) => [r.id, r.h]))}</div>

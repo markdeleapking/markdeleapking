@@ -175,7 +175,7 @@ console.log(`contact: form ok, php files in dist: ${php.join(', ')}, result page
   const home = readFileSync(join(DIST, 'index.html'), 'utf8');
   const hero = (home.match(/<figure class="view">[\s\S]*?<img[^>]*>/) || [''])[0];
   if (!/fetchpriority="high"/.test(hero) || /loading="lazy"/.test(hero)) bad('hero screen must have fetchpriority="high" and no loading="lazy"');
-  if ((home.match(/fetchpriority="high"/g) || []).length !== 1) bad('exactly one fetchpriority="high" image on the home page');
+  if ((home.match(/<img[^>]*fetchpriority="high"/g) || []).length !== 1) bad('exactly one fetchpriority="high" image on the home page');
   console.log('lcp: hero portrait fetched with high priority');
 }
 
