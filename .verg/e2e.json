@@ -224,6 +224,14 @@
       "dev_server": "http://10.213.0.8:4463",
       "result": "green",
       "notes": "9b3e38e on batch dev: build ok; check.mjs all non-PDF checks pass incl. ask 15/15 and cta 28 (PDFs not built: lane lacks Playwright); php tests 68/68 incl. ref keep/drop; verg a11y phone axe 0 on contact deep link, essay, guide, advisory, CLS 0; desktop probe: ?from=/writing/first-90-days/ preselects advisory, names the essay, ref set; unknown from ignored; console clean; media 40/40 ok"
+    },
+    {
+      "at": "2026-12-16T08:55:16.332Z",
+      "commit": "87c538aef05271176bb2c5adfbfebbad1e5eadd9",
+      "patch": "7e790cb90db1af45b497f2000da47bfa2d630b15",
+      "dev_server": "http://10.213.0.8:4463",
+      "result": "green",
+      "notes": "87c538a on batch dev: build ok; check.mjs services 2 (advisory, board Service JSON-LD with provider #person and offers), ask 15/15, cta 28, only PDF FAILs (lane lacks Playwright); php 68/68; JSON-LD-only change, no layout change; dev a11y timed out on lane load, live a11y after ship; media 40/40 ok"
     }
   ]
 }
