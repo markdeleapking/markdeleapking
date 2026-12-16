@@ -8,7 +8,7 @@ export const FAQ = {
     ['What roles is Mark King a fit for?', [
       'Executive and senior leadership roles in technology, and board and advisory roles.',
       'That covers technology leadership as CTO, CIO or head of technology, including IT and enterprise systems; product and program leadership for platform, security and AI products; security, reliability and operations; AI strategy, platforms and products; and engineering leadership for platform and infrastructure teams.',
-    ], [['/advisory/', 'Working with me'], ['/experience/', 'Experience']]],
+    ], [['/roles/', 'Roles I fit, with proof'], ['/advisory/', 'Working with me'], ['/experience/', 'Experience']]],
     ['Where can Mark King work?', [
       'I am based in the United States and work on-site, hybrid or remote, for roles anywhere in the country.',
     ], [['/contact/', 'Contact']]],

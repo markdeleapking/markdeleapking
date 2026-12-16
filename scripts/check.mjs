@@ -776,6 +776,13 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
     if (!/@page reference\{size:Letter/.test(css)) bad('css: reference print rules missing');
     for (const [pg, h] of [['advisory/index.html', '/interview/'], ['resume/index.html', '/interview/'], ['resume/index.html', '/reference/'], ['brief/index.html', '/reference/'], ['index.html', '/interview/'], ['about/index.html', '/interview/']]) if (!rd(pg).includes(`href="${h}"`)) bad(`${pg}: no link to ${h}`);
     for (const p of ['/interview/', '/reference/']) if (!rd('llms.txt').includes(`(https://markdeleapking.com${p})`) || !rd('sitemap.xml').includes(`<loc>https://markdeleapking.com${p}</loc>`) || !rd('llms-full.txt').includes(`## Page: https://markdeleapking.com${p}\n`)) bad(`${p}: missing from llms.txt, llms-full.txt or the sitemap`);
+    // /roles/: one section per role kind, each with proof links and a role contact link; linked from about, faq, advisory and the footer; in llms.txt and the sitemap
+    const ro = rd('roles/index.html'), roSecs = ro.split('<section class="offer"').slice(1);
+    if (roSecs.length < 6) bad(`roles: ${roSecs.length} role sections, want at least 6`);
+    for (const x of roSecs) { if (!/<p class="qa-proof">[\s\S]*href="\/(?:experience|writing|work|brief|advisory|leadership|range)\//.test(x)) bad('roles: a section lacks a proof link'); if (!x.includes('href="/contact/?topic=role"')) bad('roles: a section lacks the role contact link'); }
+    for (const pg of ['about/index.html', 'faq/index.html', 'advisory/index.html', 'guides/index.html', 'index.html']) if (!rd(pg).includes('href="/roles/"')) bad(`${pg}: no link to /roles/`);
+    if (!rd('llms.txt').includes('(https://markdeleapking.com/roles/)') || !rd('sitemap.xml').includes('<loc>https://markdeleapking.com/roles/</loc>')) bad('/roles/: missing from llms.txt or the sitemap');
+    if (/\u2014|\u2013/.test(ro)) bad('roles: dash character found');
   }
 
   // Case studies: each mapped closing heading is used, and the old shared heading is not reused where a mapped one exists.

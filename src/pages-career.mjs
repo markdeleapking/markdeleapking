@@ -6,6 +6,7 @@ import { INTERVIEW } from './interview.mjs';
 import { ESSAYS, readMin, essayWords } from './writing.mjs';
 import { GUIDES, guideWords, guideMin } from './guides.mjs';
 import { FAQ } from './faq.mjs';
+import { ROLEFIT } from './roles.mjs';
 import { A, asset, breadcrumbLd } from './layout.mjs';
 import { STUDIES } from './work.mjs';
 import { essaysForRole, rolesForEssay, casesForEssay, TOPICS, topicsForEssay, topicsForCase } from './links.mjs';
@@ -140,7 +141,7 @@ export function essayPages() {
 
 // ---------- Working with me ----------
 export function advisory() {
-  const offers = ADVISORY.offers.map((o) => `<section class="offer" id="${esc(o.id)}" aria-labelledby="${esc(o.id)}-h"><h2 id="${esc(o.id)}-h">${esc(o.h)}</h2><h3>Who it's for</h3><p>${esc(o.who)}</p><h3>What it covers</h3><ul class="plain">${o.what.map((w) => `<li>${esc(w)}</li>`).join('')}</ul><h3>How it works</h3><p>${esc(o.how)}</p><p class="actions">${btn(`/contact/?topic=${o.id === 'executive' ? 'role' : 'advisory'}`, o.id === 'executive' ? 'Talk about a role' : 'Describe your situation', 'secondary')}</p></section>`).join('\n');
+  const offers = ADVISORY.offers.map((o) => `<section class="offer" id="${esc(o.id)}" aria-labelledby="${esc(o.id)}-h"><h2 id="${esc(o.id)}-h">${esc(o.h)}</h2><h3>Who it's for</h3><p>${esc(o.who)}</p><h3>What it covers</h3><ul class="plain">${o.what.map((w) => `<li>${esc(w)}</li>`).join('')}</ul><h3>How it works</h3><p>${esc(o.how)}</p><p class="actions">${btn(`/contact/?topic=${o.id === 'executive' ? 'role' : 'advisory'}`, o.id === 'executive' ? 'Talk about a role' : 'Describe your situation', 'secondary')}${o.id === 'executive' ? btn('/roles/', 'Roles I fit', 'secondary') : ''}</p></section>`).join('\n');
   const faq = ADVISORY.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><div class="ans"><p>${esc(a)}</p></div></details>`).join('');
   const body = `${head('Executive roles, advisory and board work', 'Working with me', '', ADVISORY.intro.map((p, i) => `<p class="${i ? 'intro-p' : 'lede'}">${esc(p)}</p>`).join(''))}
 <div class="wrap">${toc('Ways to work together', ADVISORY.offers.map((o) => [o.id, o.h]))}</div>
@@ -380,7 +381,7 @@ export function guidesIndex() {
   const desc = 'Practical guides by Mark King, each answering one question from his own work: private networks for small fleets, AI spend, safe deploys and AI agents.';
   const body = `${head('Guides from the work', 'Guides', 'Each guide answers one question I get asked by engineers, founders and hiring managers, with the way I actually do it at CloudVerg and what went wrong along the way.')}
 <div class="wrap block"><h2 class="grp">All guides</h2><ul class="cards cards-3">${GUIDES.map(guideCard).join('')}</ul>
-<p class="actions">${btn('/writing/', 'Read the essays')}${btn('/work/', 'Read the case studies', 'secondary')}${btn('/faq/', 'Questions recruiters ask', 'secondary')}</p></div>
+<p class="actions">${btn('/writing/', 'Read the essays')}${btn('/work/', 'Read the case studies', 'secondary')}${btn('/faq/', 'Questions recruiters ask', 'secondary')}${btn('/roles/', 'Roles I fit', 'secondary')}</p></div>
 <section class="wrap block end" aria-labelledby="g-ask-h"><h2 id="g-ask-h">Stuck on one of these?</h2><p class="end-lead">If your team is working through one of these questions, send me a short note on what you run and where it gets stuck.</p><p class="actions">${btn('/contact/?topic=advisory', 'Describe your setup')}${btn('/advisory/', 'Working with me', 'secondary')}</p></section>`;
   return {
     path: '/guides/', title: 'Guides for running a small engineering fleet | Mark King', description: desc, current: '/writing/', og: A['og/guides.png'] ? 'og/guides.png' : 'og/generic.png', body,
@@ -426,6 +427,23 @@ export function guidePages() {
   });
 }
 
+
+// ---------- Roles I fit: a page for recruiters and hiring managers ----------
+export function rolesPage() {
+  const desc = 'Which technology leadership roles Mark King fits, for each one the matching work, what he would do first and where the proof is. Start with the role you are filling.';
+  const cards = ROLEFIT.roles.map((r) => `<section class="offer" id="${esc(r.id)}" aria-labelledby="${esc(r.id)}-h"><h2 id="${esc(r.id)}-h">${esc(r.h)}</h2><h3>Where I fit</h3><p>${esc(r.fit)}</p><h3>Work that matches</h3><ul class="plain">${r.did.map((d) => `<li>${esc(d)}</li>`).join('')}</ul><h3>What I would do first</h3><p>${esc(r.first)}</p><p class="qa-proof"><span class="lbl">Proof</span> ${r.links.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join(' ')}</p><p class="actions">${btn('/contact/?topic=role', 'Talk about this role', 'secondary')}</p></section>`).join('\n');
+  const body = `${head('For recruiters and hiring managers', 'Roles I fit', ROLEFIT.lede, `<p class="actions">${btn('/contact/?topic=role', 'Send me a role')}${btn('/resume/', 'View resume', 'secondary')}${btn('/brief/', 'Executive brief', 'secondary')}</p>`)}
+<div class="wrap">${toc('Find your role', ROLEFIT.roles.map((r) => [r.id, r.h]))}</div>
+<div class="wrap offers">${cards}</div>
+<section class="wrap block" aria-labelledby="send-h"><h2 id="send-h">What helps in a first note</h2><ul class="plain">${ROLEFIT.send.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p>A few lines is plenty. A link to the job description works too.</p></section>
+<section class="wrap block engage" aria-labelledby="next-h"><h2 id="next-h">What happens next</h2><ol class="steps">${ROLEFIT.next.map(([h, t]) => `<li><strong>${esc(h)}</strong> ${esc(t)}</li>`).join('')}</ol><p class="actions">${btn('/contact/?topic=role', 'Send me a role')}${btn('/faq/', 'Questions recruiters ask', 'secondary')}${btn('/interview/', 'Interview questions', 'secondary')}</p></section>`;
+  return {
+    path: '/roles/', title: 'Roles Mark King fits: CTO, CIO, security, AI and board', description: desc,
+    current: '/advisory/', og: A['og/roles.png'] ? 'og/roles.png' : 'og/generic.png', body,
+    ld: [personPageLd('/roles/', 'Roles I fit', desc), breadcrumbLd([['Home', '/'], ['Roles I fit', '/roles/']])],
+  };
+}
+
 // ---------- FAQ for recruiters and search firms ----------
 export function faqPage() {
   const desc = 'Mark King answers what recruiters and search firms ask first: the roles he fits, where he can work, his experience, what he built and how to reach him.';
@@ -433,7 +451,7 @@ export function faqPage() {
   const qs = FAQ.qa.map(([q, ps, links], i) => `<section class="qa" id="faq-${i + 1}" aria-labelledby="faq-${i + 1}-h"><h2 id="faq-${i + 1}-h">${esc(q)}</h2>${ps.map(para).join('')}<p class="qa-proof"><span class="lbl">More</span> ${links.map(link).join(' ')}</p></section>`).join('\n');
   const body = `<article class="wrap interview">
 ${crumbs(['FAQ'])}
-${head('FAQ', 'Frequently asked questions', FAQ.lede, `<p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/resume/', 'View resume', 'secondary')}${btn('/interview/', 'Interview questions', 'secondary')}</p>`)}
+${head('FAQ', 'Frequently asked questions', FAQ.lede, `<p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/roles/', 'Roles I fit', 'secondary')}${btn('/resume/', 'View resume', 'secondary')}${btn('/interview/', 'Interview questions', 'secondary')}</p>`)}
 <div class="qa-list">${qs}</div>
 <div class="essay-end"><p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/experience/', 'Read my experience', 'secondary')}${btn('/guides/', 'Guides from the work', 'secondary')}</p></div>
 ${authorBox()}
