@@ -232,6 +232,14 @@
       "dev_server": "http://10.213.0.8:4463",
       "result": "green",
       "notes": "87c538a on batch dev: build ok; check.mjs services 2 (advisory, board Service JSON-LD with provider #person and offers), ask 15/15, cta 28, only PDF FAILs (lane lacks Playwright); php 68/68; JSON-LD-only change, no layout change; dev a11y timed out on lane load, live a11y after ship; media 40/40 ok"
+    },
+    {
+      "at": "2026-12-16T09:00:17.087Z",
+      "commit": "2df9198fe4312f73d53289102a011002edc034bb",
+      "patch": "25c36a3e8c1a0f743dc14f64030526fa79a2b869",
+      "dev_server": "http://10.213.0.8:4463",
+      "result": "green",
+      "notes": "2df9198 on batch dev: build ok; check.mjs ask 24 (15 essays and guides, 9 case studies), services 2, cta 28, only PDF FAILs (lane lacks Playwright); php 69/69 incl /work/ ref; case page primary button renders; dev a11y unreachable from runner (logged), live a11y after ship; media 40/40 ok"
     }
   ]
 }
