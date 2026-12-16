@@ -240,6 +240,14 @@
       "dev_server": "http://10.213.0.8:4463",
       "result": "green",
       "notes": "2df9198 on batch dev: build ok; check.mjs ask 24 (15 essays and guides, 9 case studies), services 2, cta 28, only PDF FAILs (lane lacks Playwright); php 69/69 incl /work/ ref; case page primary button renders; dev a11y unreachable from runner (logged), live a11y after ship; media 40/40 ok"
+    },
+    {
+      "at": "2026-12-16T11:27:47.485Z",
+      "commit": "9b58800b451971a8f541e65d3ac2564d559e8fe1",
+      "patch": "e9d7f3cdc6b6a49ce51faa42aa1497000d427f81",
+      "dev_server": "http://10.213.0.8:4463",
+      "result": "green",
+      "notes": "9b58800 on batch dev: check.mjs speaking asks per topic + Service JSON-LD, guides Describe your setup, ask 24, services 2, cta 28, only PDF FAILs (lane lacks Playwright); php 69/69; verg a11y phone and desktop /speaking/ /guides/ axe 0 CLS 0, small targets 0; media 40/40 ok"
     }
   ]
 }
