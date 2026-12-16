@@ -21,6 +21,19 @@
     topic.addEventListener('change', show);
     show();
   }
+  // From an essay or guide ending: name the piece above the message and send its path with the note.
+  var ref = form.querySelector('#c-ref');
+  var note = form.querySelector('#c-ref-note');
+  var from = new URLSearchParams(location.search).get('from');
+  if (ref && note && from) {
+    var pieces = {};
+    try { pieces = JSON.parse(form.getAttribute('data-pieces') || '{}'); } catch (e) { pieces = {}; }
+    if (Object.prototype.hasOwnProperty.call(pieces, from)) {
+      ref.value = from;
+      note.textContent = 'Asking about: ' + pieces[from];
+      note.hidden = false;
+    }
+  }
   var state = 'idle';
   var held = null;
   function token() { var i = form.querySelector('input[name="cf-turnstile-response"]'); return i ? i.value : ''; }

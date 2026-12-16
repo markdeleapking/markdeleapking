@@ -395,9 +395,25 @@ console.log('dates: case studies show an updated date that matches Article dateM
   for (const pg of finish) {
     const h = readFileSync(join(DIST, pg), 'utf8');
     const main = (h.match(/<main[\s\S]*?<\/main>/) || [''])[0];
-    if (!/class="btn[^"]*" href="\/contact\/(\?topic=[a-z]+)?"/.test(main)) bad(`${pg}: no contact button in the page body`);
+    if (!/class="btn[^"]*" href="\/contact\/(\?topic=[a-z]+(&amp;from=\/(writing|guides)\/[a-z0-9-]+\/)?)?"/.test(main)) bad(`${pg}: no contact button in the page body`);
   }
   console.log(`cta: ${finish.length} pages end with a contact button`);
+  // Essay and guide endings: "Ask me about this" names the piece, and the contact form knows its title.
+  const contactPage = readFileSync(join(DIST, 'contact', 'index.html'), 'utf8');
+  const piecesAttr = (contactPage.match(/data-pieces="([^"]*)"/) || [, ''])[1].replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  let pieces = {};
+  try { pieces = JSON.parse(piecesAttr || '{}'); } catch { bad('/contact/: data-pieces is not JSON'); }
+  if (!/name="ref"/.test(contactPage) || !/id="c-ref-note"[^>]*hidden/.test(contactPage)) bad('/contact/: no ref field or hidden note');
+  let asks = 0;
+  for (const kind of ['writing', 'guides']) {
+    for (const d of readdirSync(join(DIST, kind)).filter((x) => existsSync(join(DIST, kind, x, 'index.html')))) {
+      const from = `/${kind}/${d}/`;
+      if (!readFileSync(join(DIST, kind, d, 'index.html'), 'utf8').includes(`href="/contact/?topic=advisory&amp;from=${from}">Ask me about this</a>`)) { bad(`${from}: no Ask me about this link`); continue; }
+      if (!pieces[from]) bad(`${from}: missing from the contact form's data-pieces`);
+      asks++;
+    }
+  }
+  console.log(`ask: ${asks} essays and guides end with Ask me about this`);
 }
 
 // Links that open a new tab say so to screen readers (WCAG technique G201), and keep rel=noopener.

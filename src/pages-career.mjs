@@ -11,6 +11,9 @@ import { STUDIES } from './work.mjs';
 import { essaysForRole, rolesForEssay, casesForEssay, TOPICS, topicsForEssay, topicsForCase } from './links.mjs';
 import { btn, sec, mail, slugify, longDate, BRIEF_PDF, REFERENCE_PDF } from './ui.mjs';
 
+// Essay and guide endings: the contact form opens on the right topic and names the piece the reader came from.
+const askHref = (topic, from) => `/contact/?topic=${topic}&amp;from=${from}`;
+const askEnd = (from, lead, more = '') => `<div class="essay-end"><p class="end-lead">${esc(lead)}</p><p class="actions">${btn(askHref('advisory', from), 'Ask me about this')}${more}</p></div>`;
 const para = (p) => `<p>${esc(p)}</p>`;
 const points = (list) => `<ul class="points">${list.map(([h, t]) => `<li><strong>${esc(h)}</strong> ${esc(t)}</li>`).join('')}</ul>`;
 const crumbs = (...rest) => `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>${rest.map(([t, h]) => ` / ${h ? `<a href="${h}">${esc(t)}</a>` : esc(t)}`).join('')}</nav>`;
@@ -106,7 +109,7 @@ ${relExp}
 ${relCases}
 ${essayTopicsLine(e.slug)}
 ${ESSAYS.length > 1 ? `<nav class="pager" aria-label="More essays"><a href="/writing/${prev.slug}/"><span>Previous</span>${esc(prev.title)}</a><a href="/writing/${next.slug}/"><span>Next</span>${esc(next.title)}</a></nav>` : ''}
-<div class="essay-end"><p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/advisory/', 'Working with me', 'secondary')}</p></div>
+${askEnd(`/writing/${e.slug}/`, 'Working through this at your company? Send me a short note on where things stand and what has to be settled.', `${btn(askHref('speaking', `/writing/${e.slug}/`), 'Ask me to speak on this', 'secondary')}${btn('/advisory/', 'Working with me', 'secondary')}`)}
 ${authorBox()}
 </article>`;
 }
@@ -385,7 +388,7 @@ ${secs.length >= 4 ? toc('In this guide', secs.map((s) => [s.id, s.h])) : ''}
 <div class="prose">${secs.map((s) => `<section id="${s.id}" aria-labelledby="${s.id}-h"><h2 id="${s.id}-h">${esc(s.h)}</h2>${s.blocks.map(block).join('')}</section>`).join('\n')}</div>
 ${related}
 ${GUIDES.length > 1 ? `<nav class="pager" aria-label="More guides"><a href="/guides/${prev.slug}/"><span>Previous</span>${esc(prev.title)}</a><a href="/guides/${next.slug}/"><span>Next</span>${esc(next.title)}</a></nav>` : ''}
-<div class="essay-end"><p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/guides/', 'All guides', 'secondary')}</p></div>
+${askEnd(`/guides/${g.slug}/`, 'Doing this on your own team? Send me a short note on what you run and where it gets stuck.', btn('/guides/', 'All guides', 'secondary'))}
 ${authorBox()}
 </article>`;
 }

@@ -180,6 +180,17 @@ function mdk_hdr(string $v): string {
     return trim(preg_replace('/[\r\n\x00]+/', ' ', $v) ?? '');
 }
 
+/** The essay or guide the sender came from: a site path like /writing/first-90-days/, or '' when absent or malformed. */
+function mdk_ref($v): string {
+    return is_string($v) && preg_match('#^/(writing|guides)/[a-z0-9-]{1,80}/$#', $v) ? $v : '';
+}
+
+/** One "Came from" line for the notification, or nothing. */
+function mdk_ref_line(array $row): string {
+    $ref = mdk_ref($row['ref'] ?? '');
+    return $ref !== '' ? 'Came from: https://markdeleapking.com' . $ref . "\n" : '';
+}
+
 /** The complete notification message (headers and quoted-printable body), ready for SMTP DATA. */
 function mdk_build_message(array $cfg, array $row, int $now): string {
     $subject = mdk_hdr('[markdeleapking.com] ' . (MDK_TOPICS[$row['topic']] ?? 'Message') . ': ' . $row['name']);
@@ -188,7 +199,8 @@ function mdk_build_message(array $cfg, array $row, int $now): string {
         . 'Name: ' . $row['name'] . "\n"
         . 'Email: ' . $row['email'] . "\n"
         . 'Company: ' . ($row['company'] !== '' ? $row['company'] : '-') . "\n"
-        . 'About: ' . (MDK_TOPICS[$row['topic']] ?? $row['topic']) . "\n\n"
+        . 'About: ' . (MDK_TOPICS[$row['topic']] ?? $row['topic']) . "\n"
+        . mdk_ref_line($row) . "\n"
         . $row['message'] . "\n";
     $h = [
         'Date: ' . gmdate('D, d M Y H:i:s', $now) . ' +0000',
@@ -255,7 +267,8 @@ function mdk_notice_text(array $row): string {
         . 'Name: ' . $row['name'] . "\n"
         . 'Email: ' . $row['email'] . "\n"
         . 'Company: ' . ($row['company'] !== '' ? $row['company'] : '-') . "\n"
-        . 'About: ' . (MDK_TOPICS[$row['topic']] ?? $row['topic']) . "\n\n"
+        . 'About: ' . (MDK_TOPICS[$row['topic']] ?? $row['topic']) . "\n"
+        . mdk_ref_line($row) . "\n"
         . $row['message'] . "\n";
 }
 
@@ -333,7 +346,7 @@ function mdk_handle(array $post, array $ctx, array $cfg): array {
 
     $row = [
         'time' => gmdate('c', $now), 'ip' => $ip, 'name' => $name, 'email' => $email, 'company' => $company,
-        'topic' => $topic, 'message' => $message, 'user_agent' => mdk_cut(preg_replace('/[\x00-\x1F\x7F]/', '', (string) ($ctx['ua'] ?? '')) ?? '', 300),
+        'topic' => $topic, 'ref' => mdk_ref($post['ref'] ?? ''), 'message' => $message, 'user_agent' => mdk_cut(preg_replace('/[\x00-\x1F\x7F]/', '', (string) ($ctx['ua'] ?? '')) ?? '', 300),
     ];
     if (!mdk_store($dir, $row)) return [303, MDK_ERROR];
     mdk_prune($dir, $now); // cheap at this volume: one pass over the file per stored message

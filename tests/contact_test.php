@@ -155,6 +155,21 @@ check('turnstile refuses a failed check', $to === '/contact/error/');
 [$s, $to] = mdk_handle(['cf-turnstile-response' => 'tok'] + $good, $ctx + ['ts_fetch' => fn() => null], $c3);
 check('turnstile refuses when Cloudflare is unreachable', $to === '/contact/error/');
 
+// The essay or guide a sender came from: kept when it is a plain site path, dropped otherwise, never blocks the message.
+[$d4, $c4] = fresh(); $c4['per_hour'] = 50; $c4['per_day'] = 50;
+[$s, $to] = mdk_handle(['ref' => '/writing/first-90-days/'] + $good, $ctx, $c4);
+$r4 = json_decode(file($d4 . '/messages.jsonl')[0], true);
+check('ref from an essay is stored', $to === '/contact/sent/' && $r4['ref'] === '/writing/first-90-days/');
+check('ref shows in the notice', str_contains(mdk_notice_text($r4), "Came from: https://markdeleapking.com/writing/first-90-days/\n"));
+$ok = true;
+foreach (['https://evil.example/x/', "/writing/a/\r\nBcc: x@example.com", '/writing/../etc/', ['a'], '/admin/x/', '/guides/' . str_repeat('a', 90) . '/'] as $h) {
+    [$s, $to] = mdk_handle(['ref' => $h] + $good, $ctx, $c4);
+    $last = json_decode(array_slice(file($d4 . '/messages.jsonl'), -1)[0], true);
+    if ($to !== '/contact/sent/' || $last['ref'] !== '') $ok = false;
+}
+check('bad ref is dropped and the message still goes through', $ok);
+check('no ref means no Came from line', !str_contains(mdk_notice_text(['ref' => ''] + $r4), 'Came from'));
+
 foreach (glob(sys_get_temp_dir() . '/mdk-test-*') ?: [] as $d) { foreach (glob($d . '/*') ?: [] as $f) @unlink($f); @rmdir($d); }
 
 echo "\n$pass passed, $fail failed\n";

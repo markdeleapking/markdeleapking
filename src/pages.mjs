@@ -7,6 +7,7 @@ import { RANGE, RANGE_INTRO, tierOf, GALLERY_META } from './range.mjs';
 import { caseDates, monthYear } from './dates.mjs';
 import { HOME, ROLES, RESULTS, ABOUT_STORY } from './career.mjs';
 import { ESSAYS } from './writing.mjs';
+import { GUIDES } from './guides.mjs';
 import { mail, btn, sec, longDate, BRIEF_PDF, REFERENCE_PDF } from './ui.mjs';
 import { experience, leadership, writingIndex, essayPages, advisory, now, briefPage, interviewPage, referencePage, speakingPage, essayCard, startHere, authorBox, bookPage, bookLine, itemListLd, topicPages, caseTopicsLine, guidesIndex, guidePages, faqPage } from './pages-career.mjs';
 import { essaysForCase, applySeo, closingHeading } from './links.mjs';
@@ -299,12 +300,15 @@ export function about() {
 // ---------- Contact ----------
 export function contact() {
   const f = (id, label, control, hint = '') => `<div class="field"><label for="${id}">${label}</label>${control}${hint ? `<p class="hint" id="${id}-h">${hint}</p>` : ''}</div>`;
-  const form = `<form class="cform" method="post" action="/api/contact.php" accept-charset="UTF-8">
+  // Essay and guide endings link /contact/?topic=advisory&from=/writing/slug/; contact.js names the piece and sends its path as ref.
+  const pieces = Object.fromEntries([...ESSAYS.map((e) => [`/writing/${e.slug}/`, e.title]), ...GUIDES.map((g) => [`/guides/${g.slug}/`, g.title])]);
+  const form = `<form class="cform" method="post" action="/api/contact.php" accept-charset="UTF-8" data-pieces="${esc(JSON.stringify(pieces))}">
 <p class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
 ${f('c-name', 'Name <span class="req">(required)</span>', '<input id="c-name" name="name" type="text" required maxlength="120" autocomplete="name" autocapitalize="words" enterkeyhint="next" aria-describedby="c-name-h">', 'Your full name.')}
 ${f('c-email', 'Email <span class="req">(required)</span>', '<input id="c-email" name="email" type="email" required maxlength="200" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-describedby="c-email-h">', 'I use it only to reply.')}
 ${f('c-company', 'Company <span class="opt">(optional)</span>', '<input id="c-company" name="company" type="text" maxlength="160" autocomplete="organization" autocapitalize="words" enterkeyhint="next">')}
 ${f('c-topic', 'What is this about?', '<select id="c-topic" name="topic"><option value="role">An executive role</option><option value="advisory">A board or advisory role</option><option value="introduction">An introduction</option><option value="speaking">Speaking or writing</option><option value="other">Something else</option></select>')}
+<input type="hidden" name="ref" id="c-ref" value=""><p class="from-note" id="c-ref-note" hidden></p>
 ${f('c-message', 'Message <span class="req">(required)</span>', '<textarea id="c-message" name="message" required rows="7" maxlength="4000" autocapitalize="sentences" aria-describedby="c-message-h" placeholder="The role, who it reports to, and what has to be true in the first year."></textarea>', 'Up to 4000 characters.')}
 <div data-ts></div>
 <p class="actions"><button class="btn btn-primary" type="submit">Send message</button></p>

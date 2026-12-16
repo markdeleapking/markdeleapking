@@ -385,6 +385,7 @@ details[open]>summary{border-bottom:1px solid var(--line);border-radius:14px 14p
 .related a{display:inline-flex;align-items:center;min-height:2.25rem}
 .essay-end{margin-top:2rem;padding:1.4rem;border:1px solid var(--line);border-radius:18px;background:var(--surf)}
 .essay-end .end-lead{font-size:1.05rem}
+.from-note{margin:.2rem 0 0;padding:.6rem .8rem;border-left:3px solid var(--g1);background:var(--surf);font-size:.95rem}
 .elsewhere a{display:inline-flex;align-items:center;min-height:2rem}
 @media (prefers-contrast:more){
 :root{--muted:#e6e8f2;--line:#8b90a8;--link:#c8c2ff;--glow:transparent}
