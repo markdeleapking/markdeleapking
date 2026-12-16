@@ -248,6 +248,14 @@
       "dev_server": "http://10.213.0.8:4463",
       "result": "green",
       "notes": "9b58800 on batch dev: check.mjs speaking asks per topic + Service JSON-LD, guides Describe your setup, ask 24, services 2, cta 28, only PDF FAILs (lane lacks Playwright); php 69/69; verg a11y phone and desktop /speaking/ /guides/ axe 0 CLS 0, small targets 0; media 40/40 ok"
+    },
+    {
+      "at": "2026-12-16T11:41:27.310Z",
+      "commit": "6ee245c09a2c0f68e3afbbdf9ccb3c500c33c0d8",
+      "patch": "492c39d8f0a3c0cadf05fed3baa765772314b4d8",
+      "dev_server": "http://10.213.0.8:4442",
+      "result": "green",
+      "notes": "media 40/40 ok"
     }
   ]
 }
