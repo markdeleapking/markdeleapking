@@ -97,10 +97,11 @@ const pageDates = existsSync(PAGE_DATES_FILE) ? JSON.parse(readFileSync(PAGE_DAT
   if (dirty) writeFileSync(PAGE_DATES_FILE, JSON.stringify(pageDates, null, 1) + '\n');
 }
 
-// Contact form handler and the Global Admin insights route (PHP, reviewed separately). The only .php files in the site.
+// Contact form handler and the Global Admin routes (PHP, reviewed separately). The only .php files in the site.
 mkdirSync(join(OUT, 'api'), { recursive: true });
 cpSync(join(ROOT, 'api/contact.php'), join(OUT, 'api/contact.php'));
 cpSync(join(ROOT, 'api/global-admin-insights.php'), join(OUT, 'api/global-admin-insights.php'));
+cpSync(join(ROOT, 'api/global-admin-moderation.php'), join(OUT, 'api/global-admin-moderation.php'));
 
 const today = new Date().toISOString().slice(0, 10);
 const indexable = pages.filter((p) => !p.noindex);

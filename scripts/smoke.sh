@@ -34,6 +34,7 @@ done
 r=$(curl -s -o /dev/null --max-time 20 -w '%{redirect_url}' -X POST --data-urlencode website=trap --data-urlencode name=Smoke --data-urlencode email=smoke@example.com --data-urlencode topic=other --data-urlencode message=smoke "$B/api/contact.php")
 case "$r" in */contact/sent/) ;; *) bad "contact honeypot post went to '$r'";; esac
 [ "$(code "$B/api/global-admin/insights")" = 401 ] || bad "global admin insights without a token is not 401"
+[ "$(code "$B/api/global-admin/moderation")" = 401 ] || bad "global admin moderation without a token is not 401"
 
 # The shop is its own app (fleet-shop); a shop outage is reported here but never rolls the static site back.
 sc=$(code "$B/shop"); sh_=$(curl -s --max-time 20 "$B/api/merch/health")
