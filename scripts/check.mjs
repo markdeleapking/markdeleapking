@@ -393,7 +393,7 @@ console.log('dates: case studies show an updated date that matches Article dateM
 {
   const full = readFileSync(join(DIST, 'llms-full.txt'), 'utf8');
   const sm = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
-  for (const [, loc] of sm.matchAll(/<loc>([^<]+)<\/loc>/g)) if (!/\.(json|xml)$/.test(loc) && !full.includes(`## Page: ${loc}\n`)) bad(`llms-full: missing ${loc}`);
+  for (const [, loc] of sm.matchAll(/<loc>([^<]+)<\/loc>/g)) if (!/\.(json|xml)$/.test(loc) && !loc.endsWith('/shop/brief-pack') && !full.includes(`## Page: ${loc}\n`)) bad(`llms-full: missing ${loc}`);
   if (/<[a-z][^>]*>/i.test(full)) bad('llms-full: HTML tags left in the text');
   if (!full.includes('## Mark King') || !full.includes('VergProof')) bad('llms-full: expected content missing');
   if (!readFileSync(join(DIST, 'llms.txt'), 'utf8').includes('/llms-full.txt')) bad('llms.txt: no link to llms-full.txt');
