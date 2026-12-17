@@ -37,6 +37,9 @@ A['site.css'] = cssName;
 const contactJs = readFileSync(join(ROOT, 'src/assets/js/contact.js'));
 A['contact.js'] = `/assets/contact.${hash(contactJs)}.js`;
 writeFileSync(join(OUT, A['contact.js']), contactJs);
+const readinessJs = readFileSync(join(ROOT, 'src/assets/js/readiness.js'));
+A['readiness.js'] = `/assets/readiness.${hash(readinessJs)}.js`;
+writeFileSync(join(OUT, A['readiness.js']), readinessJs);
 // OneLifeVibe placements and the AdSense loader (public content pages only; ADSENSE_OFF kill switch is in the Apache vhost).
 const adsJs = readFileSync(join(ROOT, 'src/assets/js/ads.js'));
 A['ads.js'] = `/assets/ads.${hash(adsJs)}.js`;
@@ -228,7 +231,7 @@ ${EXPERIENCE.map((e) => `- ${e.role}, ${e.org}, ${e.dates}`).join('\n')}
 
 ## Pages
 
-${['/', '/experience/', '/leadership/', '/writing/', '/topics/', '/book/', '/advisory/', '/speaking/', '/now/', '/range/', '/resume/', '/brief/', '/reference/', '/interview/', '/roles/', '/faq/', '/guides/', '/about/', '/work/', '/proof/', '/contact/', '/privacy/'].map(line).join('\n')}
+${['/', '/experience/', '/leadership/', '/writing/', '/topics/', '/book/', '/advisory/', '/board-readiness/', '/speaking/', '/now/', '/range/', '/resume/', '/brief/', '/reference/', '/interview/', '/roles/', '/faq/', '/guides/', '/about/', '/work/', '/proof/', '/contact/', '/privacy/'].map(line).join('\n')}
 
 ## Writing
 

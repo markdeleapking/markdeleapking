@@ -182,7 +182,7 @@ function mdk_hdr(string $v): string {
 
 /** The page the sender came from: a site path like /writing/first-90-days/ or a role like /roles/#cto, or '' when absent or malformed. */
 function mdk_ref($v): string {
-    return is_string($v) && preg_match('~^/(?:(writing|guides|work)/[a-z0-9-]{1,80}/|roles/#[a-z]{1,20})$~D', $v) ? $v : '';
+    return is_string($v) && preg_match('~^/(?:(writing|guides|work)/[a-z0-9-]{1,80}/|roles/#[a-z]{1,20}|board-readiness/)$~D', $v) ? $v : '';
 }
 
 /** One "Came from" line for the notification, or nothing. */

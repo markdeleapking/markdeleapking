@@ -32,6 +32,7 @@ const jobs = [
   ['experience', card('Experience', 'Every role, in depth', 'The context, the mandate, what I did and what it taught me. Mark King, executive and advisor, previously Google and GE Digital.', 96)],
   ['leadership', card('Operating manual', 'How I lead', 'The principles I hold to in every product and team. Mark King, executive and advisor.', 120)],
   ['writing', card('Writing', 'Essays on leading technology', 'Products, programs, security and AI, written from the work. Mark King.', 96)],
+  ['board-readiness', card('For directors', 'Board Readiness Score', 'How ready is your board for AI and security questions? Twelve statements, two minutes. Mark King.', 92)],
   ['advisory', card('Advisory', 'Working with me', 'Executive roles, advisory and board work. Mark King, executive and advisor, previously Google and GE Digital.', 112)],
   ['book', card('Book, 2025', 'Perceptions &amp; Realities', 'A practical book on how the beliefs we carry shape what we see. By Mark King.', 96)],
   ['brief', card('Executive brief', 'One page, for boards and search firms', 'Profile, scope of leadership, board skills matrix and credentials. Mark King, executive and advisor.', 84)],

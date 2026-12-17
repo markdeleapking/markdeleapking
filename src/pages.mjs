@@ -10,6 +10,7 @@ import { ESSAYS } from './writing.mjs';
 import { GUIDES } from './guides.mjs';
 import { mail, btn, sec, longDate, BRIEF_PDF, REFERENCE_PDF } from './ui.mjs';
 import { ROLEFIT } from './roles.mjs';
+import { readinessPage } from './readiness.mjs';
 import { rolesPage, experience, leadership, writingIndex, essayPages, advisory, now, briefPage, interviewPage, referencePage, speakingPage, essayCard, startHere, authorBox, bookPage, bookLine, itemListLd, topicPages, caseTopicsLine, guidesIndex, guidePages, faqPage } from './pages-career.mjs';
 import { essaysForCase, applySeo, closingHeading } from './links.mjs';
 import { PROOF } from './content/proof.mjs';
@@ -304,7 +305,7 @@ export function about() {
 export function contact() {
   const f = (id, label, control, hint = '') => `<div class="field"><label for="${id}">${label}</label>${control}${hint ? `<p class="hint" id="${id}-h">${hint}</p>` : ''}</div>`;
   // Essay and guide endings link /contact/?topic=advisory&from=/writing/slug/; contact.js names the piece and sends its path as ref.
-  const pieces = Object.fromEntries([...ESSAYS.map((e) => [`/writing/${e.slug}/`, e.title]), ...GUIDES.map((g) => [`/guides/${g.slug}/`, g.title]), ...STUDIES.map((c) => [`/work/${c.slug}/`, c.title]), ...ROLEFIT.roles.map((r) => [`/roles/#${r.id}`, r.h])]);
+  const pieces = Object.fromEntries([...ESSAYS.map((e) => [`/writing/${e.slug}/`, e.title]), ...GUIDES.map((g) => [`/guides/${g.slug}/`, g.title]), ...STUDIES.map((c) => [`/work/${c.slug}/`, c.title]), ...ROLEFIT.roles.map((r) => [`/roles/#${r.id}`, r.h]), ['/board-readiness/', 'Board Readiness Score']]);
   // Each role on /roles/ brings its own first-note prompt.
   const prompts = Object.fromEntries(ROLEFIT.roles.map((r) => [`/roles/#${r.id}`, r.ask]));
   const form = `<form class="cform" method="post" action="/api/contact.php" accept-charset="UTF-8" data-pieces="${esc(JSON.stringify(pieces))}" data-prompts="${esc(JSON.stringify(prompts))}">
@@ -379,4 +380,4 @@ export function notFound() {
   };
 }
 
-export const allPages = () => [home(), experience(), leadership(), writingIndex(), ...essayPages(), guidesIndex(), ...guidePages(), ...topicPages(), faqPage(), rolesPage(), advisory(), now(), briefPage(), interviewPage(), referencePage(), speakingPage(), workIndex(), rangePage(), proofPage(), ...casePages(), bookPage(), resume(), about(), contact(), privacy(), contactSent(), contactError(), notFound()].map(applySeo);
+export const allPages = () => [home(), experience(), leadership(), writingIndex(), ...essayPages(), guidesIndex(), ...guidePages(), ...topicPages(), faqPage(), rolesPage(), advisory(), now(), briefPage(), interviewPage(), referencePage(), speakingPage(), readinessPage(), workIndex(), rangePage(), proofPage(), ...casePages(), bookPage(), resume(), about(), contact(), privacy(), contactSent(), contactError(), notFound()].map(applySeo);

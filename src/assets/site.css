@@ -207,6 +207,21 @@ main{display:block;padding-bottom:3rem;overflow-x:clip}
 .cform .actions{margin-top:.25rem}
 .cform button.btn{cursor:pointer;font:inherit;font-weight:700}
 .cform .muted{margin:0}
+/* board readiness quiz */
+.quiz{max-width:48rem}
+.quiz-form[hidden],.q-result[hidden]{display:none}
+.q-area h2{font-size:1.4rem;margin:1.75rem 0 .75rem}
+.q{border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem 1rem;margin:0 0 .9rem}
+.q legend{font-weight:600;padding:0 .35rem}
+.q-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.35rem}
+.q-opt{display:inline-flex;align-items:center;gap:.5rem;min-height:2.9rem;padding:.35rem .9rem;border:1px solid var(--muted);border-radius:12px;background:var(--surf);cursor:pointer}
+.q-opt:has(:checked){border-color:var(--link);box-shadow:inset 0 0 0 2px var(--link)}
+.quiz button.btn{cursor:pointer;font:inherit;font-weight:700}
+.q-areas{list-style:none;padding:0;display:grid;gap:1rem;margin:1.25rem 0}
+.q-areas h3{font-size:1.1rem}
+.q-pts{font-weight:400;color:var(--muted);font-size:.95rem}
+.q-areas meter{width:100%;height:1rem}
+#q-card{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;margin-bottom:1rem}
 /* inner pages */
 .page-head{padding-block:clamp(1.75rem,6vw,3.5rem) 1rem}
 .hero-band{position:relative}

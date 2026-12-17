@@ -148,6 +148,7 @@ ${showFootPartners ? partners('footer') : ''}
 <li><a href="/interview/">Questions I am asked</a></li>
 <li><a href="/roles/">Roles I fit</a></li>
 <li><a href="/faq/">FAQ</a></li>
+<li><a href="/board-readiness/">Board Readiness Score</a></li>
 <li><a href="/guides/">Guides</a></li>
 <li><a href="/topics/">Topics</a></li>
 <li><a href="/speaking/">Speaking</a></li>

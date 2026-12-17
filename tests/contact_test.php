@@ -160,6 +160,7 @@ check('turnstile refuses when Cloudflare is unreachable', $to === '/contact/erro
 [$s, $to] = mdk_handle(['ref' => '/writing/first-90-days/'] + $good, $ctx, $c4);
 $r4 = json_decode(file($d4 . '/messages.jsonl')[0], true);
 check('ref from an essay is stored', $to === '/contact/sent/' && $r4['ref'] === '/writing/first-90-days/');
+check('ref from the board readiness check is kept', mdk_ref('/board-readiness/') === '/board-readiness/' && mdk_ref('/board-readiness/x') === '');
 check('ref shows in the notice', str_contains(mdk_notice_text($r4), "Came from: https://markdeleapking.com/writing/first-90-days/\n"));
 $ok = true;
 foreach (['https://evil.example/x/', "/writing/a/\r\nBcc: x@example.com", '/writing/../etc/', ['a'], '/admin/x/', '/guides/' . str_repeat('a', 90) . '/'] as $h) {
