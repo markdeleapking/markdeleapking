@@ -1,5 +1,6 @@
 import { esc } from './util.mjs';
 import { footCta } from './visual.mjs';
+import { linked } from './seo-links.mjs';
 import { SITE, KNOWS_ABOUT, SKILLS_CORE } from './site.mjs';
 
 // Filled by build.mjs: logical asset name -> hashed public URL.
@@ -129,7 +130,7 @@ ${(page.ld || []).map(ldTag).join('\n')}
 </div>
 </header>
 <main id="main">
-${page.body}
+${linked(page)}
 ${adsOn ? adSlot('inline') : ''}
 </main>
 ${isHome ? footCta() : ''}

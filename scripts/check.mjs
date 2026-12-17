@@ -76,6 +76,23 @@ const person = home.mainEntity;
 if (person.name !== 'Mark King' || person.alternateName !== 'Mark DeLeap King' || person.familyName !== 'King' || person.jobTitle !== 'Executive and advisor' || person.worksFor.url !== 'https://cloudverg.com' || !Array.isArray(person.alumniOf) || person.alumniOf[0].name !== 'SPPU University' || person.sameAs.length !== 7 || !person.sameAs.includes('https://x.com/markdeleapking') || !person.sameAs.includes('https://github.com/markdeleapking')) bad('home Person fields differ from the brief');
 console.log(`json-ld: ${ld} blocks parsed`);
 
+// 3b. Internal linking: every indexable page but home links home from its body, shows a breadcrumb and has inbound body links.
+{
+  const inbound = new Set(), paths = [];
+  for (const f of htmls) {
+    const h = readFileSync(f, 'utf8'); const path = rel(f).replace(/index\.html$/, '');
+    if (path === '/404.html' || /<meta name="robots" content="noindex">/.test(h)) continue;
+    const main = (h.match(/<main[\s\S]*?<\/main>/) || [''])[0];
+    for (const m of main.matchAll(/<a\s[^>]*href="(\/[^"#?]*)/g)) if (m[1] !== path) inbound.add(m[1]);
+    if (path === '/') continue;
+    paths.push(path);
+    if (!/href="\/"/.test(main)) bad(`${path}: no home link in the body`);
+    if (!/aria-label="Breadcrumb"/.test(main)) bad(`${path}: no visible breadcrumb`);
+  }
+  for (const p of paths) if (!inbound.has(p)) bad(`${p}: no page links to it from its body`);
+  console.log(`internal links: ${paths.length} pages checked for home link, breadcrumb and inbound links`);
+}
+
 // 4. Banned strings in everything text-like.
 const textFiles = files.filter((f) => ['.html', '.xml', '.txt', '.svg', '.css'].includes(extname(f)));
 const rules = [['em dash', /—/], ['en dash', /–/], ['Kubernetes', /Kubernetes/i], ['14-person', /14-person/i], ['pilot tenants', /pilot tenants/i], ['GTM engineering', /GTM engineering/i], ['250 (team size)', /\b250\b/], ['$370', /\$370/], ['AI Senatus', /AI Senatus/], ['AI senators', /AI senators/i], ['publicly traded', /publicly traded/i], ['Patent', /Patent/], ['team of five', /team of five/i], ['real checkouts', /real checkouts/i], ['payroll', /without a payroll|no payroll/i], ['$100', /\$100/], ['only employee', /only employee/i], ['Savitribai', /Savitribai/i], ['layoff', /layoff|laid off|position eliminated/i], ['solo framing', /\bsolo\b|as one person|one-person|only person on call/i], ['city', /Bay Area|San Francisco|Mumbai|San Ramon|Tracy/i], ['IPv4 address', /\b(?:\d{1,3}\.){3}\d{1,3}\b/], ['hostname/internal', /(?:contabo|hetzner|tailscale|\.internal\b|ssh )/i], ['personal email', /(?<!samarth\.mark)@(?:gmail|outlook|hotmail)\./i]];

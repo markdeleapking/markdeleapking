@@ -86,7 +86,7 @@ const pageDates = existsSync(PAGE_DATES_FILE) ? JSON.parse(readFileSync(PAGE_DAT
     const file = p.path.endsWith('.html') ? join(OUT, p.path) : join(OUT, p.path, 'index.html');
     const html = readFileSync(file, 'utf8');
     const main = (html.match(/<main[\s\S]*?<\/main>/) || [html])[0];
-    const text = main.replace(/<[^>]+>/g, ' ').replace(/Updated [A-Z][a-z]+ \d{4}/g, '').replace(/\s+/g, ' ').trim();
+    const text = main.replace(/<nav class="wrap (?:see-also|crumbs seo-trail)[\s\S]*?<\/nav>/g, '').replace(/<[^>]+>/g, ' ').replace(/Updated [A-Z][a-z]+ \d{4}/g, '').replace(/\s+/g, ' ').trim();
     const hash = createHash('sha256').update(text).digest('hex').slice(0, 16);
     const old = pageDates[p.path];
     if (!old || old.hash !== hash) { const slug = (p.path.match(/^\/work\/([^/]+)\/$/) || [])[1]; pageDates[p.path] = { hash, modified: old ? stamp : (slug && caseDates(slug) ? caseDates(slug).modified : (firstRun ? '2026-11-25' : stamp)) }; dirty = true; }

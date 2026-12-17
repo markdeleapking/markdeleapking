@@ -395,6 +395,9 @@ details[open]>summary{border-bottom:1px solid var(--line);border-radius:14px 14p
 .prose p{margin-bottom:1.15rem}
 .prose ul,.prose ol{margin:0 0 1.3rem;padding-left:1.4rem}
 .prose li{margin-bottom:.55rem}
+.see-also{margin-block:2.5rem 2rem}
+.see-also h2{font-size:1.3rem;margin-bottom:.6rem}
+.see-also a{display:inline-flex;align-items:center;min-height:2.25rem}
 .related{max-width:68ch;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--line)}
 .related h2{font-size:1.3rem;margin-bottom:.6rem}
 .related a{display:inline-flex;align-items:center;min-height:2.25rem}
