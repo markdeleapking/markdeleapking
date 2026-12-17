@@ -33,7 +33,7 @@ trap 'rm -rf "$TMP"' EXIT
 git archive "$SHA" | tar -x -C "$TMP"
 if [ "${LOCAL_BUILD:-0}" = 1 ]; then
   echo "LOCAL_BUILD=1: building on this machine"
-  (cd "$TMP" && nice node build.mjs && nice node scripts/resume-pdf.mjs && node scripts/check.mjs >/dev/null)
+  (cd "$TMP" && nice node build.mjs && nice node scripts/resume-pdf.mjs && { node scripts/check.mjs > check.log || { grep -E '^FAIL|FOUND' check.log; exit 1; }; })
 else
   # Remote build: ship the exported source to a per-run folder on the build VM, build there, pull dist/ back.
   # Playwright is installed once per VM in ~/.cache/mdk-pw (no sudo); PDFs use the VM's system Chrome.
@@ -43,7 +43,7 @@ else
   ssh "$BUILD_HOST" "mkdir -p $RB && ( [ -d ~/.cache/mdk-pw/node_modules/playwright ] || { mkdir -p ~/.cache/mdk-pw && cd ~/.cache/mdk-pw && { [ -f package.json ] || npm init -y >/dev/null; } && nice npm i --no-audit --no-fund playwright@1.64 >/dev/null; } )"
   git archive "$SHA" | ssh "$BUILD_HOST" "tar -x -C $RB"
   ssh "$BUILD_HOST" "set -e; cd $RB; export MDK_PW_DIR=\$HOME/.cache/mdk-pw MDK_PW_CHANNEL=chrome
-    nice -n 5 node build.mjs && nice -n 5 node scripts/resume-pdf.mjs && node scripts/check.mjs >/dev/null"
+    nice -n 5 node build.mjs && nice -n 5 node scripts/resume-pdf.mjs && { node scripts/check.mjs > check.log || { grep -E '^FAIL|FOUND' check.log; exit 1; }; }"
   rm -rf "$TMP/dist"
   rsync -az "$BUILD_HOST:$RB/dist/" "$TMP/dist/"
   echo "remote build on $BUILD_HOST done in $(( $(date +%s) - T0 ))s"

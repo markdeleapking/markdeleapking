@@ -45,7 +45,7 @@ ${groups}
 <p class="lede" id="q-band"></p>
 <ul class="q-areas">${results}</ul>
 <canvas id="q-card" width="1200" height="627" role="img" aria-label="Your score card"></canvas>
-<p class="actions"><button class="btn btn-primary" type="button" id="q-save">Save score card</button>${btn(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(SITE.url + PATH)}`, 'Share on LinkedIn', 'secondary', ' target="_blank" rel="noopener"')}<button class="btn btn-secondary" type="button" id="q-again">Start again</button></p>
+<p class="actions"><button class="btn btn-primary" type="button" id="q-save">Save score card</button>${btn(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(SITE.url + PATH)}`, 'Share on LinkedIn<span class="sr"> (opens in a new tab)</span>', 'secondary', ' target="_blank" rel="noopener"')}<button class="btn btn-secondary" type="button" id="q-again">Start again</button></p>
 <div class="cta"><p class="mono-l">Want a second view?</p><p>Tell me where the score was low and what the board has to decide. I reply within two working days.</p><p class="actions">${btn(`/contact/?topic=advisory&amp;from=${PATH}`, 'Send an advisory enquiry')}${btn('/advisory/', 'Working with me', 'secondary')}</p></div>
 </section>
 </div>`;
