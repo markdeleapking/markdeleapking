@@ -272,6 +272,20 @@
       "dev_server": "http://10.213.0.8:4950",
       "result": "green",
       "notes": "media 40/40 ok"
+    },
+    {
+      "at": "2026-12-17T05:52:49.758Z",
+      "commit": "a6a1a648581a45188c2f71c2a1a8098e7758e8e7",
+      "patch": "d3b1252547a1e2482809229e51bbed150742cb8c",
+      "dev_server": "http://127.0.0.1:33580",
+      "result": "green",
+      "notes": "media 40/40 ok"
     }
-  ]
+  ],
+  "checks": {
+    "paths": [
+      "/",
+      "/contact/"
+    ]
+  }
 }
