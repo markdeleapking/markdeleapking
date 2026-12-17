@@ -1,4 +1,5 @@
 // Static build for markdeleapking.com. No dependencies. Usage: node build.mjs  (writes dist/)
+import { intlGuideList } from './src/guides-intl.mjs';
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join, extname, basename } from 'node:path';
@@ -241,6 +242,7 @@ ${ESSAYS.length ? ESSAYS.map((e) => line(`/writing/${e.slug}/`)).join('\n') : `-
 ## Guides
 
 ${GUIDES.map((g) => line(`/guides/${g.slug}/`)).join('\n')}
+${intlGuideList().map((g) => line(g.path)).join('\n')}
 
 ## Topics
 

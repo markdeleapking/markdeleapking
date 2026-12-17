@@ -1,4 +1,5 @@
 // Experience, leadership, writing, working-with-me and now pages. Copy lives in career.mjs and writing/*.mjs.
+import { INTL_SLUG, intlHreflang, intlLinks } from './guides-intl.mjs';
 import { esc } from './util.mjs';
 import { SITE, PRINCIPLES, WRITING, BIO_SHORT, LONG_BIO, EDUCATION } from './site.mjs';
 import { ROLES, LEADERSHIP, ADVISORY, NOW, BYLINE, BRIEF, SPEAKING, RESULTS } from './career.mjs';
@@ -404,6 +405,7 @@ ${crumbs(['Guides', '/guides/'])}
 ${secs.length >= 4 ? toc('In this guide', secs.map((s) => [s.id, s.h])) : ''}
 <div class="prose">${secs.map((s) => `<section id="${s.id}" aria-labelledby="${s.id}-h"><h2 id="${s.id}-h">${esc(s.h)}</h2>${s.blocks.map(block).join('')}</section>`).join('\n')}</div>
 ${related}
+${g.slug === INTL_SLUG ? `<nav aria-label="This guide in other languages"><h2>In other languages</h2><p>${intlLinks()}</p></nav>` : ''}
 ${GUIDES.length > 1 ? `<nav class="pager" aria-label="More guides"><a href="/guides/${prev.slug}/"><span>Previous</span>${esc(prev.title)}</a><a href="/guides/${next.slug}/"><span>Next</span>${esc(next.title)}</a></nav>` : ''}
 ${askEnd(`/guides/${g.slug}/`, 'Doing this on your own team? Send me a short note on what you run and where it gets stuck.', btn('/guides/', 'All guides', 'secondary'))}
 ${authorBox()}
@@ -415,7 +417,7 @@ export function guidePages() {
     const url = `${SITE.url}/guides/${g.slug}/`;
     const og = A[`og/guide-${g.slug}.png`] ? `og/guide-${g.slug}.png` : 'og/generic.png';
     return {
-      path: `/guides/${g.slug}/`, title: `${g.short || g.title} | Mark King`, description: g.description, current: '/writing/', type: 'article', og, body: guideBody(g, idx),
+      path: `/guides/${g.slug}/`, title: `${g.short || g.title} | Mark King`, description: g.description, current: '/writing/', type: 'article', og, body: guideBody(g, idx), ...(g.slug === INTL_SLUG ? { headExtra: intlHreflang() } : {}),
       ld: [{
         '@context': 'https://schema.org', '@type': 'TechArticle', '@id': `${url}#article`, headline: g.title, alternativeHeadline: g.question, description: g.description, url,
         mainEntityOfPage: url, inLanguage: 'en', datePublished: g.published, dateModified: g.modified || g.published, articleSection: g.tag, keywords: g.tag, wordCount: guideWords(g),

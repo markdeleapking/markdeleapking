@@ -12,6 +12,7 @@ import { mail, btn, sec, longDate, BRIEF_PDF, REFERENCE_PDF } from './ui.mjs';
 import { ROLEFIT } from './roles.mjs';
 import { readinessPage } from './readiness.mjs';
 import { rolesPage, experience, leadership, writingIndex, essayPages, advisory, now, briefPage, interviewPage, referencePage, speakingPage, essayCard, startHere, authorBox, bookPage, bookLine, itemListLd, topicPages, caseTopicsLine, guidesIndex, guidePages, faqPage } from './pages-career.mjs';
+import { intlGuidePages } from './guides-intl.mjs';
 import { essaysForCase, applySeo, closingHeading } from './links.mjs';
 import { PROOF } from './content/proof.mjs';
 import { stage, photo, icon } from './visual.mjs';
@@ -380,4 +381,4 @@ export function notFound() {
   };
 }
 
-export const allPages = () => [home(), experience(), leadership(), writingIndex(), ...essayPages(), guidesIndex(), ...guidePages(), ...topicPages(), faqPage(), rolesPage(), advisory(), now(), briefPage(), interviewPage(), referencePage(), speakingPage(), readinessPage(), workIndex(), rangePage(), proofPage(), ...casePages(), bookPage(), resume(), about(), contact(), privacy(), contactSent(), contactError(), notFound()].map(applySeo);
+export const allPages = () => [home(), experience(), leadership(), writingIndex(), ...essayPages(), guidesIndex(), ...guidePages(), ...intlGuidePages(), ...topicPages(), faqPage(), rolesPage(), advisory(), now(), briefPage(), interviewPage(), referencePage(), speakingPage(), readinessPage(), workIndex(), rangePage(), proofPage(), ...casePages(), bookPage(), resume(), about(), contact(), privacy(), contactSent(), contactError(), notFound()].map(applySeo);

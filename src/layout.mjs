@@ -84,7 +84,7 @@ export function render(page) {
   const useOlv = isHome || adsOn || showFootPartners;
   const nav = NAV.map(([h, t]) => `<li><a href="${h}"${page.current === h ? ' aria-current="page"' : ''}>${t}</a></li>`).join('');
   return `<!doctype html>
-<html lang="en">
+<html lang="${page.lang || 'en'}"${page.dir ? ` dir="${page.dir}"` : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
