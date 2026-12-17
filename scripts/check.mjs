@@ -166,8 +166,10 @@ for (const p of ['contact/sent', 'contact/error']) {
   if (!existsSync(f)) bad(`/${p}/ missing`); else if (!/<meta name="robots" content="noindex">/.test(readFileSync(f, 'utf8'))) bad(`/${p}/ lacks noindex`);
   if (sm.includes(`/${p}/`) || llms.includes(`/${p}/`)) bad(`/${p}/ is listed in the sitemap or llms.txt`);
 }
-const php = files.filter((f) => f.endsWith('.php')).map(rel);
-if (php.length !== 1 || php[0] !== '/api/contact.php') bad(`unexpected php files in dist: ${php.join(', ')}`);
+const php = files.filter((f) => f.endsWith('.php')).map(rel).sort();
+if (php.join(',') !== '/api/contact.php,/api/global-admin-insights.php') bad(`unexpected php files in dist: ${php.join(', ')}`);
+// The Global Admin route is for one reader with a token: nothing public may point at it.
+for (const f of files.filter((f) => /\.(html|xml|txt|md|json)$/.test(f))) if (/global-admin/.test(readFileSync(f, 'utf8'))) bad(`${rel(f)} mentions the Global Admin route`);
 console.log(`contact: form ok, php files in dist: ${php.join(', ')}, result pages noindex and unlisted`);
 
 // The first product screen is the largest contentful paint on phone and desktop: it must be fetched first and never lazy.
