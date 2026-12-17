@@ -132,7 +132,7 @@ export function essayPages() {
         mainEntityOfPage: url, inLanguage: 'en', datePublished: e.published, dateModified: e.modified || e.published, articleSection: e.tag, keywords: e.tag, wordCount: essayWords(e),
         about: { '@type': 'Thing', name: e.tag }, isPartOf: { '@id': `${SITE.url}/#website` },
         image: `${SITE.url}${hasOg ? asset(`og/essay-${e.slug}.png`) : asset('og/generic.png')}`,
-        author: { '@id': `${SITE.url}/#person`, '@type': 'Person', name: SITE.name, url: `${SITE.url}/` },
+        author: { '@id': `${SITE.url}/#person`, '@type': 'Person', name: SITE.name, url: `${SITE.url}/about/` },
         publisher: { '@type': 'Person', name: SITE.name, '@id': `${SITE.url}/#person` },
       }, breadcrumbLd([['Home', '/'], ['Writing', '/writing/'], [e.title, `/writing/${e.slug}/`]])],
     };
@@ -420,7 +420,7 @@ export function guidePages() {
         '@context': 'https://schema.org', '@type': 'TechArticle', '@id': `${url}#article`, headline: g.title, alternativeHeadline: g.question, description: g.description, url,
         mainEntityOfPage: url, inLanguage: 'en', datePublished: g.published, dateModified: g.modified || g.published, articleSection: g.tag, keywords: g.tag, wordCount: guideWords(g),
         about: { '@type': 'Thing', name: g.tag }, isPartOf: { '@id': `${SITE.url}/#website` }, image: `${SITE.url}${asset(og)}`,
-        author: { '@id': `${SITE.url}/#person`, '@type': 'Person', name: SITE.name, url: `${SITE.url}/` },
+        author: { '@id': `${SITE.url}/#person`, '@type': 'Person', name: SITE.name, url: `${SITE.url}/about/` },
         publisher: { '@type': 'Person', name: SITE.name, '@id': `${SITE.url}/#person` },
       }, breadcrumbLd([['Home', '/'], ['Guides', '/guides/'], [g.title, `/guides/${g.slug}/`]])],
     };

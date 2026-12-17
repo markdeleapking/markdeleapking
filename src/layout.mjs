@@ -65,7 +65,7 @@ export function profilePageLd(url, name, desc) {
   return { '@context': 'https://schema.org', '@type': 'ProfilePage', '@id': `${url}#profile`, url, name, description: desc, dateCreated: '2026-11-25', dateModified: new Date().toISOString().slice(0, 10), mainEntity: personLd() };
 }
 
-export const websiteLd = () => ({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: `${SITE.url}/`, name: SITE.name, description: SITE.titleLine, publisher: { '@id': `${SITE.url}/#person` }, inLanguage: 'en' });
+export const websiteLd = () => ({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: `${SITE.url}/`, name: SITE.name, alternateName: SITE.fullName, description: SITE.titleLine, publisher: { '@id': `${SITE.url}/#person` }, inLanguage: 'en' });
 
 export function breadcrumbLd(items) {
   return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE.url}${path}` })) };
@@ -77,7 +77,7 @@ const ldTag = (o) => `<script type="application/ld+json">${JSON.stringify(o).rep
 export function render(page) {
   const url = `${SITE.url}${page.path === '/404.html' ? '/' : page.path}`;
   const og = `${SITE.url}${asset(page.og || 'og/generic.png')}`;
-  const robots = page.noindex ? '<meta name="robots" content="noindex">' : '';
+  const robots = page.noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">';
   const adsOn = ADS_RE.test(page.path);
   const isHome = page.path === '/';
   const showFootPartners = !isHome && !NO_PARTNERS.test(page.path);

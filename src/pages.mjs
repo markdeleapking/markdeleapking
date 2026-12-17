@@ -245,7 +245,7 @@ export function casePages() {
         '@context': 'https://schema.org', '@type': 'Article', '@id': `${url}#article`, headline: s.title, description: s.desc, url,
         mainEntityOfPage: url, inLanguage: 'en', datePublished: caseDates(s.slug).published, dateModified: caseDates(s.slug).modified, articleSection: s.tag, keywords: s.tag, wordCount: words,
         about: { '@type': 'Thing', name: s.tag }, isPartOf: { '@id': `${SITE.url}/#website` }, image: `${SITE.url}${asset(`og/case-${s.slug}.png`)}`,
-        author: { '@id': `${SITE.url}/#person`, '@type': 'Person', name: SITE.name, url: `${SITE.url}/` },
+        author: { '@id': `${SITE.url}/#person`, '@type': 'Person', name: SITE.name, url: `${SITE.url}/about/` },
         publisher: { '@type': 'Person', name: SITE.name, '@id': `${SITE.url}/#person` },
       }, breadcrumbLd([['Home', '/'], ['Work', '/work/'], [s.title, `/work/${s.slug}/`]])],
     };

@@ -84,6 +84,7 @@ console.log(`json-ld: ${ld} blocks parsed`);
     if (path === '/404.html' || /<meta name="robots" content="noindex">/.test(h)) continue;
     const main = (h.match(/<main[\s\S]*?<\/main>/) || [''])[0];
     for (const m of main.matchAll(/<a\s[^>]*href="(\/[^"#?]*)/g)) if (m[1] !== path) inbound.add(m[1]);
+    if (!h.includes('max-image-preview:large')) bad(`${path}: no max-image-preview robots meta`);
     if (path === '/') continue;
     paths.push(path);
     if (!/href="\/"/.test(main)) bad(`${path}: no home link in the body`);
