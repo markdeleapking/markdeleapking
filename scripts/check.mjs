@@ -781,7 +781,7 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
     // /roles/: one section per role kind, each with proof links and a role contact link; linked from about, faq, advisory and the footer; in llms.txt and the sitemap
     const ro = rd('roles/index.html'), roSecs = ro.split('<section class="offer"').slice(1);
     if (roSecs.length < 6) bad(`roles: ${roSecs.length} role sections, want at least 6`);
-    for (const x of roSecs) { if (!/<p class="qa-proof">[\s\S]*href="\/(?:experience|writing|work|brief|advisory|leadership|range)\//.test(x)) bad('roles: a section lacks a proof link'); if (!x.includes('href="/contact/?topic=role"')) bad('roles: a section lacks the role contact link'); }
+    for (const x of roSecs) { if (!/<p class="qa-proof">[\s\S]*href="\/(?:experience|writing|work|brief|advisory|leadership|range)\//.test(x)) bad('roles: a section lacks a proof link'); const id = x.match(/id="([a-z]+)"/)?.[1]; if (!x.includes(`href="/contact/?topic=role&amp;from=/roles/%23${id}"`)) bad(`roles: ${id} lacks its own contact link`); if (!rd('contact/index.html').includes(`/roles/#${id}`)) bad(`contact: no prompt for role ${id}`); }
     for (const pg of ['about/index.html', 'faq/index.html', 'advisory/index.html', 'guides/index.html', 'index.html']) if (!rd(pg).includes('href="/roles/"')) bad(`${pg}: no link to /roles/`);
     if (!rd('llms.txt').includes('(https://markdeleapking.com/roles/)') || !rd('sitemap.xml').includes('<loc>https://markdeleapking.com/roles/</loc>')) bad('/roles/: missing from llms.txt or the sitemap');
     if (/\u2014|\u2013/.test(ro)) bad('roles: dash character found');

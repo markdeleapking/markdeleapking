@@ -22,6 +22,7 @@ p{margin:0;color:#c9ccdc;max-width:980px}.f{font:26px ui-monospace,Menlo,monospa
 <div><div class=k>${kicker}</div><h1>${title}</h1><div class=r></div></div><p>${sub}</p><div class=f>markdeleapking.com</div>`;
 const jobs = [
   ['home', card('Executive and advisor', 'Mark King', 'More than 30 years across business, product, technology, programs, process, security and AI. Board and advisory. Previously Google and GE Digital.')],
+  ['roles', card('For recruiters and hiring managers', 'Roles I fit', 'CTO, CIO, security, AI, product, platform and board seats. Mark King, executive and advisor.', 120)],
   ['generic', card('Case study', 'Mark King', 'How I design, build and run production platforms, and lead the engineering behind them.')],
   ['range', card('Range', 'Every discipline, with proof', 'Executive leadership, product, programs, IT, security, AI, SRE, budgets and capital, and more. Mark King.', 92)],
   ['resume', card('Resume', 'Mark King', 'Executive across business, product, technology, programs, security and AI. Previously Google and GE Digital.')],

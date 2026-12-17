@@ -17,7 +17,11 @@
   if (topic && msg) {
     var wanted = new URLSearchParams(location.search).get('topic');
     if (wanted && hints[wanted]) topic.value = wanted;
-    var show = function () { msg.placeholder = hints[topic.value] || hints.other; };
+    var prompts = {};
+    try { prompts = JSON.parse(form.getAttribute('data-prompts') || '{}'); } catch (e) { prompts = {}; }
+    var role = new URLSearchParams(location.search).get('from');
+    var own = Object.prototype.hasOwnProperty.call(prompts, role) ? prompts[role] : '';
+    var show = function () { msg.placeholder = (topic.value === 'role' && own) || hints[topic.value] || hints.other; };
     topic.addEventListener('change', show);
     show();
   }

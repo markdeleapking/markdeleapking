@@ -9,6 +9,7 @@ import { HOME, ROLES, RESULTS, ABOUT_STORY } from './career.mjs';
 import { ESSAYS } from './writing.mjs';
 import { GUIDES } from './guides.mjs';
 import { mail, btn, sec, longDate, BRIEF_PDF, REFERENCE_PDF } from './ui.mjs';
+import { ROLEFIT } from './roles.mjs';
 import { rolesPage, experience, leadership, writingIndex, essayPages, advisory, now, briefPage, interviewPage, referencePage, speakingPage, essayCard, startHere, authorBox, bookPage, bookLine, itemListLd, topicPages, caseTopicsLine, guidesIndex, guidePages, faqPage } from './pages-career.mjs';
 import { essaysForCase, applySeo, closingHeading } from './links.mjs';
 import { PROOF } from './content/proof.mjs';
@@ -303,8 +304,10 @@ export function about() {
 export function contact() {
   const f = (id, label, control, hint = '') => `<div class="field"><label for="${id}">${label}</label>${control}${hint ? `<p class="hint" id="${id}-h">${hint}</p>` : ''}</div>`;
   // Essay and guide endings link /contact/?topic=advisory&from=/writing/slug/; contact.js names the piece and sends its path as ref.
-  const pieces = Object.fromEntries([...ESSAYS.map((e) => [`/writing/${e.slug}/`, e.title]), ...GUIDES.map((g) => [`/guides/${g.slug}/`, g.title]), ...STUDIES.map((c) => [`/work/${c.slug}/`, c.title])]);
-  const form = `<form class="cform" method="post" action="/api/contact.php" accept-charset="UTF-8" data-pieces="${esc(JSON.stringify(pieces))}">
+  const pieces = Object.fromEntries([...ESSAYS.map((e) => [`/writing/${e.slug}/`, e.title]), ...GUIDES.map((g) => [`/guides/${g.slug}/`, g.title]), ...STUDIES.map((c) => [`/work/${c.slug}/`, c.title]), ...ROLEFIT.roles.map((r) => [`/roles/#${r.id}`, r.h])]);
+  // Each role on /roles/ brings its own first-note prompt.
+  const prompts = Object.fromEntries(ROLEFIT.roles.map((r) => [`/roles/#${r.id}`, r.ask]));
+  const form = `<form class="cform" method="post" action="/api/contact.php" accept-charset="UTF-8" data-pieces="${esc(JSON.stringify(pieces))}" data-prompts="${esc(JSON.stringify(prompts))}">
 <p class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
 ${f('c-name', 'Name <span class="req">(required)</span>', '<input id="c-name" name="name" type="text" required maxlength="120" autocomplete="name" autocapitalize="words" enterkeyhint="next" aria-describedby="c-name-h">', 'Your full name.')}
 ${f('c-email', 'Email <span class="req">(required)</span>', '<input id="c-email" name="email" type="email" required maxlength="200" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-describedby="c-email-h">', 'I use it only to reply.')}
