@@ -43,6 +43,7 @@ ${groups}
 <section id="q-result" class="q-result" aria-labelledby="q-result-h" hidden>
 <h2 id="q-result-h" tabindex="-1">Your score: <span id="q-total"></span> out of 100</h2>
 <p class="lede" id="q-band"></p>
+<p id="q-pack">Taking this to the board? The <a href="/shop/brief-pack">Board Brief Pack on AI and security</a> is a $49 PDF with a briefing, a risk register and questions for management.</p>
 <ul class="q-areas">${results}</ul>
 <canvas id="q-card" width="1200" height="627" role="img" aria-label="Your score card"></canvas>
 <p class="actions"><button class="btn btn-primary" type="button" id="q-save">Save score card</button>${btn(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(SITE.url + PATH)}`, 'Share on LinkedIn<span class="sr"> (opens in a new tab)</span>', 'secondary', ' target="_blank" rel="noopener"')}<button class="btn btn-secondary" type="button" id="q-again">Start again</button></p>

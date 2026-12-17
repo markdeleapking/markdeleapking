@@ -54,6 +54,7 @@
     }));
     document.getElementById('q-total').textContent = r.total;
     document.getElementById('q-band').textContent = r.band + '. ' + r.advice;
+    document.getElementById('q-pack').hidden = r.band === 'Ready';
     r.areas.forEach(function (a) {
       var li = out.querySelector('[data-result="' + a.id + '"]');
       li.querySelector('meter').value = a.pct;
