@@ -3,14 +3,13 @@
 #   scripts/deploy.sh            deploy
 #   scripts/deploy.sh rollback   switch back to the previous release
 #   scripts/deploy.sh --build-only   build, PDFs and checks on the build VM, copy dist/ to a temp folder, stop (no upload)
-# The build, the PDFs (Playwright + headless Chrome) and scripts/check.mjs run on the apps VM (ssh alias "ws", MDK_BUILD_HOST),
+# The build, the PDFs (Playwright + headless Chrome) and scripts/check.mjs run on the build lane the fleet picker names (MDK_BUILD_HOST pins one),
 # never on the Mac. The Mac only exports the commit, ships the source out and the finished dist/ back, then uploads it.
 # LOCAL_BUILD=1 builds on this machine instead (emergencies only).
 # Builds from a clean export of the commit (never the working tree), uploads a new release folder,
 # switches the "current" symlink atomically and keeps the last 5 releases.
 set -eu
 HOST=${MDK_HOST:-cloudverg}
-BUILD_HOST=${MDK_BUILD_HOST:-ws}
 BUILD_ONLY=0
 [ "${1:-}" = "--build-only" ] && BUILD_ONLY=1
 APP=/var/www/markdeleapking
@@ -27,6 +26,12 @@ SHA=$(git rev-parse HEAD)
 if git rev-parse -q --verify origin/main >/dev/null; then
   [ "$SHA" = "$(git rev-parse origin/main)" ] || { echo "HEAD is not origin/main: push first"; exit 1; }
 fi
+
+# The least-loaded build lane; every lane has system Chrome, and Playwright is installed there on first use.
+BL="$HOME/Projects/.tools/command/build-lane.sh"
+BUILD_HOST=${MDK_BUILD_HOST:-}
+if [ -z "$BUILD_HOST" ] && [ "${LOCAL_BUILD:-0}" != 1 ] && [ -f "$BL" ]; then BUILD_HOST=$(sh "$BL" pick markdeleapking) || BUILD_HOST=; fi
+BUILD_HOST=${BUILD_HOST:-ws}
 
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
