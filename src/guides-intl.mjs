@@ -3,6 +3,7 @@ import { SITE } from './site.mjs';
 import { esc } from './util.mjs';
 import { diagram } from './diagram.mjs';
 import { breadcrumbLd } from './layout.mjs';
+import { GUIDES } from './guides.mjs';
 
 export const INTL_SLUG = 'zero-downtime-deploys-few-vms';
 const BASE = `/guides/${INTL_SLUG}/`;
@@ -40,6 +41,13 @@ const T = [
     sum: 'Bei CloudVerg teilen sich mehr als ein Dutzend laufende Produkte wenige Linux-Server, und alle werden gleich ausgeliefert. Jedes Release bekommt einen eigenen Ordner, ein Link wechselt in einem Schritt darauf und Prüfungen entscheiden, ob es bleibt.',
     ui: ['Start', 'Anleitungen', 'Der Weg eines Deployments', 'Weiterlesen', 'Vollständige Fassung auf Englisch', 'Schreiben Sie mir, was Sie betreiben und wo es hakt', 'Andere Sprachen'],
     dg: ['Gepushter Commit', 'Anderswo bauen', 'Neuer Ordner, Link wechseln', 'Prüfungen', 'Bleibt oder rollt zurück'],
+    key: ['Das Wichtigste in Kürze', [
+      'Liefern Sie aus einer sauberen Kopie des gepushten Commits aus, nie aus einem Arbeitsordner.',
+      'Legen Sie jedes Release in einen eigenen Ordner und wechseln Sie einen Link namens "current" in einem atomaren Schritt. Behalten Sie die letzten Releases.',
+      'Führen Sie nach dem Wechsel eine Gesundheitsprüfung und einen Smoke-Test aus. Schlägt einer fehl, rollt das Deployment von selbst zurück.',
+      'Bauen Sie nicht auf den Servern, die Kunden bedienen, und lassen Sie auf einer Maschine immer nur einen schweren Schritt gleichzeitig laufen.',
+      'Jedes Deployment nennt seinen Commit und meldet für keinen anderen Erfolg.',
+    ]],
     secs: [
       ['Ein Ordner je Release', 'Jede Website hat einen Release-Ordner und einen Link namens "current", auf den der Webserver zeigt. Das Deployment lädt den neuen Build in einen frischen Ordner und verschiebt dann den Link. Unter Linux ist das atomar: Besucher bekommen die alte oder die neue Version, nie eine Mischung. Die letzten Releases bleiben auf der Platte, ein Befehl geht zurück.'],
       ['Liefern Sie den getesteten Commit', 'Erst pushen, dann aus einer sauberen Kopie dieses Commits ausliefern. Vor dem Wechsel wird geprüft, ob die laufende Version ein Vorgänger der neuen ist, damit fremde Arbeit nicht überschrieben wird. Kann das Deployment nicht genau den verlangten Commit ausliefern, bricht es mit klarer Meldung ab.'],
@@ -125,6 +133,9 @@ export const intlLinks = (current = 'en') => [{ lang: 'en', name: 'English' }, .
 export const intlGuideList = () => T.map((t) => ({ path: pathFor(t.lang), title: t.h1 }));
 
 export function intlGuidePages() {
+  // A translation carries the English guide's dates.
+  const en = GUIDES.find((g) => g.slug === INTL_SLUG);
+  const dates = en ? { datePublished: en.published, dateModified: en.modified || en.published } : {};
   return T.map((t) => {
     const path = pathFor(t.lang), url = `${SITE.url}${path}`;
     const [home, guides, flow, related, english, ask, others] = t.ui;
@@ -132,7 +143,7 @@ export function intlGuidePages() {
     const body = `<article class="wrap essay">
 <header class="page-head hero-band"><p class="eyebrow">CloudVerg</p><h1>${esc(t.h1)}</h1><span class="rule" aria-hidden="true"></span><p class="lede">${esc(t.sum)}</p></header>
 ${fig}
-<div class="prose">${t.secs.map(([h, p], i) => `<section aria-labelledby="s${i}-h"><h2 id="s${i}-h">${esc(h)}</h2><p>${esc(p)}</p></section>`).join('\n')}</div>
+${t.key ? `<aside class="inshort" aria-labelledby="key-h"><h2 id="key-h">${esc(t.key[0])}</h2><ul>${t.key[1].map((x) => `<li>${esc(x)}</li>`).join('')}</ul></aside>\n` : ''}<div class="prose">${t.secs.map(([h, p], i) => `<section aria-labelledby="s${i}-h"><h2 id="s${i}-h">${esc(h)}</h2><p>${esc(p)}</p></section>`).join('\n')}</div>
 <section class="related" aria-labelledby="rel-h"><h2 id="rel-h">${esc(related)}</h2><ul class="plain">
 <li><a href="${BASE}" hreflang="en">${esc(english)}</a></li>
 <li><a href="/guides/evidence-gate-before-deploy/" hreflang="en" lang="en">How an evidence gate decides what may ship</a></li>
@@ -145,7 +156,7 @@ ${fig}
     return {
       path, lang: t.lang, dir: t.dir, title: `${t.short} | Mark King`, description: t.d, current: '/writing/', type: 'article', og: 'og/generic.png', headExtra: intlHreflang(), body,
       ld: [{
-        '@context': 'https://schema.org', '@type': 'TechArticle', '@id': `${url}#article`, headline: t.h1, description: t.d, url, mainEntityOfPage: url, inLanguage: t.lang,
+        '@context': 'https://schema.org', '@type': 'TechArticle', '@id': `${url}#article`, headline: t.h1, description: t.d, url, mainEntityOfPage: url, inLanguage: t.lang, ...dates,
         translationOfWork: { '@id': `${SITE.url}${BASE}#article` }, isPartOf: { '@id': `${SITE.url}/#website` },
         author: { '@id': `${SITE.url}/#person`, '@type': 'Person', name: SITE.name, url: `${SITE.url}/about/` },
         publisher: { '@type': 'Person', name: SITE.name, '@id': `${SITE.url}/#person` },
