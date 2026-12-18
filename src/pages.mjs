@@ -88,7 +88,7 @@ export function home() {
 <h1 id="top" class="hero-name">${SITE.name}</h1>
 <span class="rule" aria-hidden="true"></span>
 <p class="lede">${esc(SITE.titleLine)}</p>
-<p class="actions hero-actions">${btn('/contact/', 'Get in touch')}${btn('/experience/', 'Experience', 'secondary')}${btn('/resume/', 'Resume', 'secondary')}${btn('/writing/', 'Writing', 'secondary')}${btn('/advisory/', 'Working with me', 'secondary')}</p>
+<p class="actions hero-actions">${btn('/contact/', 'Get in touch')}${btn(SITE.booking, 'Book a time', 'secondary')}${btn('/experience/', 'Experience', 'secondary')}${btn('/resume/', 'Resume', 'secondary')}${btn('/writing/', 'Writing', 'secondary')}${btn('/advisory/', 'Working with me', 'secondary')}</p>
 <p class="hero-sub">${esc(HOME.positioning)}</p>
 <p class="currently"><span class="lbl">Currently</span>${esc(HOME.currently)}</p>
 <p class="hero-elsewhere"><a href="${SITE.linkedin}" rel="me">LinkedIn</a><a href="${SITE.github}" rel="me">GitHub</a><a href="/mark-deleap-king.vcf" download type="text/vcard">Save my contact card</a></p>
@@ -324,6 +324,7 @@ ${f('c-message', 'Message <span class="req">(required)</span>', '<textarea id="c
   const body = `<div class="wrap page-head hero-band"><p class="eyebrow">Say hello</p><h1>Contact</h1><span class="rule" aria-hidden="true"></span><p class="lede">Executive roles, advisory work, board conversations or an introduction: a short note with the context is plenty. I read every message myself.</p></div>
 <div class="wrap block contact-grid"><section class="cform-wrap" aria-labelledby="form-h"><h2 id="form-h">Send a message</h2>${form}</section>
 <aside class="routes-col" aria-label="Other ways to reach me"><ul class="routes">
+<li><h2>Book a time</h2><p>See when I am free and pick a time, or paste the times that suit you.</p><p>${btn(SITE.booking, 'Book a time')}</p></li>
 <li><h2>LinkedIn</h2><p>The quickest route. Send a message on LinkedIn.</p><p>${btn(SITE.linkedin, 'Message me on LinkedIn')}</p><p class="muted">Or <a href="/mark-deleap-king.vcf" download type="text/vcard">save my contact card</a> to your phone or address book.</p></li>
 <li><h2>CloudVerg</h2><p>For work with my company, use the CloudVerg contact page.</p><p>${btn(SITE.companyContact, 'CloudVerg contact page', 'secondary')}</p></li>
 ${SITE.email ? `<li><h2>Email</h2><p>${mail()}</p></li>` : ''}
