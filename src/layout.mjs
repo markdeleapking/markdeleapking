@@ -119,6 +119,7 @@ ${page.headExtra || ''}
 <link rel="preload" href="/assets/font/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/font/figtree-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${asset('site.css')}">
+<script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
 ${(page.ld || []).map(ldTag).join('\n')}
 </head>
 <body${page.bodyClass ? ` class="${page.bodyClass}"` : ''}>
@@ -160,6 +161,7 @@ ${showFootPartners ? partners('footer') : ''}
 <li><a href="/privacy/">Privacy</a></li>
 <li><a href="/llms.txt">llms.txt</a></li>
 </ul>
+<div class="foot-fav"><div google-favorites-btn></div></div>
 </div>
 </footer>
 ${page.script ? `<script src="${asset(page.script)}" defer></script>

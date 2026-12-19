@@ -112,7 +112,9 @@ for (const f of htmls) {
     const isResource = m[1] !== 'link' || /rel="(?:stylesheet|icon|preload|modulepreload|manifest|apple-touch-icon|prefetch)"/.test(tag);
     if (!isResource) continue;
     const u = (tag.match(/\s(?:href|src)="([^"]+)"/) || [])[1];
-    if (u && /^(https?:)?\/\//.test(u)) { ext++; bad(`${rel(f)}: external resource ${u}`); }
+    // The one external script is Google's official "Add to favorites" widget (Preferred Sources); everything else stays same-origin.
+    const official = m[1] === 'script' && u === 'https://news.google.com/swg/js/v1/publisher.js';
+    if (u && /^(https?:)?\/\//.test(u) && !official) { ext++; bad(`${rel(f)}: external resource ${u}`); }
   }
   if (/@import|url\(\s*["']?https?:/.test(h)) bad(`${rel(f)}: external url in html`);
 }

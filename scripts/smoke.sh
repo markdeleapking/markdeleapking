@@ -25,7 +25,7 @@ typ /.well-known/security.txt text/plain
 typ /Mark-DeLeap-King-Resume.pdf application/pdf
 
 h=$(hdr "$B/")
-for want in "content-security-policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com;" "content-security-policy:.*frame-src https://onelifevibe.com https://ads.onelifevibe.com" "strict-transport-security: max-age=" "cross-origin-opener-policy: same-origin" "x-content-type-options: nosniff" "speculation-rules:"; do
+for want in "content-security-policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://news.google.com;" "content-security-policy:.*frame-src https://onelifevibe.com https://ads.onelifevibe.com" "strict-transport-security: max-age=" "cross-origin-opener-policy: same-origin" "x-content-type-options: nosniff" "speculation-rules:"; do
   echo "$h" | grep -qiE "^$want" || bad "home missing header: $want"
 done
 
