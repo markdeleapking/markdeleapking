@@ -720,7 +720,7 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
   // IndexNow: key file served, key shared with deploy.sh, ping runs after the smoke test and never fails the deploy.
   const key = readFileSync(join(dirname(DIST), 'deploy', 'indexnow.key'), 'utf8').trim();
   const dep = readFileSync(join(dirname(DIST), 'scripts', 'deploy.sh'), 'utf8');
-  if (!/^[A-Za-z0-9-]{8,128}$/.test(key) || !existsSync(join(DIST, `${key}.txt`)) || readFileSync(join(DIST, `${key}.txt`), 'utf8') !== key) bad('indexnow: key file missing from dist or does not hold the key');
+  if (!/^[A-Za-z0-9-]{8,128}$/.test(key) || !existsSync(join(DIST, `${key}.txt`)) || readFileSync(join(DIST, `${key}.txt`), 'utf8') !== key || !existsSync(join(DIST, 'indexnow-key.txt')) || readFileSync(join(DIST, 'indexnow-key.txt'), 'utf8') !== key) bad('indexnow: key file missing from dist or does not hold the key');
   if (!dep.includes('https://api.indexnow.org/indexnow') || !dep.includes('deploy/indexnow.key') || !/\\"host\\"[\s\S]*\\"key\\"[\s\S]*\\"keyLocation\\"[\s\S]*\\"urlList\\"/.test(dep) || !/application\/json/.test(dep)) bad('indexnow: deploy.sh lacks the IndexNow POST (host, key, keyLocation, urlList)');
   if (dep.indexOf('sh scripts/smoke.sh') < 0 || dep.indexOf('indexnow || echo') < dep.indexOf('sh scripts/smoke.sh')) bad('indexnow: ping must come after the smoke test');
   if (!/indexnow \|\| echo/.test(dep)) bad('indexnow: ping must never fail the deploy');

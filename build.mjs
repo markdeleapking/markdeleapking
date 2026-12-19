@@ -114,6 +114,8 @@ writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\
 // The key lives in deploy/indexnow.key so scripts/deploy.sh reads the very same value when it pings IndexNow.
 const INDEXNOW_KEY = readFileSync(join(ROOT, 'deploy/indexnow.key'), 'utf8').trim();
 writeFileSync(join(OUT, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY);
+// Fixed-name copy so the fleet's content engine (Global Admin) finds the key on the host without a hardcoded map entry.
+writeFileSync(join(OUT, 'indexnow-key.txt'), INDEXNOW_KEY);
 // App icons and web app manifest: stable root paths (home-screen icons are cached by phones, so no hash in the name).
 for (const f of readdirSync(join(ROOT, 'src/assets/icons'))) cpSync(join(ROOT, 'src/assets/icons', f), join(OUT, f));
 cpSync(join(ROOT, 'src/assets/icons/icon-180.png'), join(OUT, 'apple-touch-icon.png'));
