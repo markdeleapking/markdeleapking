@@ -84,6 +84,10 @@ systemctl reload php8.1-fpm
 ls -1d $APP/releases/* | sort | head -n -5 | xargs -r rm -rf
 "
 
+# Cloudflare's edge caches anonymous HTML for up to 600 s: purge it now, so the smoke test reads this release and not the last one.
+PURGE="$HOME/Projects/.tools/command/cf-purge.sh"
+if [ -f "$PURGE" ]; then sh "$PURGE" markdeleapking.com ALL >/dev/null 2>&1 || true; fi
+
 sh scripts/smoke.sh || { echo "smoke tests failed; run: scripts/deploy.sh rollback"; exit 1; }
 # IndexNow (indexnow.org): after the smoke test passes, tell Bing and the other IndexNow engines about every sitemap URL.
 # The key comes from deploy/indexnow.key, the same file build.mjs serves as /<key>.txt. A failed ping never fails the deploy.
