@@ -329,10 +329,11 @@ export const ADVISORY = {
 };
 
 export const NOW = {
-  updated: '2026-11-29',
+  updated: '2026-12-20',
   intro: "What I'm working on at the moment.",
   items: [
     ['Building the Verg platform.', 'Products in one console for teams that run their own machines. They cover a first-day setup checklist, a private WireGuard network, access policy, monitoring and on-call, server health, server sizing, transfer planning, infrastructure as code, certificates, signed operations, source code kept in more than one place, backups with restore tests and compliance evidence. App deploys, one-click business apps, safe access for coding agents and one-step onboarding of people are being built.'],
+    ['Launching VergSafe.', "It went live in December 2026. It's one place in the Verg console for everything private: passwords, cards, IDs, notes, files, tokens and keys, for people and for machines. Each item is sealed with age on your own device, so the console only ever holds bytes it can't open. AI agents can use a secret to run a program without ever seeing it."],
     ["Running CloudVerg's products.", "There are more than a dozen of them live, including ERPSav, Coprsetr, OneLifeVibe and PersonalAgent. AI agents do the engineering and I'm the one on call."],
     ['Writing.', 'Longer field guides on leading technology, bringing in AI agents safely, keeping security manageable and what boards should be asking. They go on the Writing page, and I post something shorter on LinkedIn most weeks.'],
     ['Meeting with boards and leadership teams.', 'Conversations about technology, security and AI at companies where they matter to the business.'],

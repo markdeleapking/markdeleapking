@@ -1,15 +1,15 @@
 {
  "/": {
-  "hash": "4f5d3fd784ea87f7",
-  "modified": "2026-12-17"
+  "hash": "3ccc24e93fcff4f2",
+  "modified": "2026-12-20"
  },
  "/work/": {
-  "hash": "d6a3e826aba089c4",
-  "modified": "2026-11-30"
+  "hash": "1b4e004e51afeedd",
+  "modified": "2026-12-20"
  },
  "/range/": {
-  "hash": "3de63a3f22a39027",
-  "modified": "2026-11-29"
+  "hash": "68d0b1d35cff1af8",
+  "modified": "2026-12-20"
  },
  "/work/ai-native-engineering/": {
   "hash": "041d92c76ff7a99b",
@@ -20,8 +20,8 @@
   "modified": "2026-12-17"
  },
  "/work/verg-console/": {
-  "hash": "1734677d703fceac",
-  "modified": "2026-12-17"
+  "hash": "d2ae3b324fe7b1dc",
+  "modified": "2026-12-20"
  },
  "/work/onelifevibe-platform/": {
   "hash": "dd73e597c68d222e",
@@ -40,28 +40,28 @@
   "modified": "2026-12-17"
  },
  "/work/helpbless/": {
-  "hash": "02458717a5fd4565",
-  "modified": "2026-12-17"
+  "hash": "e0c1477b3621d59f",
+  "modified": "2026-12-20"
  },
  "/work/suddengone/": {
-  "hash": "1ea13b0b04ebc40c",
-  "modified": "2026-12-17"
+  "hash": "32332432563db8ff",
+  "modified": "2026-12-20"
  },
  "/resume/": {
-  "hash": "cb06f427691b8cbc",
-  "modified": "2026-12-01"
+  "hash": "a699a6d4d54194ea",
+  "modified": "2026-12-20"
  },
  "/about/": {
   "hash": "2e5b170a304181fc",
   "modified": "2026-12-17"
  },
  "/contact/": {
-  "hash": "8fe3bfe730e5489a",
-  "modified": "2026-11-29"
+  "hash": "00e2af535691498d",
+  "modified": "2026-12-20"
  },
  "/experience/": {
-  "hash": "9f8b11bbf38d56f5",
-  "modified": "2026-11-30"
+  "hash": "66b6ca63003c43e8",
+  "modified": "2026-12-20"
  },
  "/leadership/": {
   "hash": "70578997e1e43542",
@@ -108,12 +108,12 @@
   "modified": "2026-12-17"
  },
  "/advisory/": {
-  "hash": "e41b71126da66ded",
-  "modified": "2026-12-17"
+  "hash": "04df0bc201e31419",
+  "modified": "2026-12-20"
  },
  "/now/": {
-  "hash": "781c3a3cdf8b4e1b",
-  "modified": "2026-11-30"
+  "hash": "610257316dd44cb8",
+  "modified": "2026-12-20"
  },
  "/book/": {
   "hash": "e68a0508565619c1",
@@ -136,16 +136,16 @@
   "modified": "2026-11-30"
  },
  "/topics/security/": {
-  "hash": "4f6dea27d73c8eea",
-  "modified": "2026-11-30"
+  "hash": "ab9c705def0954a1",
+  "modified": "2026-12-20"
  },
  "/topics/reliability/": {
-  "hash": "b4bc991df43bad8e",
-  "modified": "2026-11-30"
+  "hash": "7c53933ee0584ff7",
+  "modified": "2026-12-20"
  },
  "/topics/regulated/": {
-  "hash": "3850a12ab9b3f02d",
-  "modified": "2026-11-30"
+  "hash": "11495dc923784d9e",
+  "modified": "2026-12-20"
  },
  "/topics/leadership/": {
   "hash": "f27b52405e96c037",
@@ -180,8 +180,8 @@
   "modified": "2026-12-17"
  },
  "/guides/zero-downtime-deploys-few-vms/": {
-  "hash": "fdcc975075775ff4",
-  "modified": "2026-12-17"
+  "hash": "9623ea1fd9494156",
+  "modified": "2026-12-20"
  },
  "/guides/evidence-gate-before-deploy/": {
   "hash": "c4fe596a72ea7923",
@@ -196,11 +196,87 @@
   "modified": "2026-12-17"
  },
  "/privacy/": {
-  "hash": "9f3c4873f6ac4e98",
-  "modified": "2026-12-10"
+  "hash": "621957f2bd901a0e",
+  "modified": "2026-12-20"
  },
  "/roles/": {
   "hash": "8c27be5efe63ddf0",
   "modified": "2026-12-17"
+ },
+ "/guides/zero-downtime-deploys-few-vms/es/": {
+  "hash": "221c7bca9eb716aa",
+  "modified": "2026-12-20"
+ },
+ "/guides/zero-downtime-deploys-few-vms/fr/": {
+  "hash": "798c25882c65ebb5",
+  "modified": "2026-12-20"
+ },
+ "/guides/zero-downtime-deploys-few-vms/de/": {
+  "hash": "c9cfc57975d3778c",
+  "modified": "2026-12-20"
+ },
+ "/guides/zero-downtime-deploys-few-vms/pt/": {
+  "hash": "320302f1a95e6d9b",
+  "modified": "2026-12-20"
+ },
+ "/guides/zero-downtime-deploys-few-vms/ja/": {
+  "hash": "875d94a265fd4358",
+  "modified": "2026-12-20"
+ },
+ "/guides/zero-downtime-deploys-few-vms/zh/": {
+  "hash": "55bcca785ff41d44",
+  "modified": "2026-12-20"
+ },
+ "/guides/zero-downtime-deploys-few-vms/hi/": {
+  "hash": "cdbf16aeb13dad93",
+  "modified": "2026-12-20"
+ },
+ "/guides/zero-downtime-deploys-few-vms/ar/": {
+  "hash": "bcfb2ce3d26ee7a8",
+  "modified": "2026-12-20"
+ },
+ "/guides/zero-downtime-deploys-few-vms/ko/": {
+  "hash": "6387fcc583153f5e",
+  "modified": "2026-12-20"
+ },
+ "/guides/zero-downtime-deploys-few-vms/it/": {
+  "hash": "2c7e622f1c4f2b12",
+  "modified": "2026-12-20"
+ },
+ "/guides/zero-downtime-deploys-few-vms/id/": {
+  "hash": "6cc12827b105f0c4",
+  "modified": "2026-12-20"
+ },
+ "/guides/zero-downtime-deploys-few-vms/tr/": {
+  "hash": "0d2934c89830765e",
+  "modified": "2026-12-20"
+ },
+ "/guides/zero-downtime-deploys-few-vms/ru/": {
+  "hash": "4e72fe0081a75c92",
+  "modified": "2026-12-20"
+ },
+ "/guides/zero-downtime-deploys-few-vms/bn/": {
+  "hash": "74f6b5752ec9be06",
+  "modified": "2026-12-20"
+ },
+ "/guides/zero-downtime-deploys-few-vms/vi/": {
+  "hash": "80c4a1e3f348f97c",
+  "modified": "2026-12-20"
+ },
+ "/guides/zero-downtime-deploys-few-vms/pl/": {
+  "hash": "a4eb912a8411cd5f",
+  "modified": "2026-12-20"
+ },
+ "/guides/zero-downtime-deploys-few-vms/nl/": {
+  "hash": "55abb078cde6cbe1",
+  "modified": "2026-12-20"
+ },
+ "/guides/zero-downtime-deploys-few-vms/th/": {
+  "hash": "880ab948f1113985",
+  "modified": "2026-12-20"
+ },
+ "/board-readiness/": {
+  "hash": "fa494b610a5f1774",
+  "modified": "2026-12-20"
  }
 }
