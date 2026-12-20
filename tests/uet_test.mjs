@@ -37,7 +37,7 @@ test('every CSP lets bat.js load and send', () => {
   assert.ok(csps.length >= 3);
   for (const csp of csps) {
     const dir = (n) => (csp.split(';').map((s) => s.trim()).find((s) => s.startsWith(n + ' ')) ?? '').split(' ');
-    assert.ok(dir('script-src').includes('https://bat.bing.net'));
+    for (const h of ['https://bat.bing.com', 'https://bat.bing.net']) assert.ok(dir('script-src').includes(h), h);
     for (const n of ['connect-src', 'img-src']) for (const h of ['https://bat.bing.com', 'https://bat.bing.net']) assert.ok(dir(n).includes(h), n + ' ' + h);
   }
 });

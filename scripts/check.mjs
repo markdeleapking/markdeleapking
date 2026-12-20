@@ -983,7 +983,7 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
   for (const csp of policies) {
     const dir = (n) => csp.split(';').map((x) => x.trim()).find((x) => x.startsWith(n + ' ')) || '';
     if (!dir('script-src').includes('https://www.googletagmanager.com')) bad('csp: script-src lacks googletagmanager.com');
-    if (!dir('script-src').includes('https://bat.bing.net')) bad('csp: script-src lacks bat.bing.net');
+    for (const h of ['https://bat.bing.com', 'https://bat.bing.net']) if (!dir('script-src').includes(h)) bad(`csp: script-src lacks ${h}`);
     for (const h of ['https://bat.bing.com', 'https://bat.bing.net']) if (!dir('connect-src').includes(h) || !dir('img-src').includes(h)) bad(`csp: connect-src or img-src lacks ${h}`);
     for (const h of ['https://www.googletagmanager.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com']) if (!dir('connect-src').includes(h)) bad(`csp: connect-src lacks ${h}`);
     const img = dir('img-src');
