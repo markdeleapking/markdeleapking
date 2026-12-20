@@ -159,6 +159,7 @@ for (const p of ['404.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'agents.md
 }
 const robots = readFileSync(join(DIST, 'robots.txt'), 'utf8');
 if (/Disallow:\s*\S/.test(robots)) bad('robots.txt disallows something');
+for (const b of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot', 'Applebot']) if (!new RegExp('^User-agent: ' + b + '$', 'm').test(robots)) bad(`robots.txt lacks a ${b} group`);
 const isIndexable = (f) => !f.endsWith('404.html') && !/<meta name="robots" content="noindex">/.test(readFileSync(f, 'utf8'));
 const sm = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
 for (const f of htmls.filter(isIndexable)) { const u = 'https://markdeleapking.com' + rel(f).replace(/index\.html$/, ''); if (!sm.includes(`<loc>${u}</loc>`)) bad(`sitemap lacks ${u}`); }
