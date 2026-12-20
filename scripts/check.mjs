@@ -2,6 +2,7 @@
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
 const DIST = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 let fail = 0;
 const bad = (m) => { fail++; console.log(`FAIL ${m}`); };
@@ -945,6 +946,44 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
   if (!il || il.itemListElement.length !== PROOF.length) bad('proof page: ItemList missing or wrong length');
   else for (const x of il.itemListElement) if (x['@type'] !== 'CreativeWork' || !x.name || !x.url || !x.datePublished) bad('proof page: ItemList item malformed');
   console.log(`proof: ${PROOF.length} entries, page, work.json and work/feed.xml all agree`);
+}
+
+// Google tag container: every page loads gt.js, Consent Mode v2 defaults go in before the container, the CSP lets it run.
+{
+  const jsFiles = files.filter((f) => /\/assets\/gt\.[0-9a-f]{10}\.js$/.test(f));
+  if (jsFiles.length !== 1) bad(`gt.js: expected one built file, found ${jsFiles.length}`);
+  else {
+    const src = readFileSync(jsFiles[0], 'utf8');
+    const added = [];
+    const win = { addEventListener() {}, removeEventListener() {}, requestIdleCallback: (f) => { f(); return 1; }, cancelIdleCallback() {} };
+    win.window = win;
+    const doc = { readyState: 'complete', getElementById: () => null, createElement: () => ({}), head: { appendChild: (e) => added.push(e) } };
+    vm.runInNewContext(src, { window: win, document: doc, Date, Object, setTimeout, clearTimeout });
+    const dl = win.dataLayer.map((x) => (x.event ? x : Array.from(x)));
+    const eea = dl[0] && dl[0][2];
+    if (!eea || dl[0][0] !== 'consent' || dl[0][1] !== 'default') bad('gt.js: first dataLayer push is not the consent default');
+    else {
+      for (const k of ['ad_storage', 'analytics_storage', 'ad_user_data', 'ad_personalization']) if (eea[k] !== 'denied') bad(`gt.js: ${k} not denied in the region default`);
+      if (eea.wait_for_update !== 500) bad('gt.js: wait_for_update is not 500');
+      for (const c of ['DE', 'FR', 'IE', 'GB', 'CH', 'NO']) if (!eea.region.includes(c)) bad(`gt.js: region list misses ${c}`);
+      if (eea.region.includes('US')) bad('gt.js: US is in the denied region list');
+    }
+    if (!dl[1] || dl[1][2].analytics_storage !== 'granted' || dl[1][2].region) bad('gt.js: second default is not the granted fallback');
+    if (!dl[2] || dl[2].event !== 'gtm.js') bad('gt.js: gtm.start event missing');
+    if (added.length !== 1 || added[0].src !== 'https://www.googletagmanager.com/gtm.js?id=GTM-WWLSC4TW') bad('gt.js: container script not added with GTM-WWLSC4TW');
+    const tagRe = /<script src="\/assets\/gt\.[0-9a-f]{10}\.js" defer><\/script>/g;
+    for (const f of htmls) { const n = (readFileSync(f, 'utf8').match(tagRe) || []).length; if (n !== 1) bad(`${rel(f)}: ${n} gt.js script tags, want 1`); }
+  }
+  const conf = readFileSync(join(DIST, '..', 'deploy/apache/markdeleapking.conf'), 'utf8');
+  const policies = [...conf.matchAll(/Header always set Content-Security-Policy "([^"]+)"/g)].map((m) => m[1]);
+  if (policies.length !== 3) bad(`csp: expected 3 policies in the Apache conf, found ${policies.length}`);
+  for (const csp of policies) {
+    const dir = (n) => csp.split(';').map((x) => x.trim()).find((x) => x.startsWith(n + ' ')) || '';
+    if (!dir('script-src').includes('https://www.googletagmanager.com')) bad('csp: script-src lacks googletagmanager.com');
+    for (const h of ['https://www.googletagmanager.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com']) if (!dir('connect-src').includes(h)) bad(`csp: connect-src lacks ${h}`);
+    const img = dir('img-src');
+    if (!/ https:(\s|$)/.test(img) && !(img.includes('https://www.googletagmanager.com') && img.includes('https://*.google-analytics.com'))) bad('csp: img-src lacks the Google tag hosts');
+  }
 }
 
 console.log(`files: ${files.length} in dist`);

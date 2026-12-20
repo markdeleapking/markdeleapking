@@ -48,6 +48,10 @@ writeFileSync(join(OUT, A['ads.js']), adsJs);
 const adsenseJs = readFileSync(join(ROOT, 'src/assets/js/adsense.js'));
 A['adsense.js'] = `/assets/adsense.${hash(adsenseJs)}.js`;
 writeFileSync(join(OUT, A['adsense.js']), adsenseJs);
+// Google tag container with Consent Mode v2 defaults, on every page.
+const gtJs = readFileSync(join(ROOT, 'src/assets/js/gt.js'));
+A['gt.js'] = `/assets/gt.${hash(gtJs)}.js`;
+writeFileSync(join(OUT, A['gt.js']), gtJs);
 for (const f of readdirSync(join(ROOT, 'src/assets/img'))) {
   const buf = readFileSync(join(ROOT, 'src/assets/img', f));
   const name = `/assets/${basename(f, extname(f))}.${hash(buf)}${extname(f)}`;
