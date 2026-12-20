@@ -329,7 +329,7 @@ export const STUDIES = [
     slug: 'helpbless',
     title: 'HelpBLESS: mutual aid for anyone, anywhere',
     kicker: 'Ask for what you need and give what you can, whether that is money, time, skills or advice.',
-    desc: 'A mutual aid platform with human review, content safety checks, Stripe and PayPal payments, retention that respects people and on-device writing help.',
+    desc: 'A mutual aid platform with human review, content safety checks, Stripe payments, retention that respects people and on-device writing help.',
     tag: 'Consumer platform',
     live: ['helpbless.com', 'https://helpbless.com'],
     img: 'helpbless',
@@ -343,18 +343,18 @@ export const STUDIES = [
       ['A person reviews every need', 'before it goes live, backed by automated content safety checks.'],
       ['Find my match.', 'Three questions point a giver to the needs that fit them. There is also a map of needs nearby, bills due soon and current disasters.'],
       ['Thank someone.', 'Send a free thank-you or a gift to a teacher, nurse, coach or neighbor.'],
-      ['Payments through Stripe and PayPal,', 'with receipts, monthly giving and payouts to the person who asked.'],
+      ['Payments through Stripe,', 'with receipts, monthly giving and payouts to the person who asked.'],
       ['Writing help on the device.', 'An optional "polish my post" button uses the browser\'s built-in AI model, so a person\'s story never leaves their computer for that step.'],
     ],
     diagram: {
       title: 'HelpBLESS flow',
-      desc: 'A person posts a need. Content safety checks and human review come before it goes live. Givers find needs through Find my match and give through Stripe or PayPal, and the money is paid out to the person.',
+      desc: 'A person posts a need. Content safety checks and human review come before it goes live. Givers find needs through Find my match and give through Stripe, and the money is paid out to the person.',
       layers: [
         { boxes: ['Person posts a need'], via: '' },
         { boxes: ['Content safety checks'], via: '' },
         { boxes: ['Human review'], via: '' },
         { boxes: ['Live need page', 'Giver: Find my match'], via: '' },
-        { boxes: ['Stripe or PayPal'], via: '' },
+        { boxes: ['Stripe'], via: '' },
         { boxes: ['Payout to the person', 'Email and web push updates'] },
       ],
     },
@@ -369,7 +369,7 @@ export const STUDIES = [
     leads: [
       'People use this product to ask for help with their bills, so I put a person in the review path, made leaving easy and moved sensitive writing help onto the person\'s own device. When revenue and dignity pull apart, I choose dignity and measure the result. Tracking where signups come from, through to giving, ties marketing spend to outcomes.',
     ],
-    stack: 'Next.js · TypeScript · Postgres · Stripe and PayPal · Zod validation · Web Push · Chrome built-in AI (Prompt API) · Playwright',
+    stack: 'Next.js · TypeScript · Postgres · Stripe · Zod validation · Web Push · Chrome built-in AI (Prompt API) · Playwright',
   },
   {
     slug: 'suddengone',
@@ -413,7 +413,7 @@ export const STUDIES = [
     leads: [
       'I started from the worst case, a false report or a family that can\'t get in, and designed the process around it. Then I wrote the promises as tests. It\'s the same habit I bring to platform and security work. I define what must never happen, make it checkable and keep it checkable as the code changes.',
     ],
-    stack: 'Next.js · TypeScript · WebCrypto (PBKDF2, AES-GCM) · Postgres · Stripe and PayPal · Cloudflare (WAF, Access, Turnstile) · Node test runner',
+    stack: 'Next.js · TypeScript · WebCrypto (PBKDF2, AES-GCM) · Postgres · Stripe · Cloudflare (WAF, Access, Turnstile) · Node test runner',
   },
 ];
 

@@ -72,7 +72,7 @@ export const EXPERIENCE = [
       "Take products from idea to live checkout, among them the Verg console (mesh networking, security, AI and infrastructure as code), ERPSav (multi-tenant cost recovery software), OneLifeVibe (single sign-on and an MCP gateway for AI assistants) and PersonalAgent (an AI agent in a sandboxed browser that a person can watch and take over).",
       "Run engineering with AI agents. A planning model writes briefs and reviews the work of cheaper worker models, and every change is tested, shipped in small batches and verified in production.",
       "Operate the platform and carry the pager. It runs on Linux VMs on a WireGuard mesh, with PostgreSQL, Redis, Kafka, Cloudflare, uptime monitors, a public status page and guarded deploys with one-command rollback. One AI gateway with a ceiling per product cut AI spend by more than 70 percent with no feature switched off.",
-      "Security and money paths: OpenID Connect and OAuth 2.0, passkeys, tenant isolation tests on every deploy and zero-trust admin access. Stripe and PayPal with every amount computed by tested deterministic rules.",
+      "Security and money paths: OpenID Connect and OAuth 2.0, passkeys, tenant isolation tests on every deploy and zero-trust admin access. Stripe with every amount computed by tested deterministic rules.",
     ],
   },
   {

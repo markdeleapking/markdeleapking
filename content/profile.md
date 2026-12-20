@@ -50,7 +50,7 @@ Software company. I design, build and operate every product and the infrastructu
 - Run engineering as an AI-native team: a planning model writes briefs and reviews the work of cheaper worker models; every change is tested, shipped in small batches and verified in production.
 - Backups (owner 2026-11-29): CloudVerg has extensive backups using an offline process. This may be stated.
 - Operate the platform and carry the pager: Linux VMs on a WireGuard mesh, PostgreSQL, Redis, Kafka, Cloudflare, uptime monitors and a public status page, guarded deploys with one-command rollback. One AI gateway with a ceiling per product cut AI spend by more than 70 percent with no feature switched off.
-- Security and money paths: OpenID Connect and OAuth 2.0, passkeys, tenant isolation tests on every deploy, zero-trust admin access; Stripe and PayPal with every amount computed by tested deterministic rules.
+- Security and money paths: OpenID Connect and OAuth 2.0, passkeys, tenant isolation tests on every deploy, zero-trust admin access; Stripe with every amount computed by tested deterministic rules.
 
 ### Google · Senior Engineering Leader (L7), Engineering Productivity for Privacy, Safety and Security · Dec 2022 to Jun 2023
 - Led engineering productivity for privacy, safety and security teams: tooling standards, build health and release discipline for code that handles sensitive user data.
