@@ -106,8 +106,7 @@ cpSync(join(ROOT, 'api/global-admin-moderation.php'), join(OUT, 'api/global-admi
 
 const today = new Date().toISOString().slice(0, 10);
 const indexable = pages.filter((p) => !p.noindex);
-const feedLocs = ['/work.json', '/work/feed.xml'].map((p) => `<url><loc>${SITE.url}${p}</loc><lastmod>${PROOF[0].date}</lastmod></url>`).join('\n');
-writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${indexable.map((p) => `<url><loc>${SITE.url}${p.path}</loc><lastmod>${pageDates[p.path]?.modified || today}</lastmod>${p.path === '/' || p.path === '/about/' ? `<image:image><image:loc>${SITE.url}/mark-king.jpg</image:loc></image:image>` : (p.og && !/generic|home/.test(p.og) ? `<image:image><image:loc>${SITE.url}${asset(p.og)}</image:loc></image:image>` : '')}</url>`).join('\n')}\n${feedLocs}\n<url><loc>${SITE.url}/shop/brief-pack</loc></url>\n</urlset>\n`);
+writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${indexable.map((p) => `<url><loc>${SITE.url}${p.path}</loc><lastmod>${pageDates[p.path]?.modified || today}</lastmod>${p.path === '/' || p.path === '/about/' ? `<image:image><image:loc>${SITE.url}/mark-king.jpg</image:loc></image:image>` : (p.og && !/generic|home/.test(p.og) ? `<image:image><image:loc>${SITE.url}${asset(p.og)}</image:loc></image:image>` : '')}</url>`).join('\n')}\n<url><loc>${SITE.url}/shop/brief-pack</loc></url>\n</urlset>\n`);
 
 // Every crawler is welcome, AI crawlers included.
 // IndexNow key file (Bing and other IndexNow engines); the key is public by design.
