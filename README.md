@@ -35,6 +35,18 @@ I still build. Everything below is live, in production, and designed, shipped an
 | [VergCache](https://cloudverg.com/products/vergcache/) | Purges Cloudflare's edge cache for a site after a deploy and manages its cache rules, from your own computer with your own token. |
 | [VergPerf](https://cloudverg.com/products/vergperf/) | Measures what a visitor really gets from production with no browser: time to first byte, edge caching, page weight over the wire. |
 
+**Pricing.** Pick only the products you need. Each is a monthly add-on from $9 a month, and every product except VergAI comes in the All products bundle: $99 a month at Starter, $349 at Team and $999 at Business. VergMail, VergCache and VergPerf are included with every workspace. See [console pricing](https://cloudverg.com/pricing/console/).
+
+**Get started.**
+1. [Sign up](https://console.cloudverg.com/signup) and start the 14-day trial. No card needed.
+2. Tick the products you want. The console turns on exactly what the workspace pays for, and adds what a product needs, like VergMesh under VergShield.
+3. Install the agent and the `verg` command on a server: `curl -fsSL https://console.cloudverg.com/cli/install.sh | sh`, then `verg login`.
+4. Add or remove products any time under Settings, Plan and billing. A product you stop paying for stays readable and exportable; nothing is deleted.
+
+### Verg Calendar
+
+[Verg Calendar](https://cloudverg.com/productivity/verg-calendar/) reads times pasted from an email or chat, keeps unmoveable time safe and lets assistants book for you without a key. $9 a month or $90 a year, with 7 days free.
+
 Case study: [verg-console-case-study](https://github.com/markdeleapking/verg-console-case-study)
 
 ### Business software
@@ -58,7 +70,13 @@ Case study: [verg-console-case-study](https://github.com/markdeleapking/verg-con
 [StoryChoose](https://storychoose.com) ·
 [Introworth](https://introworth.com) ·
 [AstroDIOS](https://astrodios.com) ·
-[Soclasica](https://soclasica.com)
+[Soclasica](https://soclasica.com) ·
+[SupportOLD](https://supportold.com) ·
+[BuzzANY](https://buzzany.com) ·
+[Breviax](https://breviax.com) ·
+[HopSMS](https://hopsms.com) ·
+[6on7](https://6on7.com) ·
+[America Glitters](https://americaglitters.com)
 
 ### How I run engineering
 
