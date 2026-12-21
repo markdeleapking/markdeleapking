@@ -75,7 +75,7 @@ You can now pick exactly the Verg products you need and pay only for those.
 
 Sign up at console.cloudverg.com, tick the products, and the console turns on what the workspace pays for. If a product needs another one, like VergShield on top of VergMesh, it adds it for you. Stop paying for one and it goes read only. Nothing is deleted, and you can export it.
 
-Each product starts at $9 a month. Every product except VergAI is in the All products bundle at $99 a month for small teams. The trial is 14 days with no card. After it, VergMesh and VergVault stay free for a small team: 10 nodes, 3 people and 3 repositories.
+Products run from $9 to $49 a month at Starter size. Every product except VergAI is in the All products bundle, $99 a month at the same size. The trial is 14 days with no card. After it, VergMesh and VergVault stay free for a small team: 10 nodes, 3 people and 3 repositories.
 
 Start here: https://cloudverg.com/pricing/console/
 
