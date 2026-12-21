@@ -56,6 +56,26 @@ What I am looking for: a full-time leadership role in technology, product and pr
 
 Case studies, range and resume: https://markdeleapking.com
 
+## Products update (2026-12-21, to apply in Chrome)
+About, replace the "Live today" bullets with:
+• Verg: one console for the network, access rules, monitoring and on-call, server health, certificates, backups, deploys and audit evidence. Pick only the products you need, from $9 a month, 14-day trial with no card: https://cloudverg.com/pricing/console/
+• Verg Calendar: reads times pasted from an email or chat and lets assistants book for you, $9 a month: https://cloudverg.com/productivity/verg-calendar/
+• ERPSav: cost recovery software for finance teams
+• Coprsetr: a free map through compliance, privacy, security and trust
+• OneLifeVibe and PersonalAgent: one sign-on across a network of community sites, and an AI agent you can watch work
+• Community sites: HelpBLESS, SupportOLD, SupportMeet, SuddenGone, WUUUH, TaskFamily, StoryChoose, BuzzANY, Breviax, HopSMS, 6on7, America Glitters and more at https://cloudverg.com/work/
+
+Featured, in this order: markdeleapking.com, https://cloudverg.com/products/console/, https://cloudverg.com/pricing/console/, https://cloudverg.com/work/
+
+Post (Tue 8:00 AM Pacific):
+You can now pick exactly the Verg products you need and pay only for those.
+
+Sign up at console.cloudverg.com, tick the products, and the console turns on what the workspace pays for. If a product needs another one, like VergShield on top of VergMesh, it adds it for you. Stop paying for one and it goes read only. Nothing is deleted, and you can export it.
+
+Each product starts at $9 a month. Every product except VergAI is in the All products bundle at $99 a month for small teams. The trial is 14 days with no card.
+
+Start here: https://cloudverg.com/pricing/console/
+
 ## Experience (titles and dates as shown)
 1. Senior Leader, CloudVerg (company page with logo), Full-time, Jul 2023 to Present. Description opens "Returned full time to the company I founded in 2014. CloudVerg is founder-led: ..." then the same four bullets as the resume (portfolio with Verg first; AI-native team; platform and pager with the 70 percent line; security and money paths) and "Products and case studies: https://markdeleapking.com/work/".
 2. Senior Engineering Leader (L7), Engineering Productivity for Privacy, Safety and Security, Google, Dec 2022 to Jun 2023. One bullet: "Led engineering productivity for privacy, safety and security teams: tooling standards, build health and release discipline for code that handles sensitive user data." (owner 2026-11-26: never mention the layoff)
