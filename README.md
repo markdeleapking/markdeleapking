@@ -39,12 +39,12 @@ I still build. Everything below is live, in production, and designed, shipped an
 
 [Verg-GOD](https://cloudverg.com/products/verg-god/) runs on your own computer and does the admin work an AI agent asks for (terminal commands, sudo, SSH, browser sign-ins, desktop clicks) under your rules, with passwords from VergSafe: $12 a computer a month or $120 a year, 14 days free.
 
-**Pricing.** Pick only the products you need. Each is a monthly add-on from $9 a month, and every product except VergAI comes in the All products bundle: $99 a month at Starter, $349 at Team and $999 at Business. VergMail, VergCache and VergPerf are included with every workspace. See [console pricing](https://cloudverg.com/pricing/console/).
+**Pricing.** Pick only the products you need. Each is a monthly add-on, from $9 to $49 a month at Starter size, and every product except VergAI comes in the All products bundle: $99 a month at Starter, $349 at Team and $999 at Business. VergMail, VergCache and VergPerf are included with every workspace. See [console pricing](https://cloudverg.com/pricing/console/).
 
 **Get started.**
 1. [Sign up](https://console.cloudverg.com/signup) and start the 14-day trial. No card needed. After the trial VergMesh and VergVault stay free at a small size: 1 network, 10 nodes, 3 people and 1 vault with 3 repositories.
 2. Tick the products you want. The console turns on exactly what the workspace pays for, and adds what a product needs, like VergMesh under VergShield.
-3. Install the agent and the `verg` command on a server: `curl -fsSL https://console.cloudverg.com/cli/install.sh | sh`, then `verg login`.
+3. In VergMesh, create a network and add a server. The console gives you one command to run on it, which installs the agent. For the command line on your own computer, run `curl -fsSL https://console.cloudverg.com/cli/install.sh | sh`, then `verg login`. It needs Node.js 20 or newer.
 4. Add or remove products any time under Settings, Plan and billing. A product you stop paying for stays readable and exportable; nothing is deleted.
 
 ### Verg Calendar
