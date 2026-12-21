@@ -49,7 +49,7 @@ I still build. Everything below is live, in production, and designed, shipped an
 
 ### Verg Calendar
 
-[Verg Calendar](https://cloudverg.com/productivity/verg-calendar/) reads times pasted from an email or chat, keeps unmoveable time safe and lets assistants book for you without a key. $9 a month or $90 a year, with 7 days free.
+[Verg Calendar](https://cloudverg.com/productivity/verg-calendar/) reads times pasted from an email or chat, keeps unmoveable time safe and lets assistants book for you without a key. $12 a month or $120 a year, with 14 days free.
 
 Case study: [verg-console-case-study](https://github.com/markdeleapking/verg-console-case-study)
 
