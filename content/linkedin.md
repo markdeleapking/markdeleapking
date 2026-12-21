@@ -58,8 +58,11 @@ Case studies, range and resume: https://markdeleapking.com
 
 ## Products update (2026-12-21, to apply in Chrome)
 About, replace the "Live today" bullets with:
-• Verg: one console for the network, access rules, monitoring and on-call, server health, certificates, backups, deploys and audit evidence. Pick only the products you need, from $9 a month, 14-day trial with no card: https://cloudverg.com/pricing/console/
-• Verg Calendar: reads times pasted from an email or chat and lets assistants book for you, $9 a month: https://cloudverg.com/productivity/verg-calendar/
+• Verg: one console for the network, access rules, monitoring and on-call, server health, certificates, backups, deploys, passwords and secrets, and audit evidence. Pick only the products you need, from $9 a month, 14-day trial with no card: https://cloudverg.com/pricing/console/
+• Verg Calendar: reads times pasted from an email or chat and lets assistants book for you, $12 a month: https://cloudverg.com/productivity/verg-calendar/
+• VergSafe: passwords, API tokens, SSH keys and env files sealed on your own device, from $9 a month
+• VergWatchdog: every server decides how much build work it takes, so live sites stay fast, from $29 a month
+• Verg-GOD: Claude asks, you approve, the admin work is done, $12 a computer a month
 • ERPSav: cost recovery software for finance teams
 • Coprsetr: a free map through compliance, privacy, security and trust
 • OneLifeVibe and PersonalAgent: one sign-on across a network of community sites, and an AI agent you can watch work

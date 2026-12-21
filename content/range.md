@@ -53,6 +53,10 @@ Format: `- Name, url, one line :: bullet | bullet | bullet (image source)`. Thre
 - VergCache, https://cloudverg.com/products/vergcache/, Purges Cloudflare's edge cache after a deploy, with your own token. :: A whole site or only the paths that changed | Reads, adds and removes Cache Rules (designed card)
 - VergPerf, https://cloudverg.com/products/vergperf/, Measures what a visitor really gets from production. :: Time to first byte and whether the edge caches the page | Page weight and images without srcset (designed card)
 - VergAI Command, https://cloudverg.com/products/vergcommand/, Test, build, deploy and rollback from one work board, run by small runners on your own machines. It comes with VergAI. :: Built-in pipelines need no AI credit | Rules and approvals decide what starts next (designed card)
+- VergAI Plan, https://cloudverg.com/products/vergplan/, Hand over a list of steps and let it run to the end on your own machines. :: Tests, merge and ship gate | Runs after the laptop closes (fresh screenshot)
+- VergWatchdog, https://cloudverg.com/products/vergwatchdog/, Each server decides how much test, build and deploy work it takes, so live sites stay fast. :: Decides alone | Pauses runners when busy (fresh screenshot)
+- Verg-GOD, https://cloudverg.com/products/verg-god/, Claude asks, you approve, the admin work is done: terminal, sudo, SSH, browser and desktop actions under your rules. :: Passwords from VergSafe, never seen by the agent | Runs on your own computer (fresh screenshot)
+- Verg Calendar, https://cloudverg.com/productivity/verg-calendar/, One link, and the meeting is booked. :: Reads pasted times, keeps unmoveable time safe | AI assistants book for you (fresh screenshot)
 Under the tier: every product runs in one console (https://console.cloudverg.com), and the Verg case study is /work/verg-console/.
 
 ### tier 2: Business software

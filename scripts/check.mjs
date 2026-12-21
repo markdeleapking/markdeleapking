@@ -52,7 +52,7 @@ for (const f of htmls) {
   if (!/<meta property="og:image" content="https:\/\/markdeleapking\.com\//.test(h) || !/name="twitter:card"/.test(h)) bad(`${r}: missing social tags`);
   for (const m of h.matchAll(/<img\b[^>]*>/g)) if (!/ width="\d+"/.test(m[0]) || !/ height="\d+"/.test(m[0]) || !/ alt="/.test(m[0])) bad(`${r}: img without width, height or alt`);
   if (!/<main\b/.test(h) || !/<header\b/.test(h) || !/<footer\b/.test(h) || !/<nav\b/.test(h)) bad(`${r}: missing landmark`);
-  if (statSync(f).size > (r === '/index.html' ? 80 : 64) * 1024) bad(`${r}: html over limit`);
+  if (statSync(f).size > (r === '/index.html' ? 84 : 64) * 1024) bad(`${r}: html over limit`);
 }
 console.log(`pages: ${htmls.length} checked for one h1, title, description, canonical, social tags, image sizes, landmarks`);
 
@@ -686,7 +686,8 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
   // 60 KB since the OneLifeVibe partner strip and ad slot placeholders (2026-12-08); the home page is still one request of compressed HTML.
   // 64 KB since the full fleet gallery (2026-12-09).
   // 80 KB since the round 2 screen switcher and photographs (2026-12-11).
-  if (Buffer.byteLength(hm) > 80 * 1024) bad('home: html over 80 KB');
+  // 84 KB since the VergAI Plan, VergWatchdog, Verg-GOD and Verg Calendar cards (2026-12-21).
+  if (Buffer.byteLength(hm) > 84 * 1024) bad('home: html over 84 KB');
 
   // Internal links: role <-> essays, case study -> essays.
   const exp = rd('experience/index.html');
