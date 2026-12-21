@@ -957,7 +957,8 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
     const added = [];
     const win = { addEventListener() {}, removeEventListener() {}, requestIdleCallback: (f) => { f(); return 1; }, cancelIdleCallback() {} };
     win.window = win;
-    const doc = { readyState: 'complete', getElementById: () => null, createElement: () => ({}), head: { appendChild: (e) => added.push(e) } };
+    const inserted = [];
+    const doc = { readyState: 'complete', getElementById: () => null, createElement: () => ({}), head: { appendChild: (e) => added.push(e) }, getElementsByTagName: () => [{ parentNode: { insertBefore: (e) => inserted.push(e) } }] };
     vm.runInNewContext(src, { window: win, document: doc, Date, Object, setTimeout, clearTimeout });
     const dl = win.dataLayer.map((x) => (x.event ? x : Array.from(x)));
     const eea = dl[0] && dl[0][2];
@@ -971,6 +972,8 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
     if (!dl[1] || dl[1][2].analytics_storage !== 'granted' || dl[1][2].region) bad('gt.js: second default is not the granted fallback');
     if (!dl[2] || dl[2].event !== 'gtm.js') bad('gt.js: gtm.start event missing');
     if (added.length !== 1 || added[0].src !== 'https://www.googletagmanager.com/gtm.js?id=GTM-WWLSC4TW') bad('gt.js: container script not added with GTM-WWLSC4TW');
+    // Microsoft Advertising UET (tag 187306722) loads with the container.
+    if (inserted.length !== 1 || inserted[0].src !== 'https://bat.bing.net/bat.js?ti=187306722') bad('gt.js: UET bat.js not added with tag 187306722');
     const tagRe = /<script src="\/assets\/gt\.[0-9a-f]{10}\.js" defer><\/script>/g;
     for (const f of htmls) { const n = (readFileSync(f, 'utf8').match(tagRe) || []).length; if (n !== 1) bad(`${rel(f)}: ${n} gt.js script tags, want 1`); }
   }
@@ -980,6 +983,8 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
   for (const csp of policies) {
     const dir = (n) => csp.split(';').map((x) => x.trim()).find((x) => x.startsWith(n + ' ')) || '';
     if (!dir('script-src').includes('https://www.googletagmanager.com')) bad('csp: script-src lacks googletagmanager.com');
+    for (const h of ['https://bat.bing.com', 'https://bat.bing.net']) if (!dir('script-src').includes(h)) bad(`csp: script-src lacks ${h}`);
+    for (const h of ['https://bat.bing.com', 'https://bat.bing.net']) if (!dir('connect-src').includes(h) || !dir('img-src').includes(h)) bad(`csp: connect-src or img-src lacks ${h}`);
     for (const h of ['https://www.googletagmanager.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com']) if (!dir('connect-src').includes(h)) bad(`csp: connect-src lacks ${h}`);
     const img = dir('img-src');
     if (!/ https:(\s|$)/.test(img) && !(img.includes('https://www.googletagmanager.com') && img.includes('https://*.google-analytics.com'))) bad('csp: img-src lacks the Google tag hosts');
