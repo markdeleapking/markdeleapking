@@ -77,5 +77,6 @@ Under the tier: every product runs in one console (https://console.cloudverg.com
 - 6on7, https://6on7.com, Dating for people who want a real relationship, with safety built in. (fresh screenshot)
 - AstroDIOS, https://astrodios.com, Astrology, numerology and tarot in one daily guide based on your birth details. (fresh screenshot)
 - Soclasica, https://soclasica.com, Women's fashion, shoes, bags, jewellery and beauty with tracked delivery. (fresh screenshot)
+- America Glitters, https://americaglitters.com, A free town square for life in the USA, with real people, plain guides and free tools. (fresh screenshot)
 Every fleet site is listed here (owner 2026-12-09: each site appears everywhere the fleet is listed).
 Fresh screenshots: one page each, public home page only, signed out, one browser page at a time, hide cookie or promo bars, never capture a real member's post or name.

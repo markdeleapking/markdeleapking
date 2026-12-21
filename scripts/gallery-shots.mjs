@@ -29,6 +29,7 @@ const TARGETS = [
   ['TaskFamily', 'https://taskfamily.com', 'gal-taskfamily-640.webp'],
   ['StoryChoose', 'https://storychoose.com', 'gal-storychoose-640.webp'],
   ['Introworth', 'https://introworth.com', 'gal-introworth-640.webp'],
+  ['America Glitters', 'https://americaglitters.com', 'gal-americaglitters-640.webp'],
 ];
 
 const only = process.argv.slice(2);
