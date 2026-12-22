@@ -64,7 +64,11 @@ What I am looking for: a full-time leadership role in technology, product and pr
 
 Case studies, range and resume: https://markdeleapking.com
 
-## Products update (2026-12-21, to apply in Chrome)
+## Products update (applied 2026-12-21 in Chrome; the text below is the old draft, do not paste it again)
+- About: only a short closing paragraph with the live products was added. The product list below was not used, and the executive text stays as it is.
+- Featured: three links added at the top (all Verg products, console pricing, every site). Earlier items kept.
+- Post: published to Anyone with the text below.
+
 About, replace the "Live today" bullets with:
 • Verg: one console for the network, access rules, monitoring and on-call, server health, certificates, backups, deploys, passwords and secrets, and audit evidence. Pick only the products you need, from $9 a month, 14-day trial with no card: https://cloudverg.com/pricing/console/
 • Verg Calendar: reads times pasted from an email or chat and lets assistants book for you, $12 a month: https://cloudverg.com/productivity/verg-calendar/
