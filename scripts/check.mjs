@@ -986,7 +986,7 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
     if (!dir('script-src').includes('https://www.googletagmanager.com')) bad('csp: script-src lacks googletagmanager.com');
     for (const h of ['https://bat.bing.com', 'https://bat.bing.net']) if (!dir('script-src').includes(h)) bad(`csp: script-src lacks ${h}`);
     for (const h of ['https://bat.bing.com', 'https://bat.bing.net']) if (!dir('connect-src').includes(h) || !dir('img-src').includes(h)) bad(`csp: connect-src or img-src lacks ${h}`);
-    for (const h of ['https://www.googletagmanager.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com']) if (!dir('connect-src').includes(h)) bad(`csp: connect-src lacks ${h}`);
+    for (const h of ['https://www.googletagmanager.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://analytics.google.com']) if (!dir('connect-src').includes(h)) bad(`csp: connect-src lacks ${h}`);
     const img = dir('img-src');
     if (!/ https:(\s|$)/.test(img) && !(img.includes('https://www.googletagmanager.com') && img.includes('https://*.google-analytics.com'))) bad('csp: img-src lacks the Google tag hosts');
     // Every page loads Google's favorites widget (publisher.js), which injects one fixed <style> with no nonce.
