@@ -33,6 +33,7 @@ I still build. Everything below is live, in production, and designed, shipped an
 | [VergGate](https://cloudverg.com/products/verggate/) | Scoped, logged and revocable access for AI coding agents over MCP to the servers, logs and read-only queries you allow. |
 | [VergApps](https://cloudverg.com/products/vergapps/) | Open-source business apps installed on your own servers, each with single sign-on, a monitor, a certificate and backups. |
 | [VergWatchdog](https://cloudverg.com/products/vergwatchdog/) | Every server decides every 20 seconds how much test, build and deploy work it takes, so live sites stay fast and a stopped runner restarts itself. |
+| [VergGovernor](https://cloudverg.com/products/verggovernor/) | Apps, agents and scripts ask before they spend. Your rules and budgets answer allow, ask or deny with the reason, and say which AI model a kind of work gets. |
 | [VergMail](https://cloudverg.com/products/vergmail/) | Checks a domain's mail setup over DNS and says what to fix: MX, SPF and DMARC, each marked pass, warn or fail. |
 | [VergCache](https://cloudverg.com/products/vergcache/) | Purges Cloudflare's edge cache for a site after a deploy and manages its cache rules, from your own computer with your own token. |
 | [VergPerf](https://cloudverg.com/products/vergperf/) | Measures what a visitor really gets from production with no browser: time to first byte, edge caching, page weight over the wire. |
