@@ -1,6 +1,6 @@
 ## Mark King
 
-Executive and advisor with more than 30 years across business, product, technology, programs, process, security, AI and operations. Previously Google, GE Digital and Senior Vice President, Technology at a listed biopharmaceutical company. Board and advisory. Most recently building live products hands-on at [CloudVerg](https://cloudverg.com/).
+Executive and advisor with more than 30 years across business, product, technology, programs, process, security, AI and operations. Previously Google, GE Digital and Senior Vice President, Technology at a publicly listed company. Board and advisory. Most recently building live products hands-on at [CloudVerg](https://cloudverg.com/).
 
 I still build. Everything below is live, in production, and designed, shipped and operated by me with AI agents as the engineering team.
 
@@ -39,7 +39,7 @@ I still build. Everything below is live, in production, and designed, shipped an
 
 [Verg-GOD](https://cloudverg.com/products/verg-god/) runs on your own computer and does the admin work an AI agent asks for (terminal commands, sudo, SSH, browser sign-ins, desktop clicks) under your rules, with passwords from VergSafe: $12 a computer a month or $120 a year, 14 days free.
 
-**Pricing.** Pick only the products you need. Each is a monthly add-on, from $9 to $49 a month at Starter size, and every product except VergAI comes in the All products bundle: $99 a month at Starter, $349 at Team and $999 at Business. VergMail, VergCache and VergPerf are included with every workspace. See [console pricing](https://cloudverg.com/pricing/console/).
+**Pricing.** Pick only the products you need. Each is a monthly add-on, from $9 to $49 a month at Starter size, and every product except VergAI comes in the All products bundle: $99 a month at Starter, $349 at Team and $999 at Business. Pay yearly and get 2 months free. VergMail, VergCache and VergPerf are included with every workspace. See [console pricing](https://cloudverg.com/pricing/console/).
 
 **Get started.**
 1. [Sign up](https://console.cloudverg.com/signup) and start the 14-day trial. No card needed. After the trial VergMesh and VergVault stay free at a small size: 1 network, 10 nodes, 3 people and 1 vault with 3 repositories.
