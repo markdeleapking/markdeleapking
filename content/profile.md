@@ -27,17 +27,17 @@ A full-time executive or senior leadership role in technology, and selected boar
 Growth and marketing are shown as a discipline (SEO, content, lifecycle email, paid search at CloudVerg); never claim sales, HR, recruiting or communications roles.
 
 ## Short bio (live text: src/site.mjs BIO_SHORT, home hero and LinkedIn opening)
-For more than 30 years I have led technology end to end: product, programs, engineering, IT, security and operations, and I still build. Senior Vice President, Technology at a publicly listed biopharmaceutical company; founded two companies; advised enterprise leaders through my own practice; global engineering organization at GE Digital; engineering productivity for privacy, safety and security at Google; CloudVerg since 2023 with AI agents as the engineering team.
+For more than 30 years I have led technology end to end: product, programs, engineering, IT, security and operations, and I still build. Senior Vice President, Technology at a publicly listed company; founded two companies; advised enterprise leaders through my own practice; global engineering organization at GE Digital; engineering productivity for privacy, safety and security at Google; CloudVerg since 2023 with AI agents as the engineering team.
 
 ## Long bio (2026-11-26: rewritten in src/site.mjs LONG_BIO to lead with cross-functional technology leadership; that is the current text) (about page, LinkedIn About)
-I have spent my career making engineering organizations deliver: first as the founder of a software consultancy, then as the technology head of a clinical-stage biopharmaceutical company, then as a Senior Director at GE Digital leading engineering teams across North America, Europe and Asia, and at Google on engineering productivity for privacy, safety and security.
+I have spent my career making engineering organizations deliver: first as the founder of a software consultancy, then as the technology head of a company that went public in 2009, then as a Senior Director at GE Digital leading engineering teams across North America, Europe and Asia, and at Google on engineering productivity for privacy, safety and security.
 
 In 2023 I went back to building. CloudVerg is my company, and it is also my proof of how software gets built now. I run more than a dozen live products on it: a single sign-on network with an MCP gateway for AI assistants, an AI agent that works in its own sandboxed browser, a multi-tenant cost recovery ERP, a networking and security console, and a group of community sites. CloudVerg is founder-led. The engineering team is a set of AI agents that I direct the way I directed human teams: a written brief for every task, a planner model that reviews what worker models produce, tests and tenant-isolation checks that must pass, small releases with health checks and one-command rollback, and hard spending caps on every model.
 
 That is the work I want to do next at larger scale: lead a platform, reliability, security or AI engineering organization, and help it adopt AI agents in a way that is fast, safe and measurable.
 
 What I bring:
-- Leadership at scale: global teams, budgets, vendor and delivery governance in regulated industries (industrial, life sciences).
+- Leadership at scale: global teams, budgets, vendor and delivery governance for enterprise customers and in audited environments.
 - Hands-on depth today: I write the architecture, review the diffs and carry the pager for everything I run.
 - AI engineering that survives production: agents, MCP, tool calling, cost control, human approval for anything risky, and rules that keep money calculations deterministic.
 - Security and privacy by habit: OIDC and OAuth, passkeys and two-step sign-in, tenant isolation tested on every release, zero-trust access to admin surfaces.
@@ -55,19 +55,19 @@ Software company. I design, build and operate every product and the infrastructu
 ### Google · Senior Engineering Leader (L7), Engineering Productivity for Privacy, Safety and Security · Dec 2022 to Jun 2023
 - Led engineering productivity for privacy, safety and security teams: tooling standards, build health and release discipline for code that handles sensitive user data.
 
-### GE Digital (now part of GE Vernova) · Senior Director, Engineering · Jan 2019 to Dec 2022 · San Ramon, CA
-- Led a global engineering organization delivering digital platforms for industrial customers, with delivery centers in North America, Europe and Asia.
-- Directed the migration of legacy industrial applications to centrally operated cloud platform services, sequencing cutovers around plant operations and outage windows.
+### GE Digital · Senior Director, Engineering · Jan 2019 to Dec 2022 · San Ramon, CA
+- Led a global engineering organization delivering digital platforms for enterprise customers, with delivery centers in North America, Europe and Asia.
+- Directed the migration of legacy applications to centrally operated cloud platform services, sequencing cutovers around customer operations and agreed change windows.
 - Built the SRE and platform engineering functions: shared CI/CD, observability and incident management across product teams.
 - Managed one of the division's larger operating budgets across hosting, cloud and platform operations, and retired overlapping services and tooling.
-- Set delivery governance for regulated industrial customers: validation evidence, traceability and formal change control built into the pipeline.
+- Set delivery governance for customers with strict audit needs: test evidence, traceability and formal change control built into the pipeline.
 - Developed engineering managers and principal engineers through planned rotation and succession.
 
 ### CloudVerg (technology advisory practice) · Senior Leader · 2014 to 2018
 - Founded CloudVerg as a self-funded technology advisory practice: advised enterprise leaders on architecture, delivery and the recovery of troubled programs, until joining GE Digital in January 2019.
 
 ### Agennix (Agennix Incorporated; Agennix AG from 2009) · Senior Vice President, Technology · 2003 to 2014
-- Headed technology and enterprise systems for a clinical-stage biopharmaceutical company, publicly listed from 2009: research, clinical and corporate platforms in a validated, audited environment.
+- Headed technology and enterprise systems for a company that went public in 2009: business applications, data platforms, infrastructure and corporate systems in a controlled, audited environment.
 - Member of the senior leadership team: technology strategy, budgets, risk and compliance, held to board, auditor and regulator scrutiny.
 - Built IT governance, architecture review and vendor management from an early stage.
 
@@ -102,6 +102,7 @@ TypeScript, Node.js, Next.js, React, PostgreSQL, Redis, Kafka, Cloudflare Worker
 - "Your Business Already Lost This Money" https://www.linkedin.com/pulse/your-business-already-lost-money-why-i-built-cost-recovery-mark-king-9fimc/
 
 ## Never write
+- the business domain of an employer or its customers (owner 2026-12-21: power, energy, utilities, industrial, plants, turbines, pharma, clinical, life sciences). Recruiters read it as experience in another field. Say "enterprise customers", "a publicly listed company", "audited environment". Employers, titles, dates and metrics stay.
 - the Google layoff, "position eliminated" or anything about how a role ended (owner 2026-11-26) (these were in old resumes and do not match what is live)
 - any team-size or headcount number for any employer (owner 2026-11-25: no "250", it scares off startups)
 - "14-person contractor portfolio", "6 pilot tenants", "94 percent on time", "AWS, Kubernetes" for CloudVerg
@@ -111,8 +112,8 @@ TypeScript, Node.js, Next.js, React, PostgreSQL, Redis, Kafka, Cloudflare Worker
 
 ## Added 2026-11-29 from the owner's 3,385 resumes (only the base claims repeated in roughly 800 to 1,000 of them)
 - Google: reliability and incident readiness for internal privacy and safety platforms; compliance evidence automation across thousands of services; logging, retention and access-control standards; AI-assisted engineering (LLM code review, test generation) under data governance; launches with regulatory exposure in several jurisdictions; cross-team security engineering, privacy tooling and production operations; mentoring for succession depth.
-- GE Digital: delivery centers run to common standards; data platform modernization (streaming ingestion, time-series storage, analytics); engineering voice in executive forums on privacy and security posture, risk and investment; partner to product and commercial teams; utility and energy customers.
-- Agennix: enterprise applications, infrastructure and data systems for scientific and business teams; validation programs for research and clinical systems; operational readiness gates.
+- GE Digital: delivery centers run to common standards; data platform modernization (streaming ingestion, time-series storage, analytics); engineering voice in executive forums on privacy and security posture, risk and investment; partner to product and commercial teams.
+- Agennix: enterprise applications, infrastructure and data systems for business teams; quality programs for core systems; operational readiness gates.
 - Sceptre: built and trained the engineering team; repeat business on long engagements; known for rescuing stalled programs on fixed commitments.
 - CloudVerg: SRE practice (SLOs, blameless reviews); secure SDLC (threat modeling, dependency scanning, release gates); planning, budgets and vendors; versioned APIs and connectors.
 - Still excluded (owner rules): 250-person and 14-person headcounts, AWS and Kubernetes at CloudVerg, "enterprise tenants", "publicly traded", the patent line until filed, every tailored claim of sales, HR, hardware or other careers.

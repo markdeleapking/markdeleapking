@@ -151,8 +151,8 @@ export function advisory() {
 <section class="wrap block faq" aria-labelledby="faq-h"><h2 id="faq-h">Questions people ask</h2>${faq}</section>
 <section class="wrap block" aria-labelledby="adv-contact-h"><h2 id="adv-contact-h">Start a conversation</h2><p>A short note with the context is plenty. Not sure where the board stands? <a href="/board-readiness/">Take the Board Readiness Score</a>.</p><p class="actions">${btn('/contact/', 'Send a message')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/experience/', 'Read my experience', 'secondary')}${btn('/brief/', 'Executive brief', 'secondary')}${btn('/interview/', 'Questions I am asked', 'secondary')}${btn('/speaking/', 'Speaking and briefings', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</section>`;
   return {
-    path: '/advisory/', title: 'Technology advisor for boards and regulated firms | Mark King',
-    description: 'Technology advisor for boards and regulated companies, including biopharma: executive roles, advisory and board work, how an engagement runs, common questions.',
+    path: '/advisory/', title: 'Technology advisor for boards and leadership teams | Mark King',
+    description: 'Technology advisor for boards and leadership teams: executive roles, advisory and board work, how an engagement runs, common questions.',
     current: '/advisory/', og: 'og/advisory.png', body,
     ld: [breadcrumbLd([['Home', '/'], ['Working with me', '/advisory/']]), {
       '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -363,7 +363,7 @@ export function topicsIndex() {
 ${head('Topics', 'Topics', lede)}
 <div class="wrap block"><h2 class="grp">Pick a subject</h2><ul class="cards cards-3">${cards}</ul>
 <p class="actions">${btn('/writing/', 'All writing', 'secondary')}${btn('/work/', 'Case studies', 'secondary')}${btn('/experience/', 'Experience', 'secondary')}</p></div>`;
-  const desc = 'Mark King by subject: AI agents, security and identity, reliability and releases, regulated industries, and technology leadership and governance.';
+  const desc = 'Mark King by subject: AI agents, security and identity, reliability and releases, governance and audit, and technology leadership and governance.';
   return {
     path: '/topics/', title: 'Topics: AI, security, reliability and leadership | Mark King', description: desc, current: '/writing/', og: 'og/topics.png', body,
     ld: [

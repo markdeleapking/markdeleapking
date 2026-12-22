@@ -10,10 +10,10 @@ export const ROLEFIT = {
       links: [['/writing/first-90-days/', 'The first 90 days'], ['/leadership/', 'How I lead'], ['/experience/', 'Experience']],
     },
     {
-      id: 'cio', ask: 'Which systems the company runs on, what is regulated or audited, and what people complain about today.', h: 'CIO, IT and enterprise systems', fit: 'A company that runs on enterprise systems and has to prove it, including regulated and listed companies.',
-      did: ['Ran research, clinical and corporate systems in a validated, audited environment for eleven years.', 'Kept audit readiness at 100 percent while the data grew threefold.'],
+      id: 'cio', ask: 'Which systems the company runs on, what is audited, and what people complain about today.', h: 'CIO, IT and enterprise systems', fit: 'A company that runs on enterprise systems and has to prove it, including listed companies.',
+      did: ['Ran enterprise systems in a controlled, audited environment for eleven years.', 'Kept audit readiness at 100 percent while the data grew threefold.'],
       first: 'Meet finance and the heads of the largest functions, read the contracts and the incident history, and fix what people complain about before starting anything new.',
-      links: [['/writing/regulated-technology/', 'Technology in a regulated company'], ['/experience/#agennix', 'Agennix'], ['/brief/', 'Executive brief']],
+      links: [['/writing/regulated-technology/', 'Technology in an audited company'], ['/experience/#agennix', 'Agennix'], ['/brief/', 'Executive brief']],
     },
     {
       id: 'security', ask: 'What keeps happening again, which audits or customers you answer to, and who owns security now.', h: 'Security, reliability and operations', fit: 'A team that wants fewer repeat incidents and a security program people will actually keep.',
@@ -29,15 +29,15 @@ export const ROLEFIT = {
     },
     {
       id: 'product', ask: 'The product, who it serves, the date it has to land and what has slipped so far.', h: 'Product and program leadership', fit: 'Platform, security and AI products, and programs that have to land on a date.',
-      did: ['Took products from idea to live checkout, including pricing, search and lifecycle email.', 'Recovered stalled programs for enterprise leaders, and ran delivery governance for regulated customers.'],
+      did: ['Took products from idea to live checkout, including pricing, search and lifecycle email.', 'Recovered stalled programs for enterprise leaders, and ran delivery governance for audited customers.'],
       first: 'Write down what the product is for and who it serves, name the one number that shows it worked, and cut the list until the team can finish it.',
       links: [['/writing/program-recovery/', 'Getting a program back on track'], ['/work/', 'Case studies'], ['/range/', 'Range of work']],
     },
     {
       id: 'platform', ask: 'How often you release, where releases wait, and the size of the platform team.', h: 'Engineering leadership for platform and infrastructure', fit: 'Teams that need faster, safer releases and a platform other engineers want to use.',
-      did: ['At GE Digital, lead time for changes fell by 52 percent, and legacy industrial applications moved to cloud platform services around plant outage windows.', 'Led engineering productivity for privacy, safety and security teams at Google.'],
+      did: ['At GE Digital, lead time for changes fell by 52 percent, and legacy applications moved to cloud platform services without stopping customer operations.', 'Led engineering productivity for privacy, safety and security teams at Google.'],
       first: 'Sit with the engineers closest to production, find where releases wait, and shrink the size of each change before anything else.',
-      links: [['/writing/small-releases/', 'Small releases'], ['/writing/industrial-cloud-migration/', 'Industrial cloud migration'], ['/experience/#google', 'Google']],
+      links: [['/writing/small-releases/', 'Small releases'], ['/writing/legacy-cloud-migration/', 'Legacy cloud migration'], ['/experience/#google', 'Google']],
     },
     {
       id: 'board', ask: 'The seat, what the board wants covered, and how often it meets.', h: 'Board and advisory board seats', fit: 'A board that wants technology, cyber risk and AI covered by someone who has answered to a board.',

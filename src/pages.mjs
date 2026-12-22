@@ -296,7 +296,7 @@ export function about() {
 <section class="wrap block"><h2>Recent work</h2><p>Most recently I have been building products hands-on at <a href="${SITE.company}">CloudVerg</a>, the software company behind the products in the <a href="/work/">case studies</a>.</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</section>`;
   return {
     path: '/about/', title: 'About Mark DeLeap King | Executive and technology advisor',
-    description: 'About Mark DeLeap King, also known as Mark King: more than 30 years of technology leadership at a listed biopharmaceutical company, GE Digital and Google.',
+    description: 'About Mark DeLeap King, also known as Mark King: more than 30 years of technology leadership at a publicly listed company, GE Digital and Google.',
     current: '/about/', og: 'og/about.png', body,
     ld: [profilePageLd(`${SITE.url}/about/`, 'About Mark DeLeap King', LONG_BIO[0]), breadcrumbLd([['Home', '/'], ['About', '/about/']])],
   };

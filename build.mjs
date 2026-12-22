@@ -282,7 +282,7 @@ writeFileSync(join(OUT, 'agents.md'), `# Mark King - ${SITE.url}
 > Executive and advisor with more than 30 years across business, product, technology, programs, process, security, AI and operations, open to roles in any US city or remote.
 
 ## What this site is
-Mark King's own site: experience that goes back to Google, GE Digital and a publicly listed biopharmaceutical company, what he can help with, selected work with live proof, and how to get in touch. The proof feed lists shipped items, each linking to a page that answers.
+Mark King's own site: experience that goes back to Google, GE Digital and a publicly listed company, what he can help with, selected work with live proof, and how to get in touch. The proof feed lists shipped items, each linking to a page that answers.
 
 ## What an agent can do here
 - Read the profile, experience and areas of help in /llms.txt.

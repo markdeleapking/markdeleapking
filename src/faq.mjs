@@ -13,7 +13,7 @@ export const FAQ = {
       'I am based in the United States and work on-site, hybrid or remote, for roles anywhere in the country.',
     ], [['/contact/', 'Contact']]],
     ['How much experience does he have?', [
-      'More than 30 years. I was Senior Vice President, Technology at a publicly listed biopharmaceutical company, on the senior leadership team and answering to the board, the auditors and the regulators. I led a global engineering organization at GE Digital, building the SRE and platform functions with the engineering teams there, and engineering productivity for privacy, safety and security teams at Google.',
+      'More than 30 years. I was Senior Vice President, Technology at a publicly listed company, on the senior leadership team and answering to the board, the auditors and the regulators. I led a global engineering organization at GE Digital, building the SRE and platform functions with the engineering teams there, and engineering productivity for privacy, safety and security teams at Google.',
     ], [['/experience/', 'Every role in detail'], ['/resume/', 'Resume']]],
     ['What has he built?', [
       'Two companies. Sceptre, a software consultancy that delivered custom enterprise systems and ran profitably for seven years, and CloudVerg, founded in 2014. CloudVerg is founder-led.',

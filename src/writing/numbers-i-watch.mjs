@@ -19,7 +19,7 @@ export default {
       h: 'Why a short list',
       blocks: [
         { p: `A CEO or a board member rarely has time to read an engineering report, and doesn't need to. They need a way to tell whether the organization is getting faster and safer, or slower and riskier, and whether anyone would notice if it were.` },
-        { p: `I've led engineering at Google, at GE Digital, at a clinical-stage biopharmaceutical company and now at CloudVerg, and I came back to the same short list in each. It has seven groups: delivery, reliability, security hygiene, quality, compliance, cost and people. For each I ask what it tells me, how I can measure it simply and how it goes wrong.` },
+        { p: `I've led engineering at Google, at GE Digital, at a publicly listed company and now at CloudVerg, and I came back to the same short list in each. It has seven groups: delivery, reliability, security hygiene, quality, compliance, cost and people. For each I ask what it tells me, how I can measure it simply and how it goes wrong.` },
       ],
     },
     {
@@ -61,9 +61,9 @@ export default {
     {
       h: 'Compliance: readiness you keep, not readiness you prepare',
       blocks: [
-        { p: `In a regulated company the question is whether the systems would pass an inspection tomorrow. Of the systems in scope, what share have current validation, change records, access reviews and tested recovery on the day you check?` },
+        { p: `In an audited company the question is whether the systems would pass an audit tomorrow. Of the systems in scope, what share have current test evidence, change records, access reviews and tested recovery on the day you check?` },
         { p: `Pick a few systems each month at random, ask for the evidence an auditor would ask for and time how long it takes to produce. If it takes days of scrambling, the readiness is a project, and projects end.` },
-        { p: `At Agennix, systems kept 100 percent audit readiness across inspections while study data volume grew threefold. Change control and documentation were part of ordinary work, so there was nothing to assemble at the end.` },
+        { p: `At Agennix, systems kept 100 percent audit readiness across inspections while data volume grew threefold. Change control and documentation were part of ordinary work, so there was nothing to assemble at the end.` },
         { p: `The trap is the pre-audit sprint. A number that jumps to green two weeks before an inspection and sags afterward tells you the work is staged. Measure on a random day and publish the low point.` },
       ],
     },

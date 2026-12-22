@@ -3,7 +3,7 @@ export const SITE = {
   url: 'https://markdeleapking.com',
   name: 'Mark King',
   fullName: 'Mark DeLeap King', // legal full name; the book is published under it
-  titleLine: 'Executive and advisor with more than 30 years across business, product, technology, programs, process, security, AI and operations. Previously Google, GE Digital and Senior Vice President, Technology at a listed biopharmaceutical company. Board and advisory.',
+  titleLine: 'Executive and advisor with more than 30 years across business, product, technology, programs, process, security, AI and operations. Previously Google, GE Digital and Senior Vice President, Technology at a publicly listed company. Board and advisory.',
   jobTitle: 'Executive and advisor',
   location: 'United States',
   linkedin: 'https://www.linkedin.com/in/markdeleap/',
@@ -23,10 +23,10 @@ export const SITE = {
   phone: '(408) 444-5708', // printed on the resume PDF only
 };
 
-export const BIO_SHORT = "For more than 30 years I've led across business, product, technology, programs, process and security for the people who depend on it. I was Senior Vice President, Technology at a publicly listed biopharmaceutical company, on the senior leadership team and answering to the board, the auditors and the regulators. I led a global engineering organization at GE Digital and engineering productivity for privacy, safety and security teams at Google. Most recently I've been building live software products hands-on with AI agents as the engineering team, which keeps my judgement current on what AI can and cannot do safely.";
+export const BIO_SHORT = "For more than 30 years I've led across business, product, technology, programs, process and security for the people who depend on it. I was Senior Vice President, Technology at a publicly listed company, on the senior leadership team and answering to the board, the auditors and the regulators. I led a global engineering organization at GE Digital and engineering productivity for privacy, safety and security teams at Google. Most recently I've been building live software products hands-on with AI agents as the engineering team, which keeps my judgement current on what AI can and cannot do safely.";
 
 export const LONG_BIO = [
-  "I've spent more than 30 years leading technology for the people who depend on it. As Senior Vice President, Technology, I was part of the senior leadership team of a clinical-stage biopharmaceutical company, publicly listed from 2009, where our technology budgets, risks and compliance answered to the board, auditors and regulators. At GE Digital (now part of GE Vernova) I led a global engineering organization through cloud migration programs for industrial customers, along with the budget and delivery governance that came with them. At Google I worked on engineering productivity for the teams protecting privacy, safety and security.",
+  "I've spent more than 30 years leading technology for the people who depend on it. As Senior Vice President, Technology, I was part of the senior leadership team of a company that went public in 2009, where our technology budgets, risks and compliance answered to the board, auditors and regulators. At GE Digital I led a global engineering organization through cloud migration programs for enterprise customers, along with the budget and delivery governance that came with them. At Google I worked on engineering productivity for the teams protecting privacy, safety and security.",
   "I started CloudVerg in 2014 as a self-funded advisory practice, helping enterprise leaders with architecture and with programs that had gone off track. In 2023 I returned to CloudVerg to build its products. Today it runs more than a dozen live products, among them the Verg console for networking, security, monitoring and compliance evidence, ERPSav for cost recovery, Coprsetr for compliance and trust, and OneLifeVibe with PersonalAgent. I take each one from the first idea to a live product with checkout and support, and I work with AI agents the way I worked with my teams. Every task gets a clear brief, and what comes back gets a careful review. Tests have to pass, releases are small and easy to roll back, and every model has a firm budget.",
   "I work with companies and boards in three ways: as an executive, as an advisor on a focused question, and as an independent voice on technology, cyber risk and AI. The executive roles I take on lead technology, product and programs, security and operations, or AI, at startups, growth companies and enterprises. In each of them a big part of the job is helping a team bring in AI quickly and safely, in a way everyone can measure.",
 ];
@@ -86,15 +86,15 @@ export const EXPERIENCE = [
 ],
   },
   {
-    org: 'GE Digital (now part of GE Vernova)', role: 'Senior Director, Engineering', dates: 'Jan 2019 to Dec 2022', place: '',
+    org: 'GE Digital', role: 'Senior Director, Engineering', dates: 'Jan 2019 to Dec 2022', place: '',
     line: 'Led a global engineering organization across North America, Europe and Asia.',
     bullets: [
       'Cut repeat incidents of the same class by 45 percent, customer-impacting outages by 38 percent and lead time for changes by 52 percent; release predictability reached 92 percent.',
-      'Led a global engineering organization delivering digital platforms for industrial customers, with delivery centers in North America, Europe and Asia. GE Digital\'s grid software served more than 40 percent of the world\'s transmission utilities, and its manufacturing software ran in about 20,000 plants.',
-      'Directed the migration of legacy industrial applications to centrally operated cloud platform services, sequencing cutovers around plant operations and outage windows.',
+      'Led a global engineering organization delivering digital platforms for enterprise customers, with delivery centers in North America, Europe and Asia.',
+      'Directed the migration of legacy applications to centrally operated cloud platform services, sequencing cutovers around customer operations and agreed change windows.',
       'Built the SRE and platform engineering functions: shared CI/CD, observability and incident management across product teams.',
       "Managed one of the division's larger operating budgets across hosting, cloud and platform operations, and retired overlapping services and tooling.",
-      'Set delivery governance for regulated industrial customers: validation evidence, traceability and formal change control built into the pipeline.',
+      'Set delivery governance for customers with strict audit needs: test evidence, traceability and formal change control built into the pipeline.',
       'Developed engineering managers and principal engineers through planned rotation and succession.',
     ],
   },
@@ -105,10 +105,10 @@ export const EXPERIENCE = [
   },
   {
     org: 'Agennix (Agennix Incorporated; Agennix AG from 2009)', role: 'Senior Vice President, Technology', dates: '2003 to 2014', place: '',
-    line: 'Headed technology and enterprise systems for a clinical-stage biopharmaceutical company, publicly listed from 2009.',
+    line: 'Headed technology and enterprise systems for a company that went public in 2009.',
     bullets: [
-      'Kept 100 percent audit readiness across inspections through threefold growth in study data; release predictability improved 36 percent and operating costs fell 19 percent.',
-      "Headed technology and enterprise systems for a clinical-stage biopharmaceutical company, publicly listed from 2009: research, clinical and corporate platforms in a validated, audited environment, supporting a 742-patient global phase III trial across more than 160 sites.",
+      'Kept 100 percent audit readiness across inspections through threefold growth in data; release predictability improved 36 percent and operating costs fell 19 percent.',
+      "Headed technology and enterprise systems for a company that went public in 2009: business applications, data platforms, infrastructure and corporate systems in a controlled, audited environment.",
       'Member of the senior leadership team, responsible for technology strategy, budgets, risk and compliance under board, auditor and regulator scrutiny.',
       'Built IT governance, architecture review and vendor management from an early stage.',
     ],

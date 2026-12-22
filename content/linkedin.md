@@ -3,7 +3,7 @@
 ## Current state (applied 2026-11-29 in Chrome)
 - Headline: Technology executive, 30+ years across product, programs, engineering, IT, security, AI and operations | Founder, CloudVerg | ex-Google, ex-GE Digital, ex-SVP Technology | Board and advisory
 - LinkedIn's current layout offers no About section (not in Add section or Edit intro), so positioning lives in the headline and role descriptions.
-- Roles rewritten to match markdeleapking.com/experience/: CloudVerg 2023 (no "returned full time", offline backups, 70 percent AI spend), Google (7 bullets from the base resume claims), GE Digital (sourced scale: grid software at 40%+ of transmission and ~30% of distribution utilities, ~20,000 plants, GE Reports March 2022), CloudVerg 2014-2018 (advisory practice, no "returned full time"), Agennix (742-patient phase III across 160+ sites, Agennix March 2011). Sceptre Jan 1996 to Jan 2003 already present.
+- Roles rewritten to match markdeleapking.com/experience/: CloudVerg 2023 (no "returned full time", offline backups, 70 percent AI spend), Google (7 bullets from the base resume claims), GE Digital, CloudVerg 2014-2018 (advisory practice, no "returned full time"), Agennix. Sceptre Jan 1996 to Jan 2003 already present.
 - Every role location is now "United States" (Wyoming for CloudVerg 2023, a state); no cities. Name stays Mark King.
 - Old posts (Nov 2026) still contain "I am looking for my next engineering leadership role" and the $370/$100 AI bill line; not edited.
 - Everything below is the earlier record, kept for history.
@@ -18,7 +18,7 @@ Technology executive, 20+ years: product, programs, engineering, IT, security, S
 About, replace the first two paragraphs with:
 For more than 20 years I have led technology end to end: product, programs, engineering, IT, security and operations. And I still build.
 
-As Senior Vice President, Technology I sat on the senior leadership team of a clinical-stage biopharmaceutical company, publicly listed from 2009, where technology budgets, risk and compliance were held to board, auditor and regulator scrutiny. At GE Digital (now part of GE Vernova) I ran a global engineering organization, its cloud migration programs, its budget and its delivery governance. At Google I worked on engineering productivity for privacy, safety and security. I founded CloudVerg in 2014 as a self-funded advisory practice for enterprise leaders.
+As Senior Vice President, Technology I sat on the senior leadership team of a company that went public in 2009, where technology budgets, risk and compliance were held to board, auditor and regulator scrutiny. At GE Digital I ran a global engineering organization, its cloud migration programs, its budget and its delivery governance. At Google I worked on engineering productivity for privacy, safety and security. I founded CloudVerg in 2014 as a self-funded advisory practice for enterprise leaders.
 
 What I bring, add as first bullet:
 • Executive, board and advisory: strategy, budgets and capital allocation, with risk and investment cases put plainly to executives, boards and auditors
@@ -35,7 +35,7 @@ Technology leader: product, programs, engineering, IT, security, SRE, AI and ope
 ## About (2026-11-26, cross-functional)
 I have led technology end to end: product, programs, engineering, IT, security and operations. And I still build.
 
-At GE Digital (now part of GE Vernova) I ran a global engineering organization, its cloud migration programs, its budget and its delivery governance for regulated industrial customers. At Google I worked on engineering productivity for privacy, safety and security. Earlier I headed technology and enterprise systems for a clinical-stage biopharmaceutical company, including IT governance, architecture review and vendor management.
+At GE Digital I ran a global engineering organization, its cloud migration programs, its budget and its delivery governance for customers with strict audit needs. At Google I worked on engineering productivity for privacy, safety and security. Earlier I headed technology and enterprise systems for a publicly listed company, including IT governance, architecture review and vendor management.
 
 I founded CloudVerg in 2014 and returned to it full time in 2023. There I take products from idea to live checkout: product and pricing, programs and delivery, platform and security, growth and customer support. Live today:
 • Verg: networking, security, monitoring and compliance evidence in one console
@@ -82,9 +82,9 @@ Start here: https://cloudverg.com/pricing/console/
 ## Experience (titles and dates as shown)
 1. Senior Leader, CloudVerg (company page with logo), Full-time, Jul 2023 to Present. Description opens "Returned full time to the company I founded in 2014. CloudVerg is founder-led: ..." then the same four bullets as the resume (portfolio with Verg first; AI-native team; platform and pager with the 70 percent line; security and money paths) and "Products and case studies: https://markdeleapking.com/work/".
 2. Senior Engineering Leader (L7), Engineering Productivity for Privacy, Safety and Security, Google, Dec 2022 to Jun 2023. One bullet: "Led engineering productivity for privacy, safety and security teams: tooling standards, build health and release discipline for code that handles sensitive user data." (owner 2026-11-26: never mention the layoff)
-3. Senior Director, Engineering, GE Digital (now part of GE Vernova), GE, Jan 2019 to Dec 2022. Lead line plus five bullets (cloud migration, SRE and platform functions, budget, delivery governance, developing managers).
+3. Senior Director, Engineering, GE Digital, GE, Jan 2019 to Dec 2022. Lead line plus five bullets (cloud migration, SRE and platform functions, budget, delivery governance, developing managers).
 4. Senior Leader, CloudVerg, Apr 2014 to Dec 2018. "Founded CloudVerg in 2014. Architecture, delivery leadership and program recovery for enterprise clients, until I joined GE Digital in 2019. I returned to CloudVerg full time in 2023."
-5. Senior Vice President, Technology, Agennix AG Life Sciences, Jan 2003 to Jan 2014. Two bullets; first says "clinical-stage biopharmaceutical company (Agennix Incorporated; Agennix AG, publicly listed, from 2009)". Owner to confirm employing entity and end date.
+5. Senior Vice President, Technology, Agennix AG Life Sciences, Jan 2003 to Jan 2014. Two bullets. Owner to confirm employing entity and end date.
 6. Founder and Principal, Sceptre Pvt. Ltd, Jan 1996 to Jan 2003. One line: founded and ran a software consultancy.
 
 ## Other

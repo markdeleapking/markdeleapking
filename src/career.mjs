@@ -79,34 +79,34 @@ export const ROLES = [
     skills: ['Engineering productivity', 'Build and release engineering', 'Privacy and security engineering', 'Developer experience'],
   },
   {
-    id: 'ge-digital', org: 'GE Digital (now part of GE Vernova)', role: 'Senior Director, Engineering', dates: 'Jan 2019 to Dec 2022', sector: 'Industrial software for utility, energy and industrial customers',
-    summary: 'I led a global engineering organization building digital platforms for industrial customers, with delivery centers in North America, Europe and Asia. A big part of those years was moving legacy industrial applications onto cloud platform services.',
+    id: 'ge-digital', org: 'GE Digital', role: 'Senior Director, Engineering', dates: 'Jan 2019 to Dec 2022', sector: 'Enterprise software and cloud platforms',
+    summary: 'I led a global engineering organization building digital platforms for enterprise customers, with delivery centers in North America, Europe and Asia. A big part of those years was moving legacy applications onto cloud platform services.',
     context: [
-      "Industrial software sits right next to physical plants. Pick the wrong hour for a cutover and a production line can stop. Many of these customers also work under formal validation and change control, so a migration is an operations and trust problem as much as an engineering one.",
+      "Customers ran their daily operations on this software. Pick the wrong hour for a cutover and their work stops. Many of them also have formal change control, so a migration is an operations and trust problem as much as an engineering one.",
       'Our teams were spread over three continents, which meant we leaned hard on written standards and shared platforms. A team in one time zone had to be able to pick up where another had stopped.',
-      "The scale was large. GE Digital's grid software served more than 40 percent of the world's transmission utilities and about 30 percent of its distribution utilities, and its manufacturing software ran in about 20,000 plants (GE Reports, March 2022).",
+      "The scale was large: many products, customers around the world, and software that had to stay up while it was being changed.",
     ],
     mandate: [
-      'Lead the engineering organization and what it delivered to industrial customers.',
-      'Move legacy industrial applications onto centrally run cloud platform services.',
+      'Lead the engineering organization and what it delivered to enterprise customers.',
+      'Move legacy applications onto centrally run cloud platform services.',
       'Build platform and reliability functions that every product team could share.',
       'Own a large operating budget across hosting, cloud and platform operations.',
     ],
     did: [
       ['By the numbers.', 'Repeat incidents of the same class fell by 45 percent, customer-impacting outages by 38 percent and production defects by 34 percent. Lead time for changes dropped by 52 percent, deployment risk and cycle time by 45 percent, and release predictability reached 92 percent across the portfolio. Overdue critical and high vulnerabilities fell by 51 percent and high-risk configuration findings by 44 percent, and succession planning produced ready-now successors for 85 percent of critical positions.'],
-      ['Directed the cloud migration.', 'We planned each cutover around plant operations and outage windows, so customers kept running while their applications moved.'],
+      ['Directed the cloud migration.', 'We planned each cutover around customer operations and agreed change windows, so customers kept running while their applications moved.'],
       ['Built the SRE and platform engineering functions.', 'Shared CI/CD, observability and incident management, so product teams stopped building their own versions of each.'],
       ["Ran one of the division's larger operating budgets.", 'It covered hosting, cloud and platform operations, and along the way we retired services and tools that overlapped.'],
-      ['Set delivery governance for regulated customers.', 'Validation evidence, traceability and formal change control were built into the pipeline, instead of being pulled together by hand at the end.'],
+      ['Set delivery governance for audited customers.', 'Test evidence, traceability and formal change control were built into the pipeline, instead of being pulled together by hand at the end.'],
       ['Grew the next layer of leaders.', 'Engineering managers and principal engineers developed through planned rotation and succession.'],
       ['Ran delivery centers as one organization.', 'North America, Europe and Asia worked to common standards with shared accountability, so work could move between time zones.'],
-      ['Modernized the data platform.', 'Streaming ingestion, time-series storage and analytics services for data-heavy industrial workloads.'],
+      ['Modernized the data platform.', 'Streaming ingestion, storage and analytics services for data-heavy workloads.'],
       ['Spoke for engineering at the executive table.', 'Represented engineering in executive forums on privacy and security posture, risk and investment priorities.'],
       ['Worked closely with product and commercial teams.', 'On strategy, roadmap commitments and escalations from strategic customers.'],
     ],
     learned: [
       "Engineers will put up with change control that happens while they work. If it shows up as a form at the end, they'll find a way around it. So I put governance in the pipeline.",
-      "I also learned that a migration plan is mostly a calendar of other people's constraints. The plant schedule picks the cutover date, and the engineering backlog has to fit around it.",
+      "I also learned that a migration plan is mostly a calendar of other people's constraints. The customer's calendar picks the cutover date, and the engineering backlog has to fit around it.",
     ],
     skills: ['Engineering leadership', 'Cloud migration', 'SRE and platform engineering', 'Budget ownership', 'Delivery governance', 'Global teams', 'Leadership development'],
   },
@@ -131,32 +131,32 @@ export const ROLES = [
     skills: ['Technology advisory', 'Architecture review', 'Program recovery', 'Vendor accountability', 'Executive communication'],
   },
   {
-    id: 'agennix', org: 'Agennix (Agennix Incorporated; Agennix AG from 2009)', role: 'Senior Vice President, Technology', dates: '2003 to 2014', sector: 'Clinical-stage biopharmaceutical, publicly listed from 2009',
-    summary: 'I headed technology and enterprise systems for a clinical-stage biopharmaceutical company and sat on its senior leadership team. Our technology budgets, risks and compliance answered to the board, the auditors and the regulators.',
+    id: 'agennix', org: 'Agennix (Agennix Incorporated; Agennix AG from 2009)', role: 'Senior Vice President, Technology', dates: '2003 to 2014', sector: 'Enterprise technology, publicly listed from 2009',
+    summary: 'I headed technology and enterprise systems for the company and sat on its senior leadership team. Our technology budgets, risks and compliance answered to the board, the auditors and the regulators.',
     context: [
-      "A clinical-stage biopharmaceutical company depends on the integrity of its data. Research and clinical systems have to be validated and every change written down, and a record has to hold up to an inspector years after it was created.",
+      "The company depended on the integrity of its data. Systems had to be tested and every change written down, and a record had to hold up to an auditor years after it was created.",
       'Once the company was publicly listed in 2009, the corporate and financial systems had a second audience. A listed company is expected to have clear controls and to report clearly to its board.',
-      'Agennix had offices in Germany and the United States and was listed on the Frankfurt Stock Exchange. Its lead program, talactoferrin, ran FORTIS-M, a 742-patient global phase III trial in non-small cell lung cancer across more than 160 sites (Agennix, March 2011).',
+      'Agennix had offices in Germany and the United States and was listed on the Frankfurt Stock Exchange, so the systems had to serve teams on two continents.',
     ],
     mandate: [
-      'Head technology and enterprise systems across research, clinical and corporate platforms.',
+      'Head technology and enterprise systems across business applications, data platforms, infrastructure and corporate systems.',
       'Help set technology strategy, budgets, risk and compliance as part of the senior leadership team.',
       'Build IT governance, architecture review and vendor management while the company was still early.',
     ],
     did: [
-      ['By the numbers.', 'Systems kept 100 percent audit readiness across inspections while study data volume grew threefold. Release predictability improved by 36 percent, post-release issues fell by 24 percent and data retrieval for researchers got 34 percent faster. Operating costs came down by 19 percent, close preparation effort by 26 percent, and a multi-year ERP transformation hit 92 percent of its milestones on time.'],
-      ['Ran research, clinical and corporate platforms.', 'All of it in a validated, audited environment, where change control and documentation were part of the everyday work.'],
+      ['By the numbers.', 'Systems kept 100 percent audit readiness across inspections while data volume grew threefold. Release predictability improved by 36 percent, post-release issues fell by 24 percent and data retrieval for users got 34 percent faster. Operating costs came down by 19 percent, close preparation effort by 26 percent, and a multi-year ERP transformation hit 92 percent of its milestones on time.'],
+      ['Ran the enterprise platforms.', 'All of it in a controlled, audited environment, where change control and documentation were part of the everyday work.'],
       ['Took a seat at the leadership table.', 'I set technology strategy, budgets and risk with the rest of the senior team and answered for them to the board, the auditors and the regulators.'],
       ['Built governance early.', 'IT governance, architecture review and vendor management, set up while the company was small so they could grow with it.'],
-      ['Balanced science and business.', 'Led enterprise applications, infrastructure and data systems for scientific and business teams whose timelines and risk profiles often competed.'],
-      ['Directed validation programs.', 'Research and clinical systems were validated with business, quality and technology people working to shared milestones.'],
-      ['Made readiness a gate.', 'No research or clinical system went live without tested recovery, support procedures and monitoring in place.'],
+      ['Balanced competing priorities.', 'Led enterprise applications, infrastructure and data systems for teams whose timelines and risk profiles often competed.'],
+      ['Directed quality programs.', 'Core systems were tested and signed off with business, quality and technology people working to shared milestones.'],
+      ['Made readiness a gate.', 'No core system went live without tested recovery, support procedures and monitoring in place.'],
     ],
     learned: [
       "Boards and auditors rarely want more detail. They want to hear the risk and what we're doing about it, and they don't want to be surprised later.",
-      "And compliance costs far less when it's designed in from the start. Adding validation to a system built without it is slow and expensive.",
+      "And compliance costs far less when it's designed in from the start. Adding controls to a system built without them is slow and expensive.",
     ],
-    skills: ['Executive leadership', 'Enterprise systems', 'Validated environments', 'Risk and compliance', 'Board and auditor reporting', 'Vendor management', 'IT governance'],
+    skills: ['Executive leadership', 'Enterprise systems', 'Audited environments', 'Risk and compliance', 'Board and auditor reporting', 'Vendor management', 'IT governance'],
   },
   {
     id: 'sceptre', org: 'Sceptre Pvt. Ltd.', role: 'Founder and Principal', dates: '1996 to 2003', sector: 'Software consultancy',
@@ -185,7 +185,7 @@ export const ROLES = [
 
 export const LEADERSHIP = {
   intro: [
-    "I've written down how I lead, so that a new colleague, a CEO or a board knows what to expect before we start. It draws on more than 30 years in very different places: a listed biopharmaceutical company, a global industrial engineering organization, Google, two companies of my own, and now a team of AI agents.",
+    "I've written down how I lead, so that a new colleague, a CEO or a board knows what to expect before we start. It draws on more than 30 years in very different places: a publicly listed company, a global engineering organization, Google, two companies of my own, and now a team of AI agents.",
     "I judge myself by how well the people around me do. Most of my job is making the goal clear, getting obstacles out of the way and keeping our promises to customers. When something goes wrong, I answer for it first.",
   ],
   sections: [
@@ -321,7 +321,7 @@ export const ADVISORY = {
     ['What kind of executive role fits you best?', "An executive or senior leadership role in technology. That could be technology leadership, product and programs, security and operations, AI, or engineering leadership. The size of the company matters less to me than whether technology is central to how it serves its customers."],
     ['Where are you based?', 'In the United States. I work on-site, hybrid or remote.'],
     ['Do you still write code?', 'I review code and architecture every day, and I still build. In an executive role I spend my time where it helps the team most, which usually means clarity, standards and decisions.'],
-    ['Which industries do you know?', 'Life sciences and biopharmaceuticals, industrial software, large technology companies and software as a service. I also know the regulated side that comes with them: validation, audits, formal change control and the scrutiny a listed company is under.'],
+    ['Do you work in one industry?', 'No. My work is leading technology, engineering, product and programs, and it carries across industries. I have done it in large technology companies, enterprise software, a publicly listed company and companies of my own, including the audits, formal change control and board scrutiny that come with them.'],
     ['Have you worked with a board?', "Yes. As SVP, Technology I was on the senior leadership team of a publicly listed company and answered to its board, its auditors and its regulators. I take on board and advisory board roles where technology, security and AI matter to the business."],
     ["What don't you take on?", "Work outside technology, product, security and AI, and anything I couldn't do well. If something isn't a fit, I'll say so early."],
     ['How do we start?', 'Send a short note with some context through the contact form or on LinkedIn.'],
@@ -342,25 +342,25 @@ export const NOW = {
 };
 
 // Short byline for the author box on essays and case studies (the full bio stays on /about/ and /resume/).
-export const BYLINE = 'Mark King is an executive and advisor with more than 30 years across business, product, technology, programs, process and security. He was Senior Vice President, Technology at a publicly listed biopharmaceutical company, led a global engineering organization at GE Digital and engineering productivity for privacy, safety and security teams at Google, and most recently built live software products with AI agents at CloudVerg.';
+export const BYLINE = 'Mark King is an executive and advisor with more than 30 years across business, product, technology, programs, process and security. He was Senior Vice President, Technology at a publicly listed company, led a global engineering organization at GE Digital and engineering productivity for privacy, safety and security teams at Google, and most recently built live software products with AI agents at CloudVerg.';
 
 // One-page executive brief for search firms, boards and hiring leaders (web page and PDF).
 export const BRIEF = {
   lede: 'A one-page summary for search firms, nominating committees and hiring leaders.',
-  bio: 'Mark King has led technology for more than 30 years. As Senior Vice President, Technology at Agennix, a clinical-stage biopharmaceutical company publicly listed from 2009, he sat on the senior leadership team and answered for technology budgets, risk and compliance to the board, the auditors and the regulators. At GE Digital (now part of GE Vernova) he led a global engineering organization with delivery centers in North America, Europe and Asia, directed the migration of legacy industrial applications to cloud platform services and built its SRE and platform engineering functions. At Google he led engineering productivity for privacy, safety and security teams. Earlier he built and ran Sceptre, a software consultancy, profitably for seven years, and most recently he has been building live software products with AI agents as the engineering team.',
+  bio: 'Mark King has led technology for more than 30 years. As Senior Vice President, Technology at Agennix, publicly listed from 2009, he sat on the senior leadership team and answered for technology budgets, risk and compliance to the board, the auditors and the regulators. At GE Digital he led a global engineering organization with delivery centers in North America, Europe and Asia, directed the migration of legacy applications to cloud platform services and built its SRE and platform engineering functions. At Google he led engineering productivity for privacy, safety and security teams. Earlier he built and ran Sceptre, a software consultancy, profitably for seven years, and most recently he has been building live software products with AI agents as the engineering team.',
   scope: [
     ['CloudVerg', 'Senior Leader', 'Jul 2023 to present', 'More than a dozen live products, platform, security, payments and AI operations. AI spend cut by more than 70 percent with no feature switched off.'],
     ['Google', 'Senior Engineering Leader (L7)', 'Dec 2022 to Jun 2023', 'Engineering productivity and reliability for privacy, safety and security teams; change failure rates down 35 percent.'],
-    ['GE Digital (now part of GE Vernova)', 'Senior Director, Engineering', 'Jan 2019 to Dec 2022', 'Grid software used by over 40 percent of transmission utilities; repeat incidents down 45 percent. Global engineering organization, cloud migration around plant outage windows, SRE and platform functions, a large operating budget, delivery governance for regulated customers.'],
+    ['GE Digital', 'Senior Director, Engineering', 'Jan 2019 to Dec 2022', 'Repeat incidents down 45 percent, lead time for changes down 52 percent. Global engineering organization, cloud migration, SRE and platform functions, a large operating budget, delivery governance for audited customers.'],
     ['CloudVerg (technology advisory practice)', 'Senior Leader', '2014 to 2018', 'Architecture, delivery and the recovery of troubled programs for enterprise leaders.'],
-    ['Agennix', 'Senior Vice President, Technology', '2003 to 2014', 'Senior leadership team of a listed company running a 742-patient phase III trial; 100 percent audit readiness. Research, clinical and corporate platforms in a validated, audited environment.'],
+    ['Agennix', 'Senior Vice President, Technology', '2003 to 2014', 'Senior leadership team of a listed company; 100 percent audit readiness. Business applications, data platforms, infrastructure and corporate systems in a controlled, audited environment.'],
     ['Sceptre Pvt. Ltd.', 'Founder and Principal', '1996 to 2003', 'Software consultancy for more than 40 clients, profitable for seven years, repeat business above 85 percent.'],
   ],
   matrix: [
     ['Technology and digital strategy', 'SVP, Technology; Senior Director, Engineering; Senior Engineering Leader at Google'],
     ['Cybersecurity and resilience', 'Identity, zero trust, incident management, SRE functions at GE Digital and CloudVerg'],
     ['AI governance and adoption', 'Runs AI agents as an engineering team with spending limits and human approval for risky actions'],
-    ['Regulated industries', 'Validated life sciences systems; formal change control for regulated industrial customers'],
+    ['Governance and change control', 'Controlled, audited enterprise systems; formal change control built into delivery'],
     ['Risk, audit and compliance', 'Answered to a board, auditors and regulators; compliance evidence automation at Google'],
     ['Budgets and capital', 'One of the larger operating budgets in its division at GE Digital; profit and loss as a founder'],
     ['Product and growth', 'Takes products from idea to live checkout, including pricing, search and lifecycle email'],
@@ -378,7 +378,7 @@ export const SPEAKING = {
     { h: 'Leading AI agents like an engineering team', t: 'What changes when part of the team is AI: briefs, review, routing work by difficulty, limits on what agents do alone, and how to measure it.', essay: 'leading-ai-agents', who: 'Engineering leaders and executive teams' },
     { h: 'Questions a board should ask about technology, security and AI', t: 'A briefing for directors on strategy and spend, cyber risk, AI governance, vendor concentration and key-person risk, and what good answers sound like.', essay: 'board-technology-questions', who: 'Boards and audit or risk committees' },
     { h: 'Putting a ceiling on AI spend', t: 'One gateway, a limit for each product and separate lanes for background work. How AI spend fell by more than 70 percent with no feature switched off.', essay: 'ai-spend-ceiling', who: 'CTOs, CFOs and platform teams' },
-    { h: 'Technology in a regulated company', t: 'Validation, electronic records rules and change control that engineers will follow, and how to modernize without losing a validated state.', essay: 'regulated-technology', who: 'Life sciences and other regulated companies' },
+    { h: 'Technology in an audited company', t: 'Evidence, good records and change control that engineers will follow, and how to modernize without losing control.', essay: 'regulated-technology', who: 'Listed and audited companies' },
     { h: 'The first 90 days leading technology', t: 'How to listen, read what the systems already record, choose an early win and put a written plan in front of the CEO and board.', essay: 'first-90-days', who: 'New and aspiring technology executives' },
     { h: 'Getting a stalled program back on track', t: 'Signs of trouble, the first two weeks, a re-plan people believe and accountability when several suppliers share the work.', essay: 'program-recovery', who: 'Sponsors, PMOs and delivery leaders' },
   ],
@@ -402,8 +402,8 @@ export const RESULTS = [
 // The About page's own story (the copy-ready bios below it stay separate, so the page never repeats itself).
 export const ABOUT_STORY = [
   "I started my first company, Sceptre, in 1996. It was a software consultancy, and for seven years we built custom enterprise systems for clients who expected them to work on the day we promised. Most of what I believe about delivery comes from those years: price the work fairly, say early when something is slipping, and keep the clients you have by doing the job well.",
-  "In 2003 I became Senior Vice President, Technology at Agennix, a clinical-stage biopharmaceutical company. For eleven years I ran its research, clinical and corporate systems in a validated, audited environment, and after the company listed in Frankfurt in 2009 I answered for technology budgets, risk and compliance to its board, auditors and regulators. That is where I learned to explain risk in plain language, and to treat audit readiness as part of the daily work.",
-  "From 2014 I ran CloudVerg as an advisory practice, helping enterprise leaders with architecture and with programs that had stalled. In 2019 I joined GE Digital as Senior Director, Engineering, leading a global organization across North America, Europe and Asia while legacy industrial applications moved onto cloud platform services around plant outage windows. Then came Google, where I led engineering productivity for the teams that protect privacy, safety and security.",
+  "In 2003 I became Senior Vice President, Technology at Agennix. For eleven years I ran its enterprise systems in a controlled, audited environment, and after the company listed in Frankfurt in 2009 I answered for technology budgets, risk and compliance to its board, auditors and regulators. That is where I learned to explain risk in plain language, and to treat audit readiness as part of the daily work.",
+  "From 2014 I ran CloudVerg as an advisory practice, helping enterprise leaders with architecture and with programs that had stalled. In 2019 I joined GE Digital as Senior Director, Engineering, leading a global organization across North America, Europe and Asia while legacy applications moved onto cloud platform services without stopping customer operations. Then came Google, where I led engineering productivity for the teams that protect privacy, safety and security.",
   "In 2023 I went back to CloudVerg to build. Today it runs more than a dozen live products, and its engineering team is a set of AI agents working from written briefs, with every risky decision left to a person. Running it keeps me close to how software gets made now, and it is the most direct way I know to learn what AI changes in a team and what it does not.",
   "Across all of it the job has looked much the same: understand what the people who rely on the technology need, set a clear direction, build a team and a process that can deliver it, and be honest about how it is going. I also wrote a book, Perceptions & Realities, about how the beliefs we carry shape what we see. It came out of the same habit of asking what is really going on before deciding what to do.",
 ];
