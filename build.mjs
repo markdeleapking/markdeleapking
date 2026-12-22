@@ -124,6 +124,7 @@ for (const f of readdirSync(join(ROOT, 'src/assets/icons'))) cpSync(join(ROOT, '
 cpSync(join(ROOT, 'src/assets/icons/icon-180.png'), join(OUT, 'apple-touch-icon.png'));
 // A plainly named portrait so image search and knowledge panels can tie the face to the name.
 cpSync(join(ROOT, 'src/assets/photo/mark-king.jpg'), join(OUT, 'mark-king.jpg'));
+cpSync(join(ROOT, 'src/assets/photo/mark-face.png'), join(OUT, 'mark-face.png'));
 writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify({
   name: SITE.name, short_name: 'Mark King', description: SITE.titleLine, id: '/', start_url: '/', scope: '/', display: 'minimal-ui',
   background_color: '#0a0b10', theme_color: '#0a0b10', lang: 'en',
