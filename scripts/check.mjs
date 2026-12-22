@@ -71,7 +71,7 @@ const need = { '/index.html': ['ProfilePage', 'WebSite'], '/about/index.html': [
 for (const [p, ts] of Object.entries(need)) for (const t of ts) if (!(types[p] || []).includes(t)) bad(`${p}: missing JSON-LD ${t}`);
 for (const [p, ts] of Object.entries(types)) if (p.startsWith('/work/') && p !== '/work/index.html' && !(ts.includes('Article') && ts.includes('BreadcrumbList'))) bad(`${p}: case study needs Article and BreadcrumbList`);
 for (const [p, ts] of Object.entries(types)) if (/^\/writing\/[^/]+\/index\.html$/.test(p) && !(ts.includes('Article') && ts.includes('BreadcrumbList'))) bad(`${p}: essay needs Article and BreadcrumbList`);
-for (const p of ['/experience/index.html', '/leadership/index.html', '/writing/index.html', '/advisory/index.html', '/now/index.html']) if (!(types[p] || []).includes('BreadcrumbList')) bad(`${p}: missing BreadcrumbList`);
+for (const p of ['/experience/index.html', '/leadership/index.html', '/writing/index.html', '/advisory/index.html', '/teardown/index.html', '/now/index.html']) if (!(types[p] || []).includes('BreadcrumbList')) bad(`${p}: missing BreadcrumbList`);
 const home = JSON.parse(readFileSync(join(DIST, 'index.html'), 'utf8').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 const person = home.mainEntity;
 if (person.name !== 'Mark King' || person.alternateName !== 'Mark DeLeap King' || person.familyName !== 'King' || person.jobTitle !== 'Executive and advisor' || person.worksFor.url !== 'https://cloudverg.com' || !Array.isArray(person.alumniOf) || person.alumniOf[0].name !== 'SPPU University' || person.sameAs.length !== 7 || !person.sameAs.includes('https://x.com/markdeleapking') || !person.sameAs.includes('https://github.com/markdeleapking')) bad('home Person fields differ from the brief');
@@ -364,7 +364,7 @@ console.log('dates: case studies show an updated date that matches Article dateM
 {
   const seen = new Map();
   const essayDirs = existsSync(join(DIST, 'writing')) ? readdirSync(join(DIST, 'writing')).filter((d) => existsSync(join(DIST, 'writing', d, 'index.html'))) : [];
-  for (const pg of ['index.html', 'work/index.html', 'range/index.html', 'resume/index.html', 'about/index.html', 'contact/index.html', 'experience/index.html', 'leadership/index.html', 'writing/index.html', 'advisory/index.html', 'now/index.html', 'brief/index.html', 'speaking/index.html', 'interview/index.html', 'reference/index.html', ...essayDirs.map((d) => `writing/${d}/index.html`)]) {
+  for (const pg of ['index.html', 'work/index.html', 'range/index.html', 'resume/index.html', 'about/index.html', 'contact/index.html', 'experience/index.html', 'leadership/index.html', 'writing/index.html', 'advisory/index.html', 'teardown/index.html', 'now/index.html', 'brief/index.html', 'speaking/index.html', 'interview/index.html', 'reference/index.html', ...essayDirs.map((d) => `writing/${d}/index.html`)]) {
     const h = readFileSync(join(DIST, pg), 'utf8');
     const og = (h.match(/<meta property="og:image" content="https:\/\/markdeleapking\.com([^"]+)"/) || [])[1];
     if (!og || !existsSync(join(DIST, og))) { bad(`${pg}: og:image missing or not on disk (${og})`); continue; }
@@ -415,7 +415,7 @@ console.log('dates: case studies show an updated date that matches Article dateM
 
 // Every page a reader can finish on offers a way to reach out (the contact form), not only LinkedIn.
 {
-  const finish = ['index.html', 'about/index.html', 'range/index.html', 'experience/index.html', 'leadership/index.html', 'writing/index.html', 'advisory/index.html', 'now/index.html', 'speaking/index.html', ...readdirSync(join(DIST, 'writing')).filter((d) => existsSync(join(DIST, 'writing', d, 'index.html'))).map((d) => `writing/${d}/index.html`), ...readdirSync(join(DIST, 'work')).filter((d) => existsSync(join(DIST, 'work', d, 'index.html'))).map((d) => `work/${d}/index.html`)];
+  const finish = ['index.html', 'about/index.html', 'range/index.html', 'experience/index.html', 'leadership/index.html', 'writing/index.html', 'advisory/index.html', 'teardown/index.html', 'now/index.html', 'speaking/index.html', ...readdirSync(join(DIST, 'writing')).filter((d) => existsSync(join(DIST, 'writing', d, 'index.html'))).map((d) => `writing/${d}/index.html`), ...readdirSync(join(DIST, 'work')).filter((d) => existsSync(join(DIST, 'work', d, 'index.html'))).map((d) => `work/${d}/index.html`)];
   for (const pg of finish) {
     const h = readFileSync(join(DIST, pg), 'utf8');
     const main = (h.match(/<main[\s\S]*?<\/main>/) || [''])[0];
@@ -454,6 +454,12 @@ console.log('dates: case studies show an updated date that matches Article dateM
     else if (!sv.provider || sv.provider['@id'] !== 'https://markdeleapking.com/#person' || !(sv.hasOfferCatalog?.itemListElement || []).length || !adv.includes(`id="${id}"`)) bad(`/advisory/: Service #${id} lacks provider, offers or its section`);
   }
   console.log(`services: ${svcs.length} Service entries on /advisory/`);
+  // /teardown/: the price a reader sees is the price in the markup, and both ways in and out are linked.
+  const td = readFileSync(join(DIST, 'teardown', 'index.html'), 'utf8');
+  const price = (td.match(/"price":"(\d+)","priceCurrency":"USD"/) || [])[1];
+  if (!price || !td.includes(`It costs $${price}.`) || !td.includes(`payment link for $${price} `)) bad('/teardown/: shown price and markup price differ');
+  if (!td.includes('href="/contact/?topic=teardown"')) bad('/teardown/: no contact link');
+  if (!adv.includes('href="/teardown/"')) bad('/advisory/: no link to /teardown/');
 }
 
 // Links that open a new tab say so to screen readers (WCAG technique G201), and keep rel=noopener.

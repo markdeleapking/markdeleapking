@@ -13,7 +13,7 @@ declare(strict_types=1);
 //   MDK_OUTBOX_DIR an existing mail queue directory on this host (one JSON file per message, sent by that
 //                  queue's own retry timer). When set, it is used instead of SMTP, so no mail password lives here.
 
-const MDK_TOPICS = ['role' => 'A role', 'advisory' => 'A board or advisory role', 'introduction' => 'An introduction', 'speaking' => 'Speaking or writing', 'other' => 'Something else'];
+const MDK_TOPICS = ['role' => 'A role', 'advisory' => 'A board or advisory role', 'teardown' => 'A Ten Minute Teardown', 'introduction' => 'An introduction', 'speaking' => 'Speaking or writing', 'other' => 'Something else'];
 const MDK_SENT = '/contact/sent/';
 const MDK_ERROR = '/contact/error/';
 const MDK_ENV_FILE = '/etc/markdeleapking/contact.env';

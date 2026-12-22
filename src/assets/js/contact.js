@@ -10,6 +10,7 @@
   var hints = {
     role: 'The role, who it reports to, and what has to be true in the first year.',
     advisory: 'The decision or problem in front of you, who is involved, and the date it needs to be settled.',
+    teardown: 'What the document is, who will read it and when, and the one question you want answered. It stays between us.',
     introduction: 'Who you would like me to meet, why, and what a good outcome looks like.',
     speaking: 'The audience, the date and place, and the question you want the room to leave with.',
     other: 'A few lines on what you have in mind.'

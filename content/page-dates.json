@@ -56,8 +56,8 @@
   "modified": "2026-12-22"
  },
  "/contact/": {
-  "hash": "00e2af535691498d",
-  "modified": "2026-12-20"
+  "hash": "22bbc7deace0824b",
+  "modified": "2026-12-22"
  },
  "/experience/": {
   "hash": "fec348c19cd0afa9",
@@ -108,7 +108,7 @@
   "modified": "2026-12-22"
  },
  "/advisory/": {
-  "hash": "35b88c64eb5b2b05",
+  "hash": "ab8f2efd95d47e19",
   "modified": "2026-12-22"
  },
  "/now/": {
@@ -278,5 +278,9 @@
  "/board-readiness/": {
   "hash": "fa494b610a5f1774",
   "modified": "2026-12-20"
+ },
+ "/teardown/": {
+  "hash": "0243e8168d8a9b89",
+  "modified": "2026-12-22"
  }
 }

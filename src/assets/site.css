@@ -367,6 +367,9 @@ html{scroll-padding-top:1rem}section[id]{scroll-margin-top:1rem}
 .steps strong{display:block}
 .engage h2,.faq h2{font-size:clamp(1.5rem,4.5vw,2.1rem);margin-bottom:1rem}
 .faq details,.bios details{max-width:52rem}
+/* Teardown: three things side by side once there is room, stacked on a phone. */
+.td-h{font-size:clamp(1.5rem,4.5vw,2.1rem);margin-bottom:1rem}
+@media (min-width:60rem){.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 2.5rem}.trio .offer h2{font-size:1.75rem}}
 details{border:1px solid var(--line);border-radius:14px;background:var(--surf);margin-bottom:.75rem}
 details:hover{border-color:var(--g2)}
 summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:2.75rem;padding:.6rem 1.1rem;font-weight:700;list-style:none;border-radius:14px}

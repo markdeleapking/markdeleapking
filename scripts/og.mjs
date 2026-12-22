@@ -36,6 +36,7 @@ const jobs = [
   ['writing', card('Writing', 'Essays on leading technology', 'Products, programs, security and AI, written from the work. Mark King.', 96)],
   ['board-readiness', card('For directors', 'Board Readiness Score', 'How ready is your board for AI and security questions? Twelve statements, two minutes. Mark King.', 92)],
   ['advisory', card('Advisory', 'Working with me', 'Executive roles, advisory and board work. Mark King, executive and advisor, previously Google and GE Digital.', 112)],
+  ['teardown', card('Advisory', 'Ten Minute Teardown', 'A board deck, a security plan or an AI policy, reviewed on video by Mark King, with written notes. $149.', 100)],
   ['book', card('Book, 2025', 'Perceptions &amp; Realities', 'A practical book on how the beliefs we carry shape what we see. By Mark King.', 96)],
   ['brief', card('Executive brief', 'One page, for boards and search firms', 'Profile, scope of leadership, board skills matrix and credentials. Mark King, executive and advisor.', 84)],
   ['interview', card('Interview', "Questions I'm often asked", 'How I lead, my first 90 days, AI, budgets, security and programs. Mark King, executive and advisor.', 92)],
