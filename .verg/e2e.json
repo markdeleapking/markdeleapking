@@ -280,12 +280,22 @@
       "dev_server": "http://127.0.0.1:33580",
       "result": "green",
       "notes": "media 40/40 ok"
+    },
+    {
+      "at": "2026-12-22T14:32:30.934Z",
+      "commit": "a35feba75c3634d8871d8c86cae00e37ed2cdba4",
+      "patch": "5d2c60d59adea5bf6d4f1825e42c8ce506648514",
+      "dev_server": "http://localhost:8931",
+      "result": "green",
+      "notes": "Ten Minute Teardown page, advisory link and contact topic; media 0/0 ok"
     }
   ],
   "checks": {
     "paths": [
       "/",
-      "/contact/"
+      "/contact/",
+      "/teardown/",
+      "/advisory/"
     ]
   }
 }
