@@ -27,6 +27,7 @@ const TARGETS = [
   ['VergAI Command', 'https://cloudverg.com/products/vergcommand/', 'gal-vergcommand-640.webp'],
   ['VergAI Plan', 'https://cloudverg.com/products/vergplan/', 'gal-vergplan-640.webp'],
   ['VergWatchdog', 'https://cloudverg.com/products/vergwatchdog/', 'gal-vergwatchdog-640.webp'],
+  ['VergSSO', 'https://cloudverg.com/products/vergsso/', 'gal-vergsso-640.webp'],
   ['VergGovernor', 'https://cloudverg.com/products/verggovernor/', 'gal-verggovernor-640.webp'],
   ['Verg-GOD', 'https://cloudverg.com/products/verg-god/', 'gal-verggod-640.webp'],
   ['Verg Calendar', 'https://cloudverg.com/productivity/verg-calendar/', 'gal-vergcalendar-640.webp'],
