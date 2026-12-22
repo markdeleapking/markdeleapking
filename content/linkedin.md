@@ -1,6 +1,14 @@
-# LinkedIn profile (linkedin.com/in/markdeleap), updated 2026-11-29
+# LinkedIn profile (linkedin.com/in/markdeleap), updated 2026-12-22
 
-## Current state (applied 2026-11-29 in Chrome)
+## Current state (applied 2026-12-22 in Chrome)
+- Owner order 2026-12-22: keep the profile general. Senior leader across business, IT, engineering, product and program management. No employer business domain anywhere.
+- Headline: Senior Leader | Business, product, technology, programs, process, security, AI and operations | ex-Google, ex-GE Digital, ex-SVP Technology | Board and advisory
+- About: live. The career paragraph now says "an international company, publicly listed from 2009" and "enterprise customers", with no industry named.
+- GE entry: title "Senior Director, Engineering, GE Digital", company GE, general highlights.
+- Agennix entry: company AGENNIX AG, general highlights, no industry or product facts.
+- CloudVerg, Google, Sceptre, skills, featured, education and recommendations: checked, no change needed.
+
+## Earlier state (applied 2026-11-29 in Chrome)
 - Headline: Technology executive, 30+ years across product, programs, engineering, IT, security, AI and operations | Founder, CloudVerg | ex-Google, ex-GE Digital, ex-SVP Technology | Board and advisory
 - LinkedIn's current layout offers no About section (not in Add section or Edit intro), so positioning lives in the headline and role descriptions.
 - Roles rewritten to match markdeleapking.com/experience/: CloudVerg 2023 (no "returned full time", offline backups, 70 percent AI spend), Google (7 bullets from the base resume claims), GE Digital, CloudVerg 2014-2018 (advisory practice, no "returned full time"), Agennix. Sceptre Jan 1996 to Jan 2003 already present.
