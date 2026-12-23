@@ -5,7 +5,9 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 const DIST = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 let fail = 0;
-const bad = (m) => { fail++; console.log(`FAIL ${m}`); };
+// --no-pdf: before a merge, on a lane with no browser to print the PDFs. The deploy makes them and checks everything.
+const noPdf = process.argv.includes('--no-pdf');
+const bad = (m) => { if (noPdf && /\.pdf\b|PDF missing/.test(m)) return; fail++; console.log(`FAIL ${m}`); };
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const files = walk(DIST);
 const htmls = files.filter((f) => f.endsWith('.html'));
