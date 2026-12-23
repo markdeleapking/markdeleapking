@@ -130,6 +130,7 @@ export const STUDIES = [
       ['VergInvoice.', 'Sends proposals people accept online, turns them into invoices and reminds politely. The money goes straight to your bank.'],
       ['VergFiles.', 'Shares files by link with a password and an end date, asks clients for papers with a list they fill in, and gives each client one page with files, papers to sign, invoices and progress.'],
       ['VergTables.', 'Keeps clients, stock, content and other lists in tables with typed columns, links and formulas, seen as a grid, a board, a calendar or a gallery. Imports CSV and Excel, with no price per editor.'],
+      ['VergBoards.', 'An endless whiteboard for notes, shapes and drawing that a team works on at the same time, with templates, votes, a timer and guests who join from a link.'],
       ['Verg Calendar.', 'A booking page people pick a time from. It also reads times pasted from a message, keeps unmoveable time safe, and lets AI assistants book.'],
       ['VergApps.', 'Open-source business apps (Vaultwarden, Umami, Listmonk, Metabase, Twenty CRM) installed on your own servers with one click, each with single sign-on, a monitor, a certificate and backups.'],
       ['VergMail.', 'Watches the mail records of up to 25 domains: MX, SPF, DMARC and DNSSEC every hour, and DKIM, MTA-STS, TLS-RPT, BIMI and DANE every day. It gives the exact record to publish and alerts when one gets weaker.'],
