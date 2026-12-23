@@ -31,6 +31,7 @@ const TARGETS = [
   ['VergGovernor', 'https://cloudverg.com/products/verggovernor/', 'gal-verggovernor-640.webp'],
   ['VergKeys', 'https://cloudverg.com/products/vergkeys/', 'gal-vergkeys-640.webp'],
   ['Verg-GOD', 'https://cloudverg.com/products/verg-god/', 'gal-verggod-640.webp'],
+  ['Verg Work', 'https://cloudverg.com/productivity/', 'gal-vergwork-640.webp'],
   ['Verg Calendar', 'https://cloudverg.com/productivity/verg-calendar/', 'gal-vergcalendar-640.webp'],
   ['SupportMeet', 'https://supportmeet.com', 'gal-supportmeet-640.webp'],
   ['TaskFamily', 'https://taskfamily.com', 'gal-taskfamily-640.webp'],

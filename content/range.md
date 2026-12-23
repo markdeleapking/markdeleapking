@@ -59,6 +59,7 @@ Format: `- Name, url, one line :: bullet | bullet | bullet (image source)`. Thre
 - VergGovernor, https://cloudverg.com/products/verggovernor/, Apps, agents and scripts ask before they spend. Your rules and budgets answer allow, ask or deny. :: Fixed rules decide, never an AI | One stop button for spending (fresh screenshot)
 - VergKeys, https://cloudverg.com/products/vergkeys/, The API keys a product gives its own customers: made, rotated, limited and revoked in one place. :: Allowed sites and monthly limits | Only a fingerprint of a key is kept (fresh screenshot)
 - Verg-GOD, https://cloudverg.com/products/verg-god/, Claude asks, you approve, the admin work is done: terminal, sudo, SSH, browser and desktop actions under your rules. :: Passwords from VergSafe, never seen by the agent | Runs on your own computer (fresh screenshot)
+- Verg Work, https://cloudverg.com/productivity/, Seven apps for the office work. :: VergSign, VergForms, VergWiki, VergTasks | VergDeals, VergTime, VergInvoice (fresh screenshot)
 - Verg Calendar, https://cloudverg.com/productivity/verg-calendar/, One link, and the meeting is booked. :: Reads pasted times, keeps unmoveable time safe | AI assistants book for you (fresh screenshot)
 Under the tier: every product runs in one console (https://console.cloudverg.com), and the Verg case study is /work/verg-console/.
 
