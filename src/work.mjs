@@ -119,6 +119,7 @@ export const STUDIES = [
       ['VergWatchdog.', 'Each server decides every 20 seconds how much test, build and deploy work it takes, so fleet work never slows a live site.'],
       ['VergSSO.', 'People open the company\'s other apps with the account they already use in the console. It speaks OpenID Connect, decides who may open each app, can ask for two steps, and gives programs and AI agents a signed token for one service that lasts ten minutes.'],
       ['VergGovernor.', 'Apps, agents and scripts ask before they spend or connect. It answers allow, ask or deny from fixed rules and budgets with the reason, says which AI model a kind of work gets, and keeps one ledger of the costs written down.'],
+      ['VergKeys.', 'Keeps the API keys a product gives its own customers: scopes, allowed sites, monthly limits, rotation with a grace time, and a check the product asks before it serves a call. Only a fingerprint of each key is stored.'],
       ['Verg-GOD.', 'Runs on your own computer and does the admin work an AI agent asks for, such as terminal commands, server logins and browser sign-ins, under your rules. Passwords come from VergSafe and the agent never sees them.'],
       ['Verg Calendar.', 'A booking page people pick a time from. It also reads times pasted from a message, keeps unmoveable time safe, and lets AI assistants book.'],
       ['VergApps.', 'Open-source business apps (Vaultwarden, Umami, Listmonk, Metabase, Twenty CRM) installed on your own servers with one click, each with single sign-on, a monitor, a certificate and backups.'],
