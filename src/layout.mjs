@@ -18,6 +18,13 @@ const adSlot = (slot) => `<aside class="olv olv-a wrap" data-olv="a" data-slot="
 export const olvHome = () => ({ ad: adSlot('home'), partners: partners('home') });
 
 const NAV = [['/experience/', 'Experience'], ['/work/', 'Work'], ['/proof/', 'Proof of work'], ['/leadership/', 'Leadership'], ['/writing/', 'Writing'], ['/advisory/', 'Working with me'], ['/about/', 'About'], ['/shop', 'Shop'], ['/contact/', 'Contact']];
+// The full menu behind the header's Menu button: every main page, at most seven links a group.
+const MENU = [
+  ['Career', [['/experience/', 'Experience'], ['/leadership/', 'Leadership'], ['/resume/', 'Resume'], ['/brief/', 'Executive brief'], ['/reference/', 'Reference sheet'], ['/roles/', 'Roles I fit'], ['/about/', 'About']]],
+  ['Work', [['/work/', 'Case studies'], ['/proof/', 'Proof of work'], ['/range/', 'Range'], ['/now/', 'Now']]],
+  ['Ideas', [['/writing/', 'Writing'], ['/guides/', 'Guides'], ['/topics/', 'Topics'], ['/speaking/', 'Speaking'], ['/book/', 'Book'], ['/shop', 'Shop']]],
+  ['Work with me', [['/advisory/', 'Advisory'], ['/board-readiness/', 'Board Readiness Score'], ['/teardown/', 'Ten Minute Teardown'], ['/interview/', 'Questions I am asked'], ['/faq/', 'FAQ'], ['/contact/', 'Contact']]],
+];
 
 export function personLd() {
   const p = {
@@ -83,6 +90,8 @@ export function render(page) {
   const showFootPartners = !isHome && !NO_PARTNERS.test(page.path);
   const useOlv = isHome || adsOn || showFootPartners;
   const nav = NAV.map(([h, t]) => `<li><a href="${h}"${page.current === h ? ' aria-current="page"' : ''}>${t}</a></li>`).join('');
+  const here = (h) => (page.path === h ? ' aria-current="page"' : '');
+  const menu = MENU.map(([title, links]) => `<div><p>${title}</p><ul>${links.map(([h, t]) => `<li><a href="${h}"${here(h)}>${t}</a></li>`).join('')}</ul></div>`).join('');
   return `<!doctype html>
 <html lang="${page.lang || 'en'}"${page.dir ? ` dir="${page.dir}"` : ''}>
 <head>
@@ -121,6 +130,7 @@ ${page.headExtra || ''}
 <link rel="stylesheet" href="${asset('site.css')}">
 <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
 <script src="${asset('gt.js')}" defer></script>
+<script src="${asset('menu.js')}" defer></script>
 ${(page.ld || []).map(ldTag).join('\n')}
 </head>
 <body${page.bodyClass ? ` class="${page.bodyClass}"` : ''}>
@@ -128,7 +138,7 @@ ${(page.ld || []).map(ldTag).join('\n')}
 <header class="site-head">
 <div class="wrap head-in">
 <a class="brand" href="/">${SITE.name}</a>
-<nav aria-label="Main"><ul>${nav}</ul></nav>
+<nav aria-label="Main"><ul class="top">${nav}</ul><details class="menu"><summary>Menu</summary><div class="menu-panel"><div class="wrap menu-grid">${menu}</div></div></details></nav>
 </div>
 </header>
 <main id="main">

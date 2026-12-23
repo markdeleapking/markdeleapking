@@ -52,6 +52,9 @@ writeFileSync(join(OUT, A['adsense.js']), adsenseJs);
 const gtJs = readFileSync(join(ROOT, 'src/assets/js/gt.js'));
 A['gt.js'] = `/assets/gt.${hash(gtJs)}.js`;
 writeFileSync(join(OUT, A['gt.js']), gtJs);
+const menuJs = readFileSync(join(ROOT, 'src/assets/js/menu.js'));
+A['menu.js'] = `/assets/menu.${hash(menuJs)}.js`;
+writeFileSync(join(OUT, A['menu.js']), menuJs);
 for (const f of readdirSync(join(ROOT, 'src/assets/img'))) {
   const buf = readFileSync(join(ROOT, 'src/assets/img', f));
   const name = `/assets/${basename(f, extname(f))}.${hash(buf)}${extname(f)}`;
