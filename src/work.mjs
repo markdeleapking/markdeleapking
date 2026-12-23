@@ -128,6 +128,7 @@ export const STUDIES = [
       ['VergDeals.', 'A sales pipeline that opens on the people who need you today, with a next step on every deal and a forecast. Imports from Pipedrive, HubSpot or CSV.'],
       ['VergTime.', 'Tracks hours with a timer or a week grid, warns before a budget runs out, and turns approved hours into an invoice. It takes no screenshots.'],
       ['VergInvoice.', 'Sends proposals people accept online, turns them into invoices and reminds politely. The money goes straight to your bank.'],
+      ['VergFiles.', 'Shares files by link with a password and an end date, asks clients for papers with a list they fill in, and gives each client one page with files, papers to sign, invoices and progress.'],
       ['Verg Calendar.', 'A booking page people pick a time from. It also reads times pasted from a message, keeps unmoveable time safe, and lets AI assistants book.'],
       ['VergApps.', 'Open-source business apps (Vaultwarden, Umami, Listmonk, Metabase, Twenty CRM) installed on your own servers with one click, each with single sign-on, a monitor, a certificate and backups.'],
       ['VergMail.', 'Watches the mail records of up to 25 domains: MX, SPF, DMARC and DNSSEC every hour, and DKIM, MTA-STS, TLS-RPT, BIMI and DANE every day. It gives the exact record to publish and alerts when one gets weaker.'],
