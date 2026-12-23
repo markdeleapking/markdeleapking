@@ -32,15 +32,17 @@ I still build. Everything below is live, in production, and designed, shipped an
 | [VergCrew](https://cloudverg.com/products/vergcrew/) | Brings a person in or takes them out across Google Workspace, Microsoft 365, GitHub, Slack and your servers, with one record of what changed. |
 | [VergGate](https://cloudverg.com/products/verggate/) | Scoped, logged and revocable access for AI coding agents over MCP to the servers, logs and read-only queries you allow. |
 | [VergApps](https://cloudverg.com/products/vergapps/) | Open-source business apps installed on your own servers, each with single sign-on, a monitor, a certificate and backups. |
+| [VergSSO](https://cloudverg.com/products/vergsso/) | People open your business apps with the one account they already have. It speaks OpenID Connect, lets you choose who may open each app, can ask for two steps, and ends access in one place. |
 | [VergWatchdog](https://cloudverg.com/products/vergwatchdog/) | Every server decides every 20 seconds how much test, build and deploy work it takes, so live sites stay fast and a stopped runner restarts itself. |
 | [VergGovernor](https://cloudverg.com/products/verggovernor/) | Apps, agents and scripts ask before they spend. Your rules and budgets answer allow, ask or deny with the reason, and say which AI model a kind of work gets. |
-| [VergMail](https://cloudverg.com/products/vergmail/) | Checks a domain's mail setup over DNS and says what to fix: MX, SPF and DMARC, each marked pass, warn or fail. |
-| [VergCache](https://cloudverg.com/products/vergcache/) | Purges Cloudflare's edge cache for a site after a deploy and manages its cache rules, from your own computer with your own token. |
-| [VergPerf](https://cloudverg.com/products/vergperf/) | Measures what a visitor really gets from production with no browser: time to first byte, edge caching, page weight over the wire. |
+| [VergKeys](https://console.cloudverg.com/docs/keys) | The API keys your product gives its own customers: scopes, allowed sites, monthly limits, rotation and a check your product asks before it serves a call. Only a fingerprint of each key is kept. |
+| [VergMail](https://cloudverg.com/products/vergmail/) | Watches the mail records of up to 25 domains: MX, SPF, DMARC and DNSSEC every hour, and DKIM, MTA-STS, TLS-RPT, BIMI and DANE every day. It gives the exact record to publish and alerts when one gets weaker. |
+| [VergCache](https://cloudverg.com/products/vergcache/) | Purges Cloudflare's edge cache after a deploy by path, tag, folder or host, then fetches the pages to prove the old copy is gone. It runs on your own computer with your own token. |
+| [VergPerf](https://cloudverg.com/products/vergperf/) | Measures up to 10 pages every hour, learns what is usual for each one and opens an incident when a page slows down. One line of script adds Core Web Vitals from real visitors, with no cookies. |
 
 [Verg-GOD](https://cloudverg.com/products/verg-god/) runs on your own computer and does the admin work an AI agent asks for (terminal commands, sudo, SSH, browser sign-ins, desktop clicks) under your rules, with passwords from VergSafe: $12 a computer a month or $120 a year, 14 days free.
 
-**Pricing.** Pick only the products you need. Each is a monthly add-on, from $9 to $49 a month at Starter size, and every product except VergAI comes in the All products bundle: $99 a month at Starter, $349 at Team and $999 at Business. Pay yearly and get 2 months free. VergMail, VergCache and VergPerf are included with every workspace. See [console pricing](https://cloudverg.com/pricing/console/).
+**Pricing.** Pick only the products you need. Each is a monthly add-on, from $9 to $49 a month at Starter size, and every product except VergAI comes in the All products bundle: $99 a month at Starter, $349 at Team and $999 at Business. Pay yearly and get 2 months free. VergKeys, VergMail, VergCache and VergPerf are included with every workspace. See [console pricing](https://cloudverg.com/pricing/console/).
 
 **Get started.**
 1. [Sign up](https://console.cloudverg.com/signup) and start the 14-day trial. No card needed. After the trial VergMesh and VergVault stay free at a small size: 1 network, 10 nodes, 3 people and 1 vault with 3 repositories.
