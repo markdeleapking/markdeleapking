@@ -58,7 +58,7 @@ function showcase() {
   const t3 = tierOf(3).map((g, i) => gcard(g, i)).join('');
   return `<div class="tier tier-1" id="tier-1"><header class="tier-h"><span class="tier-n mono">The company and its platform</span><h3>CloudVerg and the Verg platform</h3><p>The company I run, and the products I built on it for teams that run their own machines.</p></header>${feature}<ul class="verg">${vcards}</ul><p class="tier-note">Every product runs in one console. <a class="vis" href="https://console.cloudverg.com" rel="noopener">Open the console</a><span class="sep" aria-hidden="true">/</span><a href="/work/verg-console/">Read the Verg case study</a></p></div>
 <div class="tier tier-2" id="tier-2"><header class="tier-h"><h3>Business software</h3></header><ul class="biz">${t2}</ul></div>
-<div class="tier tier-3" id="tier-3"><header class="tier-h"><h3>Community and consumer products</h3><p>OneLifeVibe is the network and sign-on that connects them, with PersonalAgent beside it.</p></header><ul class="gallery">${t3}</ul></div>`;
+<div class="tier tier-3" id="tier-3"><header class="tier-h"><h3>Community and consumer products</h3><p>OneLifeVibe is the network and sign-on that connects them, with DoneVibes beside it.</p></header><ul class="gallery">${t3}</ul></div>`;
 }
 
 function rangeCards(detail = false) {
@@ -197,7 +197,7 @@ export function workIndex() {
 <div class="wrap block">${WORK_GROUPS.map(([h, slugs]) => `<h2 class="grp">${h}</h2><ul class="cards cards-wide">${slugs.map((x) => card(study(x))).join('')}</ul>`).join('')}</div>`;
   return {
     path: '/work/', title: 'Work: case studies | Mark King',
-    description: 'Case studies by Mark King: AI-native engineering, running a platform with AI agents as the team, the Verg console, OneLifeVibe, PersonalAgent, ERPSav and more.',
+    description: 'Case studies by Mark King: AI-native engineering, running a platform with AI agents as the team, the Verg console, OneLifeVibe, DoneVibes, ERPSav and more.',
     current: '/work/', og: 'og/work.png', body,
     ld: [breadcrumbLd([['Home', '/'], ['Work', '/work/']]), itemListLd('Case studies by Mark King', ORDER.map((x) => [`/work/${x}/`, study(x).title]))],
   };

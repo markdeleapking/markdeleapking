@@ -32,7 +32,7 @@ if (tierOf(1).slice(1).some((g) => g.bullets.length < 2 || !g.url.startsWith('ht
 // Case study per product, and the image to show (null = designed text card).
 export const GALLERY_META = {
   OneLifeVibe: { slug: 'onelifevibe-platform', img: 'onelifevibe-platform-desktop-640.webp' },
-  PersonalAgent: { slug: 'personalagent', img: 'personalagent-desktop-640.webp' },
+  DoneVibes: { slug: 'personalagent', img: 'personalagent-desktop-640.webp' },
   ERPSav: { slug: 'erpsav', img: 'erpsav-desktop-640.webp', h: 356 },
   Aisenatus: { slug: 'ai-senatus', img: 'ai-senatus-desktop-640.webp', h: 350 },
   HelpBLESS: { slug: 'helpbless', img: 'helpbless-desktop-640.webp' },

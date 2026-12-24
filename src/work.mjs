@@ -178,7 +178,7 @@ export const STUDIES = [
     built: [
       ['Single sign-on for every site.', 'One OpenID Connect identity provider (Keycloak) with a shared "Sign in with OneLifeVibe" module that every site embeds. Sites keep their own users table and link it to the shared identity.'],
       ['An MCP gateway for AI assistants.', 'A single Model Context Protocol endpoint exposes tools from every site. Assistants connect with OAuth, and before calling a site the gateway swaps their token for a site-scoped one using the standard OAuth token exchange.'],
-      ['OneLifeVibe Connect.', 'A connector for each site, installable in PersonalAgent and other apps, with two-way events. Sites publish events such as "a gift was received", and subscribers get signed deliveries with retries.'],
+      ['OneLifeVibe Connect.', 'A connector for each site, installable in DoneVibes and other apps, with two-way events. Sites publish events such as "a gift was received", and subscribers get signed deliveries with retries.'],
       ['Discovery for agents.', 'llms.txt, an MCP server card, Agent Skills discovery files and read-only WebMCP tools on the hub pages, so assistants can find what is available without scraping.'],
       ['MCP Apps.', 'Tools can return an interactive panel that renders inside the assistant. It\'s built as one self-contained view with no network access of its own.'],
       ['Connected apps page.', 'People can see every app that has access to their account and revoke any of them. The gateway enforces the revoke.'],
@@ -191,7 +191,7 @@ export const STUDIES = [
         { boxes: ['Gateway on Cloudflare Workers'], via: 'site-scoped token' , accent: 0 },
         { boxes: ['Site A', 'Site B', 'Site C'], via: 'signed events' },
         { boxes: ['Connect event fabric'], via: 'signed deliveries' },
-        { boxes: ['PersonalAgent and other apps'] },
+        { boxes: ['DoneVibes and other apps'] },
       ],
     },
     archNote: 'People sign in to each site through the identity provider over OpenID Connect. The gateway uses the same provider to exchange the assistant\'s token before it calls a site.',
@@ -210,14 +210,14 @@ export const STUDIES = [
   },
   {
     slug: 'personalagent',
-    title: 'PersonalAgent: an AI agent with its own computer',
+    title: 'DoneVibes: an AI agent with its own computer',
     kicker: 'It browses, fills in forms, researches, writes and handles email in a sandbox you can watch and take over.',
     desc: 'An AI agent that works in its own sandboxed browser, with live view, handover to a person, tenant isolation enforced by tests and exact metering.',
     tag: 'AI product',
     live: ['personalagent.onelifevibe.com', 'https://personalagent.onelifevibe.com'],
     img: 'personalagent',
-    imgAlt: 'PersonalAgent home page',
-    mobileAlt: 'PersonalAgent on a phone',
+    imgAlt: 'DoneVibes home page',
+    mobileAlt: 'DoneVibes on a phone',
     problem: [
       'Chat assistants can tell you how to do something, but they rarely do it. An agent that clicks buttons on the open web needs more than most prototypes show. Customers have to be isolated from each other, a person needs a clear point to take over, and the bill has to match what was used.',
     ],
@@ -230,7 +230,7 @@ export const STUDIES = [
       ['Memory and documents.', 'A nightly memory of people and preferences, compaction of long conversations and a library of documents that print to PDF. It reads PDFs, Word files and spreadsheets.'],
     ],
     diagram: {
-      title: 'PersonalAgent architecture',
+      title: 'DoneVibes architecture',
       desc: 'A person uses the web app, PWA, Telegram or voice. The app server runs the agent loop, which calls tools and queues browser tasks. A browser runner starts a sandbox container per task, and the person can watch and take over.',
       layers: [
         { boxes: ['Person: web, PWA, Telegram, voice'], via: '' },
