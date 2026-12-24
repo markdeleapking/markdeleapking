@@ -24,7 +24,7 @@ function img(name, w, h, alt, cls = '') {
   return `<img${cls ? ` class="${cls}"` : ''} src="${asset(`img/${name}`)}" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy">`;
 }
 // Browser-style frame: decorative bar, rounded corners, soft glow (CSS).
-const frame = (inner, cls = '') => `<div class="frame${cls ? ' ' + cls : ''}"><div class="bar"><i></i><i></i><i></i></div>${inner}</div>`;
+const frame = (inner, cls = '') => `<div class="frame${cls ? ' ' + cls : ''}"><div class="bar"><i></i></div>${inner}</div>`;
 const SHOT_H = { erpsav: [1200, 667], 'ai-senatus': [1200, 656] };
 const PHONE_H = { 'ai-senatus': 840 };
 function desktopShot(s) {
@@ -44,7 +44,7 @@ const links = (g, m, visit = 'Visit') => `<p class="gl"><a class="vis" href="${g
 const bullets = (g) => (g.bullets.length ? `<ul class="gbul">${g.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : '');
 function visual(g, m, i = 0) {
   if (m.img) return frame(img(m.img, 640, m.h || 400, `${g.name} ${g.tier === 1 && g.name !== 'CloudVerg' ? 'product page' : 'home page'}`), 'gframe');
-  return `<div class="frame gframe tcard t${(i % 5) + 1}"><div class="bar"><i></i><i></i><i></i></div><div class="tc" aria-hidden="true"><span class="tc-i">${esc(initials(g.name))}</span><span class="tc-h">${esc(hostOf(g.url))}</span></div></div>`;
+  return `<div class="frame gframe tcard t${(i % 5) + 1}"><div class="bar"><i></i></div><div class="tc" aria-hidden="true"><span class="tc-i">${esc(initials(g.name))}</span><span class="tc-h">${esc(hostOf(g.url))}</span></div></div>`;
 }
 const gcard = (g, i, visit) => { const m = GALLERY_META[g.name] || {}; return `<li class="gcard">${visual(g, m, i)}<div class="gb"><h4>${esc(g.name)}</h4><p>${esc(g.line)}</p>${bullets(g)}${links(g, m, visit)}</div></li>`; };
 

@@ -17,6 +17,7 @@ const TARGETS = [
   ['VergCert', 'https://cloudverg.com/products/vergcert/', 'gal-vergcert-640.webp'],
   ['VergShip', 'https://cloudverg.com/products/vergship/', 'gal-vergship-640.webp'],
   ['VergVault', 'https://cloudverg.com/products/vergvault/', 'gal-vergvault-640.webp'],
+  ['VergStandby', 'https://cloudverg.com/products/vergstandby/', 'gal-vergstandby-640.webp'],
   ['VergKeep', 'https://cloudverg.com/products/vergkeep/', 'gal-vergkeep-640.webp'],
   ['VergCrew', 'https://cloudverg.com/products/vergcrew/', 'gal-vergcrew-640.webp'],
   ['VergGate', 'https://cloudverg.com/products/verggate/', 'gal-verggate-640.webp'],
