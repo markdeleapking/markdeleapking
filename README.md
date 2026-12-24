@@ -6,66 +6,51 @@ I still build. Everything below is live, in production, and designed, shipped an
 
 [markdeleapking.com](https://markdeleapking.com) · [LinkedIn](https://www.linkedin.com/in/markdeleap/) · [cloudverg.com](https://cloudverg.com/)
 
-### Cloudverg Console
+### CloudVerg Console
 
-[Cloudverg Console](https://cloudverg.com/products/console/) is one agent and one console for small teams that run their own servers: the network, the rules, monitoring and on-call, server health, certificates, backups, deploys and audit evidence, in one place. It runs a real, live setup across several regions. [Watch the ten minute demo](https://youtu.be/O629VyUkZgk).
+[CloudVerg Console](https://cloudverg.com/products/console/) is one console for running servers, people, AI agents and client work. It runs a real, live setup across several regions. Take one product, a package for the job, or everything.
+
+| Package | For | What is in it | From |
+|---|---|---|---|
+| [Verg Servers](https://cloudverg.com/products/verg-servers/) | A team that runs its own servers | VergMesh, VergMind, VergDomains, VergKeep, VergShip | $39 |
+| [Verg People](https://cloudverg.com/products/verg-people/) | A company that hires and faces an audit | VergCrew, VergSafe, VergProof | $39 |
+| [Verg Agents](https://cloudverg.com/products/verg-agents/) | A team that lets AI agents work | VergGate, VergSafe, VergAI | $39 |
+| [Verg Work](https://cloudverg.com/productivity/) | An agency or a service firm | Eleven apps for client work | $39 |
 
 | Product | What it does |
 |---|---|
-| [VergLaunch](https://console.cloudverg.com/docs/launch) | A first-day checklist for a new company: DNS, email authentication, GitHub org rules, the private network and monitors, with guided steps for what must stay human. |
-| [VergAI](https://console.cloudverg.com/docs/vergai) | Watches every Verg product, finds issues and applies safe fixes on its own, starting in tell-me mode, with every action audited. |
-| [VergAI Command](https://cloudverg.com/products/vergcommand/) | The work board that comes with VergAI: test, build, deploy, verify and rollback run by small runners on your own machines, with rules and approvals. |
-| [VergAI Plan](https://cloudverg.com/products/vergplan/) | Hand-off plans that come with VergAI: a list of steps written once runs to the end on your own machines, with tests, a merge that only moves main forward and the normal ship gate, even with the laptop shut. |
-| [VergMesh](https://cloudverg.com/products/vergmesh/) | A private WireGuard network across clouds, offices and laptops. Keys never leave the machine. |
-| [VergShield](https://cloudverg.com/products/vergshield/) | One access policy compiled to nftables on every node, with tests, approval, expiring access and rollback. |
-| [VergMind](https://cloudverg.com/products/vergmind/) | Watches sites, certificates, cron jobs and private services, confirms a failure from a second place, then alerts, runs on-call and escalation, and writes the postmortem. Imports monitors from UptimeRobot and Better Stack and on-call from Opsgenie and PagerDuty. |
-| [VergVitals](https://cloudverg.com/products/vergvitals/) | Disk, memory, services, containers and updates from every server, with full-disk forecasts. |
-| [VergRail](https://cloudverg.com/products/vergrail/) | Real throughput, round trip and loss between nodes, and transfer plans with time and egress cost. |
-| [VergFit](https://cloudverg.com/products/vergfit/) | Whether each server is the right size, and what a smaller plan at Hetzner, Contabo, OVHcloud or DigitalOcean would save. |
-| [VergForge](https://cloudverg.com/products/vergforge/) | OpenTofu for six clouds and a recipe for any Linux server, with guardrails and planned address ranges. |
-| [VergCert](https://cloudverg.com/products/vergcert/) | Every certificate your names serve, renewal warnings, and a watch on the public certificate logs for your domains. |
-| [VergShip](https://cloudverg.com/products/vergship/) | Deploys apps from git onto your own servers with a health-checked switch and one-command rollback, and imports Heroku apps from their Procfile and app.json, previewed first. It also runs signed operations and keeps sealed secrets. The console can run no command on its own. |
-| [VergCloud](https://cloudverg.com/cloud/) | Cloud servers with a bill you can read: one price for the month, paid before it starts, and no charge per request. An unpaid server stops and runs up no debt. The waitlist is open. |
-| [VergStandby](https://cloudverg.com/products/vergstandby/) | A second server kept ready to take over. It follows your Postgres database seconds behind and your files every two minutes. Five witnesses watch, and three must agree before anything moves. Not on sale yet. |
-| [VergKeep](https://cloudverg.com/products/vergkeep/) | Encrypted backups of PostgreSQL and folders, kept on two or more of your own machines, with restore tests that report what came back. |
-| [VergVault](https://cloudverg.com/products/vergvault/) | Git repositories kept on two or more of your own machines over the private network, copied every five minutes, never forced and never deleted, with weekly checks and a restore check on demand. |
-| [VergSafe](https://cloudverg.com/products/vergsafe/) | Logins, passwords, API tokens, SSH keys, env files and private notes for a team, sealed on your own device before they are sent and filled in the browser. |
-| [VergProof](https://cloudverg.com/products/vergproof/) | Audit evidence read from the live workspace and mapped to SOC 2, ISO 27001, PCI DSS, HIPAA, CIS and NIST CSF 2.0, with a public trust center. |
-| [VergCrew](https://cloudverg.com/products/vergcrew/) | Brings a person in or takes them out across Google Workspace, Microsoft 365, GitHub, Slack and your servers, with one record of what changed. |
-| [VergGate](https://cloudverg.com/products/verggate/) | Scoped, logged and revocable access for AI coding agents over MCP to the servers, logs and read-only queries you allow. |
-| [VergApps](https://cloudverg.com/products/vergapps/) | Open-source business apps installed on your own servers, each with single sign-on, a monitor, a certificate and backups. |
-| [VergSSO](https://cloudverg.com/products/vergsso/) | People open your business apps with the one account they already have. It speaks OpenID Connect, lets you choose who may open each app, can ask for two steps, and ends access in one place. |
-| [VergWatchdog](https://cloudverg.com/products/vergwatchdog/) | Every server decides every 20 seconds how much test, build and deploy work it takes, so live sites stay fast and a stopped runner restarts itself. |
-| [VergGovernor](https://cloudverg.com/products/verggovernor/) | Apps, agents and scripts ask before they spend. Your rules and budgets answer allow, ask or deny with the reason, and say which AI model a kind of work gets. |
-| [VergSign](https://cloudverg.com/productivity/vergsign/) | Sends contracts and gets them signed on any device, with no account for the signer. Everybody gets a sealed PDF with the full record, and there is no cap on documents. |
-| [VergForms](https://cloudverg.com/productivity/vergforms/) | Makes forms and surveys to share as a link, a QR code or on a website. Each answer can save a client, open a task or send a contract to sign. |
-| [VergWiki](https://cloudverg.com/productivity/vergwiki/) | Holds how a team does things, with versions and check dates, and publishes the parts customers need as a help center with your own brand. |
-| [VergTasks](https://cloudverg.com/productivity/vergtasks/) | Plans work as a list, a board, a calendar or a timeline, and shows a client a page they can follow without an account. |
-| [VergDeals](https://cloudverg.com/productivity/vergdeals/) | A sales pipeline that opens on the people who need you today, with a next step on every deal and a forecast. Imports from Pipedrive, HubSpot or CSV. |
-| [VergTime](https://cloudverg.com/productivity/vergtime/) | Tracks hours with a timer or a week grid, warns before a budget runs out, and turns approved hours into an invoice. It takes no screenshots. |
-| [VergInvoice](https://cloudverg.com/productivity/verginvoice/) | Sends proposals people accept online, turns them into invoices and reminds politely. The money goes straight to your bank. |
-| [VergFiles](https://cloudverg.com/productivity/vergfiles/) | Shares files by link with a password and an end date, asks clients for papers with a list they fill in, and gives each client one page with files, papers to sign, invoices and progress. |
-| [VergTables](https://cloudverg.com/productivity/vergtables/) | Keeps clients, stock, content and other lists in tables with typed columns, links and formulas, seen as a grid, a board, a calendar or a gallery. Imports CSV and Excel, with no price per editor. |
-| [VergBoards](https://cloudverg.com/productivity/vergboards/) | An endless whiteboard for notes, shapes and drawing that a team works on at the same time, with templates, votes, a timer and guests who join from a link. |
-| [VergChat](https://cloudverg.com/productivity/vergchat/) | Team chat with channels, threads, search over every message and quiet hours that are on from the start. A client joins one channel with a code by email and no account. Open channels move over from a Slack export. |
-| [VergKeys](https://cloudverg.com/products/vergkeys/) | The API keys your product gives its own customers: make, rotate and revoke them, set monthly limits and allowed sites, and see calls by day. Only a fingerprint of a key is kept. |
-| [VergMail](https://cloudverg.com/products/vergmail/) | Watches the mail records of up to 25 domains: MX, SPF, DMARC and DNSSEC every hour, and DKIM, MTA-STS, TLS-RPT, BIMI and DANE every day. It gives the exact record to publish and alerts when one gets weaker. |
-| [VergCache](https://cloudverg.com/products/vergcache/) | Purges Cloudflare's edge cache after a deploy by path, tag, folder or host, then fetches the pages to prove the old copy is gone. It runs on your own computer with your own token. |
-| [VergPerf](https://cloudverg.com/products/vergperf/) | Measures up to 10 pages every hour, learns what is usual for each one and opens an incident when a page slows down. One line of script adds Core Web Vitals from real visitors, with no cookies. |
+| [VergMesh](https://cloudverg.com/products/vergmesh/) | One private network, who may reach what, and the lanes and cloud networks on it. |
+| [VergMind](https://cloudverg.com/products/vergmind/) | Is everything up, healthy and fast, and who gets told. |
+| [VergDomains](https://cloudverg.com/products/vergdomains/) | Certificates, mail records and what ends soon for every name you own. |
+| [VergKeep](https://cloudverg.com/products/vergkeep/) | Encrypted backups of databases, files and source code, with restore tests. |
+| [VergShip](https://cloudverg.com/products/vergship/) | Get code and apps onto your own servers: pipelines, deploys, rollback and an app shelf. |
+| [VergCrew](https://cloudverg.com/products/vergcrew/) | People in and out, their app sign-in and their access. |
+| [VergSafe](https://cloudverg.com/products/vergsafe/) | Passwords and secrets the console itself cannot read. |
+| [VergProof](https://cloudverg.com/products/vergproof/) | Audit evidence, questionnaires and a trust center. |
+| [VergGate](https://cloudverg.com/products/verggate/) | What AI agents may touch, and what they may spend. |
+| [VergAI](https://cloudverg.com/products/vergai/) | Explains incidents and fixes what a tested playbook can fix. |
+| [Verg Work](https://cloudverg.com/productivity/) | Eleven apps for client work, one price: forms, deals, contracts, tasks, time, invoices, files, tables, whiteboards, chat and a wiki. |
 
-[Verg-GOD](https://cloudverg.com/products/verg-god/) runs on your own computer and does the admin work an AI agent asks for (terminal commands, sudo, SSH, browser sign-ins, desktop clicks) under your rules, with passwords from VergSafe: $12 a computer a month or $120 a year, 14 days free.
+**Pricing.** Three prices, in US dollars a month for the whole workspace. A year costs ten months. The private network comes with anything you buy.
 
-**Pricing.** Pick only the products you need. Each is a monthly add-on, from $9 to $49 a month at Starter size, and every product except VergAI comes in the All products bundle: $99 a month at Starter, $349 at Team and $999 at Business. The eleven Verg Work apps (VergSign, VergForms, VergWiki, VergTasks, VergDeals, VergTime, VergInvoice, VergFiles, VergTables, VergBoards and VergChat) are $9 a month each or $29 for all eleven at Starter size. Pay yearly and get 2 months free. VergKeys, VergMail, VergCache and VergPerf are included with every workspace. See [console pricing](https://cloudverg.com/pricing/console/).
+| Per month | Starter | Team | Business |
+|---|---|---|---|
+| Any one product | $19 | $59 | $179 |
+| Any package | $39 | $129 | $379 |
+| Everything, VergAI included | $99 | $349 | $999 |
+
+[All prices](https://cloudverg.com/pricing/console/) · [For AI agents](https://cloudverg.com/agents.md) · [stack.json](https://cloudverg.com/stack.json)
 
 **Get started.**
-1. [Sign up](https://console.cloudverg.com/signup) and start the 14-day trial. No card needed. After the trial VergMesh, VergVault and VergCert stay free at a small size: 1 network, 10 nodes, 3 people, 1 vault with 3 repositories, and certificate checks for 5 names and 1 watched domain.
-2. Tick the products you want. The console turns on exactly what the workspace pays for, and adds what a product needs, like VergMesh under VergShield.
-3. In VergMesh, create a network and add a server. The console gives you one command to run on it, which installs the agent. For the command line on your own computer, run `curl -fsSL https://console.cloudverg.com/cli/install.sh | sh`, then `verg login`. It needs Node.js 20 or newer.
-4. Add or remove products any time under Settings, Plan and billing. A product you stop paying for stays readable and exportable; nothing is deleted.
+1. [Sign up](https://console.cloudverg.com/signup) for 14 days of every product. No card needed. After the trial a small private network (1 network, 10 nodes, 3 people), copies of 3 code repositories and certificate checks for 5 names stay free.
+2. In VergMesh, create a network and add a server. The console gives you one command to run on it, which installs the agent.
+3. For the command line on your own computer, run `curl -fsSL https://console.cloudverg.com/cli/install.sh | sh`, then `verg login`. It needs Node.js 20 or newer.
 
-### Verg Calendar
+### Beside the console
 
-[Verg Calendar](https://cloudverg.com/productivity/verg-calendar/) reads times pasted from an email or chat, keeps unmoveable time safe and lets assistants book for you without a key. $12 a month or $120 a year, with 14 days free.
+- [Verg-GOD](https://cloudverg.com/products/verg-god/) does admin work on your own computer when Claude or a script asks: commands, sudo, SSH, browsers, files and APIs. Your rules decide what runs, what asks you first and what never runs. From $12 a month.
+- [Verg Calendar](https://cloudverg.com/productivity/verg-calendar/) is a booking page that knows when you are free. It reads times pasted from an email or chat and lets assistants book for you. From $12 a month.
+- [VergStandby](https://cloudverg.com/products/vergstandby/) keeps a running copy of your sites on a second server and switches to it by itself when most of its witnesses agree that the first one is down. Not on sale yet.
 
 Case study: [verg-console-case-study](https://github.com/markdeleapking/verg-console-case-study)
 
@@ -77,7 +62,7 @@ Case study: [verg-console-case-study](https://github.com/markdeleapking/verg-con
 ### Platforms and AI
 
 - [OneLifeVibe](https://onelifevibe.com): one account across a network of independent websites, with single sign-on, an MCP gateway for AI assistants and signed events between apps. [Case study](https://github.com/markdeleapking/onelifevibe-platform)
-- [PersonalAgent](https://personalagent.onelifevibe.com): an AI agent with its own computer. Each task runs in a fresh sandboxed browser that a person can watch and take over. [Case study](https://github.com/markdeleapking/personalagent-case-study)
+- [DoneVibes](https://personalagent.onelifevibe.com): an AI agent with its own computer. Each task runs in a fresh sandboxed browser that a person can watch and take over. [Case study](https://github.com/markdeleapking/personalagent-case-study)
 - [Aisenatus](https://aisenatus.com): a public chamber where simulated senators debate real measures, cite live sources and vote on the record. [Case study](https://github.com/markdeleapking/ai-senatus-case-study)
 
 ### Community sites
