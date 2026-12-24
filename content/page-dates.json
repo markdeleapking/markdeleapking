@@ -1,10 +1,10 @@
 {
  "/": {
-  "hash": "79d23a426f8b0998",
+  "hash": "8b9d2b18fc4982a9",
   "modified": "2026-12-24"
  },
  "/work/": {
-  "hash": "a3f1ae0312daa8ae",
+  "hash": "d6cb6ceb9e37065b",
   "modified": "2026-12-24"
  },
  "/range/": {
@@ -20,7 +20,7 @@
   "modified": "2026-12-22"
  },
  "/work/verg-console/": {
-  "hash": "bad381dc8e010045",
+  "hash": "88ca68ab8e714f97",
   "modified": "2026-12-24"
  },
  "/work/onelifevibe-platform/": {
@@ -112,7 +112,7 @@
   "modified": "2026-12-22"
  },
  "/now/": {
-  "hash": "61fdf6e1bec2be06",
+  "hash": "b571b7f1cbf212d9",
   "modified": "2026-12-24"
  },
  "/book/": {
@@ -136,16 +136,16 @@
   "modified": "2026-12-24"
  },
  "/topics/security/": {
-  "hash": "75206f5463e823d5",
-  "modified": "2026-12-22"
+  "hash": "e2621814ba3eb404",
+  "modified": "2026-12-24"
  },
  "/topics/reliability/": {
-  "hash": "194f1900962a0701",
-  "modified": "2026-12-22"
+  "hash": "f4a989dfbee0fe59",
+  "modified": "2026-12-24"
  },
  "/topics/regulated/": {
-  "hash": "3a83d787eac737ec",
-  "modified": "2026-12-22"
+  "hash": "87ee24ccc035db06",
+  "modified": "2026-12-24"
  },
  "/topics/leadership/": {
   "hash": "23e2412e6b074eb2",
@@ -164,16 +164,16 @@
   "modified": "2026-12-22"
  },
  "/proof/": {
-  "hash": "f4043968e80f454d",
-  "modified": "2026-12-03"
+  "hash": "2e864e411bdb044e",
+  "modified": "2026-12-24"
  },
  "/guides/": {
   "hash": "ed313daeaff2ce21",
   "modified": "2026-12-17"
  },
  "/guides/private-mesh-small-fleet/": {
-  "hash": "d2e5438e53669595",
-  "modified": "2026-12-22"
+  "hash": "0ac202748ff5e9cb",
+  "modified": "2026-12-24"
  },
  "/guides/cut-ai-spend-gateway/": {
   "hash": "cb400a94d41a030e",

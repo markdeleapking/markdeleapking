@@ -52,7 +52,7 @@ jobs.push(['guides', card('Guides', 'Guides from the work', 'Private networks fo
 jobs.push(['faq', card('FAQ', 'Frequently asked questions', 'Roles, location, experience, what he built and how to reach him. Mark King, executive and advisor.', 96)]);
 for (const g of GUIDES) jobs.push([`guide-${g.slug}`, card(g.tag.replace(/&/g, '&amp;'), g.title.replace(/&/g, '&amp;'), ('Mark King. ' + clip(g.summary, 170)).replace(/&/g, '&amp;'), sizeFor(g.title))]);
 for (const e of ESSAYS) jobs.push([`essay-${e.slug}`, card(e.tag.replace(/&/g, '&amp;'), e.title.replace(/&/g, '&amp;'), ('Mark King. ' + clip(e.summary, 170)).replace(/&/g, '&amp;'), sizeFor(e.title))]);
-for (const st of STUDIES) jobs.push([`case-${st.slug}`, card(st.tag, st.title.replace(/&/g, '&amp;'), 'Mark King. ' + st.kicker.slice(0, 150).replace(/&/g, '&amp;'), 68)]);
+for (const st of STUDIES) jobs.push([`case-${st.slug}`, card(st.tag, st.title.replace(/&/g, '&amp;'), 'Mark King. ' + clip(st.kicker, 150).replace(/&/g, '&amp;'), 68)]);
 const browser = await chromium.launch({ channel: process.env.MDK_PW_CHANNEL || 'chromium' });
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 const only = process.argv.slice(2);

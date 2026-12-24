@@ -121,7 +121,7 @@ main{display:block;padding-bottom:3rem;overflow-x:clip}
 .feature .btn{color:#fff}
 .verg{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
 @media (min-width:40rem){.verg{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:64rem){.verg{grid-template-columns:repeat(12,1fr)}.verg>li{grid-column:span 3}.verg>li:nth-child(-n+3){grid-column:span 4}}
+@media (min-width:64rem){.verg{grid-template-columns:repeat(12,1fr)}.verg>li{grid-column:span 3}.verg>li:nth-child(-n+3),.verg>li:nth-last-child(-n+3){grid-column:span 4}}
 .vcard{background:var(--surf2);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
 .vcard:hover{border-color:var(--g2)}
 .vcard .gframe{margin:.7rem .7rem 0;border-radius:10px}

@@ -21,7 +21,7 @@ export default {
       h: 'Why put a small fleet on a private network',
       blocks: [
         { p: `CloudVerg runs more than a dozen live products on a handful of Linux servers. I'm the one on call. When a database, an admin page or a deploy step is reachable only from a public address, every one of those becomes something to defend and something that breaks when an address changes.` },
-        { p: `So the servers and my laptop are joined in one WireGuard mesh, run by VergMesh in the Verg console I built. Internal traffic and admin access use mesh addresses. Firewall rules allow the mesh explicitly, and a policy layer, VergShield, decides who may talk to whom. New policies start in watch mode, so you see what they would block before they block it.` },
+        { p: `So the servers and my laptop are joined in one WireGuard mesh, run by VergMesh in the Verg console I built. Internal traffic and admin access use mesh addresses. Firewall rules allow the mesh explicitly, and VergShield, the policy part of VergMesh, decides who may talk to whom. New policies start in watch mode, so you see what they would block before they block it.` },
       ],
     },
     {
