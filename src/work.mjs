@@ -111,7 +111,7 @@ export const STUDIES = [
       ['Verg Work.', 'Eleven apps for client work on one client list, sold together: VergForms, VergDeals, VergSign, VergTasks, VergTime, VergInvoice, VergFiles, VergTables, VergBoards, VergChat and VergWiki. A form answer can save a client, open a task or send a contract to sign, and approved hours turn into an invoice.'],
       ['Verg-GOD.', 'Sold on its own. It runs on your own computer and does the admin work an AI agent or a script asks for, such as terminal commands, server logins and browser sign-ins, under your rules. Passwords come from VergSafe and the agent never sees them.'],
       ['Verg Calendar.', 'Sold on its own. A booking page people pick a time from. It also reads times pasted from a message, keeps unmoveable time safe and lets AI assistants book.'],
-      ['VergStandby.', 'Keeps a running copy of the sites on a second server and switches to it by itself when most of its witnesses agree that the first one is down. An encrypted copy also goes off-site each day, locked for 14 days. It runs our own sites first and is not on sale yet.'],
+      ['VergStandby.', 'Keeps a running copy of the sites on a second server and switches to it by itself when most of its witnesses agree that the first one is down. An encrypted copy also goes off-site each day, locked for 14 days. It guards our own sites, and is on sale from $29 a month.'],
     ],
     diagram: {
       title: 'How the console and the agents fit together',
