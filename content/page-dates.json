@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "dbde1b35549770ae",
+  "hash": "0b3334039e50054d",
   "modified": "2026-12-24"
  },
  "/work/": {
@@ -12,47 +12,47 @@
   "modified": "2026-12-24"
  },
  "/work/ai-native-engineering/": {
-  "hash": "7df13f4ce344f170",
-  "modified": "2026-12-22"
+  "hash": "9357a10b4e8ac48c",
+  "modified": "2026-12-24"
  },
  "/work/running-the-fleet/": {
-  "hash": "e7731425216892c2",
-  "modified": "2026-12-22"
+  "hash": "0e1f71bb4c6b76cf",
+  "modified": "2026-12-24"
  },
  "/work/verg-console/": {
-  "hash": "90002e5d070f90d8",
+  "hash": "49283dace1dc3818",
   "modified": "2026-12-24"
  },
  "/work/onelifevibe-platform/": {
-  "hash": "f53ba5f806c7b5cf",
+  "hash": "d3493e7999df179f",
   "modified": "2026-12-24"
  },
  "/work/personalagent/": {
-  "hash": "0c3e02a97a2504b3",
+  "hash": "f061435971ea80a4",
   "modified": "2026-12-24"
  },
  "/work/erpsav/": {
-  "hash": "999f7f92d898dda0",
-  "modified": "2026-12-22"
+  "hash": "8119eb0790ebf649",
+  "modified": "2026-12-24"
  },
  "/work/ai-senatus/": {
-  "hash": "d8e86c64454e133b",
+  "hash": "659173bf91158f85",
   "modified": "2026-12-24"
  },
  "/work/helpbless/": {
-  "hash": "eaaed5b5dd7818b4",
-  "modified": "2026-12-22"
+  "hash": "86075afa985051b6",
+  "modified": "2026-12-24"
  },
  "/work/suddengone/": {
-  "hash": "7a4eb34661a77f05",
-  "modified": "2026-12-22"
+  "hash": "c26e8371413e86dd",
+  "modified": "2026-12-24"
  },
  "/resume/": {
-  "hash": "9e640d586e5cdc24",
+  "hash": "aa695855f57af984",
   "modified": "2026-12-24"
  },
  "/about/": {
-  "hash": "4a0fd0e02bb749d4",
+  "hash": "50f271e6fa24a877",
   "modified": "2026-12-24"
  },
  "/contact/": {
@@ -72,40 +72,40 @@
   "modified": "2026-12-22"
  },
  "/writing/leading-ai-agents/": {
-  "hash": "8994b26b65ce0224",
+  "hash": "19e4cfdf7c84595d",
   "modified": "2026-12-24"
  },
  "/writing/first-90-days/": {
-  "hash": "02f215b8e5864f8a",
-  "modified": "2026-12-22"
+  "hash": "cec62d5577c2aab4",
+  "modified": "2026-12-24"
  },
  "/writing/regulated-technology/": {
-  "hash": "fb9f3c52ae6d1782",
-  "modified": "2026-12-22"
+  "hash": "53f878c126d8559b",
+  "modified": "2026-12-24"
  },
  "/writing/legacy-cloud-migration/": {
-  "hash": "6585ba551fc9d0b9",
-  "modified": "2026-12-22"
+  "hash": "fd35df5bc05d124f",
+  "modified": "2026-12-24"
  },
  "/writing/ai-spend-ceiling/": {
-  "hash": "53a48a7d6d5fd325",
+  "hash": "1a51c7309fa8e059",
   "modified": "2026-12-24"
  },
  "/writing/small-releases/": {
-  "hash": "5a33efc4fa5a0a05",
-  "modified": "2026-12-22"
+  "hash": "d8b8c57b69a1f520",
+  "modified": "2026-12-24"
  },
  "/writing/security-you-can-keep/": {
-  "hash": "3123cb2db99362c6",
-  "modified": "2026-12-22"
+  "hash": "10dd734a5b4fa616",
+  "modified": "2026-12-24"
  },
  "/writing/program-recovery/": {
-  "hash": "0204594a5a38dbbd",
-  "modified": "2026-12-22"
+  "hash": "13757922de7ab8f0",
+  "modified": "2026-12-24"
  },
  "/writing/board-technology-questions/": {
-  "hash": "9397e2d9072e8405",
-  "modified": "2026-12-22"
+  "hash": "d707c6bd066c574e",
+  "modified": "2026-12-24"
  },
  "/advisory/": {
   "hash": "ab8f2efd95d47e19",
@@ -116,12 +116,12 @@
   "modified": "2026-12-24"
  },
  "/book/": {
-  "hash": "b23b2e04477278bc",
-  "modified": "2026-12-22"
+  "hash": "75b69f5fd880eacd",
+  "modified": "2026-12-24"
  },
  "/brief/": {
-  "hash": "6ff31a8cfc87e7d8",
-  "modified": "2026-12-22"
+  "hash": "5a4b999945bbd8ad",
+  "modified": "2026-12-24"
  },
  "/speaking/": {
   "hash": "962deb63f17fe2fa",
@@ -152,16 +152,16 @@
   "modified": "2026-12-22"
  },
  "/writing/numbers-i-watch/": {
-  "hash": "4a7470aacb46166e",
-  "modified": "2026-12-22"
+  "hash": "1e2951d953c535ca",
+  "modified": "2026-12-24"
  },
  "/interview/": {
-  "hash": "6b4409285ea793e3",
-  "modified": "2026-12-22"
+  "hash": "0e41cec9f22e5645",
+  "modified": "2026-12-24"
  },
  "/reference/": {
-  "hash": "14892b65a785aeed",
-  "modified": "2026-12-22"
+  "hash": "6a2316ccdeb57cc0",
+  "modified": "2026-12-24"
  },
  "/proof/": {
   "hash": "2e864e411bdb044e",
@@ -172,27 +172,27 @@
   "modified": "2026-12-17"
  },
  "/guides/private-mesh-small-fleet/": {
-  "hash": "0ac202748ff5e9cb",
+  "hash": "8c8664415c00c25e",
   "modified": "2026-12-24"
  },
  "/guides/cut-ai-spend-gateway/": {
-  "hash": "cb400a94d41a030e",
-  "modified": "2026-12-22"
+  "hash": "adff2a03ba92270f",
+  "modified": "2026-12-24"
  },
  "/guides/zero-downtime-deploys-few-vms/": {
-  "hash": "b3080cbb605df63d",
-  "modified": "2026-12-22"
+  "hash": "0b07139614369517",
+  "modified": "2026-12-24"
  },
  "/guides/evidence-gate-before-deploy/": {
-  "hash": "48b5ed746780e570",
-  "modified": "2026-12-22"
+  "hash": "f29ce987617c084c",
+  "modified": "2026-12-24"
  },
  "/guides/brief-ai-coding-agent/": {
-  "hash": "b5a08eacd26f934f",
-  "modified": "2026-12-22"
+  "hash": "b77f4639e3f4de54",
+  "modified": "2026-12-24"
  },
  "/faq/": {
-  "hash": "b637b0644621f11a",
+  "hash": "10ea2e6ea076f554",
   "modified": "2026-12-24"
  },
  "/privacy/": {

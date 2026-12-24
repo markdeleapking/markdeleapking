@@ -40,7 +40,7 @@ export function teardownPage() {
   const t = TEARDOWN;
   const url = `${SITE.url}/teardown/`;
   const ask = '/contact/?topic=teardown';
-  const desc = `Mark King reviews your board deck, security plan or AI policy: a ten minute video and written notes on what works and what to change first, for $${t.price}.`;
+  const desc = `Mark DeLeap King reviews your board deck, security plan or AI policy: a ten minute video and written notes on what works and what to change first, for $${t.price}.`;
   const points = (list) => list.map(([h, x]) => `<li><strong>${esc(h)}</strong> ${esc(x)}</li>`).join('');
   const things = t.things.map((x) => `<section class="offer" id="${x.id}" aria-labelledby="${x.id}-h"><h2 id="${x.id}-h">${esc(x.h)}</h2><p>${esc(x.who)}</p><h3>What I look for</h3><ul class="plain">${x.what.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></section>`).join('');
   const faq = t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><div class="ans"><p>${esc(a)}</p></div></details>`).join('');
@@ -51,7 +51,7 @@ export function teardownPage() {
 <section class="wrap block faq" aria-labelledby="td-faq-h"><h2 id="td-faq-h">Questions people ask</h2>${faq}</section>
 <section class="wrap block" aria-labelledby="td-ask-h"><h2 id="td-ask-h" class="td-h">Have something going out soon?</h2><p>Tell me what it is and when it's due.</p><p class="actions">${btn(ask, 'Ask for a teardown')}${btn('/board-readiness/', 'Take the Board Readiness Score', 'secondary')}</p></section>`;
   return {
-    path: '/teardown/', title: 'Ten Minute Teardown of your board deck or plan | Mark King', description: desc,
+    path: '/teardown/', title: 'Ten Minute Teardown of your board deck | Mark DeLeap King', description: desc,
     current: '/advisory/', og: 'og/teardown.png', body,
     ld: [breadcrumbLd([['Home', '/'], ['Working with me', '/advisory/'], [t.title, '/teardown/']]), {
       '@context': 'https://schema.org', '@type': 'Service', '@id': `${url}#service`, url, name: t.title, serviceType: 'Document review',

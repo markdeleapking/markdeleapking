@@ -5,7 +5,7 @@ export const STUDIES = [
     slug: 'ai-native-engineering',
     title: 'Leading AI agents as an engineering team',
     kicker: 'I lead engineering at CloudVerg with a team of AI agents. A planner writes the briefs, workers do most of the work, and the risky decisions stay with me.',
-    desc: 'Mark King on leading AI agents as an engineering team, with written briefs, planner and worker models, review, cost routing and limits on what agents do alone.',
+    desc: 'Mark DeLeap King on leading AI agents as an engineering team, with written briefs, planner and worker models, review, cost routing and limits on what agents do alone.',
     tag: 'AI leadership',
     img: null,
     problem: [
@@ -46,7 +46,7 @@ export const STUDIES = [
     slug: 'running-the-fleet',
     title: 'Keeping a dozen live products steady',
     kicker: 'A look at the mesh, the monitors, the deploy path and the cost ceilings that keep a dozen live products calm.',
-    desc: 'How Mark King runs a dozen live products with AI agents as the team, covering the WireGuard mesh, monitors, guarded deploys with rollback and AI spend caps.',
+    desc: 'How Mark DeLeap King runs a dozen live products with AI agents as the team, covering the WireGuard mesh, monitors, guarded deploys with rollback and AI spend caps.',
     tag: 'Reliability',
     img: null,
     problem: [
@@ -88,7 +88,7 @@ export const STUDIES = [
     slug: 'verg-console',
     title: 'Verg: networking, security and monitoring in one console',
     kicker: 'One console for the work behind a business: servers, people, AI agents and client work. A team takes the one product it needs, a package for the job, or everything. They share one set of machines, one policy and one record of what changed.',
-    desc: 'The Verg console by Mark King: private network, monitoring, backups, deploys, sign-in, secrets, audit evidence and limits for AI agents in one place.',
+    desc: 'The Verg console by Mark DeLeap King: private network, monitoring, backups, deploys, sign-in, secrets, audit evidence and limits for AI agents in one place.',
     tag: 'Platform',
     live: ['console.cloudverg.com', 'https://console.cloudverg.com'],
     img: null,

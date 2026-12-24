@@ -180,10 +180,10 @@ writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify({
   const newest = PROOF[0].date;
   writeFileSync(join(OUT, 'work.json'), JSON.stringify({
     version: 'https://jsonfeed.org/version/1.1',
-    title: 'Mark King: proof of work',
+    title: 'Mark DeLeap King: proof of work',
     home_page_url: `${SITE.url}/proof/`,
     feed_url: `${SITE.url}/work.json`,
-    description: 'A dated record of the work Mark King has shipped, with a link to each live page.',
+    description: 'A dated record of the work Mark DeLeap King has shipped, with a link to each live page.',
     language: 'en',
     items: PROOF.map((e) => ({
       id: `${SITE.url}/proof/#${e.id}`,
@@ -197,7 +197,7 @@ writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify({
   }, null, 1) + '\n');
   const x = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const entries = PROOF.map((e) => `<entry><title>${x(e.title)}</title><link rel="alternate" type="text/html" href="${x(e.url)}"/><id>${SITE.url}/proof/#${e.id}</id><published>${e.date}T00:00:00Z</published><updated>${e.date}T00:00:00Z</updated><summary>${x(e.what)}</summary>${e.tags.map((t) => `<category term="${x(t)}"/>`).join('')}</entry>`).join('\n');
-  writeFileSync(join(OUT, 'work/feed.xml'), `<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>Mark King: proof of work</title><subtitle>${x('A dated record of the work Mark King has shipped, with a link to each live page.')}</subtitle><link rel="self" type="application/atom+xml" href="${SITE.url}/work/feed.xml"/><link rel="alternate" type="text/html" href="${SITE.url}/proof/"/><id>${SITE.url}/work/feed.xml</id><updated>${newest}T00:00:00Z</updated><author><name>${x(SITE.name)}</name><uri>${SITE.url}/</uri></author>\n${entries}\n</feed>\n`);
+  writeFileSync(join(OUT, 'work/feed.xml'), `<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>Mark DeLeap King: proof of work</title><subtitle>${x('A dated record of the work Mark DeLeap King has shipped, with a link to each live page.')}</subtitle><link rel="self" type="application/atom+xml" href="${SITE.url}/work/feed.xml"/><link rel="alternate" type="text/html" href="${SITE.url}/proof/"/><id>${SITE.url}/work/feed.xml</id><updated>${newest}T00:00:00Z</updated><author><name>${x(SITE.name)}</name><uri>${SITE.url}/</uri></author>\n${entries}\n</feed>\n`);
 }
 
 // Speculation rules (delivered by the Speculation-Rules response header, so no inline script and no CSP change):
@@ -223,8 +223,8 @@ writeFileSync(join(OUT, 'ads.txt'), 'google.com, pub-9935541520505198, DIRECT, f
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: GPTBot\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nUser-agent: ClaudeBot\nUser-agent: Perplexity-User\nUser-agent: Applebot-Extended\nUser-agent: Google-Extended\nUser-agent: CCBot\nUser-agent: Amazonbot\nUser-agent: Googlebot\nUser-agent: Bingbot\nUser-agent: PerplexityBot\nUser-agent: Applebot\nAllow: /\n\nSitemap: ${SITE.url}/sitemap-index.xml\nSitemap: ${SITE.url}/sitemap.xml\nSitemap: ${SITE.url}/shop/sitemap.xml\n`);
 
 const pg = (path) => pages.find((p) => p.path === path);
-const line = (path) => `- [${pg(path).title.replace(/ \| Mark King$/, '')}](${SITE.url}${path}): ${pg(path).description}`;
-const llms = `# ${SITE.fullName} (${SITE.name})
+const line = (path) => `- [${pg(path).title.replace(/ \| Mark DeLeap King$/, '')}](${SITE.url}${path}): ${pg(path).description}`;
+const llms = `# ${SITE.name} (${SITE.shortName})
 
 > ${SITE.titleLine} Based in the United States and open to roles in any US city or remote.
 
@@ -281,12 +281,12 @@ ${SITE.email ? `\n## Contact\n\n- Email: ${SITE.email}\n` : ''}
 `;
 writeFileSync(join(OUT, 'llms.txt'), llms);
 // AGENTS.md (agents.md): the short guide for coding agents, the same facts as /llms.txt. Plain Markdown.
-writeFileSync(join(OUT, 'agents.md'), `# Mark King - ${SITE.url}
+writeFileSync(join(OUT, 'agents.md'), `# Mark DeLeap King - ${SITE.url}
 
 > Executive and advisor with more than 30 years across business, product, technology, programs, process, security, AI and operations, open to roles in any US city or remote.
 
 ## What this site is
-Mark King's own site: experience that goes back to Google, GE Digital and a publicly listed company, what he can help with, selected work with live proof, and how to get in touch. The proof feed lists shipped items, each linking to a page that answers.
+Mark DeLeap King's own site: experience that goes back to Google, GE Digital and a publicly listed company, what he can help with, selected work with live proof, and how to get in touch. The proof feed lists shipped items, each linking to a page that answers.
 
 ## What an agent can do here
 - Read the profile, experience and areas of help in /llms.txt.

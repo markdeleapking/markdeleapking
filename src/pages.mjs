@@ -94,7 +94,7 @@ export function home() {
 <p class="currently"><span class="lbl">Currently</span>${esc(HOME.currently)}</p>
 <p class="hero-elsewhere"><a href="${SITE.linkedin}" rel="me">LinkedIn</a><a href="${SITE.github}" rel="me">GitHub</a><a href="/mark-deleap-king.vcf" download type="text/vcard">Save my contact card</a></p>
 </div>
-<figure class="hero-photo"><div class="ring"><img src="${asset('img/mark-480.webp')}" srcset="${asset('img/mark-240.webp')} 240w, ${asset('img/mark-480.webp')} 480w" sizes="(min-width: 48rem) 22rem, 70vw" width="480" height="480" alt="Mark King" decoding="async"></div></figure>
+<figure class="hero-photo"><div class="ring"><img src="${asset('img/mark-480.webp')}" srcset="${asset('img/mark-240.webp')} 240w, ${asset('img/mark-480.webp')} 480w" sizes="(min-width: 48rem) 22rem, 70vw" width="480" height="480" alt="Mark DeLeap King" decoding="async"></div></figure>
 ${stage()}
 </section>
 ${olvHome().ad}
@@ -139,7 +139,7 @@ ${sec('05', 'contact', 'Working together', `${ways ? `<ul class="cards cards-3 w
     current: '/', og: 'og/home.png', bodyClass: 'is-home', body,
     // The first product screen is the largest paint on every screen size: start fetching it before the fonts and the stylesheet finish.
     headExtra: `<link rel="preload" as="image" type="image/avif" href="${asset('img/erpsav-mobile-420.avif')}" media="(max-width:47.99rem)" fetchpriority="high">\n<link rel="preload" as="image" type="image/avif" imagesrcset="${asset('img/erpsav-desktop-640.avif')} 640w, ${asset('img/erpsav-desktop-1200.avif')} 1200w" imagesizes="(min-width: 62rem) 58vw, 100vw" media="(min-width:48rem)" fetchpriority="high">`,
-    ld: [profilePageLd(`${SITE.url}/`, 'Mark King', SITE.titleLine), websiteLd()],
+    ld: [profilePageLd(`${SITE.url}/`, 'Mark DeLeap King', SITE.titleLine), websiteLd()],
   };
 }
 
@@ -147,8 +147,8 @@ export function rangePage() {
   const body = `<div class="wrap page-head hero-band"><p class="eyebrow">Disciplines and proof</p><h1>Range</h1><span class="rule" aria-hidden="true"></span><p class="lede">${esc(RANGE_INTRO)}</p></div>
 <div class="wrap block">${rangeCards(true)}<p class="actions">${btn('/work/', 'See the case studies')}${btn('/resume/', 'View resume', 'secondary')}${btn('/contact/', 'Send a message', 'secondary')}</p></div>`;
   return {
-    path: '/range/', title: 'Range of work across business and technology | Mark King',
-    description: 'Every discipline Mark King has run, with proof: engineering leadership, AI, reliability, security, product, program delivery, IT, growth and more.',
+    path: '/range/', title: 'Range across business and technology | Mark DeLeap King',
+    description: 'Every discipline Mark DeLeap King has run, with proof: engineering leadership, AI, reliability, security, product, program delivery, IT, growth and more.',
     current: '/range/', og: 'og/range.png', body,
     ld: [breadcrumbLd([['Home', '/'], ['Range', '/range/']])],
   };
@@ -172,12 +172,12 @@ ${timeline}
 <p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/work/', 'Read the case studies', 'secondary')}</p>
 </div>`;
   return {
-    path: '/proof/', title: 'Proof of work | Mark King',
-    description: 'A dated record of the work Mark King has shipped: what each piece does, when it went live and a link you can open. The same list drives the JSON and Atom feeds.',
+    path: '/proof/', title: 'Proof of work | Mark DeLeap King',
+    description: 'A dated record of the work Mark DeLeap King has shipped: what each piece does, when it went live and a link you can open. Also as JSON and Atom feeds.',
     current: '/proof/', og: 'og/generic.png', body,
     alternates: [
-      { type: 'application/feed+json', title: 'Mark King: proof of work (JSON Feed)', href: '/work.json' },
-      { type: 'application/atom+xml', title: 'Mark King: proof of work (Atom)', href: '/work/feed.xml' },
+      { type: 'application/feed+json', title: 'Mark DeLeap King: proof of work (JSON Feed)', href: '/work.json' },
+      { type: 'application/atom+xml', title: 'Mark DeLeap King: proof of work (Atom)', href: '/work/feed.xml' },
     ],
     ld: [
       breadcrumbLd([['Home', '/'], ['Proof of work', '/proof/']]),
@@ -196,10 +196,10 @@ export function workIndex() {
   const body = `<div class="wrap page-head hero-band"><p class="eyebrow">Case studies</p><h1>Work</h1><span class="rule" aria-hidden="true"></span><p class="lede">Case studies of products I designed, built and run, and of the way I run them. Each one covers the problem, what I built, the architecture, the trade-offs and what it shows about how I lead.</p></div>
 <div class="wrap block">${WORK_GROUPS.map(([h, slugs]) => `<h2 class="grp">${h}</h2><ul class="cards cards-wide">${slugs.map((x) => card(study(x))).join('')}</ul>`).join('')}</div>`;
   return {
-    path: '/work/', title: 'Work: case studies | Mark King',
-    description: 'Case studies by Mark King: AI-native engineering, running a platform with AI agents as the team, the Verg console, OneLifeVibe, DoneVibes, ERPSav and more.',
+    path: '/work/', title: 'Work: case studies | Mark DeLeap King',
+    description: 'Case studies by Mark DeLeap King: AI-native engineering, running a platform with AI agents as the team, the Verg console, OneLifeVibe, DoneVibes, ERPSav and more.',
     current: '/work/', og: 'og/work.png', body,
-    ld: [breadcrumbLd([['Home', '/'], ['Work', '/work/']]), itemListLd('Case studies by Mark King', ORDER.map((x) => [`/work/${x}/`, study(x).title]))],
+    ld: [breadcrumbLd([['Home', '/'], ['Work', '/work/']]), itemListLd('Case studies by Mark DeLeap King', ORDER.map((x) => [`/work/${x}/`, study(x).title]))],
   };
 }
 
@@ -210,7 +210,7 @@ function caseBody(s, idx) {
   const next = study(ORDER[(idx + 1) % ORDER.length]);
   return `<article class="wrap case">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/work/">Work</a></nav>
-<p class="print-only print-src">Mark King · markdeleapking.com/work/${s.slug}/ · linkedin.com/in/markdeleap</p>
+<p class="print-only print-src">Mark DeLeap King · markdeleapking.com/work/${s.slug}/ · linkedin.com/in/markdeleap</p>
 <header class="page-head hero-band">
 <p class="eyebrow">${esc(s.tag)}</p>
 <h1>${esc(s.title)}</h1>
@@ -241,7 +241,7 @@ export function casePages() {
     const url = `${SITE.url}/work/${s.slug}/`;
     const words = [s.problem, s.built, s.decisions, s.leads].flat(2).join(' ').split(/\s+/).filter(Boolean).length;
     return {
-      path: `/work/${s.slug}/`, title: `${s.title} | Mark King`, description: s.desc, current: '/work/', type: 'article', og: `og/case-${s.slug}.png`,
+      path: `/work/${s.slug}/`, title: `${s.title} | Mark DeLeap King`, description: s.desc, current: '/work/', type: 'article', og: `og/case-${s.slug}.png`,
       body: caseBody(s, idx), study: s,
       ld: [{
         '@context': 'https://schema.org', '@type': 'Article', '@id': `${url}#article`, headline: s.title, description: s.desc, url,
@@ -271,20 +271,20 @@ export function resume() {
 <div class="r-end no-print"><p class="actions"><a class="btn btn-primary" href="${SITE.pdf}" download>Download the PDF</a>${btn('/contact/', 'Start a conversation', 'secondary')}</p><p>Email: ${mail()}. A one-page version for search firms and boards is the <a href="/brief/">executive brief</a> (<a href="${BRIEF_PDF}" download>PDF</a>). There is also a <a href="/reference/">reference sheet</a> (<a href="${REFERENCE_PDF}" download>PDF</a>), the <a href="/interview/">questions I am often asked</a>, and the whole record as data for hiring tools (<a href="/resume.json">resume.json</a>).</p></div>
 </article>`;
   return {
-    path: '/resume/', title: 'Resume: technology and security executive | Mark King', description: 'Resume of Mark King: executive across business, product, technology, programs, security and AI. CloudVerg, Google, GE Digital, Agennix. Download as PDF.',
+    path: '/resume/', title: 'Resume: technology and security executive | Mark DeLeap King', description: 'Resume of Mark DeLeap King: executive across business, product, technology, programs, security and AI. CloudVerg, Google, GE Digital, Agennix. Download as PDF.',
     current: '/resume/', og: 'og/resume.png', bodyClass: 'is-resume', body,
-    ld: [profilePageLd(`${SITE.url}/resume/`, 'Resume of Mark DeLeap King', 'Resume of Mark King, executive across business, product, technology, programs, security and AI.'), breadcrumbLd([['Home', '/'], ['Resume', '/resume/']])],
+    ld: [profilePageLd(`${SITE.url}/resume/`, 'Resume of Mark DeLeap King', 'Resume of Mark DeLeap King, executive across business, product, technology, programs, security and AI.'), breadcrumbLd([['Home', '/'], ['Resume', '/resume/']])],
   };
 }
 
 // ---------- About ----------
 const bio = (label, paras) => `<details class="bio"><summary>${label}</summary><div class="bio-text">${paras.map((p) => `<p>${esc(p)}</p>`).join('')}</div></details>`;
 export function about() {
-  const body = `<div class="wrap page-head hero-band"><p class="eyebrow">About</p><h1>About ${SITE.fullName}</h1><span class="rule" aria-hidden="true"></span><p class="lede">${esc(SITE.titleLine)}</p></div>
+  const body = `<div class="wrap page-head hero-band"><p class="eyebrow">About</p><h1>About ${SITE.name}</h1><span class="rule" aria-hidden="true"></span><p class="lede">${esc(SITE.titleLine)}</p></div>
 <div class="wrap about">
-<figure class="portrait"><img src="${asset('img/mark-480.webp')}" srcset="${asset('img/mark-240.webp')} 240w, ${asset('img/mark-480.webp')} 480w" sizes="(min-width: 48rem) 15rem, 12rem" width="480" height="480" alt="Mark King" decoding="async"></figure>
+<figure class="portrait"><img src="${asset('img/mark-480.webp')}" srcset="${asset('img/mark-240.webp')} 240w, ${asset('img/mark-480.webp')} 480w" sizes="(min-width: 48rem) 15rem, 12rem" width="480" height="480" alt="Mark DeLeap King" decoding="async"></figure>
 <div class="about-text">${ABOUT_STORY.map((p) => `<p>${esc(p)}</p>`).join('')}
-<p class="muted">My full name is ${esc(SITE.fullName)}, and that is the name on my book. Day to day I go by Mark King.</p>
+<p class="muted">I use my full name, ${esc(SITE.name)}, here and on my book. You may also find me as ${esc(SITE.shortName)}.</p>
 <p class="actions">${btn('/resume/', 'View resume')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/contact/', 'Send a message', 'secondary')}${SITE.email ? btn('mailto:' + esc(SITE.email), 'Email', 'secondary') : ''}</p></div>
 </div>
 <section class="wrap block"><h2>What I bring</h2><ul class="bring">${BRING.map(([h, t]) => `<li><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></section>
@@ -331,15 +331,15 @@ ${f('c-message', 'Message <span class="req">(required)</span>', '<textarea id="c
 ${SITE.email ? `<li><h2>Email</h2><p>${mail()}</p></li>` : ''}
 </ul></aside></div>`;
   return {
-    path: '/contact/', title: 'Contact Mark King', description: 'Contact Mark King with a message form, by LinkedIn message or through the CloudVerg contact page. Executive roles, advisory work and introductions are welcome.',
-    current: '/contact/', og: 'og/contact.png', script: 'contact.js', body, ld: [{ '@context': 'https://schema.org', '@type': 'ContactPage', '@id': `${SITE.url}/contact/#page`, url: `${SITE.url}/contact/`, name: 'Contact Mark King', inLanguage: 'en', isPartOf: { '@id': `${SITE.url}/#website` }, mainEntity: { '@id': `${SITE.url}/#person` } }, breadcrumbLd([['Home', '/'], ['Contact', '/contact/']])],
+    path: '/contact/', title: 'Contact Mark DeLeap King', description: 'Contact Mark DeLeap King with a message form, by LinkedIn message or through the CloudVerg contact page. Executive roles, advisory work and introductions are welcome.',
+    current: '/contact/', og: 'og/contact.png', script: 'contact.js', body, ld: [{ '@context': 'https://schema.org', '@type': 'ContactPage', '@id': `${SITE.url}/contact/#page`, url: `${SITE.url}/contact/`, name: 'Contact Mark DeLeap King', inLanguage: 'en', isPartOf: { '@id': `${SITE.url}/#website` }, mainEntity: { '@id': `${SITE.url}/#person` } }, breadcrumbLd([['Home', '/'], ['Contact', '/contact/']])],
   };
 }
 
 export function privacy() {
   const h = (t, ...ps) => `<h2>${t}</h2>${ps.map((x) => `<p>${x}</p>`).join('')}`;
   return {
-    path: '/privacy/', title: 'Privacy policy | Mark King', description: 'What markdeleapking.com collects when you read a page, send a message or order from the shop, why it is needed, and how long it is kept.',
+    path: '/privacy/', title: 'Privacy policy | Mark DeLeap King', description: 'What markdeleapking.com collects when you read a page, send a message or order from the shop, why it is needed, and how long it is kept.',
     body: `<div class="wrap page-head hero-band"><p class="eyebrow">Privacy</p><h1>Privacy</h1><span class="rule" aria-hidden="true"></span><p class="lede">There are no accounts here. This is everything the site collects and why.</p></div>
 <div class="wrap block prose">
 ${h('The contact form', 'When you send a message I get your name, email address, company if you give it, and what you wrote. I use it to reply to you.', 'The server also notes your IP address and browser to stop spam. Those two are removed after 30 days, and the whole message is deleted after a year. Cloudflare Turnstile checks that a person is sending the form.')}
@@ -354,21 +354,21 @@ ${h('Your choices', 'To see, correct or delete anything you have sent me, use th
 
 export function contactSent() {
   return {
-    path: '/contact/sent/', title: 'Message sent | Mark King', description: 'Your message was sent to Mark King.', noindex: true, current: '/contact/',
+    path: '/contact/sent/', title: 'Message sent | Mark DeLeap King', description: 'Your message was sent to Mark DeLeap King.', noindex: true, current: '/contact/',
     body: `<div class="wrap page-head hero-band"><p class="eyebrow">Message sent</p><h1>Thank you</h1><span class="rule" aria-hidden="true"></span><p class="lede">Thank you. I reply within two working days.</p><p>While you wait:</p><ul class="nf-list"><li><a href="/mark-deleap-king.vcf" download type="text/vcard">Save my contact card</a>: name, title, site and LinkedIn in your address book</li><li><a href="/resume/">Download the resume</a>: two pages, also as a PDF</li><li><a href="/work/verg-console/">Read the Verg platform case study</a>: the work I would talk about first</li></ul><p class="actions">${btn('/', 'Home')}${btn(SITE.linkedin, 'Connect on LinkedIn', 'secondary')}</p><div hidden data-cv-event="generate_lead" data-cv-params='{"method":"contact"}'></div></div>`,
   };
 }
 
 export function contactError() {
   return {
-    path: '/contact/error/', title: 'Message not sent | Mark King', description: 'Your message could not be sent. Try again or use LinkedIn.', noindex: true, current: '/contact/',
+    path: '/contact/error/', title: 'Message not sent | Mark DeLeap King', description: 'Your message could not be sent. Try again or use LinkedIn.', noindex: true, current: '/contact/',
     body: `<div class="wrap page-head hero-band"><p class="eyebrow">Message not sent</p><h1>That did not go through</h1><span class="rule" aria-hidden="true"></span><p class="lede">Your message could not be sent. A required field may have been empty or invalid, the quick human check did not finish, or too many messages came from your connection in a short time.</p><p>Please go back and try again in a little while, or message me on LinkedIn.</p><p class="actions">${btn('/contact/', 'Back to the form')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}</p></div>`,
   };
 }
 
 export function notFound() {
   return {
-    path: '/404.html', title: 'Page not found | Mark King', description: 'That page does not exist. Go to the home page, the case studies or the resume.', noindex: true,
+    path: '/404.html', title: 'Page not found | Mark DeLeap King', description: 'That page does not exist. Go to the home page, the case studies or the resume.', noindex: true,
     body: `<div class="wrap page-head"><p class="eyebrow">Error 404</p><h1>That page is not here</h1><p class="lede">The link may be old or mistyped. These are the pages most people come for:</p>
 <ul class="nf-list">
 <li><a href="/work/verg-console/">The Verg platform case study</a>: networking, security and monitoring in one console</li>

@@ -673,7 +673,7 @@ picture{display:block}
 }
 @media screen and (max-width:47.99rem){
 .hero .hero-text{display:contents}
-.hero h1.hero-name{order:-2;padding-right:5.5rem}
+.hero h1.hero-name{order:-2;padding-right:5.5rem;white-space:normal}
 .hero .rule{order:-1;margin:0}
 .hero .stage{order:0}
 .stage .view img{aspect-ratio:1;object-position:center top}

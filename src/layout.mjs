@@ -31,14 +31,14 @@ export function personLd() {
     '@type': 'Person',
     '@id': `${SITE.url}/#person`,
     name: SITE.name,
-    // One person, two spellings: the name used every day and the full name the book carries.
-    alternateName: SITE.fullName,
+    // One person, two spellings: the full name used everywhere and the short one people may search.
+    alternateName: SITE.shortName,
     givenName: 'Mark',
     additionalName: 'DeLeap',
     familyName: 'King',
     disambiguatingDescription: 'Executive and advisor across business, product, technology, programs and security, previously at Google and GE Digital',
     url: `${SITE.url}/`,
-    image: { '@type': 'ImageObject', url: `${SITE.url}/mark-king.jpg`, contentUrl: `${SITE.url}/mark-king.jpg`, caption: 'Mark King', width: 800, height: 800 },
+    image: { '@type': 'ImageObject', url: `${SITE.url}/mark-king.jpg`, contentUrl: `${SITE.url}/mark-king.jpg`, caption: 'Mark DeLeap King', width: 800, height: 800 },
     jobTitle: 'Executive and advisor',
     description: SITE.titleLine,
     worksFor: { '@type': 'Organization', name: 'CloudVerg', url: SITE.company },
@@ -72,7 +72,7 @@ export function profilePageLd(url, name, desc) {
   return { '@context': 'https://schema.org', '@type': 'ProfilePage', '@id': `${url}#profile`, url, name, description: desc, dateCreated: '2026-11-25', dateModified: new Date().toISOString().slice(0, 10), mainEntity: personLd() };
 }
 
-export const websiteLd = () => ({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: `${SITE.url}/`, name: SITE.name, alternateName: SITE.fullName, description: SITE.titleLine, publisher: { '@id': `${SITE.url}/#person` }, inLanguage: 'en' });
+export const websiteLd = () => ({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: `${SITE.url}/`, name: SITE.name, alternateName: SITE.shortName, description: SITE.titleLine, publisher: { '@id': `${SITE.url}/#person` }, inLanguage: 'en' });
 
 export function breadcrumbLd(items) {
   return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE.url}${path}` })) };
@@ -120,7 +120,7 @@ ${robots}<meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="alternate" type="application/atom+xml" title="Mark King: writing and case studies" href="/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="Mark DeLeap King: writing and case studies" href="/feed.xml">
 <link rel="alternate" type="application/json" title="The record as data (JSON Resume)" href="/resume.json">
 ${(page.alternates || []).map((a) => `<link rel="alternate" type="${a.type}" title="${esc(a.title)}" href="${a.href}">`).join('\n')}
 ${page.headExtra || ''}
@@ -149,7 +149,7 @@ ${isHome ? footCta() : ''}
 <footer class="site-foot">
 ${showFootPartners ? partners('footer') : ''}
 <div class="wrap foot-in">
-<p><strong>${SITE.fullName}</strong><br>Also known as ${SITE.name}. Executive and advisor across business, product, technology, programs, process, security, AI and operations. Board and advisory.</p>
+<p><strong>${SITE.name}</strong><br>Also known as ${SITE.shortName}. Executive and advisor across business, product, technology, programs, process, security, AI and operations. Board and advisory.</p>
 <ul>
 <li><a href="${SITE.linkedin}" rel="me">LinkedIn</a></li>
 <li><a href="${SITE.github}" rel="me">GitHub</a></li>

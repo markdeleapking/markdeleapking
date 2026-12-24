@@ -284,7 +284,7 @@ ${t.key ? `<aside class="inshort" aria-labelledby="key-h"><h2 id="key-h">${esc(t
 <nav aria-label="${esc(others)}"><h2>${esc(others)}</h2><p>${intlLinks(t.lang)}</p></nav>
 </article>`;
     return {
-      path, lang: t.lang, dir: t.dir, title: `${t.short} | Mark King`, description: t.d, current: '/writing/', type: 'article', og: 'og/generic.png', headExtra: intlHreflang(), body,
+      path, lang: t.lang, dir: t.dir, title: `${t.short} | Mark DeLeap King`, description: t.d, current: '/writing/', type: 'article', og: 'og/generic.png', headExtra: intlHreflang(), body,
       ld: [{
         '@context': 'https://schema.org', '@type': 'TechArticle', '@id': `${url}#article`, headline: t.h1, description: t.d, url, mainEntityOfPage: url, inLanguage: t.lang, ...dates,
         translationOfWork: { '@id': `${SITE.url}${BASE}#article` }, isPartOf: { '@id': `${SITE.url}/#website` },

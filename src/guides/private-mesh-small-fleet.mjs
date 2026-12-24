@@ -3,7 +3,7 @@ export default {
   slug: 'private-mesh-small-fleet',
   order: 1,
   title: 'How to keep a small VM fleet on one private network',
-  short: 'How to put a small VM fleet on a private network',
+  short: 'Put a small VM fleet on a private network',
   question: 'How do you keep a small fleet of servers connected privately without depending on public addresses?',
   description: 'How VergMesh joins a few Linux servers and a laptop in one WireGuard mesh: one plan, an MTU that fits the worst path, and checks for quiet failures.',
   published: '2026-12-07',

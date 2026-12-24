@@ -39,17 +39,17 @@ export const casesForEssay = (slug) => Object.keys(CASE_ESSAYS).filter((c) => CA
 // Search-result copy where a page's own title or description runs past what a result shows (about 60 and 160 characters).
 // Keyed by page path; build applies it to the <title>, meta description and the Article JSON-LD description.
 // The on-page headline and summary keep their full wording.
-const N = ' | Mark King';
+const N = ' | Mark DeLeap King';
 export const SEO = {
   '/': { description: 'Mark DeLeap King (Mark King), executive and advisor, 30+ years in business, product, technology, programs, security. Ex-Google, ex-GE Digital.' },
   '/about/': { title: 'About Mark DeLeap King | Executive and technology advisor', description: 'Mark DeLeap King, also known as Mark King, has led technology for 30+ years: a publicly listed company, GE Digital, Google and CloudVerg.' },
-  '/advisory/': { title: `Technology advisor for boards and leadership teams${N}`, description: 'Technology advisor for boards and leadership teams: executive roles, advisory and board work, and how an engagement runs.' },
-  '/contact/': { description: 'Contact Mark King by message form, LinkedIn or the CloudVerg contact page. Executive roles, advisory work and introductions are welcome.' },
-  '/now/': { description: 'What Mark King is working on and thinking about right now: running CloudVerg, writing about leadership and AI, and talking with companies and boards.' },
-  '/resume/': { description: 'Resume of Mark King, executive across business, product, technology, programs, security and AI. CloudVerg, Google, GE Digital, Agennix.' },
-  '/work/': { title: 'Case studies by Mark King', description: 'Case studies by Mark King: AI-native engineering, running a platform with AI agents, the Verg console, OneLifeVibe, DoneVibes, ERPSav and more.' },
-  '/work/ai-native-engineering/': { description: 'Mark King on leading AI agents as an engineering team: briefs, planner and worker models, review, cost routing and limits on what agents do alone.' },
-  '/work/running-the-fleet/': { description: 'How Mark King runs a dozen live products with AI agents as the team: a private mesh, monitors, guarded deploys with rollback and spend caps on AI.' },
+  '/advisory/': { title: `Technology advisor for boards and leaders${N}`, description: 'Technology advisor for boards and leadership teams: executive roles, advisory and board work, and how an engagement runs.' },
+  '/contact/': { description: 'Contact Mark DeLeap King by message form, LinkedIn or the CloudVerg contact page. Executive roles, advisory work and introductions are welcome.' },
+  '/now/': { description: 'What Mark DeLeap King is working on and thinking about right now: running CloudVerg, writing about leadership and AI, and talking with companies and boards.' },
+  '/resume/': { description: 'Resume of Mark DeLeap King, executive across business, product, technology, programs, security and AI. CloudVerg, Google, GE Digital, Agennix.' },
+  '/work/': { title: 'Case studies by Mark DeLeap King', description: 'Case studies by Mark DeLeap King: AI-native engineering, running a platform with AI agents, the Verg console, OneLifeVibe, DoneVibes, ERPSav and more.' },
+  '/work/ai-native-engineering/': { description: 'Mark DeLeap King on leading AI agents as an engineering team: briefs, planner and worker models, review, cost routing and limits on what agents do alone.' },
+  '/work/running-the-fleet/': { description: 'How Mark DeLeap King runs a dozen live products with AI agents as the team: a private mesh, monitors, guarded deploys with rollback and spend caps on AI.' },
   '/work/onelifevibe-platform/': { title: `OneLifeVibe: one account, many sites${N}`, description: 'Single sign-on with OpenID Connect for a network of independent sites, and an MCP gateway that lets AI assistants act for a person using OAuth.' },
   '/work/erpsav/': { title: `ERPSav: finding overpaid money${N}` },
   '/work/personalagent/': { title: `DoneVibes: an AI agent you can watch${N}` },
@@ -60,12 +60,12 @@ export const SEO = {
   '/writing/numbers-i-watch/': { title: `Numbers I watch in engineering${N}` },
   '/writing/ai-spend-ceiling/': { title: `Putting a ceiling on AI spend${N}`, description: 'One gateway, a cap per product, traffic lanes, the cheapest model that holds quality, fallbacks, caching and alerts, so AI cost has a ceiling and features stay.' },
   '/writing/board-technology-questions/': { title: `Technology questions every board should ask${N}` },
-  '/writing/first-90-days/': { title: `First 90 days as a CTO or head of technology${N}` },
+  '/writing/first-90-days/': { title: `First 90 days as CTO or head of tech${N}` },
   '/writing/legacy-cloud-migration/': { title: `Moving legacy systems to the cloud${N}` },
   '/writing/leading-ai-agents/': { title: `A field guide to leading AI agents${N}` },
   '/writing/program-recovery/': { title: `Rescuing a technology program${N}` },
   '/writing/regulated-technology/': { title: `Running technology in an audited company${N}` },
-  '/guides/cut-ai-spend-gateway/': { title: `Cut AI coding agent spend with a budget gateway${N}` },
+  '/guides/cut-ai-spend-gateway/': { title: `Cut AI coding spend with a budget gateway${N}` },
   '/writing/small-releases/': { title: `Small releases and one-command rollback${N}` },
 };
 export function applySeo(page) {
@@ -98,7 +98,7 @@ export const closingHeading = (slug) => CLOSING_HEADING[slug] || CLOSING_DEFAULT
 export const TOPICS = [
   {
     slug: 'ai', title: 'AI agents and AI adoption',
-    description: 'Mark King on leading AI agents like an engineering team, putting a ceiling on AI spend, and the products he has built with agents.',
+    description: 'Mark DeLeap King on leading AI agents like an engineering team, putting a ceiling on AI spend, and the products he has built with agents.',
     intro: "Since 2023 I have led engineering at CloudVerg with a team of AI agents. A planner writes the briefs, workers do most of the work, and the decisions that carry real risk stay with me. I have written down what works: how to brief, how to review, how to route work by difficulty and how to keep AI spend under a ceiling.",
     essays: ['leading-ai-agents', 'ai-spend-ceiling'],
     cases: ['ai-native-engineering', 'personalagent', 'ai-senatus', 'onelifevibe-platform'],
@@ -108,7 +108,7 @@ export const TOPICS = [
   },
   {
     slug: 'security', title: 'Security, identity and compliance',
-    description: 'Mark King on security a growing company can keep up, single sign-on and identity, and compliance evidence, from Google to CloudVerg.',
+    description: 'Mark DeLeap King on security a growing company can keep up, single sign-on and identity, and compliance evidence, from Google to CloudVerg.',
     intro: "I have worked on security from several sides: engineering productivity for the teams that protect privacy, safety and security at Google, technology risk and compliance that answered to a board and auditors, and now identity, zero-trust networking and sealed storage in products I run at CloudVerg. The lesson I keep coming back to is that a control only counts if the team can keep it up.",
     essays: ['security-you-can-keep', 'board-technology-questions'],
     cases: ['verg-console', 'onelifevibe-platform', 'erpsav', 'suddengone'],
@@ -118,7 +118,7 @@ export const TOPICS = [
   },
   {
     slug: 'reliability', title: 'Reliability, releases and operations',
-    description: 'Mark King on small releases with one-command rollback, running a dozen live products, and moving legacy systems to the cloud.',
+    description: 'Mark DeLeap King on small releases with one-command rollback, running a dozen live products, and moving legacy systems to the cloud.',
     intro: "I run more than a dozen live products at CloudVerg on small releases, monitors that watch the machines and a rollback that takes one command. A big part of my years at GE Digital was moving legacy applications onto cloud platform services. Frequent small changes are safer than rare large ones, and the pages below show how I run that way.",
     essays: ['small-releases', 'legacy-cloud-migration', 'numbers-i-watch'],
     cases: ['running-the-fleet', 'verg-console', 'helpbless'],
@@ -128,7 +128,7 @@ export const TOPICS = [
   },
   {
     slug: 'regulated', title: 'Governance, audit and change control',
-    description: 'Mark King on running technology where audits are routine: evidence, change control engineers will follow, and governance built into daily delivery.',
+    description: 'Mark DeLeap King on running technology where audits are routine: evidence, change control engineers will follow, and governance built into daily delivery.',
     intro: "I headed technology and enterprise systems for a publicly listed company, answering to the board, auditors and regulators. Later I led a global engineering organization building platforms for enterprise customers. Audited environments can move quickly when the evidence scales to the risk, and that is the idea I carry into every company.",
     essays: ['regulated-technology', 'legacy-cloud-migration'],
     cases: ['verg-console'],
@@ -138,7 +138,7 @@ export const TOPICS = [
   },
   {
     slug: 'leadership', title: 'Technology leadership and governance',
-    description: 'Mark King on leading technology: the first 90 days, rescuing programs, questions for a board, and how he sets direction and leads people.',
+    description: 'Mark DeLeap King on leading technology: the first 90 days, rescuing programs, questions for a board, and how he sets direction and leads people.',
     intro: "I judge myself by how well the people around me do. I have led technology as a Senior Vice President, led a global engineering organization, built and ran a profitable consultancy and worked with boards on technology, security and AI. This is how I set direction, run programs and answer to a CEO and a board.",
     essays: ['first-90-days', 'program-recovery', 'board-technology-questions', 'numbers-i-watch'],
     cases: [],

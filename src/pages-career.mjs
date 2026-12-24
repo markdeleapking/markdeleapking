@@ -24,7 +24,7 @@ const toc = (label, items, cls = '') => `<nav class="toc${cls ? ' ' + cls : ''}"
 const ending = (lead = '') => `<div class="wrap block end">${lead ? `<p class="end-lead">${esc(lead)}</p>` : ''}<p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/advisory/', 'Working with me', 'secondary')}${btn('/resume/', 'View resume', 'secondary')}</p></div>`;
 
 // Author box (E-E-A-T): who wrote this, their background, and where to read more. Shown at the end of every essay and case study.
-export const authorBox = () => `<aside class="authorbox" aria-labelledby="author-h"><img src="${asset('img/mark-240.webp')}" width="96" height="96" alt="Mark King" loading="lazy" decoding="async"><div class="ab-text"><h2 id="author-h">About the author</h2><p class="ab-name"><a href="/about/" rel="author">${esc(SITE.name)}</a><span class="ab-role">${esc(SITE.jobTitle)}</span></p><p>${esc(BYLINE)}</p><p class="ab-links"><a href="/experience/">Experience</a><a href="/about/">About</a><a href="${SITE.linkedin}" rel="me noopener">LinkedIn</a><a href="/book/">Book</a></p></div></aside>`;
+export const authorBox = () => `<aside class="authorbox" aria-labelledby="author-h"><img src="${asset('img/mark-240.webp')}" width="96" height="96" alt="Mark DeLeap King" loading="lazy" decoding="async"><div class="ab-text"><h2 id="author-h">About the author</h2><p class="ab-name"><a href="/about/" rel="author">${esc(SITE.name)}</a><span class="ab-role">${esc(SITE.jobTitle)}</span></p><p>${esc(BYLINE)}</p><p class="ab-links"><a href="/experience/">Experience</a><a href="/about/">About</a><a href="${SITE.linkedin}" rel="me noopener">LinkedIn</a><a href="/book/">Book</a></p></div></aside>`;
 export const bookLine = () => `<a href="/book/"><em>Perceptions &amp; Realities</em></a> (2025)`;
 
 // ---------- Experience ----------
@@ -45,8 +45,8 @@ ${essaysForRole(r.id).length ? `<p class="role-essays"><span class="lbl">Essays 
 <div class="wrap roles">${roles}</div>
 ${ending('Questions about any of these roles are welcome.')}`;
   return {
-    path: '/experience/', title: 'Experience | Mark King',
-    description: 'Every role Mark King has held, with the context, the mandate, what he did and what it taught him. CloudVerg, Google, GE Digital and more.',
+    path: '/experience/', title: 'Experience | Mark DeLeap King',
+    description: 'Every role Mark DeLeap King has held, with the context, the mandate, what he did and what it taught him. CloudVerg, Google, GE Digital and more.',
     current: '/experience/', og: 'og/experience.png', body,
     ld: [breadcrumbLd([['Home', '/'], ['Experience', '/experience/']])],
   };
@@ -61,8 +61,8 @@ export function leadership() {
 <section class="wrap strip principles" aria-labelledby="pr-h"><h2 id="pr-h">Principles I hold to</h2><ul>${PRINCIPLES.map(([h, t]) => `<li><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></section>
 ${ending("If this is how you want your technology run, write to me.")}`;
   return {
-    path: '/leadership/', title: 'How I lead | Mark King',
-    description: 'An operating manual: how Mark King leads technology teams and organizations, and the principles he holds to in every product and team.',
+    path: '/leadership/', title: 'How I lead | Mark DeLeap King',
+    description: 'An operating manual: how Mark DeLeap King leads technology teams and organizations, and the principles he holds to in every product and team.',
     current: '/leadership/', og: 'og/leadership.png', body,
     ld: [breadcrumbLd([['Home', '/'], ['How I lead', '/leadership/']])],
   };
@@ -83,13 +83,13 @@ export function writingIndex() {
 <h2 class="grp">Elsewhere</h2><ul class="plain elsewhere">${WRITING.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a> <span class="muted">on LinkedIn</span></li>`).join('')}<li>Book: ${bookLine()}, also <a href="${SITE.book}">on Amazon</a></li></ul>
 <p class="actions">${btn('/contact/', 'Start a conversation')}${btn('/topics/', 'Browse by topic', 'secondary')}${btn('/work/', 'Read the case studies', 'secondary')}${btn('/speaking/', 'Speaking and briefings', 'secondary')}</p></div>`;
   return {
-    path: '/writing/', title: 'Writing on AI, security and technology leadership | Mark King',
-    description: 'Essays by Mark King on leading technology, products, programs, security and AI, written from the work. Plus articles on LinkedIn and his book.',
+    path: '/writing/', title: 'Writing on AI, security and leadership | Mark DeLeap King',
+    description: 'Essays by Mark DeLeap King on leading technology, products, programs, security and AI, written from the work. Plus articles on LinkedIn and his book.',
     current: '/writing/', og: 'og/writing.png', body,
     ld: [
-      { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${SITE.url}/writing/#page`, url: `${SITE.url}/writing/`, name: 'Writing by Mark King', description: 'Essays on leading technology, products, programs, security and AI, written from the work.', inLanguage: 'en', isPartOf: { '@id': `${SITE.url}/#website` }, author: { '@id': `${SITE.url}/#person` }, mainEntity: { '@id': `${SITE.url}/writing/#list` } },
+      { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${SITE.url}/writing/#page`, url: `${SITE.url}/writing/`, name: 'Writing by Mark DeLeap King', description: 'Essays on leading technology, products, programs, security and AI, written from the work.', inLanguage: 'en', isPartOf: { '@id': `${SITE.url}/#website` }, author: { '@id': `${SITE.url}/#person` }, mainEntity: { '@id': `${SITE.url}/writing/#list` } },
       breadcrumbLd([['Home', '/'], ['Writing', '/writing/']]),
-      { ...itemListLd('Essays by Mark King', ESSAYS.map((e) => [`/writing/${e.slug}/`, e.title])), '@id': `${SITE.url}/writing/#list` },
+      { ...itemListLd('Essays by Mark DeLeap King', ESSAYS.map((e) => [`/writing/${e.slug}/`, e.title])), '@id': `${SITE.url}/writing/#list` },
     ],
   };
 }
@@ -106,7 +106,7 @@ function essayBody(e, idx) {
   const relCases = cases.length ? `<section class="related" aria-labelledby="rel-case-h"><h2 id="rel-case-h">Case studies that put this to work</h2><ul class="plain">${cases.map((c) => `<li><a href="/work/${c.slug}/">${esc(c.title)}</a></li>`).join('')}</ul></section>` : '';
   return `<article class="wrap essay">
 ${crumbs(['Writing', '/writing/'])}
-<p class="print-only print-src">Mark King · markdeleapking.com/writing/${e.slug}/ · linkedin.com/in/markdeleap</p>
+<p class="print-only print-src">Mark DeLeap King · markdeleapking.com/writing/${e.slug}/ · linkedin.com/in/markdeleap</p>
 <header class="page-head hero-band"><p class="eyebrow">${esc(e.tag)}</p><h1>${esc(e.title)}</h1><span class="rule" aria-hidden="true"></span><p class="lede">${esc(e.summary)}</p><p class="muted case-meta">Published <time datetime="${e.published}">${longDate(e.published)}</time> · ${readMin(e)} min read</p></header>
 <aside class="inshort" aria-labelledby="short-h"><h2 id="short-h">The gist</h2><ul>${e.takeaways.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></aside>
 ${secs.length >= 4 ? toc('In this essay', secs.map((s) => [s.id, s.h])) : ''}
@@ -126,7 +126,7 @@ export function essayPages() {
     const url = `${SITE.url}/writing/${e.slug}/`;
     const hasOg = !!A[`og/essay-${e.slug}.png`];
     return {
-      path: `/writing/${e.slug}/`, title: `${e.title} | Mark King`, description: e.description, current: '/writing/', type: 'article',
+      path: `/writing/${e.slug}/`, title: `${e.title} | Mark DeLeap King`, description: e.description, current: '/writing/', type: 'article',
       og: hasOg ? `og/essay-${e.slug}.png` : 'og/generic.png', body: essayBody(e, idx), essay: e,
       ld: [{
         '@context': 'https://schema.org', '@type': 'Article', '@id': `${url}#article`, headline: e.title, description: e.description, url,
@@ -151,7 +151,7 @@ export function advisory() {
 <section class="wrap block faq" aria-labelledby="faq-h"><h2 id="faq-h">Questions people ask</h2>${faq}</section>
 <section class="wrap block" aria-labelledby="adv-contact-h"><h2 id="adv-contact-h">Start a conversation</h2><p>A short note with the context is plenty. Not sure where the board stands? <a href="/board-readiness/">Take the Board Readiness Score</a>. Have one deck, plan or policy to check? <a href="/teardown/">Ask for a Ten Minute Teardown</a>.</p><p class="actions">${btn('/contact/', 'Send a message')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/experience/', 'Read my experience', 'secondary')}${btn('/brief/', 'Executive brief', 'secondary')}${btn('/interview/', 'Questions I am asked', 'secondary')}${btn('/speaking/', 'Speaking and briefings', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</section>`;
   return {
-    path: '/advisory/', title: 'Technology advisor for boards and leadership teams | Mark King',
+    path: '/advisory/', title: 'Technology advisor for boards and leaders | Mark DeLeap King',
     description: 'Technology advisor for boards and leadership teams: executive roles, advisory and board work, how an engagement runs, common questions.',
     current: '/advisory/', og: 'og/advisory.png', body,
     ld: [breadcrumbLd([['Home', '/'], ['Working with me', '/advisory/']]), {
@@ -178,8 +178,8 @@ ${points(NOW.items)}
 <p class="muted small">This is a <a href="https://nownownow.com/about" rel="noopener">now page</a>.</p>
 </div>`;
   return {
-    path: '/now/', title: 'What I am working on now | Mark King',
-    description: "What Mark King is working on and thinking about right now.",
+    path: '/now/', title: 'What I am working on now | Mark DeLeap King',
+    description: "What Mark DeLeap King is working on and thinking about right now.",
     current: '/now/', og: 'og/now.png', body,
     ld: [breadcrumbLd([['Home', '/'], ['Now', '/now/']])],
   };
@@ -190,7 +190,7 @@ ${points(NOW.items)}
 export const BOOK = { title: 'Perceptions & Realities', date: '2025-08-27', pages: 467, isbn: '9798262353415', isbnShown: '979-8262353415', publisher: 'Independently published' };
 export function bookPage() {
   const url = `${SITE.url}/book/`;
-  const desc = 'Perceptions & Realities (2025) by Mark King, published as Mark DeLeap King: how the beliefs we carry shape what we see, with exercises.';
+  const desc = 'Perceptions & Realities (2025) by Mark DeLeap King: how the beliefs we carry shape what we see, with exercises to try yourself.';
   const body = `<article class="wrap book">
 ${crumbs(['Book'])}
 ${head('Book, 2025', 'Perceptions & Realities', 'A book about how the beliefs we carry shape what we see, and what we can do about it.', `<p class="actions">${btn(SITE.book, 'Get the book on Amazon')}${btn('/writing/', 'Read the writing', 'secondary')}</p>`)}
@@ -209,7 +209,7 @@ ${head('Book, 2025', 'Perceptions & Realities', 'A book about how the beliefs we
 </ul>
 </section>
 <section aria-labelledby="bk-det-h"><h2 id="bk-det-h">Details</h2>
-<dl class="facts"><div><dt>Author</dt><dd><a href="/about/">${esc(SITE.fullName)}</a> (Mark King)</dd></div><div><dt>Published</dt><dd><time datetime="${BOOK.date}">${longDate(BOOK.date)}</time></dd></div><div><dt>Length</dt><dd>${BOOK.pages} pages</dd></div><div><dt>Language</dt><dd>English</dd></div><div><dt>Publisher</dt><dd>${esc(BOOK.publisher)}</dd></div><div><dt>ISBN-13</dt><dd>${BOOK.isbnShown}</dd></div></dl>
+<dl class="facts"><div><dt>Author</dt><dd><a href="/about/">${esc(SITE.name)}</a></dd></div><div><dt>Published</dt><dd><time datetime="${BOOK.date}">${longDate(BOOK.date)}</time></dd></div><div><dt>Length</dt><dd>${BOOK.pages} pages</dd></div><div><dt>Language</dt><dd>English</dd></div><div><dt>Publisher</dt><dd>${esc(BOOK.publisher)}</dd></div><div><dt>ISBN-13</dt><dd>${BOOK.isbnShown}</dd></div></dl>
 <p class="actions">${btn(SITE.book, 'Get the book on Amazon')}${btn('/contact/', 'Start a conversation', 'secondary')}</p>
 </section>
 </div>
@@ -217,11 +217,11 @@ ${head('Book, 2025', 'Perceptions & Realities', 'A book about how the beliefs we
 ${authorBox()}
 </article>`;
   return {
-    path: '/book/', title: 'Perceptions & Realities, a book by Mark King', description: desc,
+    path: '/book/', title: 'Perceptions & Realities, a book by Mark DeLeap King', description: desc,
     current: '/writing/', og: 'og/book.png', type: 'book', body,
     ld: [{
       '@context': 'https://schema.org', '@type': 'Book', '@id': `${url}#book`, name: BOOK.title, url, mainEntityOfPage: url, description: desc,
-      author: { '@id': `${SITE.url}/#person`, '@type': 'Person', name: SITE.fullName, alternateName: SITE.name, url: `${SITE.url}/` },
+      author: { '@id': `${SITE.url}/#person`, '@type': 'Person', name: SITE.name, alternateName: SITE.shortName, url: `${SITE.url}/` },
       datePublished: BOOK.date, inLanguage: 'en', isbn: BOOK.isbn, numberOfPages: BOOK.pages, sameAs: [SITE.book],
       isPartOf: { '@id': `${SITE.url}/#website` },
     }, breadcrumbLd([['Home', '/'], ['Book', '/book/']])],
@@ -233,7 +233,7 @@ const personPageLd = (path, name, description) => ({ '@context': 'https://schema
 
 // ---------- Questions I'm often asked ----------
 export function interviewPage() {
-  const desc = 'Mark King answers the questions hiring panels and search firms ask executives: leadership, first 90 days, AI, budgets, security, programs and board work.';
+  const desc = 'Mark DeLeap King answers the questions hiring panels and search firms ask executives: leadership, first 90 days, AI, budgets, security, programs and board work.';
   const qs = INTERVIEW.qa.map(([q, a, links], i) => `<section class="qa" id="q${i + 1}" aria-labelledby="q${i + 1}-h"><h2 id="q${i + 1}-h">${esc(q)}</h2><p>${esc(a)}</p><p class="qa-proof"><span class="lbl">Where the proof is</span> ${links.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join(' ')}</p></section>`).join('\n');
   const body = `<article class="wrap interview">
 ${crumbs(["Questions I'm often asked"])}
@@ -243,7 +243,7 @@ ${head('Interview', "Questions I'm often asked", INTERVIEW.lede, `<p class="acti
 ${authorBox()}
 </article>`;
   return {
-    path: '/interview/', title: "Questions I'm often asked | Mark King", description: desc,
+    path: '/interview/', title: "Questions I'm often asked | Mark DeLeap King", description: desc,
     current: '/advisory/', og: 'og/interview.png', body,
     ld: [personPageLd('/interview/', "Questions I'm often asked", desc), breadcrumbLd([['Home', '/'], ["Questions I'm often asked", '/interview/']]), {
       '@context': 'https://schema.org', '@type': 'FAQPage', '@id': `${SITE.url}/interview/#faq`, inLanguage: 'en',
@@ -255,7 +255,7 @@ ${authorBox()}
 
 // ---------- One-page reference sheet ----------
 export function referencePage() {
-  const desc = 'One-page reference sheet for Mark King: positioning, contact, every role with dates, six results and credentials. Print it or save it as a PDF.';
+  const desc = 'One-page reference sheet for Mark DeLeap King: positioning, contact, every role with dates, six results and credentials. Print it or save it as a PDF.';
   const roles = BRIEF.scope.map(([org, role, dates]) => `<li><span class="rf-role"><strong>${esc(role)}</strong>, ${esc(org)}</span><span class="rf-dates">${esc(dates)}</span></li>`).join('');
   const results = RESULTS.map((r) => `<li><span class="rf-v">${esc(r.v)}</span> <span class="rf-l">${esc(r.l)}</span> <span class="rf-o">${esc(r.org)}</span></li>`).join('');
   const body = `<article class="wrap reference">
@@ -269,7 +269,7 @@ ${crumbs(['Reference sheet'])}
 <section class="rf-sec rf-more" aria-labelledby="rf-more-h"><h2 id="rf-more-h">More</h2><ul class="rf-links"><li><a href="/resume/">Resume</a> <span class="rf-url">markdeleapking.com/resume/</span></li><li><a href="/brief/">Executive brief</a> <span class="rf-url">markdeleapking.com/brief/</span></li><li><a href="/experience/">Experience</a> <span class="rf-url">markdeleapking.com/experience/</span></li></ul></section>
 </article>`;
   return {
-    path: '/reference/', title: 'Reference sheet | Mark King', description: desc,
+    path: '/reference/', title: 'Reference sheet | Mark DeLeap King', description: desc,
     current: '/resume/', og: 'og/reference.png', bodyClass: 'is-reference', body,
     ld: [personPageLd('/reference/', 'Reference sheet', desc), breadcrumbLd([['Home', '/'], ['Reference sheet', '/reference/']])],
   };
@@ -277,7 +277,7 @@ ${crumbs(['Reference sheet'])}
 
 // ---------- Executive brief ----------
 export function briefPage() {
-  const desc = 'One-page executive brief for Mark King: profile, scope of leadership, board skills matrix and credentials, for search firms and boards.';
+  const desc = 'One-page executive brief for Mark DeLeap King: profile, scope of leadership, board skills matrix and credentials, for search firms and boards.';
   const scope = BRIEF.scope.map(([org, role, dates, sum]) => `<tr><th scope="row">${esc(org)}</th><td>${esc(role)}</td><td class="bt-dates">${esc(dates)}</td><td>${esc(sum)}</td></tr>`).join('');
   const matrix = BRIEF.matrix.map(([area, ev]) => `<tr><th scope="row">${esc(area)}</th><td>${esc(ev)}</td></tr>`).join('');
   const body = `<article class="wrap brief">
@@ -291,7 +291,7 @@ ${crumbs(['Executive brief'])}
 <p class="brief-contact"><strong>Contact</strong> ${SITE.email ? `${mail()} · ` : ''}<a href="${SITE.url}/">markdeleapking.com</a></p></section>
 </article>`;
   return {
-    path: '/brief/', title: 'Executive brief | Mark King', description: desc,
+    path: '/brief/', title: 'Executive brief | Mark DeLeap King', description: desc,
     current: '/experience/', og: 'og/brief.png', bodyClass: 'is-brief', body,
     ld: [personPageLd('/brief/', 'Executive brief', desc), breadcrumbLd([['Home', '/'], ['Executive brief', '/brief/']])],
   };
@@ -299,7 +299,7 @@ ${crumbs(['Executive brief'])}
 
 // ---------- Speaking ----------
 export function speakingPage() {
-  const desc = 'Talks and briefings by Mark King for boards, leadership teams and engineering groups on leading AI agents, technology risk and AI spend.';
+  const desc = 'Talks and briefings by Mark DeLeap King for boards, leadership teams and engineering groups on leading AI agents, technology risk and AI spend.';
   const topics = SPEAKING.topics.map((t) => {
     const e = ESSAYS.find((x) => x.slug === t.essay);
     if (!e) throw new Error(`speaking: no essay ${t.essay}`);
@@ -310,7 +310,7 @@ export function speakingPage() {
 <section class="wrap block" aria-labelledby="sp-formats-h"><h2 id="sp-formats-h">Formats</h2>${points(SPEAKING.formats)}</section>
 <section class="wrap block" aria-labelledby="sp-ask-h"><h2 id="sp-ask-h">Ask me to speak</h2><p>Tell me about the audience and the date, and I will suggest a topic and a format. The contact form has a Speaking or writing option.</p><p class="actions">${btn('/contact/?topic=speaking', 'Start a conversation')}${btn('/advisory/', 'Working with me', 'secondary')}${btn('/writing/', 'Read the writing', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</section>`;
   return {
-    path: '/speaking/', title: 'Speaking and briefings | Mark King', description: desc,
+    path: '/speaking/', title: 'Speaking and briefings | Mark DeLeap King', description: desc,
     current: '/advisory/', og: 'og/speaking.png', body,
     ld: [personPageLd('/speaking/', 'Speaking and briefings', desc), breadcrumbLd([['Home', '/'], ['Speaking and briefings', '/speaking/']]), {
       '@context': 'https://schema.org', '@type': 'Service', '@id': `${SITE.url}/speaking/#service`, url: `${SITE.url}/speaking/`, name: 'Speaking and briefings',
@@ -347,7 +347,7 @@ ${talks.length ? blk('talks', 'Speaking', `<ul class="plain">${talks.map((x) => 
   const path = `/topics/${t.slug}/`;
   const parts = [...essays.map((e) => [`/writing/${e.slug}/`, e.title]), ...cases.map((c) => [`/work/${c.slug}/`, c.title])];
   return {
-    path, title: `${t.title} | Mark King`, description: t.description, current: '/writing/', og: `og/topic-${t.slug}.png`, body,
+    path, title: `${t.title} | Mark DeLeap King`, description: t.description, current: '/writing/', og: `og/topic-${t.slug}.png`, body,
     ld: [
       { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${SITE.url}${path}#page`, url: `${SITE.url}${path}`, name: t.title, description: t.description, inLanguage: 'en', isPartOf: { '@id': `${SITE.url}/#website` }, about: { '@type': 'Thing', name: t.title }, author: { '@id': `${SITE.url}/#person` }, mainEntity: { '@id': `${SITE.url}${path}#list` } },
       breadcrumbLd([['Home', '/'], ['Topics', '/topics/'], [t.title, path]]),
@@ -363,9 +363,9 @@ export function topicsIndex() {
 ${head('Topics', 'Topics', lede)}
 <div class="wrap block"><h2 class="grp">Pick a subject</h2><ul class="cards cards-3">${cards}</ul>
 <p class="actions">${btn('/writing/', 'All writing', 'secondary')}${btn('/work/', 'Case studies', 'secondary')}${btn('/experience/', 'Experience', 'secondary')}</p></div>`;
-  const desc = 'Mark King by subject: AI agents, security and identity, reliability and releases, governance and audit, and technology leadership and governance.';
+  const desc = 'Mark DeLeap King by subject: AI agents, security and identity, reliability and releases, governance and audit, and technology leadership and governance.';
   return {
-    path: '/topics/', title: 'Topics: AI, security, reliability and leadership | Mark King', description: desc, current: '/writing/', og: 'og/topics.png', body,
+    path: '/topics/', title: 'Topics: AI, security and leadership | Mark DeLeap King', description: desc, current: '/writing/', og: 'og/topics.png', body,
     ld: [
       { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${SITE.url}/topics/#page`, url: `${SITE.url}/topics/`, name: 'Topics', description: desc, inLanguage: 'en', isPartOf: { '@id': `${SITE.url}/#website` }, author: { '@id': `${SITE.url}/#person` }, mainEntity: { '@id': `${SITE.url}/topics/#list` } },
       breadcrumbLd([['Home', '/'], ['Topics', '/topics/']]),
@@ -379,14 +379,14 @@ export const topicPages = () => [topicsIndex(), ...TOPICS.map(topicHub)];
 const guideCard = (g) => `<li class="card"><a href="/guides/${g.slug}/"><span class="tag">${esc(g.tag)}</span><h3>${esc(g.title)}</h3><p>${esc(g.description)}</p><span class="meta mono"><time datetime="${g.modified || g.published}">${longDate(g.modified || g.published)}</time><span class="dot" aria-hidden="true">/</span>${guideMin(g)} min read</span></a></li>`;
 
 export function guidesIndex() {
-  const desc = 'Practical guides by Mark King, each answering one question from his own work: private networks for small fleets, AI spend, safe deploys and AI agents.';
+  const desc = 'Practical guides by Mark DeLeap King, each answering one question from his own work: private networks for small fleets, AI spend, safe deploys and AI agents.';
   const body = `${head('Guides from the work', 'Guides', 'Each guide answers one question I get asked by engineers, founders and hiring managers, with the way I actually do it at CloudVerg and what went wrong along the way.')}
 <div class="wrap block"><h2 class="grp">All guides</h2><ul class="cards cards-3">${GUIDES.map(guideCard).join('')}</ul>
 <p class="actions">${btn('/writing/', 'Read the essays')}${btn('/work/', 'Read the case studies', 'secondary')}${btn('/faq/', 'Questions recruiters ask', 'secondary')}${btn('/roles/', 'Roles I fit', 'secondary')}</p></div>
 <section class="wrap block end" aria-labelledby="g-ask-h"><h2 id="g-ask-h">Stuck on one of these?</h2><p class="end-lead">If your team is working through one of these questions, send me a short note on what you run and where it gets stuck.</p><p class="actions">${btn('/contact/?topic=advisory', 'Describe your setup')}${btn('/advisory/', 'Working with me', 'secondary')}</p></section>`;
   return {
-    path: '/guides/', title: 'Guides for running a small engineering fleet | Mark King', description: desc, current: '/writing/', og: A['og/guides.png'] ? 'og/guides.png' : 'og/generic.png', body,
-    ld: [breadcrumbLd([['Home', '/'], ['Guides', '/guides/']]), itemListLd('Guides by Mark King', GUIDES.map((g) => [`/guides/${g.slug}/`, g.title]))],
+    path: '/guides/', title: 'Guides for a small engineering fleet | Mark DeLeap King', description: desc, current: '/writing/', og: A['og/guides.png'] ? 'og/guides.png' : 'og/generic.png', body,
+    ld: [breadcrumbLd([['Home', '/'], ['Guides', '/guides/']]), itemListLd('Guides by Mark DeLeap King', GUIDES.map((g) => [`/guides/${g.slug}/`, g.title]))],
   };
 }
 
@@ -399,7 +399,7 @@ function guideBody(g, idx) {
   const date = g.modified || g.published;
   return `<article class="wrap essay">
 ${crumbs(['Guides', '/guides/'])}
-<p class="print-only print-src">Mark King · markdeleapking.com/guides/${g.slug}/ · linkedin.com/in/markdeleap</p>
+<p class="print-only print-src">Mark DeLeap King · markdeleapking.com/guides/${g.slug}/ · linkedin.com/in/markdeleap</p>
 <header class="page-head hero-band"><p class="eyebrow">${esc(g.tag)}</p><h1>${esc(g.title)}</h1><span class="rule" aria-hidden="true"></span><p class="lede">${esc(g.summary)}</p><p class="muted case-meta">Updated <time datetime="${date}">${longDate(date)}</time> · ${guideMin(g)} min read</p></header>
 <aside class="inshort" aria-labelledby="short-h"><h2 id="short-h">The short answer</h2><p class="muted">${esc(g.question)}</p><ul>${g.takeaways.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></aside>
 ${secs.length >= 4 ? toc('In this guide', secs.map((s) => [s.id, s.h])) : ''}
@@ -417,7 +417,7 @@ export function guidePages() {
     const url = `${SITE.url}/guides/${g.slug}/`;
     const og = A[`og/guide-${g.slug}.png`] ? `og/guide-${g.slug}.png` : 'og/generic.png';
     return {
-      path: `/guides/${g.slug}/`, title: `${g.short || g.title} | Mark King`, description: g.description, current: '/writing/', type: 'article', og, body: guideBody(g, idx), ...(g.slug === INTL_SLUG ? { headExtra: intlHreflang() } : {}),
+      path: `/guides/${g.slug}/`, title: `${g.short || g.title} | Mark DeLeap King`, description: g.description, current: '/writing/', type: 'article', og, body: guideBody(g, idx), ...(g.slug === INTL_SLUG ? { headExtra: intlHreflang() } : {}),
       ld: [{
         '@context': 'https://schema.org', '@type': 'TechArticle', '@id': `${url}#article`, headline: g.title, alternativeHeadline: g.question, description: g.description, url,
         mainEntityOfPage: url, inLanguage: 'en', datePublished: g.published, dateModified: g.modified || g.published, articleSection: g.tag, keywords: g.tag, wordCount: guideWords(g),
@@ -432,7 +432,7 @@ export function guidePages() {
 
 // ---------- Roles I fit: a page for recruiters and hiring managers ----------
 export function rolesPage() {
-  const desc = 'Which technology leadership roles Mark King fits. For each one: the matching work, what he would do first and where the proof is. Start with your role.';
+  const desc = 'Which technology leadership roles Mark DeLeap King fits. For each one: the matching work, what he would do first and where the proof is. Start with your role.';
   const cards = ROLEFIT.roles.map((r) => `<section class="offer" id="${esc(r.id)}" aria-labelledby="${esc(r.id)}-h"><h2 id="${esc(r.id)}-h">${esc(r.h)}</h2><h3>Where I fit</h3><p>${esc(r.fit)}</p><h3>Work that matches</h3><ul class="plain">${r.did.map((d) => `<li>${esc(d)}</li>`).join('')}</ul><h3>What I would do first</h3><p>${esc(r.first)}</p><p class="qa-proof"><span class="lbl">Proof</span> ${r.links.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join(' ')}</p><p class="actions">${btn(`/contact/?topic=role&amp;from=/roles/%23${r.id}`, 'Talk about this role', 'secondary')}</p></section>`).join('\n');
   const body = `${head('For recruiters and hiring managers', 'Roles I fit', ROLEFIT.lede, `<p class="actions">${btn('/contact/?topic=role', 'Send me a role')}${btn('/resume/', 'View resume', 'secondary')}${btn('/brief/', 'Executive brief', 'secondary')}</p>`)}
 <div class="wrap">${toc('Find your role', ROLEFIT.roles.map((r) => [r.id, r.h]))}</div>
@@ -440,7 +440,7 @@ export function rolesPage() {
 <section class="wrap block" aria-labelledby="send-h"><h2 id="send-h">What helps in a first note</h2><ul class="plain">${ROLEFIT.send.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p>A few lines is plenty. A link to the job description works too.</p></section>
 <section class="wrap block engage" aria-labelledby="next-h"><h2 id="next-h">What happens next</h2><ol class="steps">${ROLEFIT.next.map(([h, t]) => `<li><strong>${esc(h)}</strong> ${esc(t)}</li>`).join('')}</ol><p class="actions">${btn('/contact/?topic=role', 'Send me a role')}${btn('/faq/', 'Questions recruiters ask', 'secondary')}${btn('/interview/', 'Interview questions', 'secondary')}</p></section>`;
   return {
-    path: '/roles/', title: 'Roles Mark King fits: CTO, CIO, security, AI and board', description: desc,
+    path: '/roles/', title: 'Roles Mark DeLeap King fits: CTO, CIO, security, AI and board', description: desc,
     current: '/advisory/', og: A['og/roles.png'] ? 'og/roles.png' : 'og/generic.png', body,
     ld: [personPageLd('/roles/', 'Roles I fit', desc), breadcrumbLd([['Home', '/'], ['Roles I fit', '/roles/']])],
   };
@@ -448,7 +448,7 @@ export function rolesPage() {
 
 // ---------- FAQ for recruiters and search firms ----------
 export function faqPage() {
-  const desc = 'Mark King answers what recruiters and search firms ask first: the roles he fits, where he can work, his experience, what he built and how to reach him.';
+  const desc = 'Mark DeLeap King answers what recruiters and search firms ask first: the roles he fits, where he can work, his experience, what he built and how to reach him.';
   const link = ([h, t]) => `<a href="${h}"${h.startsWith('http') ? ' rel="me"' : ''}>${esc(t)}</a>`;
   const qs = FAQ.qa.map(([q, ps, links], i) => `<section class="qa" id="faq-${i + 1}" aria-labelledby="faq-${i + 1}-h"><h2 id="faq-${i + 1}-h">${esc(q)}</h2>${ps.map(para).join('')}<p class="qa-proof"><span class="lbl">More</span> ${links.map(link).join(' ')}</p></section>`).join('\n');
   const body = `<article class="wrap interview">
@@ -459,7 +459,7 @@ ${head('FAQ', 'Frequently asked questions', FAQ.lede, `<p class="actions">${btn(
 ${authorBox()}
 </article>`;
   return {
-    path: '/faq/', title: 'Questions on hiring and working with Mark King', description: desc, current: '/advisory/', og: A['og/faq.png'] ? 'og/faq.png' : 'og/generic.png', body,
+    path: '/faq/', title: 'Questions on hiring and working with Mark DeLeap King', description: desc, current: '/advisory/', og: A['og/faq.png'] ? 'og/faq.png' : 'og/generic.png', body,
     ld: [personPageLd('/faq/', 'Frequently asked questions', desc), breadcrumbLd([['Home', '/'], ['FAQ', '/faq/']]), {
       '@context': 'https://schema.org', '@type': 'FAQPage', '@id': `${SITE.url}/faq/#faq`, inLanguage: 'en', dateModified: FAQ.updated,
       about: { '@id': `${SITE.url}/#person` }, isPartOf: { '@id': `${SITE.url}/#website` },

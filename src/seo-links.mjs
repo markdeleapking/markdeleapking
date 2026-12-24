@@ -6,7 +6,7 @@ import { esc } from './util.mjs';
 const P = {
   about: ['/about/', 'About Mark DeLeap King'],
   advisory: ['/advisory/', 'Executive roles, advisory and board work'],
-  contact: ['/contact/', 'Contact Mark King'],
+  contact: ['/contact/', 'Contact Mark DeLeap King'],
   experience: ['/experience/', 'Experience at Google, GE Digital and CloudVerg'],
   first90: ['/writing/first-90-days/', 'The first 90 days as a head of technology'],
   leadTopic: ['/topics/leadership/', 'Technology leadership and governance'],
@@ -14,7 +14,7 @@ const P = {
   privacy: ['/privacy/', 'How this site handles your details'],
   proof: ['/proof/', 'Proof of work, dated and linked'],
   recovery: ['/writing/program-recovery/', 'Rescuing a technology program'],
-  resume: ['/resume/', 'Resume of Mark King'],
+  resume: ['/resume/', 'Resume of Mark DeLeap King'],
   roles: ['/roles/', 'Executive roles I fit'],
   work: ['/work/', 'Case studies of products I built'],
   writing: ['/writing/', 'Essays on technology leadership'],
@@ -42,7 +42,7 @@ export function crumbs(page) {
 export function seeAlso(page) {
   const list = RELATED[page.path];
   const links = list ? `<h2>Related pages</h2><ul>${list.map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul>` : '';
-  return `<nav class="wrap see-also no-print" aria-label="Related pages and home">${links}<p><a href="/">Mark King, executive and technology advisor</a></p></nav>`;
+  return `<nav class="wrap see-also no-print" aria-label="Related pages and home">${links}<p><a href="/">Mark DeLeap King, executive and technology advisor</a></p></nav>`;
 }
 
 export function linked(page) {

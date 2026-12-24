@@ -12,7 +12,7 @@
 - Headline: Technology executive, 30+ years across product, programs, engineering, IT, security, AI and operations | Founder, CloudVerg | ex-Google, ex-GE Digital, ex-SVP Technology | Board and advisory
 - LinkedIn's current layout offers no About section (not in Add section or Edit intro), so positioning lives in the headline and role descriptions.
 - Roles rewritten to match markdeleapking.com/experience/: CloudVerg 2023 (no "returned full time", offline backups, 70 percent AI spend), Google (7 bullets from the base resume claims), GE Digital, CloudVerg 2014-2018 (advisory practice, no "returned full time"), Agennix. Sceptre Jan 1996 to Jan 2003 already present.
-- Every role location is now "United States" (Wyoming for CloudVerg 2023, a state); no cities. Name stays Mark King.
+- Every role location is now "United States" (Wyoming for CloudVerg 2023, a state); no cities. Name is Mark DeLeap King (owner 2026-12-25).
 - Old posts (Nov 2026) still contain "I am looking for my next engineering leadership role" and the $370/$100 AI bill line; not edited.
 - Everything below is the earlier record, kept for history.
 

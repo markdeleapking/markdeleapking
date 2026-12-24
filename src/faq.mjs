@@ -5,11 +5,11 @@ export const FAQ = {
   updated: '2026-12-07',
   lede: 'Short answers to the questions recruiters, search firms and hiring managers usually ask first. Each one points to the page with the detail.',
   qa: [
-    ['What roles is Mark King a fit for?', [
+    ['What roles is Mark DeLeap King a fit for?', [
       'Executive and senior leadership roles in technology, and board and advisory roles.',
       'That covers technology leadership as CTO, CIO or head of technology, including IT and enterprise systems; product and program leadership for platform, security and AI products; security, reliability and operations; AI strategy, platforms and products; and engineering leadership for platform and infrastructure teams.',
     ], [['/roles/', 'Roles I fit, with proof'], ['/advisory/', 'Working with me'], ['/experience/', 'Experience']]],
-    ['Where can Mark King work?', [
+    ['Where can Mark DeLeap King work?', [
       'I am based in the United States and work on-site, hybrid or remote, for roles anywhere in the country.',
     ], [['/contact/', 'Contact']]],
     ['How much experience does he have?', [
@@ -28,7 +28,7 @@ export const FAQ = {
     ['Where can I get his resume?', [
       'The resume is on the site as a web page and a two-page PDF. There is also a one-page executive brief for boards and search firms and a one-page reference sheet.',
     ], [['/resume/', 'Resume'], ['/brief/', 'Executive brief'], ['/reference/', 'Reference sheet']]],
-    ['How do I reach Mark King?', [
+    ['How do I reach Mark DeLeap King?', [
       'Send a short note with some context through the contact form, by email at samarth.mark@outlook.com, or as a message on LinkedIn.',
     ], [['/contact/', 'Contact form'], ['https://www.linkedin.com/in/markdeleap/', 'LinkedIn']]],
   ],

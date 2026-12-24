@@ -1,8 +1,8 @@
 // Site-wide facts. Career copy comes only from content/profile.md.
 export const SITE = {
   url: 'https://markdeleapking.com',
-  name: 'Mark King',
-  fullName: 'Mark DeLeap King', // legal full name; the book is published under it
+  name: 'Mark DeLeap King', // the full name everywhere (owner 2026-12-24); the book is published under it
+  shortName: 'Mark King',
   titleLine: 'Executive and advisor with more than 30 years across business, product, technology, programs, process, security, AI and operations. Previously Google, GE Digital and Senior Vice President, Technology at a publicly listed company. Board and advisory.',
   jobTitle: 'Executive and advisor',
   location: 'United States',

@@ -19,7 +19,7 @@ export function resumeJson() {
     $schema: 'https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json',
     schemaVersion: 'v1.0.0',
     basics: {
-      name: SITE.fullName,
+      name: SITE.name,
       label: 'Executive and advisor: business, product, technology, programs, process, security',
       image: `${SITE.url}/mark-king.jpg`,
       email: SITE.email || undefined,

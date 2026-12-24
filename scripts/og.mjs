@@ -23,36 +23,36 @@ h1{font:800 ${size}px/1.0 CardSans,ui-sans-serif,system-ui,-apple-system,Arial,s
 p{margin:0;color:#c9ccdc;max-width:980px}.f{font:26px ui-monospace,Menlo,monospace;color:#a7acc0}</style>
 <div><div class=k>${kicker}</div><h1>${title}</h1><div class=r></div></div><p>${sub}</p><div class=f>markdeleapking.com</div>`;
 const jobs = [
-  ['home', card('Executive and advisor', 'Mark King', 'More than 30 years across business, product, technology, programs, process, security and AI. Board and advisory. Previously Google and GE Digital.')],
-  ['roles', card('For recruiters and hiring managers', 'Roles I fit', 'CTO, CIO, security, AI, product, platform and board seats. Mark King, executive and advisor.', 120)],
-  ['generic', card('Case study', 'Mark King', 'How I design, build and run production platforms, and lead the engineering behind them.')],
-  ['range', card('Range', 'Every discipline, with proof', 'Executive leadership, product, programs, IT, security, AI, SRE, budgets and capital, and more. Mark King.', 92)],
-  ['resume', card('Resume', 'Mark King', 'Executive across business, product, technology, programs, security and AI. Previously Google and GE Digital.')],
-  ['about', card('About', 'Mark King', 'More than 30 years leading technology. Executive and advisor, previously Google and GE Digital.')],
+  ['home', card('Executive and advisor', 'Mark DeLeap King', 'More than 30 years across business, product, technology, programs, process, security and AI. Board and advisory. Previously Google and GE Digital.')],
+  ['roles', card('For recruiters and hiring managers', 'Roles I fit', 'CTO, CIO, security, AI, product, platform and board seats. Mark DeLeap King, executive and advisor.', 120)],
+  ['generic', card('Case study', 'Mark DeLeap King', 'How I design, build and run production platforms, and lead the engineering behind them.')],
+  ['range', card('Range', 'Every discipline, with proof', 'Executive leadership, product, programs, IT, security, AI, SRE, budgets and capital, and more. Mark DeLeap King.', 92)],
+  ['resume', card('Resume', 'Mark DeLeap King', 'Executive across business, product, technology, programs, security and AI. Previously Google and GE Digital.')],
+  ['about', card('About', 'Mark DeLeap King', 'More than 30 years leading technology. Executive and advisor, previously Google and GE Digital.')],
   ['work', card('Case studies', 'Products I designed, built and run', 'The Verg platform, ERPSav, Coprsetr, OneLifeVibe, DoneVibes and how I run engineering with AI agents.', 84)],
-  ['contact', card('Contact', 'Send me a message', 'Executive roles, advisory work, board conversations or an introduction. Mark King, executive and advisor.', 96)],
-  ['experience', card('Experience', 'Every role, in depth', 'The context, the mandate, what I did and what it taught me. Mark King, executive and advisor, previously Google and GE Digital.', 96)],
-  ['leadership', card('Operating manual', 'How I lead', 'The principles I hold to in every product and team. Mark King, executive and advisor.', 120)],
-  ['writing', card('Writing', 'Essays on leading technology', 'Products, programs, security and AI, written from the work. Mark King.', 96)],
-  ['board-readiness', card('For directors', 'Board Readiness Score', 'How ready is your board for AI and security questions? Twelve statements, two minutes. Mark King.', 92)],
-  ['advisory', card('Advisory', 'Working with me', 'Executive roles, advisory and board work. Mark King, executive and advisor, previously Google and GE Digital.', 112)],
-  ['teardown', card('Advisory', 'Ten Minute Teardown', 'A board deck, a security plan or an AI policy, reviewed on video by Mark King, with written notes. $149.', 100)],
-  ['book', card('Book, 2025', 'Perceptions &amp; Realities', 'A practical book on how the beliefs we carry shape what we see. By Mark King.', 96)],
-  ['brief', card('Executive brief', 'One page, for boards and search firms', 'Profile, scope of leadership, board skills matrix and credentials. Mark King, executive and advisor.', 84)],
-  ['interview', card('Interview', "Questions I'm often asked", 'How I lead, my first 90 days, AI, budgets, security and programs. Mark King, executive and advisor.', 92)],
-  ['reference', card('Reference sheet', 'One page, printable', 'Positioning, contact, every role with dates, six results and credentials. Mark King.', 96)],
-  ['speaking', card('Speaking', 'Speaking and briefings', 'Talks for boards, leadership teams and engineering groups on leading AI agents, technology risk and AI spend. Mark King.', 100)],
-  ['now', card('Now', "What I'm doing now", 'Mark King, executive and advisor, previously Google and GE Digital.', 100)],
+  ['contact', card('Contact', 'Send me a message', 'Executive roles, advisory work, board conversations or an introduction. Mark DeLeap King, executive and advisor.', 96)],
+  ['experience', card('Experience', 'Every role, in depth', 'The context, the mandate, what I did and what it taught me. Mark DeLeap King, executive and advisor, previously Google and GE Digital.', 96)],
+  ['leadership', card('Operating manual', 'How I lead', 'The principles I hold to in every product and team. Mark DeLeap King, executive and advisor.', 120)],
+  ['writing', card('Writing', 'Essays on leading technology', 'Products, programs, security and AI, written from the work. Mark DeLeap King.', 96)],
+  ['board-readiness', card('For directors', 'Board Readiness Score', 'How ready is your board for AI and security questions? Twelve statements, two minutes. Mark DeLeap King.', 92)],
+  ['advisory', card('Advisory', 'Working with me', 'Executive roles, advisory and board work. Mark DeLeap King, executive and advisor, previously Google and GE Digital.', 112)],
+  ['teardown', card('Advisory', 'Ten Minute Teardown', 'A board deck, a security plan or an AI policy, reviewed on video by Mark DeLeap King, with written notes. $149.', 100)],
+  ['book', card('Book, 2025', 'Perceptions &amp; Realities', 'A practical book on how the beliefs we carry shape what we see. By Mark DeLeap King.', 96)],
+  ['brief', card('Executive brief', 'One page, for boards and search firms', 'Profile, scope of leadership, board skills matrix and credentials. Mark DeLeap King, executive and advisor.', 84)],
+  ['interview', card('Interview', "Questions I'm often asked", 'How I lead, my first 90 days, AI, budgets, security and programs. Mark DeLeap King, executive and advisor.', 92)],
+  ['reference', card('Reference sheet', 'One page, printable', 'Positioning, contact, every role with dates, six results and credentials. Mark DeLeap King.', 96)],
+  ['speaking', card('Speaking', 'Speaking and briefings', 'Talks for boards, leadership teams and engineering groups on leading AI agents, technology risk and AI spend. Mark DeLeap King.', 100)],
+  ['now', card('Now', "What I'm doing now", 'Mark DeLeap King, executive and advisor, previously Google and GE Digital.', 100)],
 ];
 const clip = (t, n) => { const first = t.match(/^.*?[.!?](?=\s|$)/)?.[0] || t; if (first.length <= n) return first; const cut = t.slice(0, n); return cut.slice(0, cut.lastIndexOf(' ')); };
 const sizeFor = (t) => (t.length <= 28 ? 96 : t.length <= 44 ? 80 : t.length <= 64 ? 68 : 58);
-jobs.push(['topics', card('Topics', 'Browse by subject', 'AI agents, security, reliability, governance and technology leadership. Mark King.', 96)]);
-for (const t of TOPICS) jobs.push([`topic-${t.slug}`, card('Topic', t.title.replace(/&/g, '&amp;'), ('Mark King. ' + clip(t.intro, 150)).replace(/&/g, '&amp;'), sizeFor(t.title))]);
-jobs.push(['guides', card('Guides', 'Guides from the work', 'Private networks for small fleets, AI spend, safe deploys and AI agents. Mark King.', 96)]);
-jobs.push(['faq', card('FAQ', 'Frequently asked questions', 'Roles, location, experience, what he built and how to reach him. Mark King, executive and advisor.', 96)]);
-for (const g of GUIDES) jobs.push([`guide-${g.slug}`, card(g.tag.replace(/&/g, '&amp;'), g.title.replace(/&/g, '&amp;'), ('Mark King. ' + clip(g.summary, 170)).replace(/&/g, '&amp;'), sizeFor(g.title))]);
-for (const e of ESSAYS) jobs.push([`essay-${e.slug}`, card(e.tag.replace(/&/g, '&amp;'), e.title.replace(/&/g, '&amp;'), ('Mark King. ' + clip(e.summary, 170)).replace(/&/g, '&amp;'), sizeFor(e.title))]);
-for (const st of STUDIES) jobs.push([`case-${st.slug}`, card(st.tag, st.title.replace(/&/g, '&amp;'), 'Mark King. ' + clip(st.kicker, 150).replace(/&/g, '&amp;'), 68)]);
+jobs.push(['topics', card('Topics', 'Browse by subject', 'AI agents, security, reliability, governance and technology leadership. Mark DeLeap King.', 96)]);
+for (const t of TOPICS) jobs.push([`topic-${t.slug}`, card('Topic', t.title.replace(/&/g, '&amp;'), ('Mark DeLeap King. ' + clip(t.intro, 150)).replace(/&/g, '&amp;'), sizeFor(t.title))]);
+jobs.push(['guides', card('Guides', 'Guides from the work', 'Private networks for small fleets, AI spend, safe deploys and AI agents. Mark DeLeap King.', 96)]);
+jobs.push(['faq', card('FAQ', 'Frequently asked questions', 'Roles, location, experience, what he built and how to reach him. Mark DeLeap King, executive and advisor.', 96)]);
+for (const g of GUIDES) jobs.push([`guide-${g.slug}`, card(g.tag.replace(/&/g, '&amp;'), g.title.replace(/&/g, '&amp;'), ('Mark DeLeap King. ' + clip(g.summary, 170)).replace(/&/g, '&amp;'), sizeFor(g.title))]);
+for (const e of ESSAYS) jobs.push([`essay-${e.slug}`, card(e.tag.replace(/&/g, '&amp;'), e.title.replace(/&/g, '&amp;'), ('Mark DeLeap King. ' + clip(e.summary, 170)).replace(/&/g, '&amp;'), sizeFor(e.title))]);
+for (const st of STUDIES) jobs.push([`case-${st.slug}`, card(st.tag, st.title.replace(/&/g, '&amp;'), 'Mark DeLeap King. ' + clip(st.kicker, 150).replace(/&/g, '&amp;'), 68)]);
 const browser = await chromium.launch({ channel: process.env.MDK_PW_CHANNEL || 'chromium' });
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 const only = process.argv.slice(2);

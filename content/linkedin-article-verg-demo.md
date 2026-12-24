@@ -1,7 +1,7 @@
 # LinkedIn article: Cloudverg Console demo (draft 2026-11-26)
 
-Author: Mark King (linkedin.com/in/markdeleap). Cover image: promo-video/explainer/out/vergdemo-thumb.jpg.
-Rules: author name Mark King (owner 2026-11-26); no em dashes, no AI patterns (owner 2026-11-29: plain human voice, contractions, no slogans, no bold labels), no city, no headcount, no dollar figures, human voice. Links: CloudVerg -> https://cloudverg.com/, Cloudverg Console -> /products/console/, each product -> /products/<name>/ (owner 2026-11-29). Never say it runs on or inside the author's own company (owner 2026-11-29); describe a real, live multi-region setup.
+Author: Mark DeLeap King (linkedin.com/in/markdeleap). Cover image: promo-video/explainer/out/vergdemo-thumb.jpg.
+Rules: author name Mark DeLeap King (owner 2026-12-25); no em dashes, no AI patterns (owner 2026-11-29: plain human voice, contractions, no slogans, no bold labels), no city, no headcount, no dollar figures, human voice. Links: CloudVerg -> https://cloudverg.com/, Cloudverg Console -> /products/console/, each product -> /products/<name>/ (owner 2026-11-29). Never say it runs on or inside the author's own company (owner 2026-11-29); describe a real, live multi-region setup.
 
 ## Title
 Cloudverg Console demo: a real setup across four countries

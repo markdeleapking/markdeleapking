@@ -51,7 +51,7 @@ ${groups}
 </section>
 </div>`;
   return {
-    path: PATH, title: 'Board Readiness Score: AI and security | Mark King', description: 'A two minute check for directors and executives: how ready is your board for AI and security questions? A score in four areas, with a next step for each.',
+    path: PATH, title: 'Board Readiness Score: AI and security | Mark DeLeap King', description: 'A two minute check for directors and executives: how ready is your board for AI and security questions? A score in four areas, with a next step for each.',
     og: 'og/board-readiness.png', script: 'readiness.js', body, ld: [breadcrumbLd([['Home', '/'], ['Board Readiness Score', PATH]])],
   };
 }
