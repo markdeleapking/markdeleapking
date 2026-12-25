@@ -490,7 +490,7 @@ p{margin:0 0 4pt}
 }
 /* three-up card grids (home essays and ways, writing index, speaking topics): stack on phones, two on tablets, three on desktop */
 @media (min-width:48rem){.cards.cards-3{grid-template-columns:1fr 1fr}}
-@media (min-width:64rem){.cards.cards-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:64rem){.cards.cards-3{grid-template-columns:repeat(3,minmax(0,1fr))}.cards.cards-3.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* hero name stays on one line: its size follows the width of the text column (container query units) */
 .hero-text{container-type:inline-size}
 .hero h1.hero-name{font-size:clamp(2rem,calc(100cqi/8.1),6rem)}

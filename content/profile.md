@@ -17,7 +17,7 @@ no claim that is not listed here. Nothing internal (IPs, hostnames, admin paths,
 - Photo: ~/Projects/github-showcase/assets/avatar.png
 
 ## What I am looking for (live text: src/site.mjs LOOKING_FOR; owner applies across technology, IT, SRE, security, program, product, marketing and AI, so no level titles and no "target roles" line on the resume)
-A full-time executive or senior leadership role in technology, and selected board and advisory roles:
+A full-time executive or senior leadership role in technology, a contract, interim or part-time (fractional) leadership role (owner 2026-12-23: "full-time or contract"), and selected board and advisory roles:
 - Technology leadership: CTO, CIO or head of technology, including IT and enterprise systems
 - Product and program leadership
 - Security, reliability and operations

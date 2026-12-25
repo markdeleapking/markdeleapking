@@ -9,6 +9,7 @@
   var msg = form.querySelector('#c-message');
   var hints = {
     role: 'The role, who it reports to, and what has to be true in the first year.',
+    contract: 'What you need done, how many hours or days a week you have in mind, and when it should start.',
     advisory: 'The decision or problem in front of you, who is involved, and the date it needs to be settled.',
     teardown: 'What the document is, who will read it and when, and the one question you want answered. It stays between us.',
     introduction: 'Who you would like me to meet, why, and what a good outcome looks like.',

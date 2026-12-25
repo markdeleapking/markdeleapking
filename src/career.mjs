@@ -14,6 +14,7 @@ export const HOME = {
   ],
   ways: [
     { h: 'Executive roles', t: "Leading technology, product and programs, security and operations, or AI. I've led a founding team, a listed company's technology and a global engineering organization.", href: '/advisory/#executive' },
+    { h: 'Contract and part-time roles', t: "A senior technology leader for a few months, or a few days a week, while you hire, fix something or grow.", href: '/advisory/#contract' },
     { h: 'Advisory work', t: "A focused look at one hard question, like an AI rollout, a security program or a project that's slipping, with a written plan at the end.", href: '/advisory/#advisory' },
     { h: 'Board conversations', t: "An outside view on technology, cyber risk and AI for boards, founders and investors, from someone who's had to answer to a board.", href: '/advisory/#board' },
   ],
@@ -272,7 +273,7 @@ export const LEADERSHIP = {
 
 export const ADVISORY = {
   intro: [
-    "I work with companies and boards in three ways. I can lead technology as an executive, advise on one focused piece of work, or give a board an independent view of technology, cyber risk and AI. Each one starts with a thirty-minute conversation.",
+    "I work with companies and boards in four ways. I can lead technology as an executive, step in on contract or part time, advise on one focused piece of work, or give a board an independent view of technology, cyber risk and AI. Each one starts with a thirty-minute conversation.",
     'Whichever it is, the aim is the same: better technology decisions, and decisions that still hold up once they reach production.',
   ],
   offers: [
@@ -286,6 +287,17 @@ export const ADVISORY = {
         'Engineering leadership for platform and infrastructure teams',
       ],
       how: "Based in the United States and comfortable on-site, hybrid or remote. I've led small founding teams and global organizations, and in both I stayed close to the work.",
+    },
+    {
+      id: 'contract', h: 'Contract and part-time roles', who: 'For companies that need senior technology leadership now, without waiting for a full-time hire.',
+      what: [
+        'Part-time (fractional) CTO, CIO or head of engineering, for an agreed number of hours or days each week',
+        'Interim leadership while you look for the right permanent person',
+        'Program or product leadership on contract, for a launch, a migration or a program in trouble',
+        'Bringing AI agents into engineering, with review, tests and spending limits from the first day',
+        'Releases, reliability and security for a small team that has nobody senior to own them',
+      ],
+      how: 'Remote, or on-site when it helps. We agree the hours, the goal and the end date in writing before I start. When I finish, your team has written notes for everything I ran.',
     },
     {
       id: 'advisory', h: 'Advisory work', who: 'For CEOs, CTOs and founders who want an outside view on a specific question.',
@@ -319,6 +331,7 @@ export const ADVISORY = {
   ],
   faq: [
     ['What kind of executive role fits you best?', "An executive or senior leadership role in technology. That could be technology leadership, product and programs, security and operations, AI, or engineering leadership. The size of the company matters less to me than whether technology is central to how it serves its customers."],
+    ['Do you take contract, interim or part-time roles?', 'Yes, as well as full-time ones. It can be a few hours a week, a few days a week or full time for a fixed period. Tell me what has to be working by the end, and we can agree the hours from there.'],
     ['Where are you based?', 'In the United States. I work on-site, hybrid or remote.'],
     ['Do you still write code?', 'I review code and architecture every day, and I still build. In an executive role I spend my time where it helps the team most, which usually means clarity, standards and decisions.'],
     ['Do you work in one industry?', 'No. My work is leading technology, engineering, product and programs, and it carries across industries. I have done it in large technology companies, enterprise software, a publicly listed company and companies of my own, including the audits, formal change control and board scrutiny that come with them.'],

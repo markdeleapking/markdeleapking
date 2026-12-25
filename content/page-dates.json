@@ -1,7 +1,7 @@
 {
  "/": {
-  "hash": "0b3334039e50054d",
-  "modified": "2026-12-24"
+  "hash": "6df66548706698e5",
+  "modified": "2026-12-25"
  },
  "/work/": {
   "hash": "d6cb6ceb9e37065b",
@@ -52,12 +52,12 @@
   "modified": "2026-12-24"
  },
  "/about/": {
-  "hash": "2777fe5d0a88a37b",
+  "hash": "eab61a4e376e2e8d",
   "modified": "2026-12-25"
  },
  "/contact/": {
-  "hash": "22bbc7deace0824b",
-  "modified": "2026-12-22"
+  "hash": "859c0cfba84d2685",
+  "modified": "2026-12-25"
  },
  "/experience/": {
   "hash": "395812440d7333d4",
@@ -108,8 +108,8 @@
   "modified": "2026-12-24"
  },
  "/advisory/": {
-  "hash": "ab8f2efd95d47e19",
-  "modified": "2026-12-22"
+  "hash": "f3cbb5880ca1feb3",
+  "modified": "2026-12-25"
  },
  "/now/": {
   "hash": "b571b7f1cbf212d9",

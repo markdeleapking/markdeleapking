@@ -450,7 +450,7 @@ console.log('dates: case studies show an updated date that matches Article dateM
   const adv = readFileSync(join(DIST, 'advisory', 'index.html'), 'utf8');
   const lds = [...adv.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => { try { const j = JSON.parse(m[1]); return Array.isArray(j) ? j : [j]; } catch { bad('/advisory/: JSON-LD does not parse'); return []; } });
   const svcs = lds.filter((x) => x['@type'] === 'Service');
-  for (const id of ['advisory', 'board']) {
+  for (const id of ['contract', 'advisory', 'board']) {
     const sv = svcs.find((x) => x['@id'] === `https://markdeleapking.com/advisory/#${id}`);
     if (!sv) bad(`/advisory/: no Service JSON-LD for #${id}`);
     else if (!sv.provider || sv.provider['@id'] !== 'https://markdeleapking.com/#person' || !(sv.hasOfferCatalog?.itemListElement || []).length || !adv.includes(`id="${id}"`)) bad(`/advisory/: Service #${id} lacks provider, offers or its section`);
@@ -599,7 +599,7 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
   if (!/<h2 id="wt-h">Working together<\/h2>/.test(ab)) bad('about: Working together block missing');
   // Contact: new lede and first option label, value unchanged.
   const ct = rd('contact/index.html');
-  if (!ct.includes('Executive roles, advisory work, board conversations or an introduction: a short note with the context is plenty. I read every message myself.') || !ct.includes('<option value="role">An executive role</option>')) bad('contact: lede or first option not updated');
+  if (!ct.includes('Executive roles, contract work, advisory work, board conversations or an introduction: a short note with the context is plenty. I read every message myself.') || !ct.includes('<option value="role">An executive role</option>')) bad('contact: lede or first option not updated');
   // Advisory: offers with anchors, engagement, FAQ in details, no script.
   const ad = rd('advisory/index.html');
   if (!/<section class="offer" id="[a-z0-9-]+"/.test(ad) || !/<ol class="steps">/.test(ad) || !/<details><summary>/.test(ad)) bad('advisory: offers, engagement or FAQ missing');

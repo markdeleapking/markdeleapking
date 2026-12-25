@@ -38,6 +38,9 @@ $bad = [
 [$s, $to] = mdk_handle(['topic' => 'advisory'] + $good, $ctx, $c);
 check('advisory topic is accepted and stored', $s === 303 && $to === '/contact/sent/' && json_decode(file_get_contents($d . '/messages.jsonl'), true)['topic'] === 'advisory');
 [$d, $c] = fresh();
+[$s, $to] = mdk_handle(['topic' => 'contract'] + $good, $ctx, $c);
+check('contract topic is accepted and stored', $s === 303 && $to === '/contact/sent/' && json_decode(file_get_contents($d . '/messages.jsonl'), true)['topic'] === 'contract');
+[$d, $c] = fresh();
 [$s, $to] = mdk_handle(['topic' => 'teardown'] + $good, $ctx, $c);
 check('teardown topic is accepted and stored', $s === 303 && $to === '/contact/sent/' && json_decode(file_get_contents($d . '/messages.jsonl'), true)['topic'] === 'teardown');
 

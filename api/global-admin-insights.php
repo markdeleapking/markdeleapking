@@ -6,7 +6,7 @@ declare(strict_types=1);
 
 const MDK_GA_ENV_FILE = '/etc/markdeleapking/contact.env';
 // The same topics as MDK_TOPICS in contact.php, which cannot be required here: it runs its handler on load.
-const MDK_GA_TOPICS = ['role' => 'A role', 'advisory' => 'A board or advisory role', 'introduction' => 'An introduction', 'speaking' => 'Speaking or writing', 'other' => 'Something else'];
+const MDK_GA_TOPICS = ['role' => 'A role', 'contract' => 'A contract or part-time role', 'advisory' => 'A board or advisory role', 'teardown' => 'A Ten Minute Teardown', 'introduction' => 'An introduction', 'speaking' => 'Speaking or writing', 'other' => 'Something else'];
 const MDK_GA_MAX_BYTES = 20 * 1024 * 1024;
 const MDK_GA_MAX_LINES = 50000;
 
