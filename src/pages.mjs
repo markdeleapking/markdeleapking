@@ -195,9 +195,9 @@ ${timeline}
 }
 
 // ---------- Work ----------
-const WORK_GROUPS = [['CloudVerg and business software', ['verg-console', 'erpsav']], ['How I run it', ['ai-native-engineering', 'running-the-fleet', ...APPROVED.filter((a) => a.kind === 'case').map((a) => a.slug)]], ['Community platforms', ['onelifevibe-platform', 'personalagent', 'ai-senatus', 'helpbless', 'suddengone']]];
+const WORK_GROUPS = [['Large programs', ['ge-digital-cloud-migration']], ['CloudVerg and business software', ['verg-console', 'erpsav']], ['How I run it', ['ai-native-engineering', 'running-the-fleet', ...APPROVED.filter((a) => a.kind === 'case').map((a) => a.slug)]], ['Community platforms', ['onelifevibe-platform', 'personalagent', 'ai-senatus', 'helpbless', 'suddengone']]];
 export function workIndex() {
-  const body = `<div class="wrap page-head hero-band"><p class="eyebrow">Case studies</p><h1>Work</h1><span class="rule" aria-hidden="true"></span><p class="lede">Case studies of products I designed, built and run, and of the way I run them. Each one covers the problem, what I built, the architecture, the trade-offs and what it shows about how I lead.</p></div>
+  const body = `<div class="wrap page-head hero-band"><p class="eyebrow">Case studies</p><h1>Work</h1><span class="rule" aria-hidden="true"></span><p class="lede">Case studies of a large program I led, the products I designed and built, and the way I run them. Each one covers the problem, what I did and what it shows about how I lead.</p></div>
 <div class="wrap block">${WORK_GROUPS.map(([h, slugs]) => `<h2 class="grp">${h}</h2><ul class="cards cards-wide">${slugs.map((x) => card(study(x))).join('')}</ul>`).join('')}</div>`;
   return {
     path: '/work/', title: 'Work: case studies | Mark DeLeap King',
@@ -245,7 +245,7 @@ ${caseSections(s)}
 ${essaysForCase(s.slug).length ? `<section class="related" aria-labelledby="rel-h"><h2 id="rel-h">Related essays</h2><ul class="plain">${essaysForCase(s.slug).map((e) => `<li><a href="/writing/${e.slug}/">${esc(e.title)}</a></li>`).join('')}</ul></section>` : ''}
 ${caseTopicsLine(s.slug)}
 <nav class="pager" aria-label="More case studies"><a href="/work/${prev.slug}/"><span>Previous</span>${esc(prev.title)}</a><a href="/work/${next.slug}/"><span>Next</span>${esc(next.title)}</a></nav>
-<p class="actions">${btn(`/contact/?topic=advisory&amp;from=/work/${s.slug}/`, 'Ask me about this build')}${btn('/contact/', 'Start a conversation', 'secondary')}${btn('/resume/', 'View resume', 'secondary')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn(SITE.github, 'Case studies on GitHub', 'secondary')}</p>
+<p class="actions">${btn(`/contact/?topic=advisory&amp;from=/work/${s.slug}/`, s.sections ? 'Ask me about this program' : 'Ask me about this build')}${s.ask ? btn(s.ask[0], s.ask[1], 'secondary') : btn('/contact/', 'Start a conversation', 'secondary')}${btn('/resume/', 'View resume', 'secondary')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn(SITE.github, 'Case studies on GitHub', 'secondary')}</p>
 ${authorBox()}
 </article>`;
 }

@@ -56,7 +56,7 @@ export function programReviewPage() {
 <section class="wrap block engage" aria-labelledby="pr-how-h"><h2 id="pr-how-h">How the two weeks run</h2><ol class="steps">${points(t.steps)}</ol></section>
 <section class="wrap block" aria-labelledby="pr-why-h"><h2 id="pr-why-h" class="td-h">Why me</h2><ul class="points trio">${points(t.why)}</ul></section>
 <section class="wrap block faq" aria-labelledby="pr-faq-h"><h2 id="pr-faq-h">Questions people ask</h2>${faq}</section>
-<section class="wrap block" aria-labelledby="pr-ask-h"><h2 id="pr-ask-h" class="td-h">Not sure it's that serious?</h2><p>Read <a href="/writing/program-recovery/">the signs that a program is in trouble</a>. If three or four sound familiar, let's talk.</p><p class="actions">${btn(SITE.booking, 'Book a 30 minute call')}${btn('/experience/', 'Read my experience', 'secondary')}</p></section>`;
+<section class="wrap block" aria-labelledby="pr-ask-h"><h2 id="pr-ask-h" class="td-h">Not sure it's that serious?</h2><p>Read <a href="/writing/program-recovery/">the signs that a program is in trouble</a>. If three or four sound familiar, let's talk.</p><p class="actions">${btn(SITE.booking, 'Book a 30 minute call')}${btn('/work/ge-digital-cloud-migration/', 'See a program I led', 'secondary')}</p></section>`;
   return {
     path: '/program-review/', title: 'Technology program review in two weeks | Mark DeLeap King', description: desc,
     current: '/advisory/', og: 'og/program-review.png', body,

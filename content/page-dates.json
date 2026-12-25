@@ -4,8 +4,8 @@
   "modified": "2026-12-25"
  },
  "/work/": {
-  "hash": "d6cb6ceb9e37065b",
-  "modified": "2026-12-24"
+  "hash": "47f794d619216b5d",
+  "modified": "2026-12-25"
  },
  "/range/": {
   "hash": "297bbb8cd80f1326",
@@ -20,8 +20,8 @@
   "modified": "2026-12-24"
  },
  "/work/verg-console/": {
-  "hash": "49283dace1dc3818",
-  "modified": "2026-12-24"
+  "hash": "4c7ea5e876a2a3bf",
+  "modified": "2026-12-25"
  },
  "/work/onelifevibe-platform/": {
   "hash": "d3493e7999df179f",
@@ -44,8 +44,8 @@
   "modified": "2026-12-24"
  },
  "/work/suddengone/": {
-  "hash": "c26e8371413e86dd",
-  "modified": "2026-12-24"
+  "hash": "30c1db9c03b6a457",
+  "modified": "2026-12-25"
  },
  "/resume/": {
   "hash": "aa695855f57af984",
@@ -84,8 +84,8 @@
   "modified": "2026-12-24"
  },
  "/writing/legacy-cloud-migration/": {
-  "hash": "fd35df5bc05d124f",
-  "modified": "2026-12-24"
+  "hash": "1d876ef80fccaec3",
+  "modified": "2026-12-25"
  },
  "/writing/ai-spend-ceiling/": {
   "hash": "1a51c7309fa8e059",
@@ -100,7 +100,7 @@
   "modified": "2026-12-24"
  },
  "/writing/program-recovery/": {
-  "hash": "37537dc97375671b",
+  "hash": "7cff8a39fea2d9cd",
   "modified": "2026-12-25"
  },
  "/writing/board-technology-questions/": {
@@ -128,8 +128,8 @@
   "modified": "2026-12-22"
  },
  "/topics/": {
-  "hash": "ada7d32a5c68b266",
-  "modified": "2026-12-22"
+  "hash": "a7aae069ed3b410b",
+  "modified": "2026-12-25"
  },
  "/topics/ai/": {
   "hash": "d58947cfe61dce3b",
@@ -140,8 +140,8 @@
   "modified": "2026-12-24"
  },
  "/topics/reliability/": {
-  "hash": "f4a989dfbee0fe59",
-  "modified": "2026-12-24"
+  "hash": "fe68cfea430ecfa4",
+  "modified": "2026-12-25"
  },
  "/topics/regulated/": {
   "hash": "87ee24ccc035db06",
@@ -284,7 +284,11 @@
   "modified": "2026-12-22"
  },
  "/program-review/": {
-  "hash": "38d5e9cbf66a73ba",
+  "hash": "18f7601b81b7d8fa",
+  "modified": "2026-12-25"
+ },
+ "/work/ge-digital-cloud-migration/": {
+  "hash": "ee1004c927f3e72e",
   "modified": "2026-12-25"
  }
 }

@@ -410,10 +410,69 @@ export const STUDIES = [
     ],
     stack: 'Next.js · TypeScript · WebCrypto (PBKDF2, AES-GCM) · Postgres · Stripe · Cloudflare (WAF, Access, Turnstile) · Node test runner',
   },
+  {
+    slug: 'ge-digital-cloud-migration',
+    title: 'GE Digital: moving old applications while customers kept working',
+    kicker: "I led the engineering organization that moved older applications to shared cloud services. Customers kept working on that software while it moved.",
+    desc: 'How Mark DeLeap King led a move to shared cloud services at GE Digital: cutovers planned around customers, one platform for every team, and the results.',
+    tag: 'Large programs',
+    img: null,
+    seoTitle: 'A cloud migration at GE Digital',
+    ask: ['/program-review/', 'See the two-week program review'],
+    takeaways: [
+      "The customer's calendar picked each cutover date, and the engineering plan fitted around it.",
+      'Product teams shared one platform for releases, monitoring and incidents instead of each building its own.',
+      'Change control and test evidence were part of the pipeline, so nobody had to collect them at the end.',
+      'Lead time for changes fell by 52 percent, and customer-impacting outages by 38 percent.',
+    ],
+    sections: [
+      { h: 'Where it started', blocks: [
+        { p: 'From 2019 to 2022 I was Senior Director, Engineering at GE Digital. I led a global organization with delivery centers in North America, Europe and Asia, building software platforms for enterprise customers.' },
+        { p: 'Many of the applications were older ones, and they had to move to cloud services run by a central team. Customers used them for their daily operations. A cutover at the wrong hour would stop their work, and many of them had formal change control of their own.' },
+      ] },
+      { h: 'What I was asked to do', blocks: [
+        { ul: [
+          'Lead the engineering organization and answer for what it delivered to customers.',
+          'Direct the move of older applications to the shared cloud services.',
+          'Build platform and reliability teams that every product team could use.',
+          'Manage a large operating budget for hosting, cloud and platform operations.',
+        ] },
+      ] },
+      { h: 'How we ran it', blocks: [
+        { h3: 'Cutovers followed the customer' },
+        { p: 'We planned every cutover around customer operations, inside change windows agreed with them. Customers kept running while their applications moved.' },
+        { h3: 'One platform for every product team' },
+        { p: 'I built the site reliability and platform engineering functions. They gave product teams shared build and release pipelines, monitoring and incident management, so each team could stop maintaining its own version.' },
+        { h3: 'Evidence collected along the way' },
+        { p: 'Customers with strict audits needed test evidence, traceability and formal change control. We built all three into the pipeline, where engineers met them as part of normal work.' },
+        { h3: 'Three regions, one way of working' },
+        { p: 'North America, Europe and Asia worked to common standards with shared accountability. A team in one time zone could pick up where another had stopped.' },
+        { h3: 'Fewer tools to pay for' },
+        { p: 'The budget covered hosting, cloud and platform operations. When two services did the same job, we retired one of them.' },
+      ] },
+      { h: 'What changed', blocks: [
+        { table: { caption: 'Results across the portfolio at GE Digital', head: ['Measure', 'Result'], rows: [
+          ['Lead time for changes', '52 percent shorter'],
+          ['Repeat incidents of the same class', '45 percent fewer'],
+          ['Customer-impacting outages', '38 percent fewer'],
+          ['Production defects', '34 percent fewer'],
+          ['Overdue critical and high vulnerabilities', '51 percent fewer'],
+          ['Release predictability', 'Reached 92 percent'],
+          ['Critical positions with a successor ready now', '85 percent'],
+        ] } },
+        { p: 'These are results for the whole portfolio over those years.' },
+      ] },
+      { h: 'What I took from it', blocks: [
+        { p: "A migration plan is mostly a calendar of other people's constraints. The customer's calendar picks the cutover date, and the engineering work has to fit around it." },
+        { p: "I also learned that engineers accept change control when it happens while they work. If it arrives as a form at the end, they find a way around it." },
+        { p: 'The full method is in my essay on moving old systems to the cloud. If you have a program like this that is late or in doubt, I also do a two-week review.' },
+      ] },
+    ],
+  },
 ];
 
 // Display order on the work index and in llms.txt.
-export const ORDER = ['verg-console', 'erpsav', 'ai-native-engineering', 'running-the-fleet', 'onelifevibe-platform', 'personalagent', 'ai-senatus', 'helpbless', 'suddengone'];
+export const ORDER = ['ge-digital-cloud-migration', 'verg-console', 'erpsav', 'ai-native-engineering', 'running-the-fleet', 'onelifevibe-platform', 'personalagent', 'ai-senatus', 'helpbless', 'suddengone'];
 export const FEATURED = ['ai-native-engineering', 'running-the-fleet', 'onelifevibe-platform', 'verg-console', 'personalagent', 'erpsav'];
 
 // Approved case studies from content/approved-writing/ join the hand-written ones.

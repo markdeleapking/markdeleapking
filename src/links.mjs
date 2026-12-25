@@ -4,6 +4,7 @@ import { APPROVED } from './approved-writing.mjs';
 
 // Case study slug -> essays worth reading next (1 or 2, chosen by topic).
 export const CASE_ESSAYS = {
+  'ge-digital-cloud-migration': ['legacy-cloud-migration', 'program-recovery'],
   'ai-native-engineering': ['leading-ai-agents', 'ai-spend-ceiling'],
   'running-the-fleet': ['small-releases'],
   'verg-console': ['security-you-can-keep'],
@@ -122,7 +123,7 @@ export const TOPICS = [
     description: 'Mark DeLeap King on small releases with one-command rollback, running a dozen live products, and moving legacy systems to the cloud.',
     intro: "I run more than a dozen live products at CloudVerg on small releases, monitors that watch the machines and a rollback that takes one command. A big part of my years at GE Digital was moving legacy applications onto cloud platform services. Frequent small changes are safer than rare large ones, and the pages below show how I run that way.",
     essays: ['small-releases', 'legacy-cloud-migration', 'numbers-i-watch'],
-    cases: ['running-the-fleet', 'verg-console', 'helpbless'],
+    cases: ['ge-digital-cloud-migration', 'running-the-fleet', 'verg-console', 'helpbless'],
     roles: ['cloudverg', 'ge-digital'],
     leadership: ['operations'],
     speaking: [],

@@ -441,7 +441,7 @@ console.log('dates: case studies show an updated date that matches Article dateM
   }
   for (const d of readdirSync(join(DIST, 'work')).filter((x) => existsSync(join(DIST, 'work', x, 'index.html')))) {
     const from = `/work/${d}/`;
-    if (!readFileSync(join(DIST, 'work', d, 'index.html'), 'utf8').includes(`href="/contact/?topic=advisory&amp;from=${from}">Ask me about this build</a>`)) bad(`${from}: no Ask me about this build link`);
+    if (!['build', 'program'].some((w) => readFileSync(join(DIST, 'work', d, 'index.html'), 'utf8').includes(`href="/contact/?topic=advisory&amp;from=${from}">Ask me about this ${w}</a>`))) bad(`${from}: no Ask me about this build link`);
     else if (!pieces[from]) bad(`${from}: missing from the contact form's data-pieces`);
     else asks++;
   }
@@ -821,7 +821,9 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
   // Case studies: each mapped closing heading is used, and the old shared heading is not reused where a mapped one exists.
   const { CLOSING_HEADING, CLOSING_DEFAULT } = await import('../src/links.mjs');
   const { APPROVED } = await import('../src/approved-writing.mjs');
-  const approvedCases = new Set(APPROVED.filter((a) => a.kind === 'case').map((a) => a.slug));
+  const { STUDIES } = await import('../src/work.mjs');
+  // Case studies written in sections (approved ones, and programs led for an employer) bring their own headings.
+  const approvedCases = new Set([...APPROVED.filter((a) => a.kind === 'case'), ...STUDIES.filter((s) => s.sections)].map((a) => a.slug));
   for (const d of readdirSync(join(DIST, 'work')).filter((x) => existsSync(join(DIST, 'work', x, 'index.html')))) {
     const h = rd(`work/${d}/index.html`);
     if (approvedCases.has(d)) {
