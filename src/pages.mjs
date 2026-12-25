@@ -91,7 +91,8 @@ export function home() {
 <h1 id="top" class="hero-name">${SITE.name}</h1>
 <span class="rule" aria-hidden="true"></span>
 <p class="lede">${esc(SITE.titleLine)}</p>
-<p class="actions hero-actions">${btn('/contact/', 'Get in touch')}${btn(SITE.booking, 'Book a time', 'secondary')}${btn('/experience/', 'Experience', 'secondary')}${btn('/resume/', 'Resume', 'secondary')}${btn('/writing/', 'Writing', 'secondary')}${btn('/advisory/', 'Working with me', 'secondary')}</p>
+<p class="actions hero-actions hero-cta">${btn('/contact/', 'Get in touch')}${btn(SITE.booking, 'Book a time', 'secondary')}</p>
+<p class="actions hero-actions">${btn('/experience/', 'Experience', 'secondary')}${btn('/resume/', 'Resume', 'secondary')}${btn('/writing/', 'Writing', 'secondary')}${btn('/advisory/', 'Working with me', 'secondary')}</p>
 <p class="hero-sub">${esc(HOME.positioning)}</p>
 <p class="currently"><span class="lbl">Currently</span>${esc(HOME.currently)}</p>
 <p class="hero-elsewhere"><a href="${SITE.linkedin}" rel="me">LinkedIn</a><a href="${SITE.github}" rel="me">GitHub</a><a href="/mark-deleap-king.vcf" download type="text/vcard">Save my contact card</a></p>
