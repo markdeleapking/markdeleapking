@@ -6,6 +6,8 @@ import { breadcrumbLd } from './layout.mjs';
 import { btn } from './ui.mjs';
 
 const SAMPLE = '/program-review/sample-report/';
+// Where a booking came from: Verg Calendar keeps the campaign name with the visit. The click itself is counted by gt.js (data-cv-click).
+const book = (place) => btn(`${SITE.booking}?utm_source=markdeleapking&amp;utm_medium=site&amp;utm_campaign=${place}`, 'Book a 30 minute call', 'primary', ` data-cv-click="book_call_click" data-cv-place="${place}"`);
 
 export const REVIEW = {
   title: 'Two-week technology program review',
@@ -54,19 +56,19 @@ export const REVIEW = {
 export function programReviewPage() {
   const t = REVIEW;
   const url = `${SITE.url}/program-review/`;
-  const ask = '/contact/?topic=advisory';
+  const ask = '/contact/?topic=advisory&amp;from=/program-review/';
   const desc = 'A two-week review of a late or troubled technology program by Mark DeLeap King: where it stands, what is wrong and what to do first. $6,500, fixed.';
   const points = (list) => list.map(([h, x]) => `<li><strong>${esc(h)}</strong> ${esc(x)}</li>`).join('');
   const who = t.who.map((x) => `<section class="offer" id="${x.id}" aria-labelledby="${x.id}-h"><h2 id="${x.id}-h">${esc(x.h)}</h2><p>${esc(x.who)}</p><h3>What you find out</h3><ul class="plain">${x.what.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></section>`).join('');
   const faq = t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><div class="ans"><p>${esc(a)}</p></div></details>`).join('');
-  const body = `<div class="wrap page-head hero-band"><p class="eyebrow">Advisory</p><h1>${esc(t.title)}</h1><span class="rule" aria-hidden="true"></span>${t.intro.map((p, i) => `<p class="${i ? 'intro-p' : 'lede'}">${esc(p)}</p>`).join('')}<p class="actions">${btn(SITE.booking, 'Book a 30 minute call')}${btn(ask, 'Send a message', 'secondary')}</p></div>
+  const body = `<div class="wrap page-head hero-band"><p class="eyebrow">Advisory</p><h1>${esc(t.title)}</h1><span class="rule" aria-hidden="true"></span>${t.intro.map((p, i) => `<p class="${i ? 'intro-p' : 'lede'}">${esc(p)}</p>`).join('')}<p class="actions">${book('program-review')}${btn(ask, 'Send a message', 'secondary')}</p></div>
 <div class="wrap offers trio">${who}</div>
 <section class="wrap block" aria-labelledby="pr-get-h"><h2 id="pr-get-h" class="td-h">What you get</h2><ul class="points">${points(t.get)}</ul><p class="actions">${btn(SAMPLE, 'Read a sample report', 'secondary')}</p></section>
 <section class="wrap block" aria-labelledby="pr-price-h"><h2 id="pr-price-h" class="td-h">$6,500, and a way out on day five</h2><p>You pay $1,500 to start. After the day-five call you choose: pay the other $5,000 and get the full report, or stop and owe nothing more.</p><div class="offers trio pr-scope"><div class="offer"><h3>Included</h3><ul class="plain">${t.inside.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="offer"><h3>Not included</h3><ul class="plain">${t.outside.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div></section>
 <section class="wrap block engage" aria-labelledby="pr-how-h"><h2 id="pr-how-h">How the two weeks run</h2><ol class="steps">${points(t.steps)}</ol></section>
 <section class="wrap block" aria-labelledby="pr-why-h"><h2 id="pr-why-h" class="td-h">Why me</h2><ul class="points trio">${points(t.why)}</ul></section>
 <section class="wrap block faq" aria-labelledby="pr-faq-h"><h2 id="pr-faq-h">Questions people ask</h2>${faq}</section>
-<section class="wrap block" aria-labelledby="pr-ask-h"><h2 id="pr-ask-h" class="td-h">Not sure it's that serious?</h2><p>Read <a href="/writing/program-recovery/">the signs that a program is in trouble</a>. If three or four sound familiar, let's talk.</p><p class="actions">${btn(SITE.booking, 'Book a 30 minute call')}${btn('/work/ge-digital-cloud-migration/', 'See a program I led', 'secondary')}</p></section>`;
+<section class="wrap block" aria-labelledby="pr-ask-h"><h2 id="pr-ask-h" class="td-h">Not sure it's that serious?</h2><p>Read <a href="/writing/program-recovery/">the signs that a program is in trouble</a>. If three or four sound familiar, let's talk.</p><p class="actions">${book('program-review')}${btn('/work/ge-digital-cloud-migration/', 'See a program I led', 'secondary')}</p></section>`;
   return {
     path: '/program-review/', title: 'Technology program review in two weeks | Mark DeLeap King', description: desc,
     current: '/advisory/', og: 'og/program-review.png', body,
@@ -135,7 +137,7 @@ export function sampleReportPage() {
   const table = (cap, head, rows) => `<table class="brief-table sr-table"><caption class="sr-cap">${esc(cap)}</caption><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(([a, ...rest]) => `<tr><th scope="row">${esc(a)}</th>${rest.map((c, i) => `<td data-h="${esc(head[i + 1])}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const sec = (id, h, inner) => `<section class="wrap block sr-sec" aria-labelledby="${id}"><h2 id="${id}" class="td-h">${esc(h)}</h2>${inner}</section>`;
   const tag = `<p class="wrap sr-tag print-only">${esc(TAG)}</p>`;
-  const body = `<div class="wrap page-head hero-band sr-head"><p class="eyebrow">Sample report</p><h1>Program review: the order system at Larkfield Supply</h1><span class="rule" aria-hidden="true"></span><p class="lede">This is what you hold on day ten.</p><p class="intro-p"><strong>${esc(TAG)}</strong></p><p class="actions no-print"><a class="btn btn-primary" href="${t.pdf}" download>Download the PDF</a>${btn('/program-review/', 'How the review works', 'secondary')}</p></div>
+  const body = `<div class="wrap page-head hero-band sr-head"><p class="eyebrow">Sample report</p><h1>Program review: the order system at Larkfield Supply</h1><span class="rule" aria-hidden="true"></span><p class="lede">This is what you hold on day ten.</p><p class="intro-p"><strong>${esc(TAG)}</strong></p><p class="actions no-print"><a class="btn btn-primary" href="${t.pdf}" download data-cv-click="sample_download" data-cv-place="program-review-sample">Download the PDF</a>${btn('/program-review/', 'How the review works', 'secondary')}</p></div>
 <section class="wrap block sr-sec" aria-label="About this review"><dl class="sr-facts">${t.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>
 ${sec('sr-answer', 'The short answer', t.answer.map((p, i) => `<p${i ? '' : ' class="lede"'}>${esc(p)}</p>`).join('') + `<p><strong>How sure I am.</strong> ${esc(t.sure)}</p>`)}
 ${sec('sr-stands', 'Where the program stands', table('What the reports say, and what I found', ['Area', 'The report says', 'What I found'], t.stands))}
@@ -144,7 +146,7 @@ ${sec('sr-decide', 'Three decisions to make this month', `<ol class="steps">${po
 ${sec('sr-risks', 'What could still go wrong', table('Risks in order, with an owner for each', ['Risk', 'Chance', 'What it would do', 'Owner', 'Next step'], t.risks))}
 ${tag}${sec('sr-plan', 'The plan', `<div class="offers trio">${t.plan.map(([h, x]) => `<div class="offer"><h3>${esc(h)}</h3><ul class="plain">${li(x)}</ul></div>`).join('')}</div>`)}
 ${sec('sr-unknown', 'What I still don\'t know', `<ul class="points">${points(t.unknown)}</ul>`)}
-<section class="wrap block no-print" aria-labelledby="sr-ask-h"><h2 id="sr-ask-h" class="td-h">Want one of these for your program?</h2><p>The review takes ten working days and costs $6,500, with a way out on day five.</p><p class="actions">${btn(SITE.booking, 'Book a 30 minute call')}${btn('/program-review/', 'How the review works', 'secondary')}</p></section>`;
+<section class="wrap block no-print" aria-labelledby="sr-ask-h"><h2 id="sr-ask-h" class="td-h">Want one of these for your program?</h2><p>The review takes ten working days and costs $6,500, with a way out on day five.</p><p class="actions">${book('program-review-sample')}${btn('/program-review/', 'How the review works', 'secondary')}</p></section>`;
   return {
     path: SAMPLE, title: 'Sample program review report | Mark DeLeap King', description: desc, current: '/advisory/', og: 'og/program-review.png', body,
     ld: [breadcrumbLd([['Home', '/'], ['Two-week program review', '/program-review/'], ['Sample report', SAMPLE]]), { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#page`, url, name: 'Sample program review report', description: desc, author: { '@id': `${SITE.url}/#person` } }],

@@ -33,7 +33,7 @@ function page({ cvq, marks = [], referrer = '', nav = 'navigate', session = stor
   const doc = {
     readyState: 'loading', referrer, getElementById: () => null, createElement: () => ({}),
     head: { appendChild: (s) => added.push(s) }, getElementsByTagName: () => [{ parentNode: { insertBefore: () => {} } }],
-    querySelectorAll: () => marks.map(el),
+    querySelectorAll: () => marks.map(el), addEventListener: (e, f) => { listeners['doc:' + e] = f; },
   };
   vm.runInNewContext(src, { window: win, document: doc, Date, Object, JSON, Array, String, setTimeout: () => 1, clearTimeout });
   // Copied out of the vm realm, so deepEqual compares plain values.
@@ -42,6 +42,7 @@ function page({ cvq, marks = [], referrer = '', nav = 'navigate', session = stor
     win, session, local, events,
     start: () => listeners.pointerdown(),
     loaded: () => added[0].onload(),
+    click: (attrs) => listeners['doc:click']({ target: { closest: () => (attrs ? el(attrs) : null) } }),
     held: () => JSON.parse(session.getItem('gt_pending') || '[]'),
   };
 }
@@ -62,6 +63,15 @@ test('an event before the container loads waits in sessionStorage, then goes out
   assert.equal(dl[0][0], 'consent');
   assert.equal(dl[1][0], 'consent');
   assert.ok(dl.findIndex((a) => a.event === 'gtm.js') < firstEvent, 'events follow the consent defaults and gtm.js');
+});
+
+test('a click on a marked link is counted, any other click is not', () => {
+  const p = page();
+  p.start();
+  p.loaded();
+  p.click(null);
+  p.click({ 'data-cv-click': 'book_call_click', 'data-cv-place': 'program-review' });
+  assert.deepEqual(p.events(), [['book_call_click', { place: 'program-review', page: '' }]]);
 });
 
 test('once the container is up an event is sent at once', () => {

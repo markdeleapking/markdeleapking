@@ -86,6 +86,12 @@
     if (once || arrived()) track([mk.getAttribute('data-cv-event'), params, once]);
   }
 
+  // A link that matters names its event in the markup: <a data-cv-click="book_call_click" data-cv-place="program-review">.
+  if (document.addEventListener) document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('[data-cv-click]') : null;
+    if (el) track([el.getAttribute('data-cv-click'), { place: el.getAttribute('data-cv-place') || '', page: (w.location && w.location.pathname) || '' }]);
+  });
+
   var started = false, idle, timer;
   var EV = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
   function start() {

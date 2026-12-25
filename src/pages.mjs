@@ -336,7 +336,7 @@ export function about() {
 export function contact() {
   const f = (id, label, control, hint = '') => `<div class="field"><label for="${id}">${label}</label>${control}${hint ? `<p class="hint" id="${id}-h">${hint}</p>` : ''}</div>`;
   // Essay and guide endings link /contact/?topic=advisory&from=/writing/slug/; contact.js names the piece and sends its path as ref.
-  const pieces = Object.fromEntries([...ESSAYS.map((e) => [`/writing/${e.slug}/`, e.title]), ...GUIDES.map((g) => [`/guides/${g.slug}/`, g.title]), ...STUDIES.map((c) => [`/work/${c.slug}/`, c.title]), ...ROLEFIT.roles.map((r) => [`/roles/#${r.id}`, r.h]), ['/board-readiness/', 'Board Readiness Score']]);
+  const pieces = Object.fromEntries([...ESSAYS.map((e) => [`/writing/${e.slug}/`, e.title]), ...GUIDES.map((g) => [`/guides/${g.slug}/`, g.title]), ...STUDIES.map((c) => [`/work/${c.slug}/`, c.title]), ...ROLEFIT.roles.map((r) => [`/roles/#${r.id}`, r.h]), ['/board-readiness/', 'Board Readiness Score'], ['/program-review/', 'Two-week technology program review']]);
   // Each role on /roles/ brings its own first-note prompt.
   const prompts = Object.fromEntries(ROLEFIT.roles.map((r) => [`/roles/#${r.id}`, r.ask]));
   const form = `<form class="cform" method="post" action="/api/contact.php" accept-charset="UTF-8" data-pieces="${esc(JSON.stringify(pieces))}" data-prompts="${esc(JSON.stringify(prompts))}">
