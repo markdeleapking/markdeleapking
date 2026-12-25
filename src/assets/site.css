@@ -754,3 +754,25 @@ picture{display:block}
 .bp{grid-template-columns:1fr}
 }
 @media print{.book,.first-go{display:none!important}}
+/* sample program review report */
+.sr-facts{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.8rem 2rem;padding:1.1rem 0;border-block:1px solid var(--line)}
+.sr-facts dt{font-size:.85rem;color:var(--muted)}
+.sr-facts dd{margin:.1rem 0 0;font-weight:700}
+.sr-cap{text-align:left;color:var(--muted);padding-bottom:.6rem}
+.sr-tag{font-weight:700}
+.sr-sec .offers,.pr-scope{padding-top:.4rem}.sr-sec .offer,.pr-scope .offer{border:0;padding-block:0 1rem}.sr-sec .offer h3,.pr-scope h3{margin-top:0}
+@media (max-width:47.99rem){.sr-table,.sr-cap{display:block}.sr-table td{padding:.25rem 0}.sr-table td::before{content:attr(data-h);display:block;font-size:.8rem;color:var(--muted)}}
+@media print{
+.sr-head h1{font-size:17pt;margin:0 0 4pt}
+.sr-head .eyebrow{color:#000;margin:0 0 2pt}
+.sr-sec{padding:0;margin:0 0 9pt;break-inside:avoid-page}
+.sr-sec h2{font:700 12pt Arial,Helvetica,sans-serif;margin:0 0 4pt;padding-bottom:2pt;border-bottom:.75pt solid #000}
+.sr-sec .lede{font:700 10.5pt/1.35 Arial,Helvetica,sans-serif;margin:0 0 4pt}
+.sr-facts{grid-template-columns:1fr 1fr;gap:4pt 14pt;padding:5pt 0}
+.sr-facts dt{font-size:8.5pt;color:#333}
+.sr-tag.print-only{break-before:page;padding-bottom:4pt;margin-bottom:9pt;border-bottom:.75pt solid #999}
+.sr-table tbody th{width:22%}
+.sr-sec .offers{display:grid;grid-template-columns:repeat(3,1fr);gap:12pt;padding:0}
+.sr-sec .offer{padding:0;border:0}
+.sr-sec .offer ul{padding-left:12pt;margin:3pt 0 0}
+}

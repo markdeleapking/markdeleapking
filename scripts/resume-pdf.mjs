@@ -1,4 +1,4 @@
-// Prints /resume/ (2 pages), /brief/ (1 page) and /reference/ (1 page) to dist/ as PDFs (US Letter, selectable text, single column).
+// Prints /resume/ (2 pages), /brief/ (1 page) and /reference/ (1 page) and the sample program review (3 pages) to dist/ as PDFs (US Letter, selectable text, single column).
 // Run after the build: nice node build.mjs && nice node scripts/resume-pdf.mjs
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
@@ -29,6 +29,7 @@ const JOBS = [
   { path: '/resume/', file: 'Mark-DeLeap-King-Resume.pdf', pages: 2 },
   { path: '/brief/', file: 'Mark-DeLeap-King-Executive-Brief.pdf', pages: 1 },
   { path: '/reference/', file: 'Mark-King-Reference-Sheet.pdf', pages: 1 },
+  { path: '/program-review/sample-report/', file: 'Mark-DeLeap-King-Sample-Program-Review.pdf', pages: 3 },
 ];
 try {
   const page = await browser.newPage();
