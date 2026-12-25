@@ -100,15 +100,15 @@
   "modified": "2026-12-24"
  },
  "/writing/program-recovery/": {
-  "hash": "13757922de7ab8f0",
-  "modified": "2026-12-24"
+  "hash": "37537dc97375671b",
+  "modified": "2026-12-25"
  },
  "/writing/board-technology-questions/": {
   "hash": "d707c6bd066c574e",
   "modified": "2026-12-24"
  },
  "/advisory/": {
-  "hash": "f3cbb5880ca1feb3",
+  "hash": "13afacf6f0694fc3",
   "modified": "2026-12-25"
  },
  "/now/": {
@@ -282,5 +282,9 @@
  "/teardown/": {
   "hash": "0243e8168d8a9b89",
   "modified": "2026-12-22"
+ },
+ "/program-review/": {
+  "hash": "38d5e9cbf66a73ba",
+  "modified": "2026-12-25"
  }
 }

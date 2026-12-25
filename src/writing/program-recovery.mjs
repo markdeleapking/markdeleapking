@@ -123,6 +123,7 @@ export default {
     },
   ],
   related: [
+    ['Two-week program review', '/program-review/'],
     ['CloudVerg advisory practice', '/experience/#advisory'],
     ['Advisory work', '/advisory/'],
     ['Leadership approach', '/leadership/'],
