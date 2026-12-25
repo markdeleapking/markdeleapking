@@ -31,6 +31,7 @@ export function resumeJson() {
         { network: 'LinkedIn', username: 'markdeleap', url: SITE.linkedin },
         { network: 'GitHub', username: 'markdeleapking', url: SITE.github },
         { network: 'Medium', username: 'markdeleapking', url: SITE.medium },
+        { network: 'Introworth', username: 'markdeleapking', url: SITE.introworth },
         { network: 'The Org', username: 'mark-king', url: SITE.theorg },
       ],
     },

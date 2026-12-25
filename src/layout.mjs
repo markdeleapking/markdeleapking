@@ -62,7 +62,7 @@ export function personLd() {
       { '@type': 'EducationalOccupationalCredential', name: 'Novell networking certification', credentialCategory: 'certification', recognizedBy: { '@type': 'Organization', name: 'Standard Networks' } },
     ],
     homeLocation: { '@type': 'Place', name: SITE.location },
-    sameAs: [SITE.linkedin, SITE.github, SITE.company, SITE.book, SITE.x, SITE.medium, SITE.theorg],
+    sameAs: [SITE.linkedin, SITE.github, SITE.company, SITE.book, SITE.x, SITE.medium, SITE.introworth, SITE.theorg],
   };
   if (SITE.email) p.email = SITE.email;
   return p;
@@ -153,6 +153,7 @@ ${showFootPartners ? partners('footer') : ''}
 <ul>
 <li><a href="${SITE.linkedin}" rel="me">LinkedIn</a></li>
 <li><a href="${SITE.github}" rel="me">GitHub</a></li>
+<li><a href="${SITE.introworth}" rel="me">Introworth</a></li>
 <li><a href="${SITE.company}" rel="me">CloudVerg</a></li>
 <li><a href="/now/">Now</a></li>
 <li><a href="/resume/">Resume</a></li>
