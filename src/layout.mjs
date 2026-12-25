@@ -123,9 +123,7 @@ ${robots}<meta name="color-scheme" content="light dark">
 <link rel="alternate" type="application/json" title="The record as data (JSON Resume)" href="/resume.json">
 ${(page.alternates || []).map((a) => `<link rel="alternate" type="${a.type}" title="${esc(a.title)}" href="${a.href}">`).join('\n')}
 ${page.headExtra || ''}
-<link rel="preload" href="/assets/font/spectral-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/font/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/font/figtree-600.woff2" as="font" type="font/woff2" crossorigin>
+${(page.fonts || ['spectral-500', 'figtree-400', 'figtree-600']).map((f) => `<link rel="preload" href="/assets/font/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <link rel="stylesheet" href="${asset('site.css')}">
 <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
 <script src="${asset('gt.js')}" defer></script>

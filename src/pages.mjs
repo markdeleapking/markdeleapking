@@ -87,18 +87,32 @@ export function home() {
     ? `<p class="sec-lead">Essays on leading technology, products, programs, security and AI, written from the work.</p><ul class="cards cards-3">${startHere().map((e, i) => essayCard(e).replace(/^<li([^>]*)>/, `<li$1>${photo(['ph-notes', 'ph-writing', 'ph-team'][i % 3], '')}`)).join('')}</ul>${wband}<p class="more-link"><a href="/writing/">All writing</a></p>`
     : `<p class="sec-lead">Articles on leading technology, written from the work.</p>${wband}<p class="more-link"><a href="/writing/">All writing</a></p>`;
   const ways = HOME.ways.map((w, i) => `<li class="card"><a href="${esc(w.href)}">${icon(['compass', 'clock', 'shield', 'users'][i % 4])}<h3>${esc(w.h)}</h3><p>${esc(w.t)}</p><span class="more">Read more<span class="sr"> about ${esc(w.h)}</span></span></a></li>`).join('');
-  const body = `<section class="hero wrap" aria-labelledby="top">
-<div class="hero-text stagger">
-<h1 id="top" class="hero-name">${SITE.name}</h1>
-<span class="rule" aria-hidden="true"></span>
+  // First screen: name, promise, three figures the experience page backs up, and the booking panel.
+  const result = (id, start) => RESULTS.find((r) => r.id === id && r.l.includes(start));
+  const facts = [{ v: HOME.proof[0][0], l: HOME.proof[0][1] }, result('ge-digital', 'lead time'), result('google', 'failure rate')]
+    .map((f) => `<li><span class="fv">${esc(f.v)}</span><span class="fl">${esc(f.l)}${f.org ? ` <b>${esc(f.org)}</b>` : ''}</span></li>`).join('');
+  // Each purpose has its own link into the calendar: 15 minutes picked, and the purpose filled in under "What is it about?".
+  const PURPOSES = [['lead', 'Leadership opportunity'], ['review', 'Technology program review'], ['part', 'Fractional leadership'], ['other', 'Other']];
+  const bookUrl = (id, label) => `${SITE.booking}?duration=15${id === 'other' ? '' : `&amp;topic=${encodeURIComponent(label)}`}`;
+  const bookPanel = `<section class="book" id="book" aria-labelledby="book-h"><h2 id="book-h">Let's discuss your technology priorities.</h2><fieldset><legend>What is it about?</legend>${PURPOSES.map(([id], i) => `<input class="sr" type="radio" name="purpose" id="bp-${id}"${i ? '' : ' checked'}>`).join('')}<div class="bp">${PURPOSES.map(([id, l]) => `<label for="bp-${id}">${esc(l)}</label>`).join('')}</div>${PURPOSES.map(([id, l]) => `<a class="btn go go-${id}" href="${bookUrl(id, l)}">Book a 15-minute conversation</a>`).join('')}</fieldset><p class="book-n">Pick an open time on my calendar. Longer meetings are there too.</p></section>`;
+  const body = `<section class="first" aria-labelledby="top"><div class="wrap first-in">
+<div class="first-l">
+<div class="who"><picture><source type="image/avif" srcset="${asset('img/mark-240.avif')} 240w, ${asset('img/mark-480.avif')} 480w" sizes="(min-width: 60rem) 5.5rem, (min-width: 40rem) 4.5rem, 3.5rem"><img src="${asset('img/mark-240.webp')}" width="240" height="240" alt="Mark DeLeap King" decoding="async"></picture><h1 id="top" class="hero-name">${SITE.name}</h1></div>
+<p class="hero-line"><span>Technology leadership.</span> <span>Measurable business results.</span></p>
+<p class="first-sub">Engineering, enterprise transformation, data and AI.</p>
+<ul class="facts">${facts}</ul>
+<p class="first-go"><a class="btn btn-ink to-book" href="#book">Book a 15-minute conversation</a><a class="btn btn-line" href="/experience/">Explore my experience</a><a class="btn btn-line" href="/contact/">Get in touch</a></p>
+</div>
+${bookPanel}
+</div></section>
+<section class="hero wrap" aria-label="What I do">
+<div class="hero-text">
 <p class="lede">${esc(SITE.titleLine)}</p>
-<p class="actions hero-actions hero-cta">${btn('/contact/', 'Get in touch')}${btn(SITE.booking, 'Book a time', 'secondary')}</p>
-<p class="actions hero-actions">${btn('/experience/', 'Experience', 'secondary')}${btn('/resume/', 'Resume', 'secondary')}${btn('/writing/', 'Writing', 'secondary')}${btn('/advisory/', 'Working with me', 'secondary')}</p>
+<p class="actions hero-actions">${btn(SITE.booking, 'Book a time', 'secondary')}${btn('/resume/', 'Resume', 'secondary')}${btn('/writing/', 'Writing', 'secondary')}${btn('/advisory/', 'Working with me', 'secondary')}</p>
 <p class="hero-sub">${esc(HOME.positioning)}</p>
 <p class="currently"><span class="lbl">Currently</span>${esc(HOME.currently)}</p>
 <p class="hero-elsewhere"><a href="${SITE.linkedin}" rel="me">LinkedIn</a><a href="${SITE.github}" rel="me">GitHub</a><a href="/mark-deleap-king.vcf" download type="text/vcard">Save my contact card</a></p>
 </div>
-<figure class="hero-photo"><div class="ring"><img src="${asset('img/mark-480.webp')}" srcset="${asset('img/mark-240.webp')} 240w, ${asset('img/mark-480.webp')} 480w" sizes="(min-width: 48rem) 22rem, 70vw" width="480" height="480" alt="Mark DeLeap King" decoding="async"></div></figure>
 ${stage()}
 </section>
 ${olvHome().ad}
@@ -141,8 +155,8 @@ ${sec('05', 'contact', 'Working together', `${ways ? `<ul class="cards cards-3 w
     path: '/', title: 'Mark DeLeap King | Executive and technology advisor',
     description: 'Mark DeLeap King: executive and advisor with 30+ years across business, product, technology, programs and security. Ex-Google, ex-GE Digital.',
     current: '/', og: 'og/home.png', bodyClass: 'is-home', body,
-    // The first product screen is the largest paint on every screen size: start fetching it before the fonts and the stylesheet finish.
-    headExtra: `<link rel="preload" as="image" type="image/avif" href="${asset('img/erpsav-mobile-420.avif')}" media="(max-width:47.99rem)" fetchpriority="high">\n<link rel="preload" as="image" type="image/avif" imagesrcset="${asset('img/erpsav-desktop-640.avif')} 640w, ${asset('img/erpsav-desktop-1200.avif')} 1200w" imagesizes="(min-width: 62rem) 58vw, 100vw" media="(min-width:48rem)" fetchpriority="high">`,
+    // The headline is the largest paint: its font comes first, and the other pages' fonts are not needed here.
+    fonts: ['manrope-var', 'inter-var'],
     ld: [profilePageLd(`${SITE.url}/`, 'Mark DeLeap King', SITE.titleLine), websiteLd()],
   };
 }

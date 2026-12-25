@@ -142,10 +142,10 @@ const cssRef = homeHtml.match(/href="(\/assets\/site\.[^"]+\.css)"/)[1];
 // The shop card's art (/merch/) is served lazily by the shop app, not from dist; it is weighed on the live page.
 const imgRefs = [...new Set([...homeHtml.matchAll(/<img[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1]))].filter((u) => !u.startsWith('/merch/'));
 const weight = statSync(join(DIST, 'index.html')).size + statSync(join(DIST, cssRef)).size + imgRefs.reduce((n, u) => n + statSync(join(DIST, u)).size, 0);
-console.log(`home weight: ${(weight / 1024).toFixed(0)} KB (html + css + ${imgRefs.length} images, all lazy except the portrait and hero screen)`);
+console.log(`home weight: ${(weight / 1024).toFixed(0)} KB (html + css + ${imgRefs.length} images, all lazy except the portrait)`);
 // 850 KB since every fleet site got a card with a screenshot (2026-12-09); the images are lazy, so the first view is unchanged.
 // 900 KB since the last four Verg cards got screenshots too (2026-12-09).
-// 1300 KB since the round 2 screens and photographs (2026-12-11); browsers fetch the smaller AVIF, lazily except the hero screen.
+// 1300 KB since the round 2 screens and photographs (2026-12-11); browsers fetch the smaller AVIF, lazily.
 if (weight > 1300 * 1024) bad('home page over 1300 KB');
 
 // 6. Required files and the contact constant.
@@ -196,13 +196,17 @@ if (php.join(',') !== '/api/contact.php,/api/global-admin-insights.php,/api/glob
 for (const f of files.filter((f) => /\.(html|xml|txt|md|json)$/.test(f))) if (/global-admin/.test(readFileSync(f, 'utf8'))) bad(`${rel(f)} mentions the Global Admin route`);
 console.log(`contact: form ok, php files in dist: ${php.join(', ')}, result pages noindex and unlisted`);
 
-// The first product screen is the largest contentful paint on phone and desktop: it must be fetched first and never lazy.
+// The home headline is the largest contentful paint: its font is preloaded and no picture competes with it.
 {
   const home = readFileSync(join(DIST, 'index.html'), 'utf8');
-  const hero = (home.match(/<figure class="view">[\s\S]*?<img[^>]*>/) || [''])[0];
-  if (!/fetchpriority="high"/.test(hero) || /loading="lazy"/.test(hero)) bad('hero screen must have fetchpriority="high" and no loading="lazy"');
-  if ((home.match(/<img[^>]*fetchpriority="high"/g) || []).length !== 1) bad('exactly one fetchpriority="high" image on the home page');
-  console.log('lcp: hero portrait fetched with high priority');
+  if (!/<link rel="preload" href="\/assets\/font\/manrope-var\.woff2" as="font"/.test(home)) bad('home: headline font is not preloaded');
+  if (/<img[^>]*fetchpriority="high"/.test(home)) bad('home: no image may be fetched ahead of the headline font');
+  if (!/loading="lazy"/.test((home.match(/<figure class="view">[\s\S]*?<img[^>]*>/) || [''])[0])) bad('home: product screens sit under the first screen and must be lazy');
+  console.log('lcp: headline font preloaded, product screens lazy');
+  // The booking panel: each purpose opens the calendar at 15 minutes with the purpose filled in ("Other" leaves it empty).
+  const go = [...home.matchAll(/<a class="btn go go-([a-z]+)" href="([^"]+)">/g)].map((m) => [m[1], new URL(m[2].replace(/&amp;/g, '&'))]);
+  if (go.length !== 4 || go.some(([id, u]) => !u.href.startsWith('https://cloudverg.com/productivity/verg-calendar/markking/') || u.searchParams.get('duration') !== '15' || !home.includes(`for="bp-${id}">${u.searchParams.get('topic') || 'Other'}<`))) bad('home: booking panel links do not match its choices');
+  console.log(`booking: ${go.length} purposes, each a 15-minute link`);
 }
 
 // ProfilePage dates (Google profile page guidance): dateCreated fixed, dateModified is today's build.
@@ -740,13 +744,12 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
   console.log(`credibility: book page + Book JSON-LD, ${essays.length + cases.length + 1} author boxes, ItemLists, ${inv} essay-to-role links inverted, ${tn} titles and descriptions in range, IndexNow wired`);
 }
 
-// Hero name stays on one line; brief and speaking pages, their PDFs and links; closing headings; text export clean.
+// Home h1 is the name; brief and speaking pages, their PDFs and links; closing headings; text export clean.
 {
   const rd = (p) => readFileSync(join(DIST, p), 'utf8');
   const css = readdirSync(join(DIST, 'assets')).filter((f) => f.endsWith('.css')).map((f) => readFileSync(join(DIST, 'assets', f), 'utf8')).join('');
   const home = rd('index.html');
   if (!/<h1 id="top" class="hero-name">/.test(home)) bad('home: hero h1 lacks the hero-name class');
-  if (!/@media \(min-width:25rem\)\{\.hero h1\.hero-name\{white-space:nowrap\}\}/.test(css) || !/\.hero-text\{container-type:inline-size\}/.test(css) || !/\.hero h1\.hero-name\{font-size:clamp\([^}]*cqi/.test(css)) bad('css: hero name nowrap rule or cqi sizing missing');
 
   // PDFs: the resume is two pages, the brief exactly one US Letter page.
   const pdfPages = (f) => (readFileSync(join(DIST, f), 'latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
@@ -853,7 +856,7 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
     if (/glad to hear/i.test(h)) bad(`${rel(f)}: contains "glad to hear"`);
     if (/I read every message myself/.test(h) && rel(f) !== '/contact/index.html') bad(`${rel(f)}: repeats "I read every message myself"`);
   }
-  console.log('export: hero name nowrap, brief (1 page) and speaking pages linked, closing headings distinct, llms-full clean of tile artifacts');
+  console.log('export: brief (1 page) and speaking pages linked, closing headings distinct, llms-full clean of tile artifacts');
 }
 
 // Topic hubs: five hubs plus an index, every essay and case study in at least one hub and linking back, all hub links resolve.

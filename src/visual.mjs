@@ -1,4 +1,4 @@
-// Home page visuals: AVIF with WebP fallback, the hero screen switcher (CSS only) and pictured bands.
+// Home page visuals: AVIF with WebP fallback, the product screen switcher (CSS only) and pictured bands.
 import { asset } from './layout.mjs';
 import { esc } from './util.mjs';
 
@@ -20,7 +20,7 @@ const SCREENS = [
 export function stage() {
   const inputs = SCREENS.map((s, i) => `<input class="sr" type="radio" name="screen" id="screen-${s.id}"${i ? '' : ' checked'}>`).join('');
   const tabs = SCREENS.map((s) => `<label for="screen-${s.id}">${s.label}</label>`).join('');
-  const views = SCREENS.map((s, i) => `<figure class="view"><div class="frame"><div class="bar"><i></i></div>${picture([[`${s.id}-desktop-640`, 640], [`${s.id}-desktop-1200`, 1200]], { sizes: '(min-width: 62rem) 58vw, 100vw', w: 1200, h: 750, alt: `${s.label} home screen`, priority: i === 0, phone: [`${s.id}-mobile-420`, 420, s.id === 'erpsav' ? 840 : 910] })}</div><figcaption>${s.line} <a href="${s.url}" rel="noopener" target="_blank">Open it<span class="sr">: ${s.label} (new tab)</span></a></figcaption></figure>`).join('');
+  const views = SCREENS.map((s, i) => `<figure class="view"><div class="frame"><div class="bar"><i></i></div>${picture([[`${s.id}-desktop-640`, 640], [`${s.id}-desktop-1200`, 1200]], { sizes: '(min-width: 62rem) 58vw, 100vw', w: 1200, h: 750, alt: `${s.label} home screen`, phone: [`${s.id}-mobile-420`, 420, s.id === 'erpsav' ? 840 : 910] })}</div><figcaption>${s.line} <a href="${s.url}" rel="noopener" target="_blank">Open it<span class="sr">: ${s.label} (new tab)</span></a></figcaption></figure>`).join('');
   return `<fieldset class="stage"><legend class="sr">Pick a product to see its screen</legend>${inputs}<div class="tabs">${tabs}</div>${views}</fieldset>`;
 }
 
