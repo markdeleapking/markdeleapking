@@ -4,7 +4,7 @@
   "modified": "2026-12-25"
  },
  "/work/": {
-  "hash": "47f794d619216b5d",
+  "hash": "6d0d2a4246a217f4",
   "modified": "2026-12-25"
  },
  "/range/": {
@@ -20,7 +20,7 @@
   "modified": "2026-12-24"
  },
  "/work/verg-console/": {
-  "hash": "4c7ea5e876a2a3bf",
+  "hash": "4e1eb3a1fcd0e745",
   "modified": "2026-12-25"
  },
  "/work/onelifevibe-platform/": {
@@ -92,8 +92,8 @@
   "modified": "2026-12-24"
  },
  "/writing/small-releases/": {
-  "hash": "d8b8c57b69a1f520",
-  "modified": "2026-12-24"
+  "hash": "6323e5ca52ef4732",
+  "modified": "2026-12-25"
  },
  "/writing/security-you-can-keep/": {
   "hash": "10dd734a5b4fa616",
@@ -128,7 +128,7 @@
   "modified": "2026-12-22"
  },
  "/topics/": {
-  "hash": "a7aae069ed3b410b",
+  "hash": "2192ac1f47153a98",
   "modified": "2026-12-25"
  },
  "/topics/ai/": {
@@ -136,24 +136,24 @@
   "modified": "2026-12-24"
  },
  "/topics/security/": {
-  "hash": "e2621814ba3eb404",
-  "modified": "2026-12-24"
+  "hash": "5a61d7267e432106",
+  "modified": "2026-12-25"
  },
  "/topics/reliability/": {
   "hash": "fe68cfea430ecfa4",
   "modified": "2026-12-25"
  },
  "/topics/regulated/": {
-  "hash": "87ee24ccc035db06",
-  "modified": "2026-12-24"
+  "hash": "b678ba9e7b13e101",
+  "modified": "2026-12-25"
  },
  "/topics/leadership/": {
   "hash": "23e2412e6b074eb2",
   "modified": "2026-12-22"
  },
  "/writing/numbers-i-watch/": {
-  "hash": "1e2951d953c535ca",
-  "modified": "2026-12-24"
+  "hash": "dd4b21f3455aa815",
+  "modified": "2026-12-25"
  },
  "/interview/": {
   "hash": "0e41cec9f22e5645",
@@ -288,11 +288,15 @@
   "modified": "2026-12-25"
  },
  "/work/ge-digital-cloud-migration/": {
-  "hash": "ee1004c927f3e72e",
+  "hash": "88eff49d00b95791",
   "modified": "2026-12-25"
  },
  "/program-review/sample-report/": {
   "hash": "c515f0383fa790fc",
+  "modified": "2026-12-25"
+ },
+ "/work/google-privacy-engineering-productivity/": {
+  "hash": "691b40f7046d3951",
   "modified": "2026-12-25"
  }
 }

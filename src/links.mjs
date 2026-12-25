@@ -5,6 +5,7 @@ import { APPROVED } from './approved-writing.mjs';
 // Case study slug -> essays worth reading next (1 or 2, chosen by topic).
 export const CASE_ESSAYS = {
   'ge-digital-cloud-migration': ['legacy-cloud-migration', 'program-recovery'],
+  'google-privacy-engineering-productivity': ['numbers-i-watch', 'small-releases'],
   'ai-native-engineering': ['leading-ai-agents', 'ai-spend-ceiling'],
   'running-the-fleet': ['small-releases'],
   'verg-console': ['security-you-can-keep'],
@@ -113,7 +114,7 @@ export const TOPICS = [
     description: 'Mark DeLeap King on security a growing company can keep up, single sign-on and identity, and compliance evidence, from Google to CloudVerg.',
     intro: "I have worked on security from several sides: engineering productivity for the teams that protect privacy, safety and security at Google, technology risk and compliance that answered to a board and auditors, and now identity, zero-trust networking and sealed storage in products I run at CloudVerg. The lesson I keep coming back to is that a control only counts if the team can keep it up.",
     essays: ['security-you-can-keep', 'board-technology-questions'],
-    cases: ['verg-console', 'onelifevibe-platform', 'erpsav', 'suddengone'],
+    cases: ['google-privacy-engineering-productivity', 'verg-console', 'onelifevibe-platform', 'erpsav', 'suddengone'],
     roles: ['google', 'cloudverg', 'agennix'],
     leadership: ['risk'],
     speaking: ['board-technology-questions'],
@@ -133,7 +134,7 @@ export const TOPICS = [
     description: 'Mark DeLeap King on running technology where audits are routine: evidence, change control engineers will follow, and governance built into daily delivery.',
     intro: "I headed technology and enterprise systems for a publicly listed company, answering to the board, auditors and regulators. Later I led a global engineering organization building platforms for enterprise customers. Audited environments can move quickly when the evidence scales to the risk, and that is the idea I carry into every company.",
     essays: ['regulated-technology', 'legacy-cloud-migration'],
-    cases: ['verg-console'],
+    cases: ['google-privacy-engineering-productivity', 'verg-console'],
     roles: ['agennix', 'ge-digital'],
     leadership: ['risk'],
     speaking: ['regulated-technology'],

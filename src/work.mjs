@@ -469,10 +469,68 @@ export const STUDIES = [
       ] },
     ],
   },
+  {
+    slug: 'google-privacy-engineering-productivity',
+    title: 'Google: making the careful way the easy way',
+    kicker: 'I led engineering productivity for the teams that protect privacy, safety and security. They needed to release sensitive code quickly and without shortcuts.',
+    desc: 'How Mark DeLeap King led engineering productivity for privacy, safety and security teams at Google: trusted builds, clear releases, and the results.',
+    tag: 'Large programs',
+    img: null,
+    seoTitle: 'Engineering productivity at Google',
+    ask: ['/experience/#google', 'More about this role'],
+    takeaways: [
+      'When the safe path is slow, people look for a way around it. So the work was to make the safe path quick.',
+      'A test result only helps if engineers believe it.',
+      'Compliance evidence was collected by software, across thousands of services.',
+      'Change failure rates fell by 35 percent, and repeat incidents by 44 percent.',
+    ],
+    sections: [
+      { h: 'Where it started', blocks: [
+        { p: 'From December 2022 to June 2023 I was a Senior Engineering Leader at Google. I led engineering productivity for the teams that work on privacy, safety and security.' },
+        { p: 'These teams write code that handles sensitive user data. A slow build or an unclear release costs them more than time. It makes shortcuts tempting in the one place where shortcuts are dangerous.' },
+      ] },
+      { h: 'What I was asked to do', blocks: [
+        { ul: [
+          'Lead engineering productivity for the privacy, safety and security teams.',
+          'Raise the standard of their tools, their builds and their releases.',
+          'Keep the internal platforms behind this work reliable and ready for incidents.',
+        ] },
+      ] },
+      { h: 'How we ran it', blocks: [
+        { h3: 'A pass that means something' },
+        { p: 'We worked on build health, so that a passing result could be trusted. Teams shared the same expectations for how code is built, tested and reviewed.' },
+        { h3: 'A release you can repeat' },
+        { p: 'Sensitive code got a release practice clear enough to follow the same way every time.' },
+        { h3: 'Evidence without the paperwork' },
+        { p: 'We built automation that collects compliance evidence across thousands of services. I also drove the standards for logging, retention and access on systems that hold sensitive information.' },
+        { h3: 'AI help, inside the data rules' },
+        { p: 'We brought language models into code review and test writing, under strict rules about which data they could see.' },
+        { h3: 'Working with policy and product' },
+        { p: 'Some launches fell under the rules of several countries. I worked with product and policy leaders on those, and across security engineering, privacy tools and production operations.' },
+      ] },
+      { h: 'What changed', blocks: [
+        { table: { caption: 'Results for the privacy, safety and security teams at Google', head: ['Measure', 'Result'], rows: [
+          ['Changes that failed', '35 percent fewer'],
+          ['Repeat incidents', '44 percent fewer'],
+          ['High-severity incidents', '28 percent fewer'],
+          ['Critical cloud misconfigurations', '47 percent fewer'],
+          ['Repeat types of vulnerability', '36 percent fewer'],
+          ['Use of protective features', '27 percent higher'],
+          ['Typical wait for a check', '26 percent shorter'],
+          ['Time to prepare risk reports for leaders', '45 percent less'],
+        ] } },
+        { p: 'These are results for the teams this work supported, from my time in the role.' },
+      ] },
+      { h: 'What I took from it', blocks: [
+        { p: "When productivity work goes well, engineers mostly don't notice it. The best ways I found to measure it were to ask them, and to watch how long a change takes to reach users safely." },
+        { p: 'I work the same way with AI agents today. The rules are built into the path they take, and a person approves anything risky.' },
+      ] },
+    ],
+  },
 ];
 
 // Display order on the work index and in llms.txt.
-export const ORDER = ['ge-digital-cloud-migration', 'verg-console', 'erpsav', 'ai-native-engineering', 'running-the-fleet', 'onelifevibe-platform', 'personalagent', 'ai-senatus', 'helpbless', 'suddengone'];
+export const ORDER = ['ge-digital-cloud-migration', 'google-privacy-engineering-productivity', 'verg-console', 'erpsav', 'ai-native-engineering', 'running-the-fleet', 'onelifevibe-platform', 'personalagent', 'ai-senatus', 'helpbless', 'suddengone'];
 export const FEATURED = ['ai-native-engineering', 'running-the-fleet', 'onelifevibe-platform', 'verg-console', 'personalagent', 'erpsav'];
 
 // Approved case studies from content/approved-writing/ join the hand-written ones.
