@@ -310,7 +310,7 @@ console.log('dates: case studies show an updated date that matches Article dateM
     const file = kind && join(DIST, kind, slug, 'index.html');
     const page = file && existsSync(file) ? readFileSync(file, 'utf8') : '';
     if (kind === 'work' && !page.includes(`Updated <time datetime="${upd}">`)) bad(`feed: ${slug} updated ${upd} does not match its page`);
-    if (kind === 'writing' && !page.includes(`Published <time datetime="${upd}">`)) bad(`feed: essay ${slug} updated ${upd} does not match its published date`);
+    if (kind === 'writing' && !page.includes(`${page.includes('Updated <time datetime=') ? 'Updated' : 'Published'} <time datetime="${upd}">`)) bad(`feed: essay ${slug} updated ${upd} does not match the date on its page`);
     if (!kind) bad('feed: entry id is neither a case study nor an essay');
   }
   for (const d of essays) if (!f.includes(`<id>https://markdeleapking.com/writing/${d}/</id>`)) bad(`feed: lacks essay ${d}`);
@@ -820,8 +820,15 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
 
   // Case studies: each mapped closing heading is used, and the old shared heading is not reused where a mapped one exists.
   const { CLOSING_HEADING, CLOSING_DEFAULT } = await import('../src/links.mjs');
+  const { APPROVED } = await import('../src/approved-writing.mjs');
+  const approvedCases = new Set(APPROVED.filter((a) => a.kind === 'case').map((a) => a.slug));
   for (const d of readdirSync(join(DIST, 'work')).filter((x) => existsSync(join(DIST, 'work', x, 'index.html')))) {
     const h = rd(`work/${d}/index.html`);
+    if (approvedCases.has(d)) {
+      // Approved case studies bring their own headings. Every diagram is still followed by visible text.
+      if (/<\/figure>(?!\s*<(?:p|h3|ul|ol)>)/.test(h.split('id="refs"')[0])) bad(`work/${d}: a diagram has no visible text under it`);
+      continue;
+    }
     const want = CLOSING_HEADING[d];
     if (want && (!h.includes(`<h2>${want}</h2>`) || h.includes(`<h2>${CLOSING_DEFAULT}</h2>`))) bad(`work/${d}: closing heading should be "${want}"`);
     if (!want && !h.includes(`<h2>${CLOSING_DEFAULT}</h2>`)) bad(`work/${d}: no closing heading`);

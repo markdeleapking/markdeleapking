@@ -1,0 +1,253 @@
+{
+  "format": "site-article-1",
+  "kind": "essay",
+  "status": "Private draft pending approval",
+  "slug": "evidence-based-leadership-resume",
+  "title": "Beyond Keyword Matching: Showing Evidence of Engineering Leadership",
+  "seoTitle": "Evidence-Based Leadership Resumes",
+  "description": "Matching resume keywords and showing real engineering leadership are different problems. A practical way to turn job requirements into evidence.",
+  "published": "2026-12-25",
+  "tag": "Leadership",
+  "topics": [
+    "leadership"
+  ],
+  "summary": "Matching resume keywords and showing real professional ability are different problems. Here is a simple way to sort requirements, find the evidence behind them, and write a resume you can defend in the interview.",
+  "takeaways": [
+    "A keyword shows that a word is on the page. Evidence shows what you did, how, and what changed.",
+    "Sort every requirement into confirmed, omitted, unverified or missing before you write anything.",
+    "The omitted group is usually the quickest win, and the missing group is where honesty matters.",
+    "If you can tell the story behind a bullet in two minutes, keep the bullet."
+  ],
+  "sections": [
+    {
+      "h": "Why matching words is not enough",
+      "blocks": [
+        {
+          "p": "Most resume advice for engineering leaders starts with keywords. Read the posting, find the terms, and make sure they appear. There is a fair reason for this. Recruiters search, software filters, and a resume that never says \"platform engineering\" may not be found by the person who needs it."
+        },
+        {
+          "p": "The trouble starts when matching becomes the goal. Two people can use the same words and have very different experience. One led the move of a live service to the cloud. The other sat in the meetings. On a word count they are equal, and the hiring manager has to find out which is which in a 45-minute call."
+        },
+        {
+          "p": "Matching resume keywords and showing genuine professional ability are different problems. The first is about being found. The second is about being believed. Leadership roles depend almost entirely on the second, because so much of the work happens through other people and leaves few artifacts with your name on them."
+        }
+      ]
+    },
+    {
+      "h": "What a requirement is really asking",
+      "blocks": [
+        {
+          "p": "A line in a job description is a short way of describing a worry. \"Experience leading incident response\" usually means that something broke, and the last response was poor. \"Strong stakeholder management\" often means that two groups have stopped agreeing."
+        },
+        {
+          "p": "Read each requirement as a question, then ask what would settle it. For incident response, the answer is not the phrase. It is what you were responsible for, what you changed in the way incidents were handled, and how anyone could tell it was better."
+        },
+        {
+          "diagram": {
+            "title": "From a requirement to something you can say in the room",
+            "desc": "Each requirement becomes a question, the question points to evidence, and the evidence supports both the resume line and the interview story.",
+            "layers": [
+              {
+                "boxes": [
+                  "A requirement in the posting"
+                ],
+                "via": "what is the worry behind it?"
+              },
+              {
+                "boxes": [
+                  "A question about your work"
+                ],
+                "via": "what would settle it?"
+              },
+              {
+                "boxes": [
+                  "Evidence: your role, your decision, what changed"
+                ],
+                "via": "written once, used twice",
+                "accent": 0
+              },
+              {
+                "boxes": [
+                  "A resume line",
+                  "An interview story"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "p": "Working this way also shows you which requirements are central. If the same worry appears in three different lines, it deserves the best evidence you have."
+        }
+      ]
+    },
+    {
+      "h": "Sort before you write",
+      "blocks": [
+        {
+          "p": "Take the requirements that matter and put each one into one of four groups. Do this before you open the resume, because the resume will tempt you to start editing."
+        },
+        {
+          "table": {
+            "caption": "Four evidence states and what each one asks of you",
+            "head": [
+              "State",
+              "What it means",
+              "What to do"
+            ],
+            "rows": [
+              [
+                "Confirmed",
+                "You did it and the resume shows it",
+                "Leave it, or make it easier to spot"
+              ],
+              [
+                "Omitted",
+                "You did it and the resume never says so",
+                "Add it with a real example"
+              ],
+              [
+                "Unverified",
+                "You think you did, but the details are thin",
+                "Check dates, scope and your own part first"
+              ],
+              [
+                "Missing",
+                "You have not done it",
+                "Say so if asked, then learn it or aim elsewhere"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Leaders tend to be surprised by the second group. Work that felt routine at the time, like running a hiring loop or closing an audit finding, never made it onto the page. Adding it is quick and entirely true."
+        },
+        {
+          "p": "The third group needs patience. Memory rounds things up. Before you write that you led something, ask whether a colleague from that time would describe it the same way. If they would say you contributed, write that. Credit given to others reads as confidence."
+        },
+        {
+          "p": "The fourth group is where people get into trouble. A gap in a preferred skill is often fine. A gap in something mandatory, such as a licence or a clearance, will not be solved by wording. It is kinder to yourself to find that out on day one."
+        }
+      ]
+    },
+    {
+      "h": "A simple frame for leadership evidence",
+      "blocks": [
+        {
+          "p": "Leadership evidence is harder to write than technical evidence, because the result belongs to a group. Five short questions help:"
+        },
+        {
+          "ol": [
+            "What was the situation, in one plain sentence?",
+            "What were you personally accountable for?",
+            "What did you decide, and what did you turn down?",
+            "Who did the work, and how did you help them do it?",
+            "What changed, and how did people know?"
+          ]
+        },
+        {
+          "p": "The third question does most of the work. Anyone can list what a team delivered. A decision, with the option you rejected and the reason, is difficult to borrow from somebody else."
+        },
+        {
+          "h3": "An example, for illustration"
+        },
+        {
+          "p": "This one is made up to show the difference in form."
+        },
+        {
+          "p": "Before: \"Results-driven leader with expertise in reliability, cloud and cross-functional collaboration.\""
+        },
+        {
+          "p": "After: \"Accountable for the reliability of the customer payments service. Paused new features for one quarter to fix the release process, after agreeing the trade with the product lead. On-call engineers went from regular night pages to rare ones, and the pause ended on schedule.\""
+        },
+        {
+          "p": "The second version has fewer keywords. It has an area of ownership, a decision with a cost, another person, and a change someone could check. If you have a number you are allowed to share, use it. If you do not, describe what people noticed. Do not invent one."
+        }
+      ]
+    },
+    {
+      "h": "Where scores help and where they stop",
+      "blocks": [
+        {
+          "p": "A match score can be useful. A good one follows fixed rules, gives the same answer twice, and shows which requirements it counted. It helps you decide which of thirty postings to read first."
+        },
+        {
+          "p": "It cannot tell you whether you are ready. Two separate questions sit behind it: how closely the words fit, and how strong the evidence is."
+        },
+        {
+          "table": {
+            "caption": "Word fit and evidence fit are separate, and each pairing calls for a different step",
+            "head": [
+              "Word fit",
+              "Strong evidence",
+              "Weak evidence"
+            ],
+            "rows": [
+              [
+                "Close",
+                "Apply, and prepare your best stories",
+                "Slow down and check what you can support"
+              ],
+              [
+                "Loose",
+                "Rewrite the resume, because the work is there",
+                "Look for a closer role or a learning plan"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "The bottom left is the one a score alone will get wrong. The person can do the job and has described it in the language of a previous employer. The top right is the risky one. Everything matches, the call goes well, and the second interview asks for detail that is not there."
+        }
+      ]
+    },
+    {
+      "h": "Carry the same evidence into the interview",
+      "blocks": [
+        {
+          "p": "A resume line is a promise that you can say more. If each line came from the five questions, your preparation is mostly done. You have the situation, your part, the decision, the people and the result."
+        },
+        {
+          "p": "Practice saying each one in about two minutes, then let the other person ask. Good interviewers go straight to the edges. What did you get wrong? Who disagreed? What would you do now? Those are easy to answer about something you lived through, and very hard to answer about a phrase you borrowed."
+        },
+        {
+          "p": "Hiring managers can use the same method from the other side. Write down the worry behind each requirement, and decide what would settle it before the first candidate arrives. The interviews get fairer, and people with an unusual path have a real chance to show what they can do."
+        }
+      ]
+    },
+    {
+      "h": "A checklist before you send it",
+      "blocks": [
+        {
+          "ul": [
+            "I know the worry behind each of the top five requirements.",
+            "Every one of those is marked confirmed, omitted, unverified or missing.",
+            "Each leadership line says what I was accountable for.",
+            "At least two lines include a decision and what it cost.",
+            "I gave credit where other people did the work.",
+            "Every number is real and I am allowed to share it.",
+            "I can talk about any line for two minutes without notes.",
+            "Nothing on the page would surprise someone who worked with me."
+          ]
+        },
+        {
+          "p": "If you are working on this for yourself or for a team you are hiring, I am glad to compare notes. The contact page is the easiest way to reach me."
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "related": [
+    [
+      "Experience",
+      "/experience/"
+    ],
+    [
+      "Contact",
+      "/contact/"
+    ]
+  ],
+  "questions": [
+    "Do you approve this wording as yours?",
+    "Do you approve the website version, and separately the LinkedIn version?"
+  ]
+}

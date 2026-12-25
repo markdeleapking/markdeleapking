@@ -2,6 +2,8 @@ import { esc } from './util.mjs';
 import { SITE, BIO_SHORT, LONG_BIO, LOOKING_FOR, BRING, PRINCIPLES, EXPERIENCE, EDUCATION, SKILLS_CORE, SKILLS_TOOLS, WRITING } from './site.mjs';
 import { STUDIES, ORDER, FEATURED } from './work.mjs';
 import { diagram } from './diagram.mjs';
+import { block, blockText, references } from './blocks.mjs';
+import { APPROVED } from './approved-writing.mjs';
 import { asset, profilePageLd, websiteLd, breadcrumbLd, olvHome } from './layout.mjs';
 import { RANGE, RANGE_INTRO, tierOf, GALLERY_META } from './range.mjs';
 import { caseDates, monthYear } from './dates.mjs';
@@ -191,7 +193,7 @@ ${timeline}
 }
 
 // ---------- Work ----------
-const WORK_GROUPS = [['CloudVerg and business software', ['verg-console', 'erpsav']], ['How I run it', ['ai-native-engineering', 'running-the-fleet']], ['Community platforms', ['onelifevibe-platform', 'personalagent', 'ai-senatus', 'helpbless', 'suddengone']]];
+const WORK_GROUPS = [['CloudVerg and business software', ['verg-console', 'erpsav']], ['How I run it', ['ai-native-engineering', 'running-the-fleet', ...APPROVED.filter((a) => a.kind === 'case').map((a) => a.slug)]], ['Community platforms', ['onelifevibe-platform', 'personalagent', 'ai-senatus', 'helpbless', 'suddengone']]];
 export function workIndex() {
   const body = `<div class="wrap page-head hero-band"><p class="eyebrow">Case studies</p><h1>Work</h1><span class="rule" aria-hidden="true"></span><p class="lede">Case studies of products I designed, built and run, and of the way I run them. Each one covers the problem, what I built, the architecture, the trade-offs and what it shows about how I lead.</p></div>
 <div class="wrap block">${WORK_GROUPS.map(([h, slugs]) => `<h2 class="grp">${h}</h2><ul class="cards cards-wide">${slugs.map((x) => card(study(x))).join('')}</ul>`).join('')}</div>`;
@@ -203,9 +205,27 @@ export function workIndex() {
   };
 }
 
-function caseBody(s, idx) {
+/** Words in a case study, hand-written or approved. */
+const caseWords = (s) => (s.sections ? s.sections.flatMap((x) => [x.h, ...x.blocks.flatMap(blockText)]) : [s.problem, s.built, s.decisions, s.leads].flat(2)).join(' ').split(/\s+/).filter(Boolean).length;
+
+/** Approved case studies carry their own sections; the hand-written ones keep the fixed structure. */
+function caseSections(s) {
+  if (s.sections) return `<aside class="inshort" aria-labelledby="short-h"><h2 id="short-h">The gist</h2><ul>${s.takeaways.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></aside>
+<div class="prose">${s.sections.map((x) => `<section><h2>${esc(x.h)}</h2>${x.blocks.map(block).join('')}</section>`).join('\n')}</div>
+${references(s.references)}`;
   const list = s.built.map(([h, t]) => `<li><strong>${esc(h)}</strong> ${esc(t)}</li>`).join('');
   const dec = s.decisions.map(([h, t]) => `<li><strong>${esc(h)}</strong> ${esc(t)}</li>`).join('');
+  return `${s.img ? desktopShot(s) : ''}
+<section><h2>The problem</h2>${s.problem.map((p) => `<p>${esc(p)}</p>`).join('')}</section>
+<section><h2>What I built</h2><ul class="bullets">${list}</ul></section>
+<section><h2>Architecture</h2>${diagram(s.diagram)}${s.archNote ? `<p>${esc(s.archNote)}</p>` : s.diagram.desc ? `<p class="dg-cap">${esc(s.diagram.desc)}</p>` : ''}
+${s.img ? `<figure class="phone">${img(`${s.img}-mobile-420.webp`, 420, PHONE_H[s.img] || 910, s.mobileAlt)}</figure>` : ''}</section>
+<section><h2>Decisions and trade-offs</h2><ul class="bullets">${dec}</ul></section>
+<section><h2>${esc(closingHeading(s.slug))}</h2>${s.leads.map((p) => `<p>${esc(p)}</p>`).join('')}</section>
+${s.stack ? `<section><h2>Stack</h2><p class="muted">${esc(s.stack)}</p></section>` : ''}`;
+}
+
+function caseBody(s, idx) {
   const prev = study(ORDER[(idx + ORDER.length - 1) % ORDER.length]);
   const next = study(ORDER[(idx + 1) % ORDER.length]);
   return `<article class="wrap case">
@@ -217,16 +237,9 @@ function caseBody(s, idx) {
 <span class="rule" aria-hidden="true"></span>
 <p class="lede">${esc(s.kicker)}</p>
 ${s.live ? `<p class="muted">Live: <a href="${s.live[1]}">${esc(s.live[0])}</a></p>` : ''}
-<p class="muted case-meta">Updated <time datetime="${caseDates(s.slug).modified}">${monthYear(caseDates(s.slug).modified)}</time> · ${Math.max(1, Math.ceil([s.problem, s.built, s.decisions, s.leads].flat(2).join(' ').split(/\s+/).filter(Boolean).length / 200))} min read</p>
+<p class="muted case-meta">Updated <time datetime="${caseDates(s.slug).modified}">${monthYear(caseDates(s.slug).modified)}</time> · ${Math.max(1, Math.ceil(caseWords(s) / 200))} min read</p>
 </header>
-${s.img ? desktopShot(s) : ''}
-<section><h2>The problem</h2>${s.problem.map((p) => `<p>${esc(p)}</p>`).join('')}</section>
-<section><h2>What I built</h2><ul class="bullets">${list}</ul></section>
-<section><h2>Architecture</h2>${diagram(s.diagram)}${s.archNote ? `<p>${esc(s.archNote)}</p>` : s.diagram.desc ? `<p class="dg-cap">${esc(s.diagram.desc)}</p>` : ''}
-${s.img ? `<figure class="phone">${img(`${s.img}-mobile-420.webp`, 420, PHONE_H[s.img] || 910, s.mobileAlt)}</figure>` : ''}</section>
-<section><h2>Decisions and trade-offs</h2><ul class="bullets">${dec}</ul></section>
-<section><h2>${esc(closingHeading(s.slug))}</h2>${s.leads.map((p) => `<p>${esc(p)}</p>`).join('')}</section>
-${s.stack ? `<section><h2>Stack</h2><p class="muted">${esc(s.stack)}</p></section>` : ''}
+${caseSections(s)}
 ${essaysForCase(s.slug).length ? `<section class="related" aria-labelledby="rel-h"><h2 id="rel-h">Related essays</h2><ul class="plain">${essaysForCase(s.slug).map((e) => `<li><a href="/writing/${e.slug}/">${esc(e.title)}</a></li>`).join('')}</ul></section>` : ''}
 ${caseTopicsLine(s.slug)}
 <nav class="pager" aria-label="More case studies"><a href="/work/${prev.slug}/"><span>Previous</span>${esc(prev.title)}</a><a href="/work/${next.slug}/"><span>Next</span>${esc(next.title)}</a></nav>
@@ -239,9 +252,9 @@ export function casePages() {
   return STUDIES.map((s) => {
     const idx = ORDER.indexOf(s.slug);
     const url = `${SITE.url}/work/${s.slug}/`;
-    const words = [s.problem, s.built, s.decisions, s.leads].flat(2).join(' ').split(/\s+/).filter(Boolean).length;
+    const words = caseWords(s);
     return {
-      path: `/work/${s.slug}/`, title: `${s.title} | Mark DeLeap King`, description: s.desc, current: '/work/', type: 'article', og: `og/case-${s.slug}.png`,
+      path: `/work/${s.slug}/`, title: `${s.seoTitle || s.title} | Mark DeLeap King`, description: s.desc, current: '/work/', type: 'article', og: `og/case-${s.slug}.png`,
       body: caseBody(s, idx), study: s,
       ld: [{
         '@context': 'https://schema.org', '@type': 'Article', '@id': `${url}#article`, headline: s.title, description: s.desc, url,

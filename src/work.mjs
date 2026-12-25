@@ -1,5 +1,7 @@
 // Case studies. Facts come from the public case-study write-ups and from how the platform is actually run.
 // The wording was revised for voice on 2026-11-26 (see content/voice.md).
+import { APPROVED } from './approved-writing.mjs';
+
 export const STUDIES = [
   {
     slug: 'ai-native-engineering',
@@ -413,3 +415,10 @@ export const STUDIES = [
 // Display order on the work index and in llms.txt.
 export const ORDER = ['verg-console', 'erpsav', 'ai-native-engineering', 'running-the-fleet', 'onelifevibe-platform', 'personalagent', 'ai-senatus', 'helpbless', 'suddengone'];
 export const FEATURED = ['ai-native-engineering', 'running-the-fleet', 'onelifevibe-platform', 'verg-console', 'personalagent', 'erpsav'];
+
+// Approved case studies from content/approved-writing/ join the hand-written ones.
+for (const a of APPROVED) if (a.kind === 'case') {
+  if (ORDER.includes(a.slug)) throw new Error(`approved-writing/${a.slug}.json: that case study already exists`);
+  STUDIES.push({ ...a, desc: a.description });
+  ORDER.push(a.slug);
+}

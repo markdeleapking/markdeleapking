@@ -160,13 +160,13 @@ writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify({
 }
 
 // Atom feed (RFC 4287) of essays and case studies. A case study's updated date moves only when its content changes (see src/dates.mjs);
-// an essay's updated date is its published date.
+// an essay's updated date is its modified date, or its published date when it has not changed.
 {
   const x = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const ordered = ORDER.map((slug) => STUDIES.find((st) => st.slug === slug)).filter(Boolean);
   const stamp = (d) => `${d}T00:00:00Z`;
   const items = [
-    ...ESSAYS.map((e) => ({ path: `/writing/${e.slug}/`, title: e.title, published: e.published, updated: e.published, summary: e.summary, tag: e.tag })),
+    ...ESSAYS.map((e) => ({ path: `/writing/${e.slug}/`, title: e.title, published: e.published, updated: e.modified || e.published, summary: e.summary, tag: e.tag })),
     ...ordered.map((st) => { const d = caseDates(st.slug); return { path: `/work/${st.slug}/`, title: st.title, published: d.published, updated: d.modified, summary: st.kicker, tag: st.tag }; }),
   ].sort((a, b) => (a.updated < b.updated ? 1 : a.updated > b.updated ? -1 : 0));
   const newest = items.map((i) => i.updated).sort().at(-1);

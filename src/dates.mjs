@@ -14,6 +14,7 @@ let changed = false;
 for (const s of STUDIES) {
   const hash = createHash('sha256').update(JSON.stringify(s)).digest('hex').slice(0, 16);
   const old = saved[s.slug];
+  if (s.published) { next[s.slug] = { hash, published: s.published, modified: s.modified || s.published }; changed ||= old?.hash !== hash; continue; }
   if (old && old.hash === hash) next[s.slug] = old;
   else { next[s.slug] = { hash, published: old?.published || FIRST, modified: old ? today : FIRST }; changed = true; }
 }

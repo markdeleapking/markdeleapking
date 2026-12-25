@@ -1,5 +1,6 @@
 // Internal linking maps in one place. Edit here to change which pages point at which.
 import { ESSAYS } from './writing.mjs';
+import { APPROVED } from './approved-writing.mjs';
 
 // Case study slug -> essays worth reading next (1 or 2, chosen by topic).
 export const CASE_ESSAYS = {
@@ -147,6 +148,15 @@ export const TOPICS = [
     speaking: ['first-90-days', 'program-recovery', 'board-technology-questions'],
   },
 ];
+// Approved articles name the hubs they belong to.
+for (const a of APPROVED) {
+  for (const t of a.topics) {
+    const hub = TOPICS.find((x) => x.slug === t);
+    if (!hub) throw new Error(`approved-writing/${a.slug}.json: no topic called ${t}`);
+    hub[a.kind === 'case' ? 'cases' : 'essays'].push(a.slug);
+  }
+  if (a.kind === 'case') CASE_ESSAYS[a.slug] = a.essays || [];
+}
 export const topic = (slug) => TOPICS.find((t) => t.slug === slug);
 export const topicsForEssay = (slug) => TOPICS.filter((t) => t.essays.includes(slug));
 export const topicsForCase = (slug) => TOPICS.filter((t) => t.cases.includes(slug));

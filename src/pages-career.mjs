@@ -11,6 +11,7 @@ import { ROLEFIT } from './roles.mjs';
 import { A, asset, breadcrumbLd } from './layout.mjs';
 import { STUDIES } from './work.mjs';
 import { essaysForRole, rolesForEssay, casesForEssay, TOPICS, topicsForEssay, topicsForCase } from './links.mjs';
+import { block, references } from './blocks.mjs';
 import { btn, sec, mail, slugify, longDate, BRIEF_PDF, REFERENCE_PDF } from './ui.mjs';
 
 // Essay, guide and case study endings: the contact form opens on the right topic and names the piece the reader came from.
@@ -97,7 +98,6 @@ export function writingIndex() {
 function essayBody(e, idx) {
   const ids = []; const idOf = (h) => { let s = slugify(h), n = 2; const b = s; while (ids.includes(s)) s = `${b}-${n++}`; ids.push(s); return s; };
   const secs = e.sections.map((s) => ({ id: idOf(s.h), ...s }));
-  const block = (b) => (b.p ? `<p>${esc(b.p)}</p>` : b.ul ? `<ul>${b.ul.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : b.ol ? `<ol>${b.ol.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : b.h3 ? `<h3>${esc(b.h3)}</h3>` : '');
   const prev = ESSAYS[(idx + ESSAYS.length - 1) % ESSAYS.length], next = ESSAYS[(idx + 1) % ESSAYS.length];
   const related = (e.related || []).length ? `<section class="related" aria-labelledby="rel-h"><h2 id="rel-h">Related</h2><ul class="plain">${e.related.map(([t, h]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul></section>` : '';
   const roles = rolesForEssay(e.slug).map((id) => ROLES.find((r) => r.id === id)).filter(Boolean);
@@ -107,11 +107,11 @@ function essayBody(e, idx) {
   return `<article class="wrap essay">
 ${crumbs(['Writing', '/writing/'])}
 <p class="print-only print-src">Mark DeLeap King · markdeleapking.com/writing/${e.slug}/ · linkedin.com/in/markdeleap</p>
-<header class="page-head hero-band"><p class="eyebrow">${esc(e.tag)}</p><h1>${esc(e.title)}</h1><span class="rule" aria-hidden="true"></span><p class="lede">${esc(e.summary)}</p><p class="muted case-meta">Published <time datetime="${e.published}">${longDate(e.published)}</time> · ${readMin(e)} min read</p></header>
+<header class="page-head hero-band"><p class="eyebrow">${esc(e.tag)}</p><h1>${esc(e.title)}</h1><span class="rule" aria-hidden="true"></span><p class="lede">${esc(e.summary)}</p><p class="muted case-meta">Published <time datetime="${e.published}">${longDate(e.published)}</time>${e.modified ? ` · Updated <time datetime="${e.modified}">${longDate(e.modified)}</time>` : ''} · ${readMin(e)} min read</p></header>
 <aside class="inshort" aria-labelledby="short-h"><h2 id="short-h">The gist</h2><ul>${e.takeaways.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></aside>
 ${secs.length >= 4 ? toc('In this essay', secs.map((s) => [s.id, s.h])) : ''}
 <div class="prose">${secs.map((s) => `<section id="${s.id}" aria-labelledby="${s.id}-h"><h2 id="${s.id}-h">${esc(s.h)}</h2>${s.blocks.map(block).join('')}</section>`).join('\n')}</div>
-${related}
+${references(e.references)}${related}
 ${relExp}
 ${relCases}
 ${essayTopicsLine(e.slug)}
@@ -126,7 +126,7 @@ export function essayPages() {
     const url = `${SITE.url}/writing/${e.slug}/`;
     const hasOg = !!A[`og/essay-${e.slug}.png`];
     return {
-      path: `/writing/${e.slug}/`, title: `${e.title} | Mark DeLeap King`, description: e.description, current: '/writing/', type: 'article',
+      path: `/writing/${e.slug}/`, title: `${e.seoTitle || e.title} | Mark DeLeap King`, description: e.description, current: '/writing/', type: 'article',
       og: hasOg ? `og/essay-${e.slug}.png` : 'og/generic.png', body: essayBody(e, idx), essay: e,
       ld: [{
         '@context': 'https://schema.org', '@type': 'Article', '@id': `${url}#article`, headline: e.title, description: e.description, url,
@@ -393,7 +393,6 @@ export function guidesIndex() {
 function guideBody(g, idx) {
   const ids = []; const idOf = (h) => { let s = slugify(h), n = 2; const b = s; while (ids.includes(s)) s = `${b}-${n++}`; ids.push(s); return s; };
   const secs = g.sections.map((s) => ({ id: idOf(s.h), ...s }));
-  const block = (b) => (b.p ? `<p>${esc(b.p)}</p>` : b.ul ? `<ul>${b.ul.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : b.ol ? `<ol>${b.ol.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : b.h3 ? `<h3>${esc(b.h3)}</h3>` : '');
   const next = GUIDES[(idx + 1) % GUIDES.length], prev = GUIDES[(idx + GUIDES.length - 1) % GUIDES.length];
   const related = (g.related || []).length ? `<section class="related" aria-labelledby="rel-h"><h2 id="rel-h">Related</h2><ul class="plain">${g.related.map(([t, h]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul></section>` : '';
   const date = g.modified || g.published;

@@ -1,0 +1,388 @@
+{
+  "format": "site-article-1",
+  "kind": "case",
+  "status": "Private draft pending fact confirmation",
+  "slug": "jobpilot-career-intelligence",
+  "title": "Designing Career Intelligence Around Evidence",
+  "seoTitle": "JobPilot Career Intelligence Case Study",
+  "description": "How Mark DeLeap King approaches an evidence-grounded career platform: deterministic scoring, workflow automation, privacy controls and honest outcomes.",
+  "published": "2026-12-25",
+  "tag": "AI and product",
+  "topics": [
+    "ai",
+    "leadership"
+  ],
+  "kicker": "Building a governed platform that connects job requirements, professional evidence, applications and outcomes",
+  "summary": "JobPilot connects what a job asks for with what a person can show. This case study covers the choices behind it: scoring that can be explained, evidence that is kept apart from relevance, and outcomes that are counted only when something confirms them.",
+  "takeaways": [
+    "Relevance and evidence are different questions, so the platform answers them separately.",
+    "Rules handle what can be decided exactly. People decide what is true about them and what leaves the building.",
+    "An attempted action, a completed action and a confirmed outcome are three different facts.",
+    "Privacy rules and spending limits belong in the design, before the first feature that needs them."
+  ],
+  "essays": [
+    "leading-ai-agents",
+    "ai-spend-ceiling",
+    "numbers-i-watch"
+  ],
+  "sections": [
+    {
+      "h": "The problem worth solving",
+      "blocks": [
+        {
+          "p": "A senior job search produces a lot of activity and very little understanding. You read a posting, change a resume, send it, and hear nothing. After a few weeks you know how many forms you filled in. You do not know which requirements keep coming up, which of them you can already show, or which ones are worth learning."
+        },
+        {
+          "p": "Tools tend to make this worse by helping with volume. They match words, rewrite bullets and send more applications. A resume can end up saying things its owner could not defend in an interview. The person carries that risk, and so does the employer who reads it."
+        },
+        {
+          "p": "I set out to answer one design question. How can a career platform preserve evidence, improve decisions and learn from outcomes without giving up accuracy, privacy or human control?"
+        },
+        {
+          "p": "That question ruled out some easy features. It ruled out a single match percentage with no explanation behind it. It ruled out text that nobody had checked. It also meant the platform had to be comfortable saying that it does not know."
+        }
+      ]
+    },
+    {
+      "h": "Designing the architecture",
+      "blocks": [
+        {
+          "p": "JobPilot follows the order in which a person makes these decisions. It finds openings, scores them, compares them with professional evidence, runs a governed application workflow, records what happened, and uses the record to suggest what to work on next."
+        },
+        {
+          "diagram": {
+            "title": "How a job posting becomes something a person can act on",
+            "desc": "Openings are scored by fixed rules, compared with evidence the person has confirmed, and moved through a workflow with checks. Outcomes feed back into the career view.",
+            "layers": [
+              {
+                "boxes": [
+                  "Opportunity discovery"
+                ],
+                "via": "postings"
+              },
+              {
+                "boxes": [
+                  "Job scoring by fixed rules"
+                ],
+                "via": "ranked openings"
+              },
+              {
+                "boxes": [
+                  "Professional evidence, confirmed by the person"
+                ],
+                "via": "supported, omitted, unverified, not held",
+                "accent": 0
+              },
+              {
+                "boxes": [
+                  "Governed application workflow"
+                ],
+                "via": "status and proof"
+              },
+              {
+                "boxes": [
+                  "Outcome record",
+                  "Career development"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "p": "The web application is built with Next.js. PostgreSQL holds the records, and the database itself limits each account to its own rows. Background work such as discovery and document preparation runs in Node.js workers, so a slow job never holds up a page. A browser extension helps the person on the employer page they already have open."
+        },
+        {
+          "p": "Every part writes to the same record. The score, the evidence decision and the outcome all point at the same job. When someone asks why a role was suggested or why a skill is on the list, the answer can be traced to the postings and the statements behind it."
+        },
+        {
+          "p": "The newer career features read from that record too. I did not want a second scoring engine or a second copy of the evidence. Two systems that answer the same question will sooner or later give different answers."
+        }
+      ]
+    },
+    {
+      "h": "Separating relevance from evidence",
+      "blocks": [
+        {
+          "p": "Relevance asks whether a job looks like a good match. Evidence asks whether the person can support what they would have to say to get it. Most tools blend the two. I kept them apart because the right next step depends on which one is missing."
+        },
+        {
+          "table": {
+            "caption": "Illustrative requirements, showing how the evidence state changes the next step",
+            "head": [
+              "Requirement",
+              "Evidence state",
+              "What to do"
+            ],
+            "rows": [
+              [
+                "Enterprise architecture leadership",
+                "Verified",
+                "Present the achievement clearly"
+              ],
+              [
+                "A specific technology",
+                "Held but omitted",
+                "Improve how the resume presents it"
+              ],
+              [
+                "Industry experience",
+                "Unverified",
+                "Ask the person to confirm it"
+              ],
+              [
+                "A mandatory certification",
+                "Not held",
+                "Treat it as an eligibility gap"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "The second row is the one people find most useful. They have done the work and the resume never mentions it. That takes ten minutes to fix. The fourth row is different, because no wording fixes it. Showing both as a lower match score would hide the only thing the person needs to know."
+        },
+        {
+          "p": "The third row needs care. If the platform cannot find support for a skill, it says so and asks. It does not decide that the person lacks the skill, and it does not write a sentence claiming they have it. A generated resume is also never accepted as proof of its own claims."
+        },
+        {
+          "p": "A score is a decision-support signal, not proof. It can put a list in a sensible order. It cannot tell you what a person did."
+        }
+      ]
+    },
+    {
+      "h": "Engineering automation with appropriate controls",
+      "blocks": [
+        {
+          "p": "Automation earns trust by being predictable, so the first question for each step was whether a rule could decide it. Scoring, duplicate detection, eligibility checks and status changes are rules. The same input gives the same answer, and the answer can be explained."
+        },
+        {
+          "p": "Around those rules sit a few controls that I would want in any workflow that acts for someone:"
+        },
+        {
+          "ul": [
+            "Check the input before doing any work with it.",
+            "Check eligibility first, because no amount of polish helps a role the person cannot take.",
+            "Check each claim against confirmed evidence before a document is used.",
+            "Make a repeated step safe, so a retry after a failure does not act twice.",
+            "Show the current state in plain words, including when it is uncertain.",
+            "Stop when a page or a rule looks unfamiliar, and hand over to the person."
+          ]
+        },
+        {
+          "p": "The last one matters most. Employer sites change without notice. A system that presses on when it is confused does damage quickly. A system that stops costs a few minutes of attention."
+        },
+        {
+          "p": "People keep the decisions that are about them. They confirm what they have done. They choose what a coach may see. They approve anything that becomes public."
+        }
+      ]
+    },
+    {
+      "h": "Making outcomes trustworthy",
+      "blocks": [
+        {
+          "p": "The hardest question in the platform sounds simple. Did the application go in? A click is not an answer. A page that says thank you is better. An email from the employer is better still. Older records may only say that something was sent, with nothing to back it up."
+        },
+        {
+          "p": "I treat these as different facts and store them that way:"
+        },
+        {
+          "ol": [
+            "Attempted: the workflow tried.",
+            "Completed: the workflow finished its last step.",
+            "Independently confirmed: something outside the workflow agrees, such as a confirmation from the employer.",
+            "Subsequent outcome: a reply, an interview or a decision arrived later.",
+            "Attributable outcome: that later event can be linked to this application."
+          ]
+        },
+        {
+          "p": "The fifth step is where many reports go wrong. An interview may come from a recruiter, a referral or an application sent before the record began. Dividing all interviews by all applications gives a neat percentage that means nothing. If an interview cannot be linked, it still appears in the calendar and in preparation, and it stays out of the conversion figure."
+        },
+        {
+          "p": "Corrections are added to the history. Nothing is quietly rewritten. Silence from an employer is recorded as silence, because it is not the same as a rejection. When a later message settles the question, the new fact is added beside the old one, with its source and date."
+        }
+      ]
+    },
+    {
+      "h": "AI governance and predictable operating costs",
+      "blocks": [
+        {
+          "p": "AI is useful in this platform for language: drafting, summarizing and rewording. It is a poor place to keep the facts. The core career features, including scoring, the skills view, evidence checks and outcome reports, run on rules and stored records. They keep working when an AI provider is slow, unavailable or switched off."
+        },
+        {
+          "p": "That choice also makes the running cost easy to predict. Opening a page does not start a paid request. Where AI is used, it sits behind a spending limit and a person can turn it off. Generated text is treated as a draft that has to pass the same evidence check as everything else."
+        },
+        {
+          "p": "I have written separately about setting a ceiling on AI spending. The short version is that a limit works when the system enforces it before the spending happens."
+        }
+      ]
+    },
+    {
+      "h": "Privacy and data governance",
+      "blocks": [
+        {
+          "p": "Career data is personal in a way that is easy to underestimate. It shows where someone wants to go before they have told anyone, including the people they work with today."
+        },
+        {
+          "diagram": {
+            "title": "What has to be true before career information is shared",
+            "desc": "A conceptual view of the design. Sharing needs the feature, the account, the person and the source to all agree, and the person can end it.",
+            "layers": [
+              {
+                "boxes": [
+                  "Private by default"
+                ],
+                "via": "the person chooses"
+              },
+              {
+                "boxes": [
+                  "Feature available",
+                  "Account allows it",
+                  "Person consents",
+                  "Source permits it"
+                ],
+                "via": "all four"
+              },
+              {
+                "boxes": [
+                  "Shared for one purpose, with an end date"
+                ],
+                "via": "any time",
+                "accent": 0
+              },
+              {
+                "boxes": [
+                  "The person withdraws it"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "p": "Four conditions are kept separate on purpose. A feature being available does not mean an account may use it. An account being allowed does not mean the person agreed. The person agreeing does not mean the source of the data permits the use. Each one is checked on the server, and any one of them can say no."
+        },
+        {
+          "p": "Coach access follows the same idea. The person picks what a coach can see and for how long, sees a preview, and can end it. A new coach starts with nothing. Reports about the wider job market use a stricter rule again: enough postings and employers behind each figure, and sources that allow the use."
+        }
+      ]
+    },
+    {
+      "h": "From operational automation to career intelligence",
+      "blocks": [
+        {
+          "p": "JobPilot began with the work of applying. The career side is newer, and it grew out of a simple observation. The records needed to run applications well are the same records needed to give good career advice."
+        },
+        {
+          "table": {
+            "caption": "How each working part supports a longer view of a career",
+            "head": [
+              "What the platform already does",
+              "What it can support"
+            ],
+            "rows": [
+              [
+                "Opportunity discovery",
+                "A view of which roles and requirements are in demand"
+              ],
+              [
+                "Job scoring",
+                "Clearer positioning for a target role"
+              ],
+              [
+                "Resume preparation",
+                "A growing library of confirmed evidence"
+              ],
+              [
+                "Requirement analysis",
+                "A skills plan based on real postings"
+              ],
+              [
+                "Interview preparation",
+                "Structured practice with real stories"
+              ],
+              [
+                "Application history",
+                "A record of outcomes to learn from"
+              ],
+              [
+                "Job-derived research",
+                "Topics worth writing about"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "The left column is the operating platform. The right column is being introduced in stages, private first, with each part opened only after its checks pass. I would rather release a small feature that is right than a dashboard full of figures nobody can explain."
+        },
+        {
+          "p": "One rule applies to all of it. When there is too little data to say something useful, the platform says that. A pattern drawn from four postings is an anecdote."
+        }
+      ]
+    },
+    {
+      "h": "Lessons for technology leaders",
+      "blocks": [
+        {
+          "p": "The setting here is careers, but the lessons carry over to most systems that recommend, decide or act for people."
+        },
+        {
+          "ul": [
+            "Define evidence before success metrics. Agree what counts as proof before anyone builds the chart.",
+            "Keep exact decisions apart from likely ones. Label each, and never let a guess pass as a rule.",
+            "Treat privacy and governance as product requirements, with an owner and a test.",
+            "Feed outcomes back into the system that made the decision, or it will repeat its mistakes.",
+            "Keep the essential service working when an optional part fails.",
+            "Watch the difference between throughput and results. Activity is easy to count and easy to confuse with progress.",
+            "Introduce automation in steps, with a person watching each one, and widen it when the record supports that."
+          ]
+        },
+        {
+          "p": "I bring the same approach to engineering leadership and advisory work. My advisory page explains how those engagements run."
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "related": [
+    [
+      "Advisory work",
+      "/advisory/"
+    ]
+  ],
+  "questions": [
+    "Q1 Where did the idea for JobPilot come from?",
+    "Q2 What business or personal problem did it start with?",
+    "Q3 Is the strategy yours alone or shared?",
+    "Q4 Is it a personal initiative, a CloudVerg product, or both?",
+    "Q5 Which parts of the architecture did you design or approve yourself?",
+    "Q6 Is naming Next.js, PostgreSQL, Node.js workers and the extension fine to publish?",
+    "Q7 Which parts are live today?",
+    "Q8 What did coding agents or other contributors build, and how should they be credited?",
+    "Q9 Are any dependencies confidential?",
+    "Q10 Why did you choose fixed-rule scoring?",
+    "Q11 What case of an unsupported claim showed you the problem?",
+    "Q12 Which single design decision do you want to stand behind most?",
+    "Q13 May the table use one anonymised real example?",
+    "Q14 What reliability limits mattered most?",
+    "Q15 Is there one real failure you are willing to describe?",
+    "Q16 Which listed controls are live, and which are planned?",
+    "Q17 Do you approve discussing the attempted, completed and confirmed split?",
+    "Q18 Why was the outcome record created?",
+    "Q19 Which parts of it have you seen tested?",
+    "Q20 Is there a verified improvement you can cite?",
+    "Q21 Did you write the AI spending policy?",
+    "Q22 Is \"core features run without AI\" a principle you want to state publicly?",
+    "Q23 Which features run without AI today?",
+    "Q24 May any cost statement be published?",
+    "Q25 Which privacy controls are live, and which are not merged yet?",
+    "Q26 Has anyone independent reviewed them?",
+    "Q27 Do you agree to state no certifications?",
+    "Q28 Do you approve the move from applications to career intelligence as described?",
+    "Q29 May any screen be shown publicly?",
+    "Q30 Which right-column items are planned rather than live?",
+    "Q31 What is the long-term aim?",
+    "Q32 Which lesson is closest to how you lead?",
+    "Q33 What insight here is yours and not common advice?",
+    "Q34 What would you do differently?",
+    "Q35 Is the first-person wording right for you?",
+    "Q36 Do you approve the website version, and separately the LinkedIn version?"
+  ]
+}

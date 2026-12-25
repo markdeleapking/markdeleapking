@@ -3,10 +3,14 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { join } from 'node:path';
+import { APPROVED } from './approved-writing.mjs';
+import { blockText } from './blocks.mjs';
 
 const DIR = fileURLToPath(new URL('./writing/', import.meta.url));
 const files = existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith('.mjs') && !f.startsWith('_')).sort() : [];
 const mods = await Promise.all(files.map(async (f) => ({ f, e: (await import(pathToFileURL(join(DIR, f)).href)).default })));
+
+for (const e of APPROVED) if (e.kind === 'essay') mods.push({ f: `${e.slug}.json`, e });
 
 const need = ['slug', 'title', 'description', 'published', 'tag', 'summary', 'takeaways', 'sections'];
 const seen = new Set();
@@ -21,7 +25,7 @@ for (const { f, e } of mods) {
 const ord = (e) => (Number.isFinite(e.order) ? e.order : Infinity);
 export const ESSAYS = mods.map((m) => m.e).sort((a, b) => (ord(a) === ord(b) ? a.title.localeCompare(b.title) : ord(a) - ord(b)));
 
-const textOf = (e) => [e.title, e.summary, ...e.takeaways, ...e.sections.flatMap((s) => [s.h, ...s.blocks.flatMap((b) => (b.p ? [b.p] : b.h3 ? [b.h3] : b.ul || b.ol || []))])].join(' ');
+const textOf = (e) => [e.title, e.summary, ...e.takeaways, ...e.sections.flatMap((s) => [s.h, ...s.blocks.flatMap(blockText)])].join(' ');
 export const essayWords = (e) => textOf(e).split(/\s+/).filter(Boolean).length;
 /** Reading time at 220 words per minute, never less than one minute. */
 export const readMin = (e) => Math.max(1, Math.ceil(essayWords(e) / 220));

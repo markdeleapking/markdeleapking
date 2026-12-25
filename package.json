@@ -4,6 +4,6 @@
   "scripts": {
     "build": "node build.mjs",
     "lint": "node build.mjs && node scripts/check.mjs --no-pdf",
-    "test:unit": "node build.mjs && node --test tests/ga_events_test.mjs tests/uet_test.mjs"
+    "test:unit": "node build.mjs && node --test tests/ga_events_test.mjs tests/uet_test.mjs tests/approved_writing_test.mjs"
   }
 }

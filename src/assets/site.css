@@ -396,6 +396,17 @@ details[open]>summary{border-bottom:1px solid var(--line);border-radius:14px 14p
 .prose p{margin-bottom:1.15rem}
 .prose ul,.prose ol{margin:0 0 1.3rem;padding-left:1.4rem}
 .prose li{margin-bottom:.55rem}
+.tbl{margin:1.6rem 0}
+.tbl-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surf)}
+.tbl-scroll:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.tbl table{width:100%;border-collapse:collapse;font-size:1rem;line-height:1.5}
+.tbl th,.tbl td{padding:.8rem 1rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tbl tbody tr:last-child>*{border-bottom:0}
+.tbl thead th{font-size:.875rem;color:var(--muted);font-weight:600;white-space:nowrap}
+.tbl tbody th{font-weight:600}
+.tbl figcaption{margin-top:.6rem;font-size:.95rem;color:var(--muted)}
+.refs{margin-block:2.5rem}
+.refs li{margin-bottom:.5rem}
 .see-also{margin-block:2.5rem 2rem}
 .see-also h2{font-size:1.3rem;margin-bottom:.6rem}
 .see-also a{display:inline-flex;align-items:center;min-height:2.25rem}
