@@ -221,7 +221,7 @@ ${authorBox()}
     current: '/writing/', og: 'og/book.png', type: 'book', body,
     ld: [{
       '@context': 'https://schema.org', '@type': 'Book', '@id': `${url}#book`, name: BOOK.title, url, mainEntityOfPage: url, description: desc,
-      author: { '@id': `${SITE.url}/#person`, '@type': 'Person', name: SITE.name, alternateName: SITE.shortName, url: `${SITE.url}/` },
+      author: { '@id': `${SITE.url}/#person`, '@type': 'Person', name: SITE.name, url: `${SITE.url}/` },
       datePublished: BOOK.date, inLanguage: 'en', isbn: BOOK.isbn, numberOfPages: BOOK.pages, sameAs: [SITE.book],
       isPartOf: { '@id': `${SITE.url}/#website` },
     }, breadcrumbLd([['Home', '/'], ['Book', '/book/']])],

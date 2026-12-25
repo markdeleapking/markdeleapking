@@ -129,7 +129,7 @@ cpSync(join(ROOT, 'src/assets/icons/icon-180.png'), join(OUT, 'apple-touch-icon.
 cpSync(join(ROOT, 'src/assets/photo/mark-king.jpg'), join(OUT, 'mark-king.jpg'));
 cpSync(join(ROOT, 'src/assets/photo/mark-face.png'), join(OUT, 'mark-face.png'));
 writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify({
-  name: SITE.name, short_name: 'Mark King', description: SITE.titleLine, id: '/', start_url: '/', scope: '/', display: 'minimal-ui',
+  name: SITE.name, short_name: SITE.name, description: SITE.titleLine, id: '/', start_url: '/', scope: '/', display: 'minimal-ui',
   background_color: '#0a0b10', theme_color: '#0a0b10', lang: 'en',
   icons: [
     { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
@@ -224,7 +224,7 @@ writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nUser-agent: O
 
 const pg = (path) => pages.find((p) => p.path === path);
 const line = (path) => `- [${pg(path).title.replace(/ \| Mark DeLeap King$/, '')}](${SITE.url}${path}): ${pg(path).description}`;
-const llms = `# ${SITE.name} (${SITE.shortName})
+const llms = `# ${SITE.name}
 
 > ${SITE.titleLine} Based in the United States and open to roles in any US city or remote.
 

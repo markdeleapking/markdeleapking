@@ -32,7 +32,6 @@ export function personLd() {
     '@id': `${SITE.url}/#person`,
     name: SITE.name,
     // One person, two spellings: the full name used everywhere and the short one people may search.
-    alternateName: SITE.shortName,
     givenName: 'Mark',
     additionalName: 'DeLeap',
     familyName: 'King',
@@ -72,7 +71,7 @@ export function profilePageLd(url, name, desc) {
   return { '@context': 'https://schema.org', '@type': 'ProfilePage', '@id': `${url}#profile`, url, name, description: desc, dateCreated: '2026-11-25', dateModified: new Date().toISOString().slice(0, 10), mainEntity: personLd() };
 }
 
-export const websiteLd = () => ({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: `${SITE.url}/`, name: SITE.name, alternateName: SITE.shortName, description: SITE.titleLine, publisher: { '@id': `${SITE.url}/#person` }, inLanguage: 'en' });
+export const websiteLd = () => ({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: `${SITE.url}/`, name: SITE.name, description: SITE.titleLine, publisher: { '@id': `${SITE.url}/#person` }, inLanguage: 'en' });
 
 export function breadcrumbLd(items) {
   return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE.url}${path}` })) };
@@ -149,7 +148,7 @@ ${isHome ? footCta() : ''}
 <footer class="site-foot">
 ${showFootPartners ? partners('footer') : ''}
 <div class="wrap foot-in">
-<p><strong>${SITE.name}</strong><br>Also known as ${SITE.shortName}. Executive and advisor across business, product, technology, programs, process, security, AI and operations. Board and advisory.</p>
+<p><strong>${SITE.name}</strong><br>Executive and advisor across business, product, technology, programs, process, security, AI and operations. Board and advisory.</p>
 <ul>
 <li><a href="${SITE.linkedin}" rel="me">LinkedIn</a></li>
 <li><a href="${SITE.github}" rel="me">GitHub</a></li>

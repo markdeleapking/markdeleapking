@@ -137,7 +137,7 @@ ${shopFeature()}
 ${sec('05', 'contact', 'Working together', `${ways ? `<ul class="cards cards-3 ways">${ways}</ul>` : ''}<figure class="band-photo">${photo('ph-workshop', 'Two makers work at a bench full of hand tools', '(min-width: 56rem) 70rem, 100vw')}</figure><div class="cta"><p class="mono-l">Say hello</p><p>Tell me what you are working on and what you need. A short note with the context is plenty, and I reply within two working days.</p><p class="actions">${btn('/contact/?topic=role', 'Talk about an executive role')}${btn('/contact/?topic=advisory', 'Ask for advice on a hard problem', 'secondary')}${btn('/contact/?topic=speaking', 'Invite me to speak', 'secondary')}</p><p class="actions">${btn('/contact/', 'Start a conversation', 'secondary')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/roles/', 'Roles I fit', 'secondary')}${btn('/advisory/', 'Working with me', 'secondary')}${btn('/interview/', 'Questions I am asked', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</div>`)}`;
   return {
     path: '/', title: 'Mark DeLeap King | Executive and technology advisor',
-    description: 'Mark DeLeap King, also known as Mark King: executive and advisor with 30+ years across business, product, technology, programs and security. Ex-Google, ex-GE Digital.',
+    description: 'Mark DeLeap King: executive and advisor with 30+ years across business, product, technology, programs and security. Ex-Google, ex-GE Digital.',
     current: '/', og: 'og/home.png', bodyClass: 'is-home', body,
     // The first product screen is the largest paint on every screen size: start fetching it before the fonts and the stylesheet finish.
     headExtra: `<link rel="preload" as="image" type="image/avif" href="${asset('img/erpsav-mobile-420.avif')}" media="(max-width:47.99rem)" fetchpriority="high">\n<link rel="preload" as="image" type="image/avif" imagesrcset="${asset('img/erpsav-desktop-640.avif')} 640w, ${asset('img/erpsav-desktop-1200.avif')} 1200w" imagesizes="(min-width: 62rem) 58vw, 100vw" media="(min-width:48rem)" fetchpriority="high">`,
@@ -297,7 +297,7 @@ export function about() {
 <div class="wrap about">
 <figure class="portrait"><img src="${asset('img/mark-480.webp')}" srcset="${asset('img/mark-240.webp')} 240w, ${asset('img/mark-480.webp')} 480w" sizes="(min-width: 48rem) 15rem, 12rem" width="480" height="480" alt="Mark DeLeap King" decoding="async"></figure>
 <div class="about-text">${ABOUT_STORY.map((p) => `<p>${esc(p)}</p>`).join('')}
-<p class="muted">I use my full name, ${esc(SITE.name)}, here and on my book. You may also find me as ${esc(SITE.shortName)}.</p>
+<p class="muted">I use my full name, ${esc(SITE.name)}, here and on my book.</p>
 <p class="actions">${btn('/resume/', 'View resume')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/contact/', 'Send a message', 'secondary')}${SITE.email ? btn('mailto:' + esc(SITE.email), 'Email', 'secondary') : ''}</p></div>
 </div>
 <section class="wrap block"><h2>What I bring</h2><ul class="bring">${BRING.map(([h, t]) => `<li><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></section>
@@ -310,7 +310,7 @@ export function about() {
 <section class="wrap block"><h2>Recent work</h2><p>Most recently I have been building products hands-on at <a href="${SITE.company}">CloudVerg</a>, the software company behind the products in the <a href="/work/">case studies</a>.</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</section>`;
   return {
     path: '/about/', title: 'About Mark DeLeap King | Executive and technology advisor',
-    description: 'About Mark DeLeap King, also known as Mark King: more than 30 years of technology leadership at a publicly listed company, GE Digital and Google.',
+    description: 'About Mark DeLeap King: more than 30 years of technology leadership at a publicly listed company, GE Digital and Google.',
     current: '/about/', og: 'og/about.png', body,
     ld: [profilePageLd(`${SITE.url}/about/`, 'About Mark DeLeap King', LONG_BIO[0]), breadcrumbLd([['Home', '/'], ['About', '/about/']])],
   };
