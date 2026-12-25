@@ -1,10 +1,10 @@
-## Mark King
+## Mark DeLeap King
 
 Executive and advisor with more than 30 years across business, product, technology, programs, process, security, AI and operations. Previously Google, GE Digital and Senior Vice President, Technology at a publicly listed company. Board and advisory. Most recently building live products hands-on at [CloudVerg](https://cloudverg.com/).
 
 I still build. Everything below is live, in production, and designed, shipped and operated by me with AI agents as the engineering team.
 
-[markdeleapking.com](https://markdeleapking.com) · [LinkedIn](https://www.linkedin.com/in/markdeleap/) · [cloudverg.com](https://cloudverg.com/)
+[markdeleapking.com](https://markdeleapking.com) · [LinkedIn](https://www.linkedin.com/in/markdeleap/) · [Introworth](https://introworth.com/u/markdeleapking) · [cloudverg.com](https://cloudverg.com/)
 
 ### CloudVerg Console
 
