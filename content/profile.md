@@ -10,7 +10,7 @@ no claim that is not listed here. Nothing internal (IPs, hostnames, admin paths,
 - Seniority facts we may use (2026-11-26, from the record, nothing invented): more than 30 years of technology leadership (SVP from 2003, and Sceptre before that; owner 2026-11-29: say more than 30 years everywhere); Senior Vice President, Technology and member of the senior leadership team of a company publicly listed from 2009, work held to board, auditor and regulator scrutiny; founded two companies (Sceptre, profitable seven years; CloudVerg, self-funded); CloudVerg 2014 to 2018 was a technology advisory practice for enterprise leaders; budgets and capital allocation.
 - Never claim: a board seat or directorship, investor or venture role, money raised, an IPO he led, or any dollar figure. "Open to board and advisory roles" is a goal, not a claim.
 - Contact (owner 2026-11-26): email samarth.mark@outlook.com on the site, resume and contact card; phone (408) 444-5708 only in the resume PDF and contact card.
-- Location: never name a city or metro (owner 2026-11-25: he applies with locations across the USA). Say "United States" and "open to roles anywhere in the United States: on-site, hybrid or remote".
+- Location: never name a city or metro (owner 2026-11-25: he applies with locations across the USA). Say "United States" and "open to roles anywhere in the United States: on-site, hybrid or remote". If someone asks: he spends part of every month in the Bay Area, California (owner 2026-12-24).
 - Site: https://markdeleapking.com
 - LinkedIn: https://www.linkedin.com/in/markdeleap/
 - Company: https://cloudverg.com
