@@ -354,7 +354,8 @@ function mdk_handle(array $post, array $ctx, array $cfg): array {
     if (!mdk_store($dir, $row)) return [303, MDK_ERROR];
     mdk_prune($dir, $now); // cheap at this volume: one pass over the file per stored message
 
-    return [303, mdk_notify($cfg, $row, $now) ? MDK_SENT : MDK_ERROR];
+    if (!mdk_notify($cfg, $row, $now)) return [303, MDK_ERROR];
+    return [303, MDK_SENT];
 }
 
 if (!defined('MDK_TEST')) {
