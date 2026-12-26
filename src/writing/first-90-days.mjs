@@ -1,8 +1,8 @@
 export default {
   slug: 'first-90-days',
   order: 2,
-  title: 'The first 90 days leading technology at a company',
-  description: 'A practical plan for a new CTO or CIO: who to meet, which systems to read, what to leave alone, and what to hand the CEO and board at day 90.',
+  title: 'The first 90 days as CTO or CIO: a plan you can use',
+  description: 'A 30, 60 and 90 day plan for a new CTO or CIO on one page: who to meet, what to read, what to leave alone, and what to give the CEO and board at day 90.',
   published: '2026-11-29',
   tag: 'Leadership',
   summary: `The first three months in a technology leadership role set the terms for the next three years. Listen first, read what the systems already record, fix a thing or two that people can feel, and put a written plan in front of the CEO and board.`,
@@ -14,6 +14,18 @@ export default {
     `At day 90, bring the CEO and board a short written assessment and a plan with owners and dates, along with the three decisions you need from them.`,
   ],
   sections: [
+    {
+      h: 'The plan on one page',
+      blocks: [
+        { p: `Copy this table, put your own names and dates in it, and show it to your boss in the first two weeks. The rest of the essay explains each part.` },
+        { table: { caption: 'A 30, 60 and 90 day plan for a new CTO or CIO', head: ['Period', 'Learn', 'Deliver', 'Decide'], rows: [
+          ['Days 1 to 30', 'Meet about twenty people. Read incidents, spend, contracts, security findings and the backlog', 'One small fix that people asked for', 'The three biggest risks you can already see'],
+          ['Days 31 to 60', 'Test what you found with the people closest to the work', 'A second fix, and one habit such as a review after every incident', 'The order of the risks, and the budget picture with the CFO'],
+          ['Days 61 to 90', 'What you got wrong in the first month', 'A better number in something people already track', 'Who leads each area, which vendors stay, and what gets investment'],
+          ['Day 90', 'Which questions are still open', 'A written report for the CEO and the board', 'The decisions you need from them, with dates'],
+        ] } },
+      ],
+    },
     {
       h: 'Why the first 90 days matter so much',
       blocks: [
@@ -130,6 +142,33 @@ export default {
           `The decisions you need from the CEO and the board, and by when.`,
         ] },
         { p: `End the report with what you got wrong. A short list of assumptions you changed after meeting the team shows you listened. Book the listening tour before anything else. Everything in the day 90 report is written from it.` },
+      ],
+    },
+    {
+      h: 'Where these rules come from',
+      blocks: [
+        { p: `I have led technology in very different companies. Here is what the work was, and where it shows in this plan.` },
+        { ul: [
+          `Agennix, Senior Vice President, Technology, 2003 to 2014. I built IT governance, architecture review and vendor management from an early stage, and later answered to a board, auditors and regulators as the company went public in 2009. In this plan: read the vendor contracts early, and put the report in writing.`,
+          `GE Digital, Senior Director, Engineering, 2019 to 2022. We moved older applications to shared cloud services, and planned each cutover around the customer's own work and agreed change windows. In this plan: leave the release process alone until you know who depends on it.`,
+          `Google, engineering productivity for privacy, safety and security, 2022 to 2023. I led tooling standards, build health and release discipline for code that handles sensitive user data. In this plan: access and open security findings are on the reading list for the first weeks.`,
+          `CloudVerg, my own company, since 2023. I carry the pager for the products I run. In this plan: compare the org chart with the people who are called at night.`,
+        ] },
+      ],
+    },
+    {
+      h: 'If you are the CEO: what to review in the first 30 days',
+      blocks: [
+        { p: `A new CEO inherits systems, projects and suppliers without having chosen any of them. You do not need to read code to find out where you stand. Ask for these six things in writing.` },
+        { ol: [
+          `The five technology projects that cost the most, with the date first promised and the date promised now.`,
+          `The ten largest suppliers, what each one does, and the last day you can give notice.`,
+          `The systems that would stop sales or payroll if they failed, and who can repair each one.`,
+          `The last time somebody restored a backup, and how long it took.`,
+          `Everyone with full access to customer data, including people outside the company.`,
+          `The three things the technology team would fix first if it had the money.`,
+        ] },
+        { p: `Slow or vague answers tell you as much as the answers themselves. If a project has moved its date more than once, get a second opinion on it before you approve more money.` },
       ],
     },
   ],

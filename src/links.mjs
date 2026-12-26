@@ -64,7 +64,7 @@ export const SEO = {
   '/writing/numbers-i-watch/': { title: `Numbers I watch in engineering${N}` },
   '/writing/ai-spend-ceiling/': { title: `Putting a ceiling on AI spend${N}`, description: 'One gateway, a cap per product, traffic lanes, the cheapest model that holds quality, fallbacks, caching and alerts, so AI cost has a ceiling and features stay.' },
   '/writing/board-technology-questions/': { title: `Technology questions every board should ask${N}` },
-  '/writing/first-90-days/': { title: `First 90 days as CTO or head of tech${N}` },
+  '/writing/first-90-days/': { title: `CTO or CIO first 90 days: a one-page plan${N}` },
   '/writing/legacy-cloud-migration/': { title: `Moving legacy systems to the cloud${N}` },
   '/writing/leading-ai-agents/': { title: `A field guide to leading AI agents${N}` },
   '/writing/program-recovery/': { title: `Rescuing a technology program${N}` },

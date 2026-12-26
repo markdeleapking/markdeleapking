@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "6147ef55c1e09ff9",
+  "hash": "4e32c1279685f2fb",
   "modified": "2026-12-26"
  },
  "/work/": {
@@ -60,27 +60,27 @@
   "modified": "2026-12-25"
  },
  "/experience/": {
-  "hash": "395812440d7333d4",
-  "modified": "2026-12-24"
+  "hash": "30925711e977f456",
+  "modified": "2026-12-26"
  },
  "/leadership/": {
   "hash": "ddaaf576d5807540",
   "modified": "2026-12-22"
  },
  "/writing/": {
-  "hash": "16f97e1688d26888",
+  "hash": "25418fe1bb09dffa",
   "modified": "2026-12-26"
  },
  "/writing/leading-ai-agents/": {
-  "hash": "8646ce64d4dd0bc7",
+  "hash": "2dd9b5952496be83",
   "modified": "2026-12-26"
  },
  "/writing/first-90-days/": {
-  "hash": "cec62d5577c2aab4",
-  "modified": "2026-12-24"
+  "hash": "26567a59fe77ab5d",
+  "modified": "2026-12-26"
  },
  "/writing/regulated-technology/": {
-  "hash": "4d8504b6895fed00",
+  "hash": "a5a84be66fd06f18",
   "modified": "2026-12-26"
  },
  "/writing/legacy-cloud-migration/": {
@@ -124,8 +124,8 @@
   "modified": "2026-12-24"
  },
  "/speaking/": {
-  "hash": "962deb63f17fe2fa",
-  "modified": "2026-12-22"
+  "hash": "ef9b9b61227c1611",
+  "modified": "2026-12-26"
  },
  "/topics/": {
   "hash": "ee68b02c85309c00",
@@ -148,8 +148,8 @@
   "modified": "2026-12-26"
  },
  "/topics/leadership/": {
-  "hash": "23e2412e6b074eb2",
-  "modified": "2026-12-22"
+  "hash": "cc751533b399054a",
+  "modified": "2026-12-26"
  },
  "/writing/numbers-i-watch/": {
   "hash": "fcc5a3af3f9c8170",
