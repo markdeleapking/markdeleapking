@@ -2,7 +2,7 @@
 declare(strict_types=1);
 // Contact form handler for markdeleapking.com.
 // POST only. Always answers 303 to /contact/sent/ or /contact/error/ (405 for other methods), never echoes input.
-// Order of work: validate, rate limit, persist to a JSON lines file, then best-effort email.
+// Order of work: validate, rate limit, persist to a JSON lines file, then email. "Sent" is only said when the mail went or was queued.
 // Config comes from the environment, or from /etc/markdeleapking/contact.env (KEY=VALUE lines). No secrets live in the repo.
 //   MDK_DATA_DIR   where messages.jsonl and the rate file live (default /var/lib/markdeleapking)
 //   MDK_NOTIFY_TO  address that receives the notification
@@ -291,19 +291,22 @@ function mdk_outbox_put(array $cfg, array $row, int $now): bool {
     return true;
 }
 
-/** Best effort: a failure is logged and never loses or blocks the message. */
-function mdk_notify(array $cfg, array $row, int $now): void {
+/** Mails the message on. False when mail is set up but this one could not go, so the visitor is told. The stored line stays either way. */
+function mdk_notify(array $cfg, array $row, int $now): bool {
     if ($cfg['outbox'] !== '') {
-        if (!filter_var($cfg['notify_to'], FILTER_VALIDATE_EMAIL) || !filter_var($cfg['mail_from'], FILTER_VALIDATE_EMAIL)) return;
-        if (!mdk_outbox_put($cfg, $row, $now)) error_log('markdeleapking contact: could not queue the notification');
-        return;
+        if (!filter_var($cfg['notify_to'], FILTER_VALIDATE_EMAIL) || !filter_var($cfg['mail_from'], FILTER_VALIDATE_EMAIL)) return false;
+        if (mdk_outbox_put($cfg, $row, $now)) return true;
+        error_log('markdeleapking contact: could not queue the notification');
+        return false;
     }
-    foreach (['smtp_host', 'smtp_user', 'smtp_pass', 'notify_to', 'mail_from'] as $k) if ($cfg[$k] === '') return; // not configured: the stored line is the record
-    if (!filter_var($cfg['notify_to'], FILTER_VALIDATE_EMAIL) || !filter_var($cfg['mail_from'], FILTER_VALIDATE_EMAIL)) return;
+    foreach (['smtp_host', 'smtp_user', 'smtp_pass', 'notify_to', 'mail_from'] as $k) if ($cfg[$k] === '') return true; // not configured: the stored line is the record
+    if (!filter_var($cfg['notify_to'], FILTER_VALIDATE_EMAIL) || !filter_var($cfg['mail_from'], FILTER_VALIDATE_EMAIL)) return false;
     try {
         mdk_smtp_send($cfg, mdk_build_message($cfg, $row, $now));
+        return true;
     } catch (Throwable $e) {
         error_log('markdeleapking contact: mail not sent: ' . $e->getMessage());
+        return false;
     }
 }
 
@@ -351,8 +354,7 @@ function mdk_handle(array $post, array $ctx, array $cfg): array {
     if (!mdk_store($dir, $row)) return [303, MDK_ERROR];
     mdk_prune($dir, $now); // cheap at this volume: one pass over the file per stored message
 
-    mdk_notify($cfg, $row, $now);
-    return [303, MDK_SENT];
+    return [303, mdk_notify($cfg, $row, $now) ? MDK_SENT : MDK_ERROR];
 }
 
 if (!defined('MDK_TEST')) {

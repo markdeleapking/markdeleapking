@@ -2,6 +2,8 @@
 import { esc } from './util.mjs';
 import { SITE } from './site.mjs';
 
+/** A slot the PDF printer fills with the address and the phone number; empty on the web. */
+export const pdfOnly = (text) => `<span class="print-only-inline" data-pdf="${esc(text)}"></span>`;
 export const mail = () => (SITE.email ? `<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>` : '');
 export const btn = (href, text, kind = 'primary', extra = '') => `<a class="btn btn-${kind}" href="${href}"${extra}>${text}</a>`;
 export const sec = (num, id, title, inner, cls = '') => `<section class="wrap sec${cls ? ' ' + cls : ''}" id="${id}" aria-labelledby="${id}-h"><header class="sec-h">${num ? `<span class="num" aria-hidden="true">${num}</span>` : ''}<h2 id="${id}-h">${title}</h2></header>${inner}</section>`;

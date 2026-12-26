@@ -10,7 +10,7 @@ import { caseDates, monthYear } from './dates.mjs';
 import { HOME, ROLES, RESULTS, ABOUT_STORY } from './career.mjs';
 import { ESSAYS } from './writing.mjs';
 import { GUIDES } from './guides.mjs';
-import { mail, btn, sec, longDate, BRIEF_PDF, REFERENCE_PDF } from './ui.mjs';
+import { pdfOnly, btn, sec, longDate, BRIEF_PDF, REFERENCE_PDF } from './ui.mjs';
 import { ROLEFIT } from './roles.mjs';
 import { readinessPage } from './readiness.mjs';
 import { rolesPage, experience, leadership, writingIndex, essayPages, advisory, now, briefPage, interviewPage, referencePage, speakingPage, essayCard, startHere, authorBox, bookPage, bookLine, itemListLd, topicPages, caseTopicsLine, guidesIndex, guidePages, faqPage } from './pages-career.mjs';
@@ -152,7 +152,7 @@ ${diagram({ id: 'pl', title: 'The platform underneath the products', desc: 'Peop
 ${sec('03', 'lead', 'How I lead', `<p class="sec-lead">Six rules I hold to in every product and team. The full operating manual is one page away.</p><figure class="band-photo">${photo('ph-table', 'Two colleagues talk through a plan', '(min-width: 56rem) 70rem, 100vw')}</figure><div class="strip"><ul>${PRINCIPLES.map(([h, t]) => `<li><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></div><p class="more-link"><a href="/leadership/">Read how I lead</a></p><p class="more-link">Related reading: <a href="/writing/board-technology-questions/">technology questions every board should ask</a><span class="sep" aria-hidden="true">/</span><a href="/writing/first-90-days/">the first 90 days as a CTO or head of technology</a><span class="sep" aria-hidden="true">/</span><a href="/guides/cut-ai-spend-gateway/">cut AI coding agent spend with a budget gateway</a></p>`)}
 ${sec('04', 'writing', 'Writing', writing)}
 ${shopFeature()}
-${sec('05', 'contact', 'Working together', `${ways ? `<ul class="cards cards-3 ways">${ways}</ul>` : ''}<figure class="band-photo">${photo('ph-workshop', 'Two makers work at a bench full of hand tools', '(min-width: 56rem) 70rem, 100vw')}</figure><div class="cta"><p class="mono-l">Say hello</p><p>Tell me what you are working on and what you need. A short note with the context is plenty, and I reply within two working days.</p><p class="actions">${btn('/contact/?topic=role', 'Talk about an executive role')}${btn('/contact/?topic=contract', 'Ask about contract work', 'secondary')}${btn('/contact/?topic=advisory', 'Ask for advice on a hard problem', 'secondary')}${btn('/contact/?topic=speaking', 'Invite me to speak', 'secondary')}</p><p class="actions">${btn('/contact/', 'Start a conversation', 'secondary')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/roles/', 'Roles I fit', 'secondary')}${btn('/advisory/', 'Working with me', 'secondary')}${btn('/interview/', 'Questions I am asked', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</div>`)}`;
+${sec('05', 'contact', 'Working together', `${ways ? `<ul class="cards cards-3 ways">${ways}</ul>` : ''}<figure class="band-photo">${photo('ph-workshop', 'Two makers work at a bench full of hand tools', '(min-width: 56rem) 70rem, 100vw')}</figure><div class="cta"><p class="mono-l">Say hello</p><p>Tell me what you are working on and what you need. A short note with the context is plenty, and I reply within two working days.</p><p class="actions">${btn('/contact/?topic=role', 'Talk about an executive role')}${btn('/contact/?topic=contract', 'Ask about contract work', 'secondary')}${btn('/contact/?topic=advisory', 'Ask for advice on a hard problem', 'secondary')}${btn('/contact/?topic=speaking', 'Invite me to speak', 'secondary')}</p><p class="actions">${btn('/contact/', 'Start a conversation', 'secondary')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/roles/', 'Roles I fit', 'secondary')}${btn('/advisory/', 'Working with me', 'secondary')}${btn('/interview/', 'Questions I am asked', 'secondary')}</p></div>`)}`;
   return {
     path: '/', title: 'Mark DeLeap King | Executive and technology advisor',
     description: 'Mark DeLeap King: executive and advisor with 30+ years across business, product, technology, programs and security. Ex-Google, ex-GE Digital.',
@@ -292,14 +292,14 @@ export function resume() {
 <header class="r-head">
 <h1>${SITE.name}</h1>
 <p class="r-title">Executive across business, product, technology, programs, process, security, AI and operations</p>
-<p class="r-contact">United States | <a href="mailto:${SITE.email}">${SITE.email}</a><span class="print-only-inline"> | ${SITE.phone}</span> | markdeleapking.com | <a href="${SITE.linkedin}">${SITE.linkedinShort}</a> | <a href="${SITE.github}">${SITE.githubShort}</a></p>
+<p class="r-contact">United States | <a href="/contact/" class="no-print">Contact form</a>${pdfOnly('{mail} | {phone}')} | markdeleapking.com | <a href="${SITE.linkedin}">${SITE.linkedinShort}</a> | <a href="${SITE.github}">${SITE.githubShort}</a></p>
 <p class="actions no-print"><a class="btn btn-primary" href="${SITE.pdf}" download>Download PDF</a>${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/mark-deleap-king.vcf', 'Save contact card', 'secondary', ' download type="text/vcard"')}</p>
 </header>
 <section><h2>Summary</h2><p>${esc(BIO_SHORT)}</p><p>${esc(LOOKING_FOR.where)}</p></section>
 <section><h2>Experience</h2>${jobs}</section>
 <section><h2>Education</h2><ul>${EDUCATION.map((x) => `<li>${esc(x)}</li>`).join('')}<li>Author, <em>Perceptions &amp; Realities</em> (2025)</li></ul></section>
 <section><h2>Skills</h2><p><strong>Leadership and architecture:</strong> ${esc(SKILLS_CORE.join(', '))}.</p><p><strong>Technologies and practices:</strong> ${esc(SKILLS_TOOLS.join(', '))}.</p></section>
-<div class="r-end no-print"><p class="actions"><a class="btn btn-primary" href="${SITE.pdf}" download>Download the PDF</a>${btn('/contact/', 'Start a conversation', 'secondary')}</p><p>Email: ${mail()}. A one-page version for search firms and boards is the <a href="/brief/">executive brief</a> (<a href="${BRIEF_PDF}" download>PDF</a>). There is also a <a href="/reference/">reference sheet</a> (<a href="${REFERENCE_PDF}" download>PDF</a>), the <a href="/interview/">questions I am often asked</a>, and the whole record as data for hiring tools (<a href="/resume.json">resume.json</a>).</p></div>
+<div class="r-end no-print"><p class="actions"><a class="btn btn-primary" href="${SITE.pdf}" download>Download the PDF</a>${btn('/contact/', 'Start a conversation', 'secondary')}</p><p>A one-page version for search firms and boards is the <a href="/brief/">executive brief</a> (<a href="${BRIEF_PDF}" download>PDF</a>). There is also a <a href="/reference/">reference sheet</a> (<a href="${REFERENCE_PDF}" download>PDF</a>), the <a href="/interview/">questions I am often asked</a>, and the whole record as data for hiring tools (<a href="/resume.json">resume.json</a>).</p></div>
 </article>`;
   return {
     path: '/resume/', title: 'Resume: technology and security executive | Mark DeLeap King', description: 'Resume of Mark DeLeap King: executive across business, product, technology, programs, security and AI. CloudVerg, Google, GE Digital, Agennix. Download as PDF.',
@@ -316,7 +316,7 @@ export function about() {
 <figure class="portrait"><img src="${asset('img/mark-480.webp')}" srcset="${asset('img/mark-240.webp')} 240w, ${asset('img/mark-480.webp')} 480w" sizes="(min-width: 48rem) 15rem, 12rem" width="480" height="480" alt="Mark DeLeap King" decoding="async"></figure>
 <div class="about-text">${ABOUT_STORY.map((p) => `<p>${esc(p)}</p>`).join('')}
 <p class="muted">I use my full name, ${esc(SITE.name)}, here and on my book.</p>
-<p class="actions">${btn('/resume/', 'View resume')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/contact/', 'Send a message', 'secondary')}${SITE.email ? btn('mailto:' + esc(SITE.email), 'Email', 'secondary') : ''}</p></div>
+<p class="actions">${btn('/resume/', 'View resume')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/contact/', 'Send a message', 'secondary')}</p></div>
 </div>
 <section class="wrap block"><h2>What I bring</h2><ul class="bring">${BRING.map(([h, t]) => `<li><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></section>
 <section class="wrap block" aria-labelledby="wt-h"><h2 id="wt-h">Working together</h2><p>I work with companies as an executive, as an advisor and on boards. If you are filling a role, <a href="/roles/">roles I fit</a> lists each kind with the work that matches. What each way of working looks like, and how to start, is on the <a href="/advisory/">working with me</a> page. I also speak with boards and leadership teams; see <a href="/speaking/">speaking and briefings</a>. If you would rather just talk, <a href="/contact/">start a conversation</a>.</p><p class="actions">${btn('/roles/', 'Roles I fit')}${btn('/advisory/', 'Working with me', 'secondary')}${btn('/interview/', 'Questions I am asked', 'secondary')}${btn('/contact/', 'Start a conversation', 'secondary')}</p></section>
@@ -325,7 +325,7 @@ export function about() {
 <section class="wrap block" aria-labelledby="else-h"><h2 id="else-h">Where else to find me</h2><ul class="plain"><li><a href="${SITE.linkedin}" rel="me noopener">LinkedIn</a>: roles, posts and articles</li><li><a href="${SITE.github}" rel="me noopener">GitHub</a>: case studies and engineering samples</li><li><a href="${SITE.introworth}" rel="me noopener">Introworth</a>: my career profile</li><li><a href="${SITE.company}/about/" rel="me noopener">CloudVerg</a>: where I build products hands-on</li><li><a href="${SITE.book}" rel="me noopener">Amazon</a>: my book, Perceptions &amp; Realities</li><li><a href="${SITE.medium}" rel="me noopener">Medium</a>: essays</li><li><a href="${SITE.x}" rel="me noopener">X</a>: short notes</li><li><a href="${SITE.theorg}" rel="me noopener">The Org</a>: my place at CloudVerg</li></ul></section>
 <section class="wrap block"><h2>Writing</h2><ul class="plain">${WRITING.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul><p><a href="/writing/">All essays and articles</a></p></section>
 <section class="wrap block bios" id="bios" aria-labelledby="bios-h"><h2 id="bios-h">Bios for introductions</h2><p class="muted">Three lengths, ready to copy for a program, a panel or an introduction.</p>${bio('Short', [SITE.titleLine])}${bio('Medium', [BIO_SHORT])}${bio('Long', LONG_BIO)}<p>For search firms and boards, the one-page <a href="/brief/">executive brief</a> (<a href="${BRIEF_PDF}" download>PDF</a>) covers the same ground.</p></section>
-<section class="wrap block"><h2>Recent work</h2><p>Most recently I have been building products hands-on at <a href="${SITE.company}">CloudVerg</a>, the software company behind the products in the <a href="/work/">case studies</a>.</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</section>`;
+<section class="wrap block"><h2>Recent work</h2><p>Most recently I have been building products hands-on at <a href="${SITE.company}">CloudVerg</a>, the software company behind the products in the <a href="/work/">case studies</a>.</p></section>`;
   return {
     path: '/about/', title: 'About Mark DeLeap King | Executive and technology advisor',
     description: 'About Mark DeLeap King: more than 30 years of technology leadership at a publicly listed company, GE Digital and Google.',
@@ -353,13 +353,12 @@ ${f('c-message', 'Message <span class="req">(required)</span>', '<textarea id="c
 <p class="actions"><button class="btn btn-primary" type="submit">Send message</button></p>
 <p class="muted">Your message goes straight to me.</p>
 </form>`;
-  const body = `<div class="wrap page-head hero-band"><p class="eyebrow">Say hello</p><h1>Contact</h1><span class="rule" aria-hidden="true"></span><p class="lede">Executive roles, contract work, advisory work, board conversations or an introduction: a short note with the context is plenty. I read every message myself.</p></div>
+  const body = `<div class="wrap page-head hero-band"><p class="eyebrow">Say hello</p><h1>Contact me</h1><span class="rule" aria-hidden="true"></span><p class="lede">Executive roles, contract work, advisory work, board conversations or an introduction: send this form. It comes to me, and I answer by email.</p></div>
 <div class="wrap block contact-grid"><section class="cform-wrap" aria-labelledby="form-h"><h2 id="form-h">Send a message</h2>${form}</section>
 <aside class="routes-col" aria-label="Other ways to reach me"><ul class="routes">
 <li><h2>Book a time</h2><p>See when I am free and pick a time, or paste the times that suit you.</p><p>${btn(SITE.booking, 'Book a time')}</p></li>
 <li><h2>LinkedIn</h2><p>The quickest route. Send a message on LinkedIn.</p><p>${btn(SITE.linkedin, 'Message me on LinkedIn')}</p><p class="muted">Or <a href="/mark-deleap-king.vcf" download type="text/vcard">save my contact card</a> to your phone or address book.</p></li>
 <li><h2>CloudVerg</h2><p>For work with my company, use the CloudVerg contact page.</p><p>${btn(SITE.companyContact, 'CloudVerg contact page', 'secondary')}</p></li>
-${SITE.email ? `<li><h2>Email</h2><p>${mail()}</p></li>` : ''}
 </ul></aside></div>`;
   return {
     path: '/contact/', title: 'Contact Mark DeLeap King', description: 'Contact Mark DeLeap King with a message form, by LinkedIn message or through the CloudVerg contact page. Executive roles, advisory work and introductions are welcome.',
@@ -377,7 +376,7 @@ ${h('The contact form', 'When you send a message I get your name, email address,
 ${h('Visit counts', 'Cloudflare Web Analytics counts page views and loading speed. It sets no cookies and does not follow you to other sites. Google Analytics, loaded through Google Tag Manager, also counts visits and which pages people read. Microsoft Advertising (UET) counts visits that come from Bing ads. Where the law asks for your consent it waits for your choice first. You can turn it off with the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out</a>.')}
 ${h('Ads', 'Some reading pages show Google ads. Google and its partners may use cookies to choose them, and where the law asks for your consent you are asked first. You can change what Google shows you in <a href="https://adssettings.google.com/">Google ad settings</a>, and read <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites like this one</a>.', 'Partner and sponsor boxes from OneLifeVibe load in a closed frame that cannot read this page.')}
 ${h('The shop', 'If you order, you pay by card through the payment provider, so card numbers never reach this site. Your name and delivery address go to the printer who makes and ships your order.')}
-${h('Your choices', 'To see, correct or delete anything you have sent me, use the <a href="/contact/">contact form</a> or write to the email address on that page. I do not sell your details to anyone.')}
+${h('Your choices', 'To see, correct or delete anything you have sent me, use the <a href="/contact/">contact form</a>. I do not sell your details to anyone.')}
 </div>`,
     ld: [breadcrumbLd([['Home', '/'], ['Privacy', '/privacy/']])],
   };
@@ -386,14 +385,14 @@ ${h('Your choices', 'To see, correct or delete anything you have sent me, use th
 export function contactSent() {
   return {
     path: '/contact/sent/', title: 'Message sent | Mark DeLeap King', description: 'Your message was sent to Mark DeLeap King.', noindex: true, current: '/contact/',
-    body: `<div class="wrap page-head hero-band"><p class="eyebrow">Message sent</p><h1>Thank you</h1><span class="rule" aria-hidden="true"></span><p class="lede">Thank you. I reply within two working days.</p><p>While you wait:</p><ul class="nf-list"><li><a href="/mark-deleap-king.vcf" download type="text/vcard">Save my contact card</a>: name, title, site and LinkedIn in your address book</li><li><a href="/resume/">Download the resume</a>: two pages, also as a PDF</li><li><a href="/work/verg-console/">Read the Verg platform case study</a>: the work I would talk about first</li></ul><p class="actions">${btn('/', 'Home')}${btn(SITE.linkedin, 'Connect on LinkedIn', 'secondary')}</p><div hidden data-cv-event="generate_lead" data-cv-params='{"method":"contact"}'></div></div>`,
+    body: `<div class="wrap page-head hero-band"><p class="eyebrow">Message sent</p><h1>Thank you</h1><span class="rule" aria-hidden="true"></span><p class="lede">Your message is with me, and I answer by email.</p><p>While you wait:</p><ul class="nf-list"><li><a href="/mark-deleap-king.vcf" download type="text/vcard">Save my contact card</a>: name, title, site and LinkedIn in your address book</li><li><a href="/resume/">Download the resume</a>: two pages, also as a PDF</li><li><a href="/work/verg-console/">Read the Verg platform case study</a>: the work I would talk about first</li></ul><p class="actions">${btn('/', 'Home')}${btn(SITE.linkedin, 'Connect on LinkedIn', 'secondary')}</p><div hidden data-cv-event="generate_lead" data-cv-params='{"method":"contact"}'></div></div>`,
   };
 }
 
 export function contactError() {
   return {
     path: '/contact/error/', title: 'Message not sent | Mark DeLeap King', description: 'Your message could not be sent. Try again or use LinkedIn.', noindex: true, current: '/contact/',
-    body: `<div class="wrap page-head hero-band"><p class="eyebrow">Message not sent</p><h1>That did not go through</h1><span class="rule" aria-hidden="true"></span><p class="lede">Your message could not be sent. A required field may have been empty or invalid, the quick human check did not finish, or too many messages came from your connection in a short time.</p><p>Please go back and try again in a little while, or message me on LinkedIn.</p><p class="actions">${btn('/contact/', 'Back to the form')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}</p></div>`,
+    body: `<div class="wrap page-head hero-band"><p class="eyebrow">Message not sent</p><h1>That did not go through</h1><span class="rule" aria-hidden="true"></span><p class="lede">Your message could not be sent. A required field may have been empty or invalid, the quick human check did not finish, or too many messages came from your connection in a short time.</p><p>What you typed is still in the form. Go back and try again in a little while, or message me on LinkedIn.</p><p class="actions">${btn('/contact/?again=1', 'Back to the form')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}</p></div>`,
   };
 }
 

@@ -170,7 +170,8 @@ const llms = readFileSync(join(DIST, 'llms.txt'), 'utf8');
 for (const f of htmls.filter(isIndexable)) { const u = 'https://markdeleapking.com' + rel(f).replace(/index\.html$/, ''); if (!llms.includes(`(${u})`)) bad(`llms.txt lacks ${u}`); }
 const src = readFileSync(join(dirname(DIST), 'build.mjs'), 'utf8');
 if (!/^export const CONTACT_EMAIL = '';/m.test(src)) console.log("note: CONTACT_EMAIL is not empty in build.mjs");
-const emailPublic = /mailto:/.test(htmls.map((f) => readFileSync(f, 'utf8')).join(''));
+const emailPublic = /mailto:[^?"]/.test(htmls.map((f) => readFileSync(f, 'utf8')).join(''));
+for (const f of ['llms.txt', 'agents.md', 'resume.json', 'mark-deleap-king.vcf']) if (/samarth\.mark|444-5708/.test(readFileSync(join(DIST, f), 'utf8'))) bad(`${f}: our address or phone number`);
 if (emailPublic && /CONTACT_EMAIL = ''/.test(src)) bad('mailto rendered while CONTACT_EMAIL is empty');
 // 5c. Contact form: a real POST form, the handler present, result pages noindex, and no other PHP.
 const contactHtml = readFileSync(join(DIST, 'contact', 'index.html'), 'utf8');
@@ -528,7 +529,7 @@ console.log('dates: case studies show an updated date that matches Article dateM
 // Phone appears only on the resume (print-only) and in the contact card, never as visible web text.
 for (const f of files.filter((x) => x.endsWith('.html'))) {
   const h = readFileSync(f, 'utf8');
-  if (h.includes('444-5708') && !/<span class="print-only-inline"> \| \(408\) 444-5708<\/span>/.test(h)) bad(`${rel(f)}: phone shown outside the print-only resume line`);
+  if (/444-5708|samarth\.mark|700-2814/.test(h)) bad(`${rel(f)}: our address or phone number on a web page (the contact form is the one way to write)`);
 }
 
 // security.txt (RFC 9116): required fields present and Expires within a year.
@@ -603,7 +604,7 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
   if (!/<h2 id="wt-h">Working together<\/h2>/.test(ab)) bad('about: Working together block missing');
   // Contact: new lede and first option label, value unchanged.
   const ct = rd('contact/index.html');
-  if (!ct.includes('Executive roles, contract work, advisory work, board conversations or an introduction: a short note with the context is plenty. I read every message myself.') || !ct.includes('<option value="role">An executive role</option>')) bad('contact: lede or first option not updated');
+  if (!ct.includes('Executive roles, contract work, advisory work, board conversations or an introduction: send this form. It comes to me, and I answer by email.') || !ct.includes('<option value="role">An executive role</option>')) bad('contact: lede or first option not updated');
   // Advisory: offers with anchors, engagement, FAQ in details, no script.
   const ad = rd('advisory/index.html');
   if (!/<section class="offer" id="[a-z0-9-]+"/.test(ad) || !/<ol class="steps">/.test(ad) || !/<details><summary>/.test(ad)) bad('advisory: offers, engagement or FAQ missing');

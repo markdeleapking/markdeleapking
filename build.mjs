@@ -17,7 +17,7 @@ import { PROOF } from './src/content/proof.mjs';
 
 // The one place to set a public contact address. Leave empty until the owner chooses one:
 // when non-empty it renders a mailto link on home, about and contact, and adds email to the JSON-LD.
-export const CONTACT_EMAIL = 'samarth.mark@outlook.com';
+export const CONTACT_EMAIL = '';
 export const CONTACT_PHONE = '(408) 444-5708'; // resume PDF and contact card only, not on web pages
 SITE.email = CONTACT_EMAIL;
 

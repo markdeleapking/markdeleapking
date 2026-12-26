@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "b4c8795fdb9eeeeb",
+  "hash": "524188b2160c5717",
   "modified": "2026-12-26"
  },
  "/work/": {
@@ -48,16 +48,16 @@
   "modified": "2026-12-25"
  },
  "/resume/": {
-  "hash": "aa695855f57af984",
-  "modified": "2026-12-24"
+  "hash": "1fb40bd091edc2e2",
+  "modified": "2026-12-26"
  },
  "/about/": {
-  "hash": "eab61a4e376e2e8d",
-  "modified": "2026-12-25"
+  "hash": "680e940e95991abb",
+  "modified": "2026-12-26"
  },
  "/contact/": {
-  "hash": "859c0cfba84d2685",
-  "modified": "2026-12-25"
+  "hash": "fe3ec9a7bf5cee14",
+  "modified": "2026-12-26"
  },
  "/experience/": {
   "hash": "11128519b06d2842",
@@ -108,7 +108,7 @@
   "modified": "2026-12-26"
  },
  "/advisory/": {
-  "hash": "99ab75e0f50c4170",
+  "hash": "cf646ce473c733a0",
   "modified": "2026-12-26"
  },
  "/now/": {
@@ -120,11 +120,11 @@
   "modified": "2026-12-24"
  },
  "/brief/": {
-  "hash": "5a4b999945bbd8ad",
-  "modified": "2026-12-24"
+  "hash": "c7994cfe25c8389d",
+  "modified": "2026-12-26"
  },
  "/speaking/": {
-  "hash": "c8ba75fb9725df2e",
+  "hash": "e74fd100c5f49a0f",
   "modified": "2026-12-26"
  },
  "/topics/": {
@@ -160,8 +160,8 @@
   "modified": "2026-12-24"
  },
  "/reference/": {
-  "hash": "6a2316ccdeb57cc0",
-  "modified": "2026-12-24"
+  "hash": "1c188b6429fe5c9d",
+  "modified": "2026-12-26"
  },
  "/proof/": {
   "hash": "2e864e411bdb044e",
@@ -192,12 +192,12 @@
   "modified": "2026-12-24"
  },
  "/faq/": {
-  "hash": "10ea2e6ea076f554",
-  "modified": "2026-12-24"
+  "hash": "516c877f37a1c2b0",
+  "modified": "2026-12-26"
  },
  "/privacy/": {
-  "hash": "be98af3020d5c6d9",
-  "modified": "2026-12-25"
+  "hash": "d18fafea53259ab6",
+  "modified": "2026-12-26"
  },
  "/roles/": {
   "hash": "55c48a820cf8473f",

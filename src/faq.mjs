@@ -29,7 +29,7 @@ export const FAQ = {
       'The resume is on the site as a web page and a two-page PDF. There is also a one-page executive brief for boards and search firms and a one-page reference sheet.',
     ], [['/resume/', 'Resume'], ['/brief/', 'Executive brief'], ['/reference/', 'Reference sheet']]],
     ['How do I reach Mark DeLeap King?', [
-      'Send a short note with some context through the contact form, by email at samarth.mark@outlook.com, or as a message on LinkedIn.',
+      'Send a short note with some context through the contact form or as a message on LinkedIn.',
     ], [['/contact/', 'Contact form'], ['https://www.linkedin.com/in/markdeleap/', 'LinkedIn']]],
   ],
 };

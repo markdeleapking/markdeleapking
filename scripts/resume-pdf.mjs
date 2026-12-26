@@ -9,6 +9,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
 const require = createRequire(process.env.MDK_PW_DIR ? process.env.MDK_PW_DIR.replace(/\/?$/, '/') : existsSync('/Users/meehirr/Projects/node_modules/playwright') ? '/Users/meehirr/Projects/node_modules/' : join(ROOT, 'node_modules/'));
 const { chromium } = require('playwright');
+import { SITE } from '../src/site.mjs';
 const types = { '.html': 'text/html', '.css': 'text/css', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png' };
 
 // A throwaway local server on loopback, so root-relative URLs resolve exactly as on the real site.
@@ -36,6 +37,10 @@ try {
   for (const job of JOBS) {
     await page.goto(`http://127.0.0.1:${port}${job.path}`, { waitUntil: 'load' });
     await page.emulateMedia({ media: 'print' });
+    // The address and the phone number are on the PDFs, never in the HTML of the web page.
+    await page.evaluate(({ mail, phone }) => {
+      for (const el of document.querySelectorAll('[data-pdf]')) el.innerHTML = el.dataset.pdf.replace('{mail}', `<a href="mailto:${mail}">${mail}</a>`).replace('{phone}', phone);
+    }, { mail: SITE.pdfEmail, phone: SITE.phone });
     const out = join(DIST, job.file);
     await page.pdf({
       path: out, format: 'Letter', printBackground: false, preferCSSPageSize: true, displayHeaderFooter: false,

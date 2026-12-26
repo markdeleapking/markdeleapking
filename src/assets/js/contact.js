@@ -40,6 +40,15 @@
       note.hidden = false;
     }
   }
+  // The error page links back with ?again=1: put back what was typed. Kept in this tab only, from the moment of sending.
+  var KEEP = ['name', 'email', 'company', 'topic', 'message', 'ref'];
+  function save() { try { var d = {}; KEEP.forEach(function (k) { if (form.elements[k]) d[k] = form.elements[k].value; }); sessionStorage.setItem('mdk-contact', JSON.stringify(d)); } catch (e) { /* storage blocked */ } }
+  if (new URLSearchParams(location.search).get('again')) {
+    try {
+      var old = JSON.parse(sessionStorage.getItem('mdk-contact') || '{}');
+      KEEP.forEach(function (k) { if (old[k] && form.elements[k]) form.elements[k].value = old[k]; });
+    } catch (e) { /* nothing kept */ }
+  }
   var state = 'idle';
   var held = null;
   function token() { var i = form.querySelector('input[name="cf-turnstile-response"]'); return i ? i.value : ''; }
@@ -65,6 +74,7 @@
   form.addEventListener('focusin', start);
   form.addEventListener('pointerdown', start);
   form.addEventListener('submit', function (e) {
+    save();
     if (state === 'off' || token()) return;
     // No token yet: hold the send, let the check finish, then send it for real.
     e.preventDefault();

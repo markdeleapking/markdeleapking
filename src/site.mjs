@@ -20,7 +20,9 @@ export const SITE = {
   pdf: '/Mark-DeLeap-King-Resume.pdf',
   // Set CONTACT_EMAIL in build.mjs; this object receives it as SITE.email.
   email: '',
-  phone: '(408) 444-5708', // printed on the resume PDF only
+  // Printed on the PDFs only: scripts/resume-pdf.mjs fills the data-pdf slots of a page. Never in a page's HTML.
+  pdfEmail: 'samarth.mark@outlook.com',
+  phone: '(408) 444-5708',
 };
 
 export const BIO_SHORT = "For more than 30 years I've led across business, product, technology, programs, process and security for the people who depend on it. I was Senior Vice President, Technology at a publicly listed company, on the senior leadership team and answering to the board, the auditors and the regulators. I led a global engineering organization at GE Digital and engineering productivity for privacy, safety and security teams at Google. Most recently I've been building live software products hands-on with AI agents as the engineering team, which keeps my judgement current on what AI can and cannot do safely.";
