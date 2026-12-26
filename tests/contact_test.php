@@ -54,8 +54,12 @@ foreach ($bad as $label => $post) {
 
 [$d, $c] = fresh();
 [$s, $to] = mdk_handle(['website' => 'http://spam.example'] + $good, $ctx, $c);
-check('honeypot goes to sent', $s === 303 && $to === '/contact/sent/');
+check('honeypot is not called sent', $s === 303 && $to === '/contact/error/');
 check('honeypot stores nothing', lines($d) === 0);
+// "Sent" always means a kept line: a filled hidden field, a repeat, missing fields and a flood.
+[$cd, $cc] = fresh(); $said = 0;
+foreach ([[], [], ['website' => 'x'], ['website' => ['x']], ['message' => ''], ['email' => 'nope'], ['topic' => 'none'], [], [], [], [], [], []] as $odd) if (mdk_handle($odd + $good, $ctx, $cc)[1] === '/contact/sent/') $said++;
+check('every sent has a kept message', $said > 1 && $said < 10 && $said === lines($cd));
 
 [$s] = mdk_handle($good, ['method' => 'GET'] + $ctx, $c);
 check('GET is 405', $s === 405);

@@ -321,9 +321,9 @@ function mdk_handle(array $post, array $ctx, array $cfg): array {
     if ($origin !== '' && $origin !== 'null' && !in_array($origin, MDK_ORIGINS, true)) return [303, MDK_ERROR];
     if ($site !== '' && !in_array($site, ['same-origin', 'none'], true)) return [303, MDK_ERROR];
 
-    // Honeypot: look successful, do nothing.
+    // Honeypot: nothing is kept, so it never says sent. Odd autofill can fill the field for a real visitor, whose text the form still has.
     $trap = $post['website'] ?? '';
-    if (!is_string($trap) || $trap !== '') return [303, MDK_SENT];
+    if (!is_string($trap) || $trap !== '') return [303, MDK_ERROR];
 
     // Human check (Cloudflare Turnstile): before anything is validated, stored or mailed.
     $tsToken = $post['cf-turnstile-response'] ?? '';
