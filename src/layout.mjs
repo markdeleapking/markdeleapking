@@ -20,7 +20,7 @@ export const olvHome = () => ({ ad: adSlot('home'), partners: partners('home') }
 const NAV = [['/experience/', 'Experience'], ['/work/', 'Work'], ['/advisory/', 'Working with me'], ['/proof/', 'Proof of work'], ['/leadership/', 'Leadership'], ['/writing/', 'Writing'], ['/about/', 'About'], ['/contact/', 'Contact']];
 // The full menu behind the header's Menu button: every main page, at most seven links a group.
 const MENU = [
-  ['Career', [['/experience/', 'Experience'], ['/leadership/', 'Leadership'], ['/resume/', 'Resume'], ['/brief/', 'Executive brief'], ['/reference/', 'Reference sheet'], ['/roles/', 'Roles I fit'], ['/about/', 'About']]],
+  ['Career', [['/experience/', 'Experience'], ['/leadership/', 'Leadership'], ['/resume/', 'Resume'], ['/brief/', 'Executive brief'], ['/reference/', 'Reference sheet'], ['/roles/', 'Roles I fit'], ['/hire/', 'For recruiters'], ['/about/', 'About']]],
   ['Work', [['/work/', 'Case studies'], ['/proof/', 'Proof of work'], ['/range/', 'Range'], ['/now/', 'Now']]],
   ['Ideas', [['/writing/', 'Writing'], ['/guides/', 'Guides'], ['/topics/', 'Topics'], ['/speaking/', 'Speaking'], ['/book/', 'Book']]],
   ['Work with me', [['/advisory/', 'Advisory'], ['/program-review/', 'Two-week program review'], ['/board-workshop/', 'Board workshop'], ['/board-readiness/', 'Board Readiness Score'], ['/teardown/', 'Ten Minute Teardown'], ['/interview/', 'Questions I am asked'], ['/faq/', 'FAQ'], ['/contact/', 'Contact']]],

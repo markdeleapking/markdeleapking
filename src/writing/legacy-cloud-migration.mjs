@@ -149,6 +149,8 @@ export default {
     ['GE Digital', '/experience/#ge-digital'],
     ['Leadership approach', '/leadership/'],
     ['Advisory work', '/advisory/'],
+    ['Two-week program review', '/program-review/'],
+    ['A sample review report', '/program-review/sample-report/'],
     ['Verg console', '/work/verg-console/'],
   ],
 };

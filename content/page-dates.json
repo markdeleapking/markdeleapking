@@ -84,7 +84,7 @@
   "modified": "2026-12-26"
  },
  "/writing/legacy-cloud-migration/": {
-  "hash": "075fbe0e6b83a34f",
+  "hash": "48b2b530e47b7bbe",
   "modified": "2026-12-26"
  },
  "/writing/ai-spend-ceiling/": {
@@ -100,7 +100,7 @@
   "modified": "2026-12-26"
  },
  "/writing/program-recovery/": {
-  "hash": "dcd64fd3705914ef",
+  "hash": "b7acad8484bcc2e5",
   "modified": "2026-12-26"
  },
  "/writing/board-technology-questions/": {
@@ -200,8 +200,8 @@
   "modified": "2026-12-25"
  },
  "/roles/": {
-  "hash": "e52e263c6ebb718a",
-  "modified": "2026-12-22"
+  "hash": "55c48a820cf8473f",
+  "modified": "2026-12-26"
  },
  "/guides/zero-downtime-deploys-few-vms/es/": {
   "hash": "221c7bca9eb716aa",
@@ -284,7 +284,7 @@
   "modified": "2026-12-22"
  },
  "/program-review/": {
-  "hash": "3d6714de47e1c2ea",
+  "hash": "4d75d4153a09a527",
   "modified": "2026-12-26"
  },
  "/work/ge-digital-cloud-migration/": {
@@ -292,8 +292,8 @@
   "modified": "2026-12-26"
  },
  "/program-review/sample-report/": {
-  "hash": "c515f0383fa790fc",
-  "modified": "2026-12-25"
+  "hash": "fe82474f92629168",
+  "modified": "2026-12-26"
  },
  "/work/google-privacy-engineering-productivity/": {
   "hash": "11e34ea4b4d7a513",
@@ -313,6 +313,14 @@
  },
  "/board-workshop/": {
   "hash": "757709429e8c81de",
+  "modified": "2026-12-26"
+ },
+ "/program-review/for-your-boss/": {
+  "hash": "e00b5890bf2172de",
+  "modified": "2026-12-26"
+ },
+ "/hire/": {
+  "hash": "d8ae6f6ec513e990",
   "modified": "2026-12-26"
  }
 }

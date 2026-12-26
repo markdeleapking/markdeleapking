@@ -512,6 +512,13 @@ p{margin:0 0 4pt}
 .brief-table th,.brief-table td{padding:.1rem 0;border:0}
 .bt-dates{white-space:normal;color:var(--muted)}
 }
+.fw{max-width:54rem}
+.fw-head{display:flex;gap:1.25rem;align-items:center}
+.fw-head h1{margin:.1rem 0 .4rem}
+.fw-face{width:96px;height:96px;border-radius:50%;flex:none}
+.fw-table th{width:32%}
+.fw-table+p{margin-top:1rem}
+@media (max-width:40rem){.fw-head{align-items:flex-start}.fw-face{width:64px;height:64px}.fw-table th{width:100%}.fw .brief-sec{margin-block:1.4rem}}
 @media print{
 .brief{page:brief}
 @page brief{size:Letter;margin:.4in .5in}
