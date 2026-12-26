@@ -2,7 +2,7 @@
 declare(strict_types=1);
 // Contact form handler for markdeleapking.com.
 // POST only. Always answers 303 to /contact/sent/ or /contact/error/ (405 for other methods), never echoes input.
-// Order of work: validate, rate limit, persist to a JSON lines file, then email. "Sent" is only said when the mail went or was queued.
+// Order of work: validate, rate limit, persist to a JSON lines file under a random number (contact-copies.php), then email with the number in the subject. "Sent" is only said when the mail went or was queued.
 // Config comes from the environment, or from /etc/markdeleapking/contact.env (KEY=VALUE lines). No secrets live in the repo.
 //   MDK_DATA_DIR   where messages.jsonl and the rate file live (default /var/lib/markdeleapking)
 //   MDK_NOTIFY_TO  address that receives the notification
@@ -12,6 +12,8 @@ declare(strict_types=1);
 //                  until then the check stands aside, unless MDK_TURNSTILE_REQUIRED=1 (then a missing key refuses every post).
 //   MDK_OUTBOX_DIR an existing mail queue directory on this host (one JSON file per message, sent by that
 //                  queue's own retry timer). When set, it is used instead of SMTP, so no mail password lives here.
+
+require_once __DIR__ . '/contact-copies.php';
 
 const MDK_TOPICS = ['role' => 'A role', 'contract' => 'A contract or part-time role', 'advisory' => 'A board or advisory role', 'teardown' => 'A Ten Minute Teardown', 'introduction' => 'An introduction', 'speaking' => 'Speaking or writing', 'other' => 'Something else'];
 const MDK_SENT = '/contact/sent/';
@@ -191,10 +193,16 @@ function mdk_ref_line(array $row): string {
     return $ref !== '' ? 'Came from: https://markdeleapking.com' . $ref . "\n" : '';
 }
 
+/** The mail's subject. The message's number stands at the end: the support desk finds the message by it. */
+function mdk_subject(array $row): string {
+    return mdk_hdr('[markdeleapking.com] ' . (MDK_TOPICS[$row['topic']] ?? 'Message') . ': ' . $row['name']) . ' (ref ' . $row['number'] . ')';
+}
+
 /** The complete notification message (headers and quoted-printable body), ready for SMTP DATA. */
 function mdk_build_message(array $cfg, array $row, int $now): string {
-    $subject = mdk_hdr('[markdeleapking.com] ' . (MDK_TOPICS[$row['topic']] ?? 'Message') . ': ' . $row['name']);
-    if (preg_match('/[^\x20-\x7E]/', $subject)) $subject = '=?UTF-8?B?' . base64_encode(mdk_cut($subject, 60)) . '?='; // one short encoded word
+    $subject = mdk_subject($row);
+    $end = ' (ref ' . $row['number'] . ')';
+    if (preg_match('/[^\x20-\x7E]/', $subject)) $subject = '=?UTF-8?B?' . base64_encode(mdk_cut(substr($subject, 0, -strlen($end)), 60)) . '?=' . $end; // one short encoded word, then the number in plain letters
     $text = "New message from the contact form.\n\n"
         . 'Name: ' . $row['name'] . "\n"
         . 'Email: ' . $row['email'] . "\n"
@@ -280,7 +288,7 @@ function mdk_outbox_put(array $cfg, array $row, int $now): bool {
     $mail = [
         'from' => mdk_hdr($cfg['mail_from']), 'from_name' => 'markdeleapking.com', 'to' => mdk_hdr($cfg['notify_to']),
         'reply_to' => mdk_hdr($row['email']), 'reply_name' => mdk_hdr($row['name']),
-        'subject' => mdk_hdr('[markdeleapking.com] ' . (MDK_TOPICS[$row['topic']] ?? 'Message') . ': ' . $row['name']),
+        'subject' => mdk_subject($row),
         'text' => mdk_notice_text($row),
     ];
     $json = json_encode(['id' => $id, 'attempts' => 0, 'mail' => $mail], JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
@@ -288,6 +296,13 @@ function mdk_outbox_put(array $cfg, array $row, int $now): bool {
     $path = $dir . '/' . $id . '.json';
     if (@file_put_contents($path, $json, LOCK_EX) === false) return false;
     @chmod($path, 0660);
+    return true;
+}
+
+/** Whether mail leaves this host at all: a queue directory, or every SMTP setting. */
+function mdk_mail_set_up(array $cfg): bool {
+    if ($cfg['outbox'] !== '') return true;
+    foreach (['smtp_host', 'smtp_user', 'smtp_pass', 'notify_to', 'mail_from'] as $k) if ($cfg[$k] === '') return false;
     return true;
 }
 
@@ -299,7 +314,7 @@ function mdk_notify(array $cfg, array $row, int $now): bool {
         error_log('markdeleapking contact: could not queue the notification');
         return false;
     }
-    foreach (['smtp_host', 'smtp_user', 'smtp_pass', 'notify_to', 'mail_from'] as $k) if ($cfg[$k] === '') return true; // not configured: the stored line is the record
+    if (!mdk_mail_set_up($cfg)) return true; // not configured: the stored line is the record
     if (!filter_var($cfg['notify_to'], FILTER_VALIDATE_EMAIL) || !filter_var($cfg['mail_from'], FILTER_VALIDATE_EMAIL)) return false;
     try {
         mdk_smtp_send($cfg, mdk_build_message($cfg, $row, $now));
@@ -347,14 +362,17 @@ function mdk_handle(array $post, array $ctx, array $cfg): array {
     $ip = (string) ($ctx['ip'] ?? '');
     if (!mdk_rate_ok($dir, $ip, $cfg['per_hour'], $cfg['per_day'], $now)) return [303, MDK_ERROR];
 
+    $number = mdk_copy_open($dir);
+    if ($number === null) { error_log('markdeleapking contact: not kept'); return [303, MDK_ERROR]; }
     $row = [
-        'time' => gmdate('c', $now), 'ip' => $ip, 'name' => $name, 'email' => $email, 'company' => $company,
+        'number' => $number, 'time' => gmdate('c', $now), 'ip' => $ip, 'name' => $name, 'email' => $email, 'company' => $company,
         'topic' => $topic, 'ref' => mdk_ref($post['ref'] ?? ''), 'message' => $message, 'user_agent' => mdk_cut(preg_replace('/[\x00-\x1F\x7F]/', '', (string) ($ctx['ua'] ?? '')) ?? '', 300),
     ];
-    if (!mdk_store($dir, $row)) return [303, MDK_ERROR];
+    if (!mdk_store($dir, $row)) { error_log('markdeleapking contact: not kept'); mdk_copies_drop($dir, [$number]); return [303, MDK_ERROR]; }
     mdk_prune($dir, $now); // cheap at this volume: one pass over the file per stored message
 
     if (!mdk_notify($cfg, $row, $now)) return [303, MDK_ERROR];
+    if (mdk_mail_set_up($cfg) && !mdk_copy_mailed($dir, $number)) error_log("markdeleapking contact: $number not marked as mailed");
     return [303, MDK_SENT];
 }
 

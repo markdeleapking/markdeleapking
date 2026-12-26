@@ -52,7 +52,37 @@
   var state = 'idle';
   var held = null;
   function token() { var i = form.querySelector('input[name="cf-turnstile-response"]'); return i ? i.value : ''; }
-  function release() { var h = held; held = null; if (h) { clearTimeout(h); form.submit(); } }
+  // Sends the form without leaving the page, so a dropped connection keeps the text here and the button works again.
+  var button = form.querySelector('button[type="submit"], button:not([type])');
+  var widget = null;
+  var sending = false;
+  function say(text) {
+    var p = form.querySelector('[data-unsent]');
+    if (!p) { p = document.createElement('p'); p.setAttribute('data-unsent', ''); p.setAttribute('role', 'alert'); form.insertBefore(p, button ? button.closest('p') || button : null); }
+    p.textContent = text;
+    p.hidden = !text;
+  }
+  function unsent() {
+    sending = false;
+    if (button) button.disabled = false;
+    if (widget !== null && window.turnstile) { window.turnstile.reset(widget); state = 'loading'; } else if (state === 'off') { state = 'idle'; } // a check works once
+    say('Your message was not sent. Check your connection and try again. Your text is still here.');
+  }
+  function send() {
+    if (sending) return;
+    if (!window.AbortController) { form.submit(); return; }
+    sending = true;
+    if (button) button.disabled = true;
+    say('');
+    var stop = new AbortController();
+    var timer = setTimeout(function () { stop.abort(); }, 45000);
+    fetch(form.getAttribute('action'), { method: 'POST', body: new URLSearchParams(new FormData(form)), signal: stop.signal }).then(function (r) {
+      clearTimeout(timer);
+      var to = r.redirected && r.ok ? new URL(r.url).pathname : '';
+      if (to === '/contact/sent/' || to === '/contact/error/') location.assign(to); else unsent();
+    }).catch(function () { clearTimeout(timer); unsent(); });
+  }
+  function release() { var h = held; held = null; if (h) { clearTimeout(h); send(); } }
   function start() {
     if (state !== 'idle' || !slot) return;
     state = 'loading';
@@ -62,7 +92,7 @@
       s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
       s.async = true;
       s.onload = function () {
-        window.turnstile.render(slot, {
+        widget = window.turnstile.render(slot, {
           sitekey: c.siteKey, action: 'contact', appearance: 'interaction-only', size: 'flexible',
           callback: function () { state = 'ready'; release(); }
         });
@@ -75,9 +105,9 @@
   form.addEventListener('pointerdown', start);
   form.addEventListener('submit', function (e) {
     save();
-    if (state === 'off' || token()) return;
-    // No token yet: hold the send, let the check finish, then send it for real.
     e.preventDefault();
+    if (state === 'off' || token()) { send(); return; }
+    // No token yet: hold the send, let the check finish, then send it for real.
     start();
     if (!held) held = setTimeout(function () { state = 'off'; release(); }, 20000);
   });

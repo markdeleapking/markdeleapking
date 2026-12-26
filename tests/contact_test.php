@@ -19,6 +19,7 @@ $ctx = ['method' => 'POST', 'ip' => '203.0.113.7', 'ua' => 'test', 'now' => 1700
 check('valid post redirects to sent', $s === 303 && $to === '/contact/sent/');
 check('valid post is stored', lines($dir) === 1);
 $row = json_decode(file(  $dir . '/messages.jsonl')[0], true);
+check('stored row has a number of 8 letters', (bool) preg_match(MDK_REF, $row['number'] ?? ''));
 check('stored row has the fields', $row['name'] === 'Ada Recruiter' && $row['email'] === 'ada@example.com' && $row['topic'] === 'role' && $row['ip'] === '203.0.113.7' && $row['message'] === "Hello,\nwe have a role." && isset($row['time'], $row['user_agent']));
 
 $bad = [
@@ -76,10 +77,11 @@ check('daily cap holds at 20', $n === 20 && lines($d) === 20);
 
 // Notification message: headers cannot be injected, Reply-To is the validated sender, subject is ASCII-safe.
 $cfgm = ['mail_from' => 'site@example.com', 'notify_to' => 'me@example.com'];
-$m = mdk_build_message($cfgm, ['name' => "Zo\u{eb} O'Neil", 'email' => 'zoe@example.com', 'company' => '', 'topic' => 'speaking', 'message' => "Line one\n.dot line"], 1700000000);
+$m = mdk_build_message($cfgm, ['name' => "Zo\u{eb} O'Neil", 'email' => 'zoe@example.com', 'company' => '', 'number' => 'K7P2M9QX', 'topic' => 'speaking', 'message' => "Line one\n.dot line"], 1700000000);
 [$head, $body] = explode("\r\n\r\n", $m, 2);
 check('mail has Reply-To of the sender', str_contains($head, "Reply-To: <zoe@example.com>"));
 check('mail subject is ASCII-safe', (bool) preg_match('/^Subject: [\x20-\x7E\r\n]+$/m', $head) && str_contains($head, '=?UTF-8?'));
+check('mail subject ends in the number, in plain letters', (bool) preg_match('/^Subject: .*\?= \(ref K7P2M9QX\)\r?$/m', $head));
 check('mail is plain text', str_contains($head, 'Content-Type: text/plain; charset=UTF-8') && !str_contains($m, '<html'));
 check('mail dot-stuffs lines', str_contains($body, "\r\n..dot line"));
 
@@ -98,6 +100,7 @@ check('queue path: post is stored and goes to sent', $s === 303 && $to === '/con
 check('queue path: exactly one queue file', count($files) === 1);
 $q = $files ? json_decode((string) file_get_contents($files[0]), true) : [];
 check('queue file has the fields the queue expects', ($q['attempts'] ?? null) === 0 && ($q['mail']['to'] ?? '') === 'owner@example.com' && ($q['mail']['from'] ?? '') === 'noreply@example.com' && ($q['mail']['reply_to'] ?? '') === 'ada@example.com' && str_contains($q['mail']['text'] ?? '', 'we have a role.'));
+check('queue subject ends in the stored number', str_ends_with($q['mail']['subject'] ?? '', ' (ref ' . (json_decode(file($qd . '/messages.jsonl')[0], true)['number'] ?? '-') . ')'));
 check('queue subject is one line', !preg_match('/[\r\n]/', $q['mail']['subject'] ?? "\n") && str_starts_with($q['mail']['subject'] ?? '', '[markdeleapking.com] A role: Ada Recruiter'));
 // A queue directory that does not exist loses nothing: the message is still stored, and the visitor is told it did not go.
 [$qd2, $qc2] = fresh();
