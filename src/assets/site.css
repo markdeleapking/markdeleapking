@@ -405,7 +405,7 @@ details[open]>summary{border-bottom:1px solid var(--line);border-radius:14px 14p
 .see-also h2{font-size:1.3rem;margin-bottom:.6rem}
 .see-also a{display:inline-flex;align-items:center;min-height:2.25rem}
 .related{max-width:68ch;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--line)}
-.related h2{font-size:1.3rem;margin-bottom:.6rem}
+.related h2,.refs h2{font-size:1.3rem;margin-bottom:.6rem}
 .related a{display:inline-flex;align-items:center;min-height:2.25rem}
 .essay-end{margin-top:2rem;padding:1.4rem;border:1px solid var(--line);border-radius:18px;background:var(--surf)}
 .essay-end .end-lead{font-size:1.05rem}

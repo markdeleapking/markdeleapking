@@ -1,11 +1,11 @@
 {
  "/": {
-  "hash": "ceae5b0dbc3e3413",
+  "hash": "6147ef55c1e09ff9",
   "modified": "2026-12-26"
  },
  "/work/": {
-  "hash": "6d0d2a4246a217f4",
-  "modified": "2026-12-25"
+  "hash": "85a3926a1e108594",
+  "modified": "2026-12-26"
  },
  "/range/": {
   "hash": "297bbb8cd80f1326",
@@ -16,8 +16,8 @@
   "modified": "2026-12-24"
  },
  "/work/running-the-fleet/": {
-  "hash": "0e1f71bb4c6b76cf",
-  "modified": "2026-12-24"
+  "hash": "76976efe75963840",
+  "modified": "2026-12-26"
  },
  "/work/verg-console/": {
   "hash": "4e1eb3a1fcd0e745",
@@ -68,20 +68,20 @@
   "modified": "2026-12-22"
  },
  "/writing/": {
-  "hash": "36dea5d9a0832ad5",
-  "modified": "2026-12-22"
+  "hash": "16f97e1688d26888",
+  "modified": "2026-12-26"
  },
  "/writing/leading-ai-agents/": {
-  "hash": "19e4cfdf7c84595d",
-  "modified": "2026-12-24"
+  "hash": "8646ce64d4dd0bc7",
+  "modified": "2026-12-26"
  },
  "/writing/first-90-days/": {
   "hash": "cec62d5577c2aab4",
   "modified": "2026-12-24"
  },
  "/writing/regulated-technology/": {
-  "hash": "53f878c126d8559b",
-  "modified": "2026-12-24"
+  "hash": "4d8504b6895fed00",
+  "modified": "2026-12-26"
  },
  "/writing/legacy-cloud-migration/": {
   "hash": "1d876ef80fccaec3",
@@ -100,7 +100,7 @@
   "modified": "2026-12-24"
  },
  "/writing/program-recovery/": {
-  "hash": "782a916166478276",
+  "hash": "e5c7a8e821ea7b66",
   "modified": "2026-12-26"
  },
  "/writing/board-technology-questions/": {
@@ -128,32 +128,32 @@
   "modified": "2026-12-22"
  },
  "/topics/": {
-  "hash": "2192ac1f47153a98",
-  "modified": "2026-12-25"
+  "hash": "ee68b02c85309c00",
+  "modified": "2026-12-26"
  },
  "/topics/ai/": {
-  "hash": "d58947cfe61dce3b",
-  "modified": "2026-12-24"
+  "hash": "912fc186a769094f",
+  "modified": "2026-12-26"
  },
  "/topics/security/": {
   "hash": "5a61d7267e432106",
   "modified": "2026-12-25"
  },
  "/topics/reliability/": {
-  "hash": "fe68cfea430ecfa4",
-  "modified": "2026-12-25"
+  "hash": "c89d4f8f2bbec676",
+  "modified": "2026-12-26"
  },
  "/topics/regulated/": {
-  "hash": "b678ba9e7b13e101",
-  "modified": "2026-12-25"
+  "hash": "22a85ac78c7e4ba4",
+  "modified": "2026-12-26"
  },
  "/topics/leadership/": {
   "hash": "23e2412e6b074eb2",
   "modified": "2026-12-22"
  },
  "/writing/numbers-i-watch/": {
-  "hash": "dd4b21f3455aa815",
-  "modified": "2026-12-25"
+  "hash": "fcc5a3af3f9c8170",
+  "modified": "2026-12-26"
  },
  "/interview/": {
   "hash": "0e41cec9f22e5645",
@@ -288,19 +288,27 @@
   "modified": "2026-12-26"
  },
  "/work/ge-digital-cloud-migration/": {
-  "hash": "88eff49d00b95791",
-  "modified": "2026-12-25"
+  "hash": "6482e19eb9b857d2",
+  "modified": "2026-12-26"
  },
  "/program-review/sample-report/": {
   "hash": "c515f0383fa790fc",
   "modified": "2026-12-25"
  },
  "/work/google-privacy-engineering-productivity/": {
-  "hash": "691b40f7046d3951",
-  "modified": "2026-12-25"
+  "hash": "11e34ea4b4d7a513",
+  "modified": "2026-12-26"
  },
  "/program-review/finance-system/": {
-  "hash": "6a0919d14a6ef995",
+  "hash": "d3c1884cf0a076cb",
+  "modified": "2026-12-26"
+ },
+ "/writing/plans-that-finish/": {
+  "hash": "3f5033d423a50abb",
+  "modified": "2026-12-26"
+ },
+ "/work/agennix-audited-systems/": {
+  "hash": "fc804b196c576382",
   "modified": "2026-12-26"
  }
 }
