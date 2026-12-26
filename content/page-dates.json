@@ -108,8 +108,8 @@
   "modified": "2026-12-24"
  },
  "/advisory/": {
-  "hash": "13afacf6f0694fc3",
-  "modified": "2026-12-25"
+  "hash": "99ab75e0f50c4170",
+  "modified": "2026-12-26"
  },
  "/now/": {
   "hash": "b571b7f1cbf212d9",
@@ -276,8 +276,8 @@
   "modified": "2026-12-20"
  },
  "/board-readiness/": {
-  "hash": "fa494b610a5f1774",
-  "modified": "2026-12-20"
+  "hash": "a042fb770d22a109",
+  "modified": "2026-12-26"
  },
  "/teardown/": {
   "hash": "0243e8168d8a9b89",
@@ -309,6 +309,10 @@
  },
  "/work/agennix-audited-systems/": {
   "hash": "fc804b196c576382",
+  "modified": "2026-12-26"
+ },
+ "/board-workshop/": {
+  "hash": "757709429e8c81de",
   "modified": "2026-12-26"
  }
 }

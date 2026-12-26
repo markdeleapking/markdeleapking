@@ -23,7 +23,7 @@ const MENU = [
   ['Career', [['/experience/', 'Experience'], ['/leadership/', 'Leadership'], ['/resume/', 'Resume'], ['/brief/', 'Executive brief'], ['/reference/', 'Reference sheet'], ['/roles/', 'Roles I fit'], ['/about/', 'About']]],
   ['Work', [['/work/', 'Case studies'], ['/proof/', 'Proof of work'], ['/range/', 'Range'], ['/now/', 'Now']]],
   ['Ideas', [['/writing/', 'Writing'], ['/guides/', 'Guides'], ['/topics/', 'Topics'], ['/speaking/', 'Speaking'], ['/book/', 'Book']]],
-  ['Work with me', [['/advisory/', 'Advisory'], ['/program-review/', 'Two-week program review'], ['/board-readiness/', 'Board Readiness Score'], ['/teardown/', 'Ten Minute Teardown'], ['/interview/', 'Questions I am asked'], ['/faq/', 'FAQ'], ['/contact/', 'Contact']]],
+  ['Work with me', [['/advisory/', 'Advisory'], ['/program-review/', 'Two-week program review'], ['/board-workshop/', 'Board workshop'], ['/board-readiness/', 'Board Readiness Score'], ['/teardown/', 'Ten Minute Teardown'], ['/interview/', 'Questions I am asked'], ['/faq/', 'FAQ'], ['/contact/', 'Contact']]],
 ];
 
 export function personLd() {

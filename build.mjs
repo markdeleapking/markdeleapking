@@ -242,7 +242,7 @@ ${EXPERIENCE.map((e) => `- ${e.role}, ${e.org}, ${e.dates}`).join('\n')}
 
 ## Pages
 
-${['/', '/experience/', '/leadership/', '/writing/', '/topics/', '/book/', '/advisory/', '/program-review/', '/program-review/sample-report/', '/program-review/finance-system/', '/teardown/', '/board-readiness/', '/speaking/', '/now/', '/range/', '/resume/', '/brief/', '/reference/', '/interview/', '/roles/', '/faq/', '/guides/', '/about/', '/work/', '/proof/', '/contact/', '/privacy/'].map(line).join('\n')}
+${['/', '/experience/', '/leadership/', '/writing/', '/topics/', '/book/', '/advisory/', '/program-review/', '/program-review/sample-report/', '/program-review/finance-system/', '/teardown/', '/board-readiness/', '/board-workshop/', '/speaking/', '/now/', '/range/', '/resume/', '/brief/', '/reference/', '/interview/', '/roles/', '/faq/', '/guides/', '/about/', '/work/', '/proof/', '/contact/', '/privacy/'].map(line).join('\n')}
 
 ## Writing
 

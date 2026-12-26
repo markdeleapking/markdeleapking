@@ -15,6 +15,7 @@ import { ROLEFIT } from './roles.mjs';
 import { readinessPage } from './readiness.mjs';
 import { rolesPage, experience, leadership, writingIndex, essayPages, advisory, now, briefPage, interviewPage, referencePage, speakingPage, essayCard, startHere, authorBox, bookPage, bookLine, itemListLd, topicPages, caseTopicsLine, guidesIndex, guidePages, faqPage } from './pages-career.mjs';
 import { teardownPage } from './teardown.mjs';
+import { boardWorkshopPage } from './board-workshop.mjs';
 import { programReviewPage, sampleReportPage, financeReviewPage } from './program-review.mjs';
 import { intlGuidePages } from './guides-intl.mjs';
 import { essaysForCase, applySeo, closingHeading } from './links.mjs';
@@ -336,7 +337,7 @@ export function about() {
 export function contact() {
   const f = (id, label, control, hint = '') => `<div class="field"><label for="${id}">${label}</label>${control}${hint ? `<p class="hint" id="${id}-h">${hint}</p>` : ''}</div>`;
   // Essay and guide endings link /contact/?topic=advisory&from=/writing/slug/; contact.js names the piece and sends its path as ref.
-  const pieces = Object.fromEntries([...ESSAYS.map((e) => [`/writing/${e.slug}/`, e.title]), ...GUIDES.map((g) => [`/guides/${g.slug}/`, g.title]), ...STUDIES.map((c) => [`/work/${c.slug}/`, c.title]), ...ROLEFIT.roles.map((r) => [`/roles/#${r.id}`, r.h]), ['/board-readiness/', 'Board Readiness Score'], ['/program-review/', 'Two-week technology program review'], ['/program-review/finance-system/', 'Finance and payroll systems']]);
+  const pieces = Object.fromEntries([...ESSAYS.map((e) => [`/writing/${e.slug}/`, e.title]), ...GUIDES.map((g) => [`/guides/${g.slug}/`, g.title]), ...STUDIES.map((c) => [`/work/${c.slug}/`, c.title]), ...ROLEFIT.roles.map((r) => [`/roles/#${r.id}`, r.h]), ['/board-readiness/', 'Board Readiness Score'], ['/board-workshop/', 'Board workshop on AI and security'], ['/program-review/', 'Two-week technology program review'], ['/program-review/finance-system/', 'Finance and payroll systems']]);
   // Each role on /roles/ brings its own first-note prompt.
   const prompts = Object.fromEntries(ROLEFIT.roles.map((r) => [`/roles/#${r.id}`, r.ask]));
   const form = `<form class="cform" method="post" action="/api/contact.php" accept-charset="UTF-8" data-pieces="${esc(JSON.stringify(pieces))}" data-prompts="${esc(JSON.stringify(prompts))}">
@@ -412,4 +413,4 @@ export function notFound() {
   };
 }
 
-export const allPages = () => [home(), experience(), leadership(), writingIndex(), ...essayPages(), guidesIndex(), ...guidePages(), ...intlGuidePages(), ...topicPages(), faqPage(), rolesPage(), advisory(), teardownPage(), programReviewPage(), financeReviewPage(), sampleReportPage(), now(), briefPage(), interviewPage(), referencePage(), speakingPage(), readinessPage(), workIndex(), rangePage(), proofPage(), ...casePages(), bookPage(), resume(), about(), contact(), privacy(), contactSent(), contactError(), notFound()].map(applySeo);
+export const allPages = () => [home(), experience(), leadership(), writingIndex(), ...essayPages(), guidesIndex(), ...guidePages(), ...intlGuidePages(), ...topicPages(), faqPage(), rolesPage(), advisory(), teardownPage(), boardWorkshopPage(), programReviewPage(), financeReviewPage(), sampleReportPage(), now(), briefPage(), interviewPage(), referencePage(), speakingPage(), readinessPage(), workIndex(), rangePage(), proofPage(), ...casePages(), bookPage(), resume(), about(), contact(), privacy(), contactSent(), contactError(), notFound()].map(applySeo);
