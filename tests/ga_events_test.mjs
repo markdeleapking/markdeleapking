@@ -135,7 +135,10 @@ test('the contact form success page sends generate_lead, and only it', () => {
   const error = pages.slice(pages.indexOf('export function contactError'));
   assert.doesNotMatch(error.slice(0, error.indexOf('\n}\n')), /data-cv-event/, 'the error page sends nothing');
   assert.match(read('api/contact.php'), /const MDK_SENT = '\/contact\/sent\/';/);
-  assert.match(read('api/contact.php'), /if \(!mdk_store\(\$dir, \$row\)\) return \[303, MDK_ERROR\];[\s\S]{0,400}return \[303, MDK_SENT\];/);
+  const saved = read('api/contact.php').split(/if \(!mdk_store\(\$dir, \$row\)\) \{[^}]*return \[303, MDK_ERROR\]; \}/);
+  assert.equal(saved.length, 2, 'a message that is not kept goes to the error page');
+  assert.doesNotMatch(saved[0], /return \[303, MDK_SENT\];/, 'nothing says sent before the message is kept');
+  assert.equal(saved[1].split('return [303, MDK_SENT];').length, 2, 'sent is said once, after the message is kept');
   assert.match(read('src/layout.mjs'), /<script src="\$\{asset\('gt\.js'\)\}" defer><\/script>/, 'gt.js is on every page');
 });
 
