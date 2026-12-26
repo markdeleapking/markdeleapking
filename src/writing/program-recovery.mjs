@@ -124,6 +124,7 @@ export default {
   ],
   related: [
     ['Two-week program review', '/program-review/'],
+    ['Finance or payroll system in trouble: six questions', '/program-review/finance-system/'],
     ['CloudVerg advisory practice', '/experience/#advisory'],
     ['Advisory work', '/advisory/'],
     ['Leadership approach', '/leadership/'],

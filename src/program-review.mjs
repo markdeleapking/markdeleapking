@@ -63,6 +63,7 @@ export function programReviewPage() {
   const faq = t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><div class="ans"><p>${esc(a)}</p></div></details>`).join('');
   const body = `<div class="wrap page-head hero-band"><p class="eyebrow">Advisory</p><h1>${esc(t.title)}</h1><span class="rule" aria-hidden="true"></span>${t.intro.map((p, i) => `<p class="${i ? 'intro-p' : 'lede'}">${esc(p)}</p>`).join('')}<p class="actions">${book('program-review')}${btn(ask, 'Send a message', 'secondary')}</p></div>
 <div class="wrap offers trio">${who}</div>
+<p class="wrap">Is it a finance, HR or payroll system? <a href="${FINANCE}">Start with these six questions</a>.</p>
 <section class="wrap block" aria-labelledby="pr-get-h"><h2 id="pr-get-h" class="td-h">What you get</h2><ul class="points">${points(t.get)}</ul><p class="actions">${btn(SAMPLE, 'Read a sample report', 'secondary')}</p></section>
 <section class="wrap block" aria-labelledby="pr-price-h"><h2 id="pr-price-h" class="td-h">$6,500, and a way out on day five</h2><p>You pay $1,500 to start. After the day-five call you choose: pay the other $5,000 and get the full report, or stop and owe nothing more.</p><div class="offers trio pr-scope"><div class="offer"><h3>Included</h3><ul class="plain">${t.inside.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="offer"><h3>Not included</h3><ul class="plain">${t.outside.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div></section>
 <section class="wrap block engage" aria-labelledby="pr-how-h"><h2 id="pr-how-h">How the two weeks run</h2><ol class="steps">${points(t.steps)}</ol></section>
@@ -76,6 +77,69 @@ export function programReviewPage() {
       '@context': 'https://schema.org', '@type': 'Service', '@id': `${url}#service`, url, name: t.title, serviceType: 'Technology program assessment',
       description: desc, provider: { '@id': `${SITE.url}/#person` },
       offers: { '@type': 'Offer', price: String(t.price), priceCurrency: 'USD', url },
+    }, {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    }],
+  };
+}
+
+// For sponsors of a finance, HR or payroll system that is late, live with faults, or stopped (/program-review/finance-system/).
+// Useful by itself: six questions with the proof to ask for. Then the same review, price and day-five exit as /program-review/.
+const FINANCE = '/program-review/finance-system/';
+export const FIN = {
+  title: 'Is your new finance or payroll system in trouble?',
+  intro: [
+    'The date moved again, people were paid wrong, or the project was stopped. These six questions show you where you stand, and you can ask them this week.',
+    'If you want someone from outside to check the answers, I do that in two weeks for $6,500, fixed. You can stop on day five.',
+  ],
+  cases: [
+    { id: 'ahead', h: 'The start is still ahead', who: 'You have a date, and you are not sure of it.', what: ['Run a full payroll in both systems and compare it', 'Write down now what would make you wait', 'Find the decisions nobody has made'] },
+    { id: 'live', h: 'It is live, with faults', who: 'People fix pay and invoices by hand, or an audit found gaps.', what: ['Count the corrections in each pay run', 'Fix the cause that hits the most people first', 'Prove each fix with real cases before you report it as done'] },
+    { id: 'stopped', h: 'It was stopped', who: 'The old systems have to carry on, and there is money left to spend.', what: ['List what you still pay for, and until when', 'Keep the clean data and the written rules, they have value', 'Decide what the old systems need to stay safe for two or three years'] },
+  ],
+  ask: [
+    ['Does the new payroll match the old one, person by person?', 'Two full pay runs side by side, with a reason for every difference', '"The totals are close"'],
+    ['How many records failed to load last time?', 'A number that falls each week, and one person who owns it', '"The supplier is looking at the data"'],
+    ['Have our own people closed a month in it?', 'Your finance staff did it alone, from start to end', 'It was shown in a demonstration'],
+    ['What would make us wait?', 'Written reasons, agreed before the date gets close', '"We cannot move the date"'],
+    ['Who decides, and how long does it take?', 'One name, and an answer within a week', 'A large group that meets once a month'],
+    ['What happens if the first payday goes wrong?', 'A tested plan that says who pays people, and how, that same day', '"We will deal with it then"'],
+  ],
+  look: [
+    ['The plan against the evidence.', 'What is finished, tested and used by your own staff today.'],
+    ['The payroll and data tests.', 'What was compared, what failed, and what nobody has tested yet.'],
+    ['The contracts.', 'What each supplier still owes you, and which jobs belong to nobody.'],
+    ['The people.', 'Up to six private talks with those who do the work.'],
+  ],
+  faq: [
+    ['Do you know the software we use?', 'The review is about the program: decisions, data, tests and suppliers. Those are what I look at, whichever product you chose. If a question needs a specialist for your product, the report says so.'],
+    ['Will you tell us to buy something else?', 'I sell no finance software and take nothing from suppliers. The price is the same whatever I find.'],
+    ['We are a public body. How do we buy this?', 'You get the scope, the fixed price and the dates in writing before anything starts, so your purchasing office can check them first.'],
+    ['Do you see pay or personal data?', "I don't need it. Counts, test results and examples with the names removed are enough."],
+  ],
+};
+
+export function financeReviewPage() {
+  const t = FIN, url = `${SITE.url}${FINANCE}`;
+  const desc = 'Six questions to ask when a finance, HR or payroll system is late, live with faults, or stopped, and a two-week outside review for $6,500, fixed.';
+  const points = (list) => list.map(([h, x]) => `<li><strong>${esc(h)}</strong> ${esc(x)}</li>`).join('');
+  const head = ['Ask', 'A good answer', 'A warning sign'];
+  const cases = t.cases.map((x) => `<section class="offer" id="${x.id}" aria-labelledby="${x.id}-h"><h2 id="${x.id}-h">${esc(x.h)}</h2><p>${esc(x.who)}</p><h3>Do this first</h3><ul class="plain">${x.what.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></section>`).join('');
+  const rows = t.ask.map(([a, ...rest]) => `<tr><th scope="row">${esc(a)}</th>${rest.map((c, i) => `<td data-h="${esc(head[i + 1])}">${esc(c)}</td>`).join('')}</tr>`).join('');
+  const faq = t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><div class="ans"><p>${esc(a)}</p></div></details>`).join('');
+  const body = `<div class="wrap page-head hero-band"><p class="eyebrow">Program review</p><h1>${esc(t.title)}</h1><span class="rule" aria-hidden="true"></span>${t.intro.map((p, i) => `<p class="${i ? 'intro-p' : 'lede'}">${esc(p)}</p>`).join('')}<p class="actions">${btn('#fin-ask-h', 'See the six questions', 'primary')}${btn(SAMPLE, 'Read a sample report', 'secondary')}</p></div>
+<section class="wrap block" aria-labelledby="fin-ask-h"><h2 id="fin-ask-h" class="td-h">Six questions to ask this week</h2><p>Ask for proof you can look at. A real answer takes minutes to show.</p><table class="brief-table sr-table"><caption class="sr-cap">What to ask, and how to read the answer</caption><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></section>
+<div class="wrap offers trio">${cases}</div>
+<section class="wrap block" aria-labelledby="fin-look-h"><h2 id="fin-look-h" class="td-h">What I check for you</h2><ul class="points">${points(t.look)}</ul></section>
+<section class="wrap block" aria-labelledby="fin-price-h"><h2 id="fin-price-h" class="td-h">$6,500, and a way out on day five</h2><p>You pay $1,500 to start. On day five I tell you by phone what I have found. Then you choose: pay the other $5,000 and get the written report on day ten, or stop and owe nothing more.</p><p class="actions">${book('program-review-finance')}${btn('/program-review/', 'How the review works', 'secondary')}</p></section>
+<section class="wrap block" aria-labelledby="fin-why-h"><h2 id="fin-why-h" class="td-h">Why me</h2><ul class="points trio">${points(REVIEW.why)}</ul></section>
+<section class="wrap block faq" aria-labelledby="fin-faq-h"><h2 id="fin-faq-h">Questions people ask</h2>${faq}</section>
+<section class="wrap block" aria-labelledby="fin-end-h"><h2 id="fin-end-h" class="td-h">Talk it through first</h2><p>Thirty minutes, free. You tell me what worries you, and I tell you whether a review would help.</p><p class="actions">${book('program-review-finance')}${btn('/contact/?topic=advisory&amp;from=/program-review/finance-system/', 'Send a message', 'secondary')}</p></section>`;
+  return {
+    path: FINANCE, title: 'Finance or payroll system in trouble? | Mark DeLeap King', description: desc, current: '/advisory/', og: 'og/program-review.png', body,
+    ld: [breadcrumbLd([['Home', '/'], ['Two-week program review', '/program-review/'], ['Finance and payroll systems', FINANCE]]), {
+      '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#page`, url, name: t.title, description: desc, author: { '@id': `${SITE.url}/#person` }, about: { '@id': `${SITE.url}/program-review/#service` },
     }, {
       '@context': 'https://schema.org', '@type': 'FAQPage',
       mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
