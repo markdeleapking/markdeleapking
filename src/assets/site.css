@@ -783,3 +783,26 @@ picture{display:block}
 .sr-sec .offer{padding:0;border:0}
 .sr-sec .offer ul{padding-left:12pt;margin:3pt 0 0}
 }
+
+/* Home: three pieces right after the first block */
+.reads{padding-block:2rem 2.25rem}
+.reads h2{font-size:clamp(1.4rem,4vw,1.9rem);letter-spacing:-.02em;margin:0 0 .9rem}
+.reads ul{list-style:none;margin:0;padding:0;display:grid}
+.reads li a{display:grid;gap:.3rem;padding:1rem 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.reads li strong{font-size:1.15rem;line-height:1.3;text-wrap:balance}
+.reads li a:hover strong{text-decoration:underline;text-underline-offset:.2em}
+.reads .rd-line,.reads time{color:var(--muted);line-height:1.5}
+.reads time{font-size:.92rem}
+.reads .more-link{margin-top:.6rem}
+@media (min-width:56rem){.reads ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}.reads li a{height:100%;align-content:start}}
+/* Phones: long rows of cards slide sideways instead of standing under each other. Nothing leaves the page. */
+@media screen and (max-width:39.99rem){
+.is-home :is(.verg,.gallery,.range,.cards){position:relative;display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80%;gap:.8rem;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:thin;padding-bottom:.7rem}
+.is-home :is(.verg,.gallery,.range,.cards)>li{scroll-snap-align:start;min-width:0}
+.is-home .range{grid-template-rows:repeat(2,auto)}
+.is-home .sec{padding-block:2rem}
+.is-home .tier{margin-top:1.75rem}
+.is-home .results{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.is-home .results a{height:100%}
+}
+.is-home #contact .num{color:#fff;background:none;-webkit-text-fill-color:#fff}

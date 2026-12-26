@@ -19,7 +19,7 @@ import { boardWorkshopPage } from './board-workshop.mjs';
 import { hirePage, forBossPage } from './forward.mjs';
 import { programReviewPage, sampleReportPage, financeReviewPage } from './program-review.mjs';
 import { intlGuidePages } from './guides-intl.mjs';
-import { essaysForCase, applySeo, closingHeading } from './links.mjs';
+import { essaysForCase, casesForEssay, applySeo, closingHeading } from './links.mjs';
 import { PROOF } from './content/proof.mjs';
 import { stage, photo, icon } from './visual.mjs';
 
@@ -79,6 +79,20 @@ const shopFeature = () => sec('', 'shop', 'The Working Notes', `<a class="shop-c
 // Puts a photograph inside the n-th list item so long runs of text keep a picture on screen.
 const withPhotos = (html, at, names) => { let i = 0; return html.replace(/<\/li>/g, (end) => { const k = at.indexOf(++i); return k < 0 ? end : `<figure class="band-photo inline-photo">${photo(names[k], '', '(min-width: 40rem) 24rem, 100vw')}</figure>${end}`; }); };
 
+// Right after the first block: the essay to start with, the newest other essay and the case that belongs to one of them.
+// All three come from the published lists, so a new essay moves up by itself.
+export function firstReads() {
+  const start = startHere()[0];
+  const newest = ESSAYS.filter((e) => e !== start).reduce((a, b) => (b.published > a.published ? b : a));
+  const s = study(casesForEssay(newest.slug)[0] || casesForEssay(start.slug)[0] || ORDER[0]);
+  return [
+    { place: 'start', label: 'Start here', path: `/writing/${start.slug}/`, title: start.title, line: start.description, date: start.published },
+    { place: 'newest', label: 'Newest essay', path: `/writing/${newest.slug}/`, title: newest.title, line: newest.description, date: newest.published },
+    { place: 'case', label: 'Case study', path: `/work/${s.slug}/`, title: s.title, line: s.kicker, date: caseDates(s.slug).published },
+  ];
+}
+const readsBand = () => `<section class="wrap reads" aria-labelledby="reads-h"><h2 id="reads-h">From my writing and work</h2><ul>${firstReads().map((r) => `<li><a href="${r.path}" data-cv-click="home_read" data-cv-place="${r.place}"><span class="tag">${r.label}</span><strong>${esc(r.title)}</strong><span class="rd-line">${esc(r.line)}</span><time datetime="${r.date}">${longDate(r.date)}</time></a></li>`).join('')}</ul><p class="more-link"><a href="/writing/">All writing</a><span class="sep" aria-hidden="true">/</span><a href="/feed.xml">Writing feed</a></p></section>`;
+
 export function home() {
   const timeline = ROLES.map((r) => `<li><p class="when">${esc(r.dates)}</p><div class="tl-b"><h3>${esc(r.role)}</h3><p class="org">${esc(r.org)}</p><p>${esc(r.summary)}</p><p class="tl-more"><a href="/experience/#${esc(r.id)}">Read about this role<span class="sr"> at ${esc(r.org)}</span></a></p></div></li>`).join('');
   const yrs = (d) => { const y = d.match(/\d{4}/g) || []; return /present/i.test(d) ? `${y[0]} to present` : y.length > 1 && y[0] !== y.at(-1) ? `${y[0]} to ${y.at(-1)}` : d; };
@@ -107,6 +121,7 @@ export function home() {
 </div>
 ${bookPanel}
 </div></section>
+${readsBand()}
 <section class="hero wrap" aria-label="What I do">
 <div class="hero-text">
 <p class="lede">${esc(SITE.titleLine)}</p>
