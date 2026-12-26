@@ -470,6 +470,62 @@ export const STUDIES = [
     ],
   },
   {
+    slug: 'agennix-audited-systems',
+    published: '2026-12-25',
+    title: 'Agennix: a finance system change in an audited company',
+    kicker: 'For eleven years I headed the enterprise systems of a company that went public in 2009. They had to change while auditors were watching.',
+    desc: 'How Mark DeLeap King ran enterprise systems at Agennix: a multi-year ERP transformation, audit readiness through threefold data growth, and the results.',
+    tag: 'Large programs',
+    img: null,
+    seoTitle: 'An ERP transformation at Agennix',
+    ask: ['/program-review/finance-system/', 'Six questions about a finance system'],
+    takeaways: [
+      'The multi-year ERP transformation met 92 percent of its milestones on time.',
+      'Preparing the close took 26 percent less effort.',
+      'No core system went live without tested recovery, support procedures and monitoring.',
+      'Systems kept 100 percent audit readiness across inspections while data volume grew threefold.',
+    ],
+    sections: [
+      { h: 'Where it started', blocks: [
+        { p: 'I joined Agennix in 2003 as Senior Vice President, Technology, and stayed until 2014. The company had offices in Germany and the United States, so its systems served teams on two continents.' },
+        { p: 'The company depended on the integrity of its data. Every change was written down, and a record had to hold up to an auditor years after it was made. When the company went public in 2009, the corporate and financial systems got a second audience: a board and investors who expect clear controls.' },
+      ] },
+      { h: 'What I was asked to do', blocks: [
+        { ul: [
+          'Head technology and enterprise systems: business applications, data platforms, infrastructure and corporate systems.',
+          'Set technology strategy, budgets, risk and compliance with the rest of the senior leadership team.',
+          'Build IT governance, architecture review and vendor management while the company was still early.',
+        ] },
+      ] },
+      { h: 'How we ran it', blocks: [
+        { h3: 'A gate before every start' },
+        { p: 'A core system went live when its recovery had been tested, its support procedures were written and its monitoring was in place. A date on a calendar was never enough.' },
+        { h3: 'Signed off by the people who use it' },
+        { p: 'Core systems were tested and signed off by business, quality and technology people together, working to shared milestones.' },
+        { h3: 'Governance while we were small' },
+        { p: 'We set up architecture review and vendor management early, so they could grow with the company. Adding controls later to a system built without them is slow and expensive.' },
+        { h3: 'Risk in plain words' },
+        { p: 'I answered to the board, the auditors and the regulators for technology budgets and risk. They rarely wanted more detail. They wanted to hear the risk, and what we were doing about it.' },
+      ] },
+      { h: 'What changed', blocks: [
+        { table: { caption: 'Results at Agennix', head: ['Measure', 'Result'], rows: [
+          ['Milestones of the ERP transformation met on time', '92 percent'],
+          ['Effort to prepare the close', '26 percent less'],
+          ['Operating costs', '19 percent lower'],
+          ['Audit readiness across inspections', '100 percent, while data volume grew threefold'],
+          ['Release predictability', '36 percent better'],
+          ['Issues after a release', '24 percent fewer'],
+          ['Time for users to get their data', '34 percent faster'],
+        ] } },
+        { p: 'These are results from my years there, across the systems I was responsible for.' },
+      ] },
+      { h: 'What I took from it', blocks: [
+        { p: 'A finance system is ready when the people who close the books say it is, with the evidence in their hands. I still ask for that evidence first.' },
+        { p: "If you're changing yours and you're not sure of the date, start with the six questions I would ask. You can ask them without me." },
+      ] },
+    ],
+  },
+  {
     slug: 'google-privacy-engineering-productivity',
     title: 'Google: making the careful way the easy way',
     kicker: 'I led engineering productivity for the teams that protect privacy, safety and security. They needed to release sensitive code quickly and without shortcuts.',
@@ -530,7 +586,7 @@ export const STUDIES = [
 ];
 
 // Display order on the work index and in llms.txt.
-export const ORDER = ['ge-digital-cloud-migration', 'google-privacy-engineering-productivity', 'verg-console', 'erpsav', 'ai-native-engineering', 'running-the-fleet', 'onelifevibe-platform', 'personalagent', 'ai-senatus', 'helpbless', 'suddengone'];
+export const ORDER = ['ge-digital-cloud-migration', 'agennix-audited-systems', 'google-privacy-engineering-productivity', 'verg-console', 'erpsav', 'ai-native-engineering', 'running-the-fleet', 'onelifevibe-platform', 'personalagent', 'ai-senatus', 'helpbless', 'suddengone'];
 export const FEATURED = ['ai-native-engineering', 'running-the-fleet', 'onelifevibe-platform', 'verg-console', 'personalagent', 'erpsav'];
 
 // Approved case studies from content/approved-writing/ join the hand-written ones.

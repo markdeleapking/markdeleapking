@@ -112,6 +112,9 @@ export const FIN = {
     ['The contracts.', 'What each supplier still owes you, and which jobs belong to nobody.'],
     ['The people.', 'Up to six private talks with those who do the work.'],
   ],
+  why: [
+    ['I have been through one.', 'At Agennix, a multi-year ERP transformation met 92 percent of its milestones on time, and preparing the close took 26 percent less effort.'],
+  ],
   faq: [
     ['Do you know the software we use?', 'The review is about the program: decisions, data, tests and suppliers. Those are what I look at, whichever product you chose. If a question needs a specialist for your product, the report says so.'],
     ['Will you tell us to buy something else?', 'I sell no finance software and take nothing from suppliers. The price is the same whatever I find.'],
@@ -133,7 +136,7 @@ export function financeReviewPage() {
 <div class="wrap offers trio">${cases}</div>
 <section class="wrap block" aria-labelledby="fin-look-h"><h2 id="fin-look-h" class="td-h">What I check for you</h2><ul class="points">${points(t.look)}</ul></section>
 <section class="wrap block" aria-labelledby="fin-price-h"><h2 id="fin-price-h" class="td-h">$6,500, and a way out on day five</h2><p>You pay $1,500 to start. On day five I tell you by phone what I have found. Then you choose: pay the other $5,000 and get the written report on day ten, or stop and owe nothing more.</p><p class="actions">${book('program-review-finance')}${btn('/program-review/', 'How the review works', 'secondary')}</p></section>
-<section class="wrap block" aria-labelledby="fin-why-h"><h2 id="fin-why-h" class="td-h">Why me</h2><ul class="points trio">${points(REVIEW.why)}</ul></section>
+<section class="wrap block" aria-labelledby="fin-why-h"><h2 id="fin-why-h" class="td-h">Why me</h2><ul class="points trio">${points([...t.why, ...REVIEW.why.slice(1)])}</ul><p><a href="/work/agennix-audited-systems/">Read how we ran it at Agennix</a></p></section>
 <section class="wrap block faq" aria-labelledby="fin-faq-h"><h2 id="fin-faq-h">Questions people ask</h2>${faq}</section>
 <section class="wrap block" aria-labelledby="fin-end-h"><h2 id="fin-end-h" class="td-h">Talk it through first</h2><p>Thirty minutes, free. You tell me what worries you, and I tell you whether a review would help.</p><p class="actions">${book('program-review-finance')}${btn('/contact/?topic=advisory&amp;from=/program-review/finance-system/', 'Send a message', 'secondary')}</p></section>`;
   return {
