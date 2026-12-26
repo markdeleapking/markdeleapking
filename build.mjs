@@ -18,7 +18,6 @@ import { PROOF } from './src/content/proof.mjs';
 // The one place to set a public contact address. Leave empty until the owner chooses one:
 // when non-empty it renders a mailto link on home, about and contact, and adds email to the JSON-LD.
 export const CONTACT_EMAIL = '';
-export const CONTACT_PHONE = '(408) 444-5708'; // resume PDF and contact card only, not on web pages
 SITE.email = CONTACT_EMAIL;
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -140,6 +139,7 @@ writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify({
   ],
 }, null, 1) + '\n');
 
+// No phone and no address in it: anyone can fetch the file, so it points at the contact form.
 // Contact card (vCard 3.0, the version every phone address book reads). CRLF line endings per RFC 6350/2426.
 {
   const esc = (v) => String(v).replace(/\\/g, '\\\\').replace(/,/g, '\\,').replace(/;/g, '\\;');
@@ -149,10 +149,9 @@ writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify({
     `TITLE:${esc('Technology executive: product, programs, engineering, IT, security and AI')}`,
     'ORG:CloudVerg',
     `URL:${SITE.url}/`,
+    `item1.URL:${SITE.url}/contact/`, 'item1.X-ABLabel:Contact form',
     `X-SOCIALPROFILE;TYPE=linkedin:${SITE.linkedin}`,
     `NOTE:${esc(`Message me at ${SITE.url}/contact/ or on LinkedIn. Resume: ${SITE.url}/resume/`)}`,
-    ...(SITE.email ? [`EMAIL;TYPE=INTERNET:${SITE.email}`] : []),
-    `TEL;TYPE=CELL,VOICE:${CONTACT_PHONE.replace(/[^\d+]/g, '').replace(/^(\d{10})$/, '+1$1')}`,
     `REV:${new Date().toISOString().slice(0, 10)}`,
     'END:VCARD',
   ];

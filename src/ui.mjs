@@ -2,7 +2,7 @@
 import { esc } from './util.mjs';
 import { SITE } from './site.mjs';
 
-/** A slot the PDF printer fills with the address, the phone number or the contact link; empty on the web. */
+/** A slot the PDF printer fills: the address and the phone number on the resume, the contact link elsewhere; empty on the web. */
 export const pdfOnly = (text) => `<span class="print-only-inline" data-pdf="${esc(text)}"></span>`;
 export const mail = () => (SITE.email ? `<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>` : '');
 export const btn = (href, text, kind = 'primary', extra = '') => `<a class="btn btn-${kind}" href="${href}"${extra}>${text}</a>`;

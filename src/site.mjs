@@ -20,7 +20,7 @@ export const SITE = {
   pdf: '/Mark-DeLeap-King-Resume.pdf',
   // Set CONTACT_EMAIL in build.mjs; this object receives it as SITE.email.
   email: '',
-  // Printed on the PDFs only (the address on the resume alone): scripts/resume-pdf.mjs fills the data-pdf slots of a page. Never in a page's HTML.
+  // Printed on the resume PDF only, no other page, file or PDF: scripts/resume-pdf.mjs fills the data-pdf slots of a page. Never in a page's HTML.
   pdfEmail: 'samarth.mark@outlook.com',
   phone: '(408) 444-5708',
 };

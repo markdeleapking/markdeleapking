@@ -171,7 +171,15 @@ for (const f of htmls.filter(isIndexable)) { const u = 'https://markdeleapking.c
 const src = readFileSync(join(dirname(DIST), 'build.mjs'), 'utf8');
 if (!/^export const CONTACT_EMAIL = '';/m.test(src)) console.log("note: CONTACT_EMAIL is not empty in build.mjs");
 const emailPublic = /mailto:[^?"]/.test(htmls.map((f) => readFileSync(f, 'utf8')).join(''));
-for (const f of ['llms.txt', 'agents.md', 'resume.json', 'mark-deleap-king.vcf']) if (/samarth\.mark|444-5708/.test(readFileSync(join(DIST, f), 'utf8'))) bad(`${f}: our address or phone number`);
+// The number and the address stand on the resume PDF only. Compared without spaces and signs, so no way of writing the number slips through.
+{
+  const { SITE } = await import('../src/site.mjs');
+  const digits = SITE.phone.replace(/\D/g, '');
+  for (const f of files.filter((x) => /\.(html|txt|md|json|vcf|xml|js|webmanifest)$/.test(x))) {
+    const t = readFileSync(f, 'utf8');
+    if (t.replace(/[\s().+-]/g, '').includes(digits) || t.includes(SITE.pdfEmail)) bad(`${rel(f)}: our address or phone number`);
+  }
+}
 if (emailPublic && /CONTACT_EMAIL = ''/.test(src)) bad('mailto rendered while CONTACT_EMAIL is empty');
 // 5c. Contact form: a real POST form, the handler present, result pages noindex, and no other PHP.
 const contactHtml = readFileSync(join(DIST, 'contact', 'index.html'), 'utf8');
@@ -286,6 +294,8 @@ console.log('dates: case studies show an updated date that matches Article dateM
   if (lines.some((l) => Buffer.byteLength(l) > 75)) bad('vcf: a line exceeds 75 octets (not folded)');
   const unfolded = v.replace(/\r\n /g, '');
   if (!unfolded.includes('NOTE:Message me at https://markdeleapking.com/contact/')) bad('vcf: NOTE did not unfold correctly');
+  if (/^(?:item\d+\.)?(?:TEL|EMAIL)/m.test(unfolded)) bad('vcf: holds a phone number or an address');
+  if (!unfolded.includes('item1.URL:https://markdeleapking.com/contact/\r\n')) bad('vcf: no link to the contact form');
   for (const pg of ['contact/index.html', 'resume/index.html']) if (!readFileSync(join(DIST, pg), 'utf8').includes('href="/mark-deleap-king.vcf"')) bad(`${pg}: no contact card link`);
   console.log('vcard: valid 3.0, linked from contact and resume');
 }
@@ -811,7 +821,7 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
     else if (pdfPages('Mark-King-Reference-Sheet.pdf') !== 1) bad(`reference PDF has ${pdfPages('Mark-King-Reference-Sheet.pdf')} pages, want exactly 1`);
     if ((rf.match(/class="rf-v"/g) || []).length !== 6 || (rf.match(/class="rf-role"/g) || []).length !== 6) bad('reference: want 6 results and 6 roles');
     if (!/@page reference\{size:Letter/.test(css)) bad('css: reference print rules missing');
-    for (const pg of ['brief/index.html', 'reference/index.html']) if (rd(pg).includes('{mail}') || !rd(pg).includes('{contact}')) bad(`${pg}: its PDF must point at the contact form, not print the address`);
+    for (const pg of ['brief/index.html', 'reference/index.html']) if (rd(pg).includes('{mail}') || rd(pg).includes('{phone}') || !rd(pg).includes('{contact}')) bad(`${pg}: its PDF must point at the contact form, not print the address or the number`);
     if (!rd('resume/index.html').includes('{mail}')) bad('resume: its PDF must keep the address');
     for (const [pg, h] of [['advisory/index.html', '/interview/'], ['resume/index.html', '/interview/'], ['resume/index.html', '/reference/'], ['brief/index.html', '/reference/'], ['index.html', '/interview/'], ['about/index.html', '/interview/']]) if (!rd(pg).includes(`href="${h}"`)) bad(`${pg}: no link to ${h}`);
     for (const p of ['/interview/', '/reference/']) if (!rd('llms.txt').includes(`(https://markdeleapking.com${p})`) || !rd('sitemap.xml').includes(`<loc>https://markdeleapking.com${p}</loc>`) || !rd('llms-full.txt').includes(`## Page: https://markdeleapking.com${p}\n`)) bad(`${p}: missing from llms.txt, llms-full.txt or the sitemap`);

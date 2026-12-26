@@ -262,7 +262,7 @@ export function referencePage() {
 ${crumbs(['Reference sheet'])}
 <header class="page-head hero-band"><p class="eyebrow">${esc(SITE.name)}</p><h1>Reference sheet</h1><span class="rule" aria-hidden="true"></span><p class="lede">${esc(SITE.titleLine)}</p>
 <p class="actions no-print">${btn(REFERENCE_PDF, 'Download PDF', 'primary', ' download')}${btn('/resume/', 'View resume', 'secondary')}${btn('/brief/', 'Executive brief', 'secondary')}${btn('/contact/', 'Start a conversation', 'secondary')}</p></header>
-<section class="rf-sec" aria-labelledby="rf-contact-h"><h2 id="rf-contact-h">Contact</h2><p class="rf-contact">${pdfOnly('{contact} | ')}<a href="${SITE.linkedin}">${esc(SITE.linkedinShort)}</a> | <a href="${SITE.url}/">markdeleapking.com</a>${pdfOnly(' | {phone}')}</p></section>
+<section class="rf-sec" aria-labelledby="rf-contact-h"><h2 id="rf-contact-h">Contact</h2><p class="rf-contact">${pdfOnly('{contact} | ')}<a href="${SITE.linkedin}">${esc(SITE.linkedinShort)}</a> | <a href="${SITE.url}/">markdeleapking.com</a></p></section>
 <section class="rf-sec" aria-labelledby="rf-roles-h"><h2 id="rf-roles-h">Roles</h2><ul class="rf-roles">${roles}</ul></section>
 <section class="rf-sec" aria-labelledby="rf-res-h"><h2 id="rf-res-h">Results</h2><ul class="rf-results">${results}</ul></section>
 <section class="rf-sec" aria-labelledby="rf-cred-h"><h2 id="rf-cred-h">Credentials</h2><p>${esc(BRIEF.credentials)}</p></section>
