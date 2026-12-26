@@ -306,7 +306,7 @@ function mdk_mail_set_up(array $cfg): bool {
     return true;
 }
 
-/** Mails the message on. False when mail is set up but this one could not go, so the visitor is told. The stored line stays either way. */
+/** Mails the message on. False when mail is set up but this one could not go. The stored line and its copy stay either way. */
 function mdk_notify(array $cfg, array $row, int $now): bool {
     if ($cfg['outbox'] !== '') {
         if (!filter_var($cfg['notify_to'], FILTER_VALIDATE_EMAIL) || !filter_var($cfg['mail_from'], FILTER_VALIDATE_EMAIL)) return false;
@@ -371,8 +371,8 @@ function mdk_handle(array $post, array $ctx, array $cfg): array {
     if (!mdk_store($dir, $row)) { error_log('markdeleapking contact: not kept'); mdk_copies_drop($dir, [$number]); return [303, MDK_ERROR]; }
     mdk_prune($dir, $now); // cheap at this volume: one pass over the file per stored message
 
-    if (!mdk_notify($cfg, $row, $now)) return [303, MDK_ERROR];
-    if (mdk_mail_set_up($cfg) && !mdk_copy_mailed($dir, $number)) error_log("markdeleapking contact: $number not marked as mailed");
+    // A mail that fails is no reason to tell the visitor so: the support desk reads the copy. mdk_notify logs why.
+    if (mdk_notify($cfg, $row, $now) && mdk_mail_set_up($cfg) && !mdk_copy_mailed($dir, $number)) error_log("markdeleapking contact: $number not marked as mailed");
     return [303, MDK_SENT];
 }
 

@@ -43,9 +43,9 @@ check('one copy with exactly the agreed fields', count($copies) === 1 && array_k
 check('the copy holds the message', array_slice($copies[0], 1) === ['at' => '2023-11-14T22:13:20.000Z', 'topic' => 'role', 'name' => 'Vera Visitor', 'email' => 'vera@example.com', 'text' => "Private words,\nzwei Zeilen \u{fc}", 'mailed' => true]);
 check('its number ends the subject', str_ends_with($mail['subject'], " (ref {$copies[0]['number']})"));
 
-// A mail that could not go: today's error, and the copy waits, not mailed.
+// A mail that could not go: the visitor reads sent, because the copy waits for the desk, not mailed.
 [$dir2, $cfg2] = $new(['outbox' => '/nonexistent/mdk-box', 'notify_to' => 'owner@example.com', 'mail_from' => 'noreply@example.com']);
-check('mail refused: the visitor is told', mdk_handle($post, $ctx, $cfg2)[1] === '/contact/error/');
+check('mail refused: the visitor reads sent', mdk_handle($post, $ctx, $cfg2)[1] === '/contact/sent/');
 check('mail refused: the copy waits for the desk', array_column($get($dir2), 'mailed') === [false]);
 
 // A copy that cannot be kept: an error, no mail, nothing half saved.

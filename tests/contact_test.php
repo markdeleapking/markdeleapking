@@ -105,7 +105,7 @@ check('queue subject is one line', !preg_match('/[\r\n]/', $q['mail']['subject']
 // A queue directory that does not exist loses nothing: the message is still stored, and the visitor is told it did not go.
 [$qd2, $qc2] = fresh();
 [$s, $to] = mdk_handle($good, $ctx, ['outbox' => '/nonexistent/mdk-box', 'notify_to' => 'owner@example.com', 'mail_from' => 'noreply@example.com'] + $qc2);
-check('missing queue dir still stores and says it did not go', $s === 303 && $to === '/contact/error/' && lines($qd2) === 1);
+check('missing queue dir still stores, so the visitor reads sent', $s === 303 && $to === '/contact/sent/' && lines($qd2) === 1);
 foreach (glob($box . '/*') ?: [] as $f) @unlink($f); @rmdir($box);
 
 // Cross-site posts are refused; same-site and header-less posts still work.
