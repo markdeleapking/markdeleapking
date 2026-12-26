@@ -32,7 +32,7 @@ done
 [ "$(code "$B/no-such-page-$$")" = 404 ] || bad "unknown URL does not return 404"
 [ "$(code "$B/api/contact.php")" = 405 ] || bad "contact endpoint GET is not 405"
 r=$(curl -s -o /dev/null --max-time 20 -w '%{redirect_url}' -X POST --data-urlencode website=trap --data-urlencode name=Smoke --data-urlencode email=smoke@example.com --data-urlencode topic=other --data-urlencode message=smoke "$B/api/contact.php")
-case "$r" in */contact/sent/) ;; *) bad "contact honeypot post went to '$r'";; esac
+case "$r" in */contact/error/) ;; *) bad "contact honeypot post went to '$r'";; esac
 [ "$(code "$B/api/global-admin/insights")" = 401 ] || bad "global admin insights without a token is not 401"
 [ "$(code "$B/api/global-admin/moderation")" = 401 ] || bad "global admin moderation without a token is not 401"
 
