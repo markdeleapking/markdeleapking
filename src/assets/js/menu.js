@@ -10,3 +10,15 @@
     if (menu.open && !menu.contains(e.target)) menu.open = false;
   });
 })();
+
+// Rows that slide sideways on phones and hold no link or button: reachable and movable with the keyboard while they slide.
+(function () {
+  function reach() {
+    [].forEach.call(document.querySelectorAll('.is-home .range, .is-home .cards, .is-home .gallery, .is-home .verg'), function (row) {
+      if (row.scrollWidth > row.clientWidth + 1 && !row.querySelector('a[href], button, summary')) row.tabIndex = 0;
+      else row.removeAttribute('tabindex');
+    });
+  }
+  reach();
+  window.addEventListener('resize', reach);
+})();
