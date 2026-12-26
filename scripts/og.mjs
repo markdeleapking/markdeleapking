@@ -46,7 +46,7 @@ const jobs = [
   ['speaking', card('Speaking', 'Speaking and briefings', 'Talks for boards, leadership teams and engineering groups on leading AI agents, technology risk and AI spend. Mark DeLeap King.', 100)],
   ['now', card('Now', "What I'm doing now", 'Mark DeLeap King, executive and advisor, previously Google and GE Digital.', 100)],
 ];
-const clip = (t, n) => { const first = t.match(/^.*?[.!?](?=\s|$)/)?.[0] || t; if (first.length <= n) return first; const cut = t.slice(0, n); return cut.slice(0, cut.lastIndexOf(' ')); };
+const clip = (t, n) => { const first = t.match(/^.*?[.!?](?=\s|$)/)?.[0] || t; if (first.length <= n) return first; const cut = t.slice(0, n); return cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:]+$/, '') + '…'; };
 const sizeFor = (t) => (t.length <= 28 ? 96 : t.length <= 44 ? 80 : t.length <= 64 ? 68 : 58);
 jobs.push(['topics', card('Topics', 'Browse by subject', 'AI agents, security, reliability, governance and technology leadership. Mark DeLeap King.', 96)]);
 for (const t of TOPICS) jobs.push([`topic-${t.slug}`, card('Topic', t.title.replace(/&/g, '&amp;'), ('Mark DeLeap King. ' + clip(t.intro, 150)).replace(/&/g, '&amp;'), sizeFor(t.title))]);
