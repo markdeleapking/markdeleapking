@@ -152,6 +152,7 @@ ${showFootPartners ? partners('footer') : ''}
 <li><a href="${SITE.github}" rel="me">GitHub</a></li>
 <li><a href="${SITE.introworth}" rel="me">Introworth</a></li>
 <li><a href="${SITE.company}" rel="me">CloudVerg</a></li>
+<li><a href="https://cloudverg.com/cloud/?utm_source=markdeleapking.com&amp;utm_medium=footer&amp;utm_campaign=runs-on-cloudverg">CloudVerg cloud servers</a></li>
 <li><a href="/now/">Now</a></li>
 <li><a href="/resume/">Resume</a></li>
 <li><a href="/brief/">Executive brief</a></li>
