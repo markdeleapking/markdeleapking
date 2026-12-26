@@ -97,3 +97,67 @@ function mdk_copies_drop(string $dir, array $numbers): ?int {
     });
     return $ok ? $n : null;
 }
+
+/** Appends one JSON line to messages.jsonl under an exclusive lock. */
+function mdk_store(string $dir, array $row): bool {
+    $path = $dir . '/messages.jsonl';
+    $fp = @fopen($path, 'ab');
+    if (!$fp) return false;
+    try {
+        if (!flock($fp, LOCK_EX)) return false;
+        $line = json_encode($row, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
+        if ($line === false) return false;
+        $line .= "\n";
+        $written = fwrite($fp, $line);
+        fflush($fp);
+        @chmod($path, 0640);
+        return $written === strlen($line);
+    } finally {
+        fclose($fp);
+    }
+}
+
+/** Whether an address can never belong to a person: example.com, .invalid and the like (RFC 2606, RFC 6761). */
+function mdk_reserved(string $email): bool {
+    if (!preg_match('/^[^\s@]+@[^\s@]+\.[^\s@]+$/D', $email)) return false;
+    $domain = strtolower(substr($email, strrpos($email, '@') + 1));
+    if (in_array($domain, ['example.com', 'example.net', 'example.org'], true)) return true;
+    foreach (['.local', '.localhost', '.invalid', '.test', '.example'] as $end) if (str_ends_with($domain, $end)) return true;
+    return false;
+}
+
+/** The support desk's own test message: kept as the form keeps one, marked as a test, never mailed. Returns [number, at], or null when it could not be kept. */
+function mdk_test_keep(string $dir, string $name, string $email, string $text, int $now): ?array {
+    $number = mdk_copy_open($dir);
+    if ($number === null) return null;
+    $row = ['number' => $number, 'time' => gmdate('c', $now), 'ip' => '', 'name' => $name, 'email' => $email, 'company' => '',
+        'topic' => 'desk-test', 'ref' => '', 'message' => $text, 'user_agent' => '', 'test' => true];
+    if (!mdk_store($dir, $row)) { mdk_copies_drop($dir, [$number]); return null; }
+    return ['number' => $number, 'at' => gmdate('Y-m-d\TH:i:s.000\Z', $now)];
+}
+
+/** Takes a test message out again: its line in messages.jsonl and its number. Every other line stays byte for byte. Returns how many went, or null on failure. */
+function mdk_test_remove(string $dir, string $number): ?int {
+    $path = $dir . '/messages.jsonl';
+    if (!is_file($path)) return 0;
+    $fp = @fopen($path, 'r+');
+    if (!$fp) return null;
+    try {
+        if (!flock($fp, LOCK_EX)) return null;
+        $all = stream_get_contents($fp);
+        if ($all === false) return null;
+        foreach (preg_split('/(?<=\n)/', $all) as $line) {
+            $row = json_decode($line, true);
+            if (!is_array($row) || ($row['number'] ?? null) !== $number || ($row['test'] ?? null) !== true) continue;
+            if (mdk_copies_drop($dir, [$number]) === null) return null;
+            // Only what stood after the line moves up, so the messages before it are never written again.
+            $at = strpos($all, $line);
+            $rest = substr($all, $at + strlen($line));
+            if (fseek($fp, $at) !== 0 || fwrite($fp, $rest) !== strlen($rest) || !ftruncate($fp, $at + strlen($rest)) || !fflush($fp)) return null;
+            return 1;
+        }
+        return 0;
+    } finally {
+        fclose($fp);
+    }
+}

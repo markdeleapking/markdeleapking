@@ -71,6 +71,7 @@ function mdk_ga_read(string $dir): array {
             $skipped++;
             continue;
         }
+        if (($row['test'] ?? null) === true) continue; // the support desk's own test message
         $rows[] = [$time, (string) ($row['topic'] ?? ''), ($row['ref'] ?? '') !== '', strtolower(trim((string) ($row['email'] ?? '')))];
     }
     fclose($fp);

@@ -91,6 +91,40 @@ check('skip past the end gives none', $get($dir4, '130') === []);
 foreach (['-1', 'x', '', '1000000', "5\n"] as $bad) check('skip ' . json_encode($bad) . ' is 400', $call($dir4, 'GET', null, $bad)[0] === 400);
 check('a number of digits only can be confirmed', $drop($dir4, ['23456789']) === [200, ['dropped' => 1]] && $get($dir4)[0]['number'] === $numbers[1]);
 
+// The desk's own test message.
+[$dir5, $cfg5] = $new(['outbox' => $box, 'notify_to' => 'owner@example.com', 'mail_from' => 'noreply@example.com']);
+$desk = function (string $method, $body, ?string $auth = null, ?string $tok = null) use ($token, $dir5, &$min): array {
+    $min += 60;
+    [$s, , $b, $l] = mdk_gc_handle($method, $auth ?? "Bearer $token", $tok ?? $token, $dir5, null, (string) json_encode($body), $min, true);
+    return [$s, json_decode($b, true), $l];
+};
+mdk_handle($post, $ctx, $cfg5);
+$one = file_get_contents("$dir5/messages.jsonl");
+$real = $get($dir5)[0]['number'];
+$mails = count(glob($box . '/*.json'));
+foreach (['POST', 'DELETE'] as $method) {
+    check("test $method without a token is 401", $desk($method, [], '')[0] === 401 && $desk($method, [], 'Bearer ' . str_repeat('y', 40))[0] === 401);
+    check("test $method with no or a short token on the host is 503", $desk($method, [], null, '')[0] === 503 && $desk($method, [], 'Bearer short', 'short')[0] === 503);
+}
+check('test GET is 405', $desk('GET', [])[0] === 405);
+foreach (['someone@gmail.com', 'a@example.com.evil.com', 'a@notexample.com', 'nobody', "a@example.com\n@x.com", '', null, ['a@example.com']] as $i => $bad) check("test address $i is refused", $desk('POST', ['name' => 'Desk test', 'email' => $bad, 'text' => 'Test'])[0] === 400);
+check('a test without a text is refused', $desk('POST', ['name' => 'Desk test', 'email' => 'check@example.com', 'text' => ' '])[0] === 400);
+check('refused tests keep nothing', file_get_contents("$dir5/messages.jsonl") === $one && count($get($dir5)) === 1);
+[$s, $kept, $said] = $desk('POST', ['name' => 'Desk test', 'email' => 'Check@Example.com', 'text' => "Test \u{fc}\ntext"]);
+$found = array_values(array_filter($get($dir5), fn($c) => $c['number'] === ($kept['number'] ?? '')));
+check('a test is kept and read like a form message', $s === 201 && $found === [['number' => $kept['number'], 'at' => $kept['at'], 'topic' => 'desk-test', 'name' => 'Desk test', 'email' => 'check@example.com', 'text' => "Test \u{fc}\ntext", 'mailed' => false]]);
+check('a test is never mailed and the log names nobody', count(glob($box . '/*.json')) === $mails && $said === 'contact-copies test kept, mail held back');
+mdk_handle(['message' => 'After the test'] + $post, $ctx, $cfg5); // a real message after it
+$lines = file("$dir5/messages.jsonl");
+check("a visitor's message is never removed", $desk('DELETE', ['number' => $real])[1] === ['removed' => 0] && file("$dir5/messages.jsonl") === $lines);
+check('the test is removed once', $desk('DELETE', ['number' => $kept['number']])[1] === ['removed' => 1] && $desk('DELETE', ['number' => $kept['number']])[1] === ['removed' => 0]);
+check('only its own line went, the others are the same bytes', file("$dir5/messages.jsonl") === [$lines[0], $lines[2]] && count($get($dir5)) === 2);
+$kept = $desk('POST', ['name' => 'Desk test', 'email' => 'check@desk.invalid', 'text' => 'Test'])[1];
+check('a confirmed test can still be removed', $drop($dir5, [$kept['number']])[1] === ['dropped' => 1] && $desk('DELETE', ['number' => $kept['number']])[1] === ['removed' => 1] && file("$dir5/messages.jsonl") === [$lines[0], $lines[2]]);
+foreach ([null, 'k7p2m9qx', ['K7P2M9QX']] as $i => $bad) check("test number $i is 400", $desk('DELETE', ['number' => $bad])[0] === 400);
+$vhost = file_get_contents(__DIR__ . '/../deploy/apache/markdeleapking.conf');
+check('the vhost names the test address before the other one', ($t = strpos($vhost, 'Alias /api/global-admin/contact-copies/test ')) !== false && $t < strpos($vhost, 'Alias /api/global-admin/contact-copies /var'));
+
 // At most 60 calls a minute; the next minute is free again.
 $codes = [];
 for ($i = 0; $i <= 60; $i++) $codes[] = mdk_gc_handle('GET', "Bearer $token", $token, $dir4, null, '', $min + 60)[0];

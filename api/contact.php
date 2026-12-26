@@ -130,25 +130,6 @@ function mdk_turnstile_ok(array $cfg, string $token, string $ip, ?callable $fetc
     return true;
 }
 
-/** Appends one JSON line to messages.jsonl under an exclusive lock. */
-function mdk_store(string $dir, array $row): bool {
-    $path = $dir . '/messages.jsonl';
-    $fp = @fopen($path, 'ab');
-    if (!$fp) return false;
-    try {
-        if (!flock($fp, LOCK_EX)) return false;
-        $line = json_encode($row, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
-        if ($line === false) return false;
-        $line .= "\n";
-        $written = fwrite($fp, $line);
-        fflush($fp);
-        @chmod($path, 0640);
-        return $written === strlen($line);
-    } finally {
-        fclose($fp);
-    }
-}
-
 /**
  * Data minimisation: drop the network details (ip, user agent) from messages older than 30 days and
  * delete messages older than a year. Runs under the same lock as writes. Returns [kept, scrubbed, deleted].
