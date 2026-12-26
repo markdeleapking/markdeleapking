@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "4e32c1279685f2fb",
+  "hash": "b4c8795fdb9eeeeb",
   "modified": "2026-12-26"
  },
  "/work/": {
@@ -60,7 +60,7 @@
   "modified": "2026-12-25"
  },
  "/experience/": {
-  "hash": "30925711e977f456",
+  "hash": "11128519b06d2842",
   "modified": "2026-12-26"
  },
  "/leadership/": {
@@ -68,7 +68,7 @@
   "modified": "2026-12-22"
  },
  "/writing/": {
-  "hash": "25418fe1bb09dffa",
+  "hash": "b38e384240581005",
   "modified": "2026-12-26"
  },
  "/writing/leading-ai-agents/": {
@@ -80,32 +80,32 @@
   "modified": "2026-12-26"
  },
  "/writing/regulated-technology/": {
-  "hash": "a5a84be66fd06f18",
+  "hash": "7b163ea1378c8be0",
   "modified": "2026-12-26"
  },
  "/writing/legacy-cloud-migration/": {
-  "hash": "1d876ef80fccaec3",
-  "modified": "2026-12-25"
+  "hash": "075fbe0e6b83a34f",
+  "modified": "2026-12-26"
  },
  "/writing/ai-spend-ceiling/": {
-  "hash": "1a51c7309fa8e059",
-  "modified": "2026-12-24"
+  "hash": "d47d68634c6bee69",
+  "modified": "2026-12-26"
  },
  "/writing/small-releases/": {
   "hash": "6323e5ca52ef4732",
   "modified": "2026-12-25"
  },
  "/writing/security-you-can-keep/": {
-  "hash": "10dd734a5b4fa616",
-  "modified": "2026-12-24"
+  "hash": "bc9637f690f6e6e5",
+  "modified": "2026-12-26"
  },
  "/writing/program-recovery/": {
-  "hash": "e5c7a8e821ea7b66",
+  "hash": "dcd64fd3705914ef",
   "modified": "2026-12-26"
  },
  "/writing/board-technology-questions/": {
-  "hash": "d707c6bd066c574e",
-  "modified": "2026-12-24"
+  "hash": "4f06d00a9eb5c1d2",
+  "modified": "2026-12-26"
  },
  "/advisory/": {
   "hash": "99ab75e0f50c4170",
@@ -124,7 +124,7 @@
   "modified": "2026-12-24"
  },
  "/speaking/": {
-  "hash": "ef9b9b61227c1611",
+  "hash": "c8ba75fb9725df2e",
   "modified": "2026-12-26"
  },
  "/topics/": {
@@ -140,15 +140,15 @@
   "modified": "2026-12-25"
  },
  "/topics/reliability/": {
-  "hash": "c89d4f8f2bbec676",
+  "hash": "1b60517a1e867f97",
   "modified": "2026-12-26"
  },
  "/topics/regulated/": {
-  "hash": "22a85ac78c7e4ba4",
+  "hash": "c5a33b4d87bd38e1",
   "modified": "2026-12-26"
  },
  "/topics/leadership/": {
-  "hash": "cc751533b399054a",
+  "hash": "3d16a5037fb09228",
   "modified": "2026-12-26"
  },
  "/writing/numbers-i-watch/": {
@@ -288,7 +288,7 @@
   "modified": "2026-12-26"
  },
  "/work/ge-digital-cloud-migration/": {
-  "hash": "6482e19eb9b857d2",
+  "hash": "f945a39d93b40996",
   "modified": "2026-12-26"
  },
  "/program-review/sample-report/": {
@@ -308,7 +308,7 @@
   "modified": "2026-12-26"
  },
  "/work/agennix-audited-systems/": {
-  "hash": "fc804b196c576382",
+  "hash": "4181a4243c799767",
   "modified": "2026-12-26"
  },
  "/board-workshop/": {

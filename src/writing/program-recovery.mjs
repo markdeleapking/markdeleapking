@@ -1,8 +1,8 @@
 export default {
   slug: 'program-recovery',
   order: 8,
-  title: 'Rescuing a technology program that has gone off track',
-  description: 'How to recover a troubled technology program: spot the signs, run a two-week assessment, re-plan once, hold vendors accountable and know when to stop.',
+  title: 'Project recovery plan: how to rescue a technology program in trouble',
+  description: 'A project recovery plan on one page: what to do on days 1 to 3, in week one, in week two and in the first month, plus how to re-plan once and when to stop.',
   published: '2026-11-29',
   tag: 'Programs',
   summary: `Most troubled programs aren't failing for the reason their status reports give. A recovery starts with two weeks of independent assessment, separates scope, schedule, quality and people problems, re-plans once with a range and tells the sponsor the truth, including when a program should stop.`,
@@ -29,6 +29,31 @@ export default {
           `Nobody can state, in a sentence, what done looks like.`,
         ] },
         { p: `One of these is normal. Three or four together mean the program needs an outside look.` },
+      ],
+    },
+    {
+      h: 'The recovery plan on one page',
+      blocks: [
+        { p: `Copy this table, put names and dates in it, and give it to the sponsor on the first day. The rest of the essay explains each row.` },
+        { table: { caption: 'A recovery plan for a technology program in trouble', head: ['When', 'Do', 'Hand over', 'Decide'], rows: [
+          ['Days 1 to 3', 'Agree in writing what you will review and who sees the result. Stop adding new scope', 'One page: what is reviewed, by whom, by which day', 'Who speaks for the sponsor'],
+          ['Rest of week 1', 'Read the contracts, the plan and its history, the defects and the spend. Run the system with a real user', 'A list of what works today', 'Which supplier dates you still believe'],
+          ['Week 2', 'Talk to the people who do the work, one at a time. Rank scope, schedule, quality and people', 'A short report: true, unknown, recommended', 'Go on, cut down or stop'],
+          ['Weeks 3 and 4', 'Estimate what is left with the people who will build it', 'One new plan, as a range, with its assumptions', 'The smallest release worth having'],
+          ['Every week after', 'A short review with every supplier in the room', 'One page of accepted work, open defects and spend', 'Every open decision, with a name and a date'],
+        ] } },
+      ],
+    },
+    {
+      h: 'Where these rules come from',
+      blocks: [
+        { p: `Three parts of my career shaped this plan.` },
+        { ul: [
+          `CloudVerg as an advisory practice, 2014 to 2018. I advised enterprise leaders on architecture, delivery and the recovery of troubled programs. In this plan: an outside look first, and a written report the sponsor can act on.`,
+          `GE Digital, Senior Director, Engineering, 2019 to 2022. I led engineering teams across North America, Europe and Asia, with test evidence and formal change control built into delivery for customers with strict audit needs. In this plan: count only work that is tested and accepted.`,
+          `Agennix, Senior Vice President, Technology, 2003 to 2014. I built IT governance and vendor management from an early stage, and answered to a board, auditors and regulators. In this plan: read what each contract binds a supplier to, and keep a log of what they promised.`,
+        ] },
+        { p: `If your program is in this state now, my two-week program review covers the first three rows of this table. It is the first link below.` },
       ],
     },
     {

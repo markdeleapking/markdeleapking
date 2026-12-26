@@ -1,8 +1,8 @@
 export default {
   slug: 'legacy-cloud-migration',
   order: 4,
-  title: 'Moving legacy systems to the cloud without stopping the business',
-  description: 'How to migrate legacy applications to cloud platform services: dependency maps, cutovers inside change windows, rollback, dual running and shared SRE.',
+  title: 'Legacy system migration to the cloud: a plan that keeps the business running',
+  description: 'A legacy to cloud migration plan on one page: inventory, first move, rehearsal, cutover and switch-off, with what must be true before each step starts.',
   published: '2026-11-29',
   tag: 'Platforms',
   summary: `The business doesn't pause for your migration plan. Legacy software can move to the cloud safely when you map dependencies, sequence cutovers around agreed change windows, plan every rollback and build the shared platform and SRE functions that make the result easier to run.`,
@@ -14,6 +14,30 @@ export default {
     `Tell the people who use the system what is changing, when, and what to do if it does not work, in their words and on their schedule.`,
   ],
   sections: [
+    {
+      h: 'The migration plan on one page',
+      blocks: [
+        { p: `Use this as the first page of your own plan. Do not start a step until its last column is true.` },
+        { table: { caption: 'A plan for moving legacy systems to the cloud', head: ['Step', 'What happens', 'Who signs it off', 'True before the next step'], rows: [
+          ['1. Inventory', 'List every application, its owner, its data and what depends on it', 'The owner of each application', 'Network traffic and scheduled jobs match the map'],
+          ['2. Platform', 'Set up sign-in, backups, monitoring and releases once, for all teams', 'The head of operations', 'A small test service runs there and has been restored from a backup'],
+          ['3. First move', 'Move one low-impact application with a friendly team', 'That team', 'They work on it for two weeks without asking for the old one'],
+          ['4. Rehearsal', 'Copy the data in full, time the switch and practice the way back', 'The process owner', 'Counts and totals match, and the way back fits the window'],
+          ['5. Cutover', 'Final copy and switch, inside the agreed change window', 'One named person', 'Users have finished a normal day of work'],
+          ['6. Switch off', 'Read only first, then off, and end the contract', 'Finance and the auditor', 'Records are kept where the auditor can reach them'],
+        ] } },
+      ],
+    },
+    {
+      h: 'Where these rules come from',
+      blocks: [
+        { ul: [
+          `GE Digital, Senior Director, Engineering, 2019 to 2022. I directed the move of legacy applications to centrally operated cloud platform services, with each cutover planned around customer operations and agreed change windows. I also built the shared SRE and platform teams and retired overlapping services. In this plan: steps 2, 5 and 6.`,
+          `Agennix, Senior Vice President, Technology, 2003 to 2014. I headed business applications, data platforms and infrastructure in a controlled, audited environment. In this plan: a named person signs off each step, and the records outlive the system.`,
+          `CloudVerg, my own company, since 2023. I run the servers and databases and carry the pager. Every release there can be taken back with one command. In this plan: a switch without a tested way back is not ready.`,
+        ] },
+      ],
+    },
     {
       h: 'Start with the inventory',
       blocks: [
