@@ -206,7 +206,7 @@ console.log(`contact: form ok, php files in dist: ${php.join(', ')}, result page
   console.log('lcp: headline font preloaded, product screens lazy');
   // The booking panel: each purpose opens the calendar at 15 minutes with the purpose filled in ("Other" leaves it empty).
   const go = [...home.matchAll(/<a class="btn go go-([a-z]+)" href="([^"]+)">/g)].map((m) => [m[1], new URL(m[2].replace(/&amp;/g, '&'))]);
-  if (go.length !== 4 || go.some(([id, u]) => !u.href.startsWith('https://cloudverg.com/productivity/verg-calendar/markking/') || u.searchParams.get('duration') !== '15' || !home.includes(`for="bp-${id}">${u.searchParams.get('topic') || 'Other'}<`))) bad('home: booking panel links do not match its choices');
+  if (go.length !== 4 || go.some(([id, u]) => !u.href.startsWith('https://cloudverg.com/productivity/verg-calendar/cloudverg/') || u.searchParams.get('duration') !== '15' || !home.includes(`for="bp-${id}">${u.searchParams.get('topic') || 'Other'}<`))) bad('home: booking panel links do not match its choices');
   console.log(`booking: ${go.length} purposes, each a 15-minute link`);
 }
 

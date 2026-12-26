@@ -15,7 +15,7 @@ export const SITE = {
   theorg: 'https://theorg.com/org/cloudverg/person/mark-king',
   company: 'https://cloudverg.com',
   companyContact: 'https://cloudverg.com/contact/',
-  booking: 'https://cloudverg.com/productivity/verg-calendar/markking/',
+  booking: 'https://cloudverg.com/productivity/verg-calendar/cloudverg/',
   book: 'https://a.co/d/0erwdVVt',
   pdf: '/Mark-DeLeap-King-Resume.pdf',
   // Set CONTACT_EMAIL in build.mjs; this object receives it as SITE.email.
