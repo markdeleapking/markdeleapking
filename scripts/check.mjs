@@ -811,6 +811,8 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
     else if (pdfPages('Mark-King-Reference-Sheet.pdf') !== 1) bad(`reference PDF has ${pdfPages('Mark-King-Reference-Sheet.pdf')} pages, want exactly 1`);
     if ((rf.match(/class="rf-v"/g) || []).length !== 6 || (rf.match(/class="rf-role"/g) || []).length !== 6) bad('reference: want 6 results and 6 roles');
     if (!/@page reference\{size:Letter/.test(css)) bad('css: reference print rules missing');
+    for (const pg of ['brief/index.html', 'reference/index.html']) if (rd(pg).includes('{mail}') || !rd(pg).includes('{contact}')) bad(`${pg}: its PDF must point at the contact form, not print the address`);
+    if (!rd('resume/index.html').includes('{mail}')) bad('resume: its PDF must keep the address');
     for (const [pg, h] of [['advisory/index.html', '/interview/'], ['resume/index.html', '/interview/'], ['resume/index.html', '/reference/'], ['brief/index.html', '/reference/'], ['index.html', '/interview/'], ['about/index.html', '/interview/']]) if (!rd(pg).includes(`href="${h}"`)) bad(`${pg}: no link to ${h}`);
     for (const p of ['/interview/', '/reference/']) if (!rd('llms.txt').includes(`(https://markdeleapking.com${p})`) || !rd('sitemap.xml').includes(`<loc>https://markdeleapking.com${p}</loc>`) || !rd('llms-full.txt').includes(`## Page: https://markdeleapking.com${p}\n`)) bad(`${p}: missing from llms.txt, llms-full.txt or the sitemap`);
     // /roles/: one section per role kind, each with proof links and a role contact link; linked from about, faq, advisory and the footer; in llms.txt and the sitemap

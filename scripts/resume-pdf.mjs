@@ -37,9 +37,9 @@ try {
   for (const job of JOBS) {
     await page.goto(`http://127.0.0.1:${port}${job.path}`, { waitUntil: 'load' });
     await page.emulateMedia({ media: 'print' });
-    // The address and the phone number are on the PDFs, never in the HTML of the web page.
+    // The address is on the resume PDF only; the brief and the reference sheet point at the contact form. None of it is in the HTML of the web page.
     await page.evaluate(({ mail, phone }) => {
-      for (const el of document.querySelectorAll('[data-pdf]')) el.innerHTML = el.dataset.pdf.replace('{mail}', `<a href="mailto:${mail}">${mail}</a>`).replace('{phone}', phone);
+      for (const el of document.querySelectorAll('[data-pdf]')) el.innerHTML = el.dataset.pdf.replace('{mail}', `<a href="mailto:${mail}">${mail}</a>`).replace('{phone}', phone).replace('{contact}', '<a href="https://markdeleapking.com/contact/">markdeleapking.com/contact</a>');
     }, { mail: SITE.pdfEmail, phone: SITE.phone });
     const out = join(DIST, job.file);
     await page.pdf({

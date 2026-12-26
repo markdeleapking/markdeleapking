@@ -262,7 +262,7 @@ export function referencePage() {
 ${crumbs(['Reference sheet'])}
 <header class="page-head hero-band"><p class="eyebrow">${esc(SITE.name)}</p><h1>Reference sheet</h1><span class="rule" aria-hidden="true"></span><p class="lede">${esc(SITE.titleLine)}</p>
 <p class="actions no-print">${btn(REFERENCE_PDF, 'Download PDF', 'primary', ' download')}${btn('/resume/', 'View resume', 'secondary')}${btn('/brief/', 'Executive brief', 'secondary')}${btn('/contact/', 'Start a conversation', 'secondary')}</p></header>
-<section class="rf-sec" aria-labelledby="rf-contact-h"><h2 id="rf-contact-h">Contact</h2><p class="rf-contact">${pdfOnly('{mail} | ')}<a href="${SITE.linkedin}">${esc(SITE.linkedinShort)}</a> | <a href="${SITE.url}/">markdeleapking.com</a>${pdfOnly(' | {phone}')}</p></section>
+<section class="rf-sec" aria-labelledby="rf-contact-h"><h2 id="rf-contact-h">Contact</h2><p class="rf-contact">${pdfOnly('{contact} | ')}<a href="${SITE.linkedin}">${esc(SITE.linkedinShort)}</a> | <a href="${SITE.url}/">markdeleapking.com</a>${pdfOnly(' | {phone}')}</p></section>
 <section class="rf-sec" aria-labelledby="rf-roles-h"><h2 id="rf-roles-h">Roles</h2><ul class="rf-roles">${roles}</ul></section>
 <section class="rf-sec" aria-labelledby="rf-res-h"><h2 id="rf-res-h">Results</h2><ul class="rf-results">${results}</ul></section>
 <section class="rf-sec" aria-labelledby="rf-cred-h"><h2 id="rf-cred-h">Credentials</h2><p>${esc(BRIEF.credentials)}</p></section>
@@ -288,7 +288,7 @@ ${crumbs(['Executive brief'])}
 <section class="brief-sec" aria-labelledby="br-scope-h"><h2 id="br-scope-h">Scope of leadership</h2><table class="brief-table scope"><thead><tr><th scope="col">Organization</th><th scope="col">Role</th><th scope="col">Dates</th><th scope="col">Scope</th></tr></thead><tbody>${scope}</tbody></table></section>
 <section class="brief-sec" aria-labelledby="br-matrix-h"><h2 id="br-matrix-h">Board skills matrix</h2><table class="brief-table matrix"><thead><tr><th scope="col">Area</th><th scope="col">Evidence</th></tr></thead><tbody>${matrix}</tbody></table></section>
 <section class="brief-sec brief-foot" aria-labelledby="br-cred-h"><h2 id="br-cred-h">Credentials</h2><p>${esc(BRIEF.credentials)}</p>
-<p class="brief-contact"><strong>Contact</strong> ${pdfOnly('{mail} · ')}<a href="${SITE.url}/">markdeleapking.com</a></p></section>
+<p class="brief-contact"><strong>Contact</strong> ${pdfOnly('{contact} · ')}<a href="${SITE.url}/">markdeleapking.com</a></p></section>
 </article>`;
   return {
     path: '/brief/', title: 'Executive brief | Mark DeLeap King', description: desc,
