@@ -13,7 +13,7 @@ export const photo = (name, alt, sizes = '(min-width: 56rem) 34rem, 100vw') => p
 const SCREENS = [
   { id: 'onelifevibe', label: 'OneLifeVibe', url: 'https://onelifevibe.com/', line: 'OneLifeVibe is one account for a family of sites, with something new every day.' },
   { id: 'vergone', label: 'VergOne', url: 'https://vergone.com/', line: 'VergOne sells domain names at one plain price and shows what fourteen other sellers ask.' },
-  { id: 'vergsuite', label: 'VergSuite', url: 'https://vergsuite.com/', line: 'VergSuite is eleven work apps that know the same clients, at one price for the team.' },
+  { id: 'vergsuite', label: 'VergSuite', url: 'https://vergsuite.com/', line: 'VergSuite is twelve work apps that know the same clients, at one price for the team.' },
   { id: 'nearandwide', label: 'Near and Wide', url: 'https://nearandwide.com/', line: 'Near and Wide makes a daily world edition from official data, with a source under every figure.' },
   { id: 'proovlo', label: 'Proovlo', url: 'https://proovlo.com/', line: 'Proovlo collects a product review once and shows it in every store you own.' },
   { id: 'breviax', label: 'Breviax', url: 'https://breviax.com/', line: 'Breviax makes documentary films with every source and a full transcript.' },
