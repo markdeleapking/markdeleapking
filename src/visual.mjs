@@ -11,17 +11,20 @@ export function picture(set, { sizes, w, h, alt = '', priority = false, phone })
 export const photo = (name, alt, sizes = '(min-width: 56rem) 34rem, 100vw') => picture([[`${name}-640`, 640], [`${name}-1200`, 1200]], { sizes, w: 1200, h: 750, alt });
 
 const SCREENS = [
-  { id: 'erpsav', label: 'ERPSav', url: 'https://erpsav.com/', line: 'ERPSav finds money a business has already lost and helps get it back.' },
-  { id: 'helpbless', label: 'HelpBLESS', url: 'https://helpbless.com/', line: 'HelpBLESS connects people who need help with people who can give it.' },
-  { id: 'suddengone', label: 'SuddenGone', url: 'https://suddengone.com/', line: 'SuddenGone keeps what a family will need, sealed until they need it.' },
-  { id: 'ai-senatus', label: 'Aisenatus', url: 'https://aisenatus.com/', line: 'Aisenatus is a public chamber where Senators debate on the record.' },
+  { id: 'onelifevibe', label: 'OneLifeVibe', url: 'https://onelifevibe.com/', line: 'OneLifeVibe is one account for a family of sites, with something new every day.' },
+  { id: 'vergone', label: 'VergOne', url: 'https://vergone.com/', line: 'VergOne sells domain names at one plain price and shows what fourteen other sellers ask.' },
+  { id: 'vergsuite', label: 'VergSuite', url: 'https://vergsuite.com/', line: 'VergSuite is eleven work apps that know the same clients, at one price for the team.' },
+  { id: 'nearandwide', label: 'Near and Wide', url: 'https://nearandwide.com/', line: 'Near and Wide makes a daily world edition from official data, with a source under every figure.' },
+  { id: 'proovlo', label: 'Proovlo', url: 'https://proovlo.com/', line: 'Proovlo collects a product review once and shows it in every store you own.' },
+  { id: 'breviax', label: 'Breviax', url: 'https://breviax.com/', line: 'Breviax makes documentary films with every source and a full transcript.' },
+  { id: 'soclasica', label: 'Soclasica', url: 'https://soclasica.com/', line: 'Soclasica is a fashion and beauty store with tracked delivery.' },
 ];
 
 export function stage() {
   const inputs = SCREENS.map((s, i) => `<input class="sr" type="radio" name="screen" id="screen-${s.id}"${i ? '' : ' checked'}>`).join('');
   const tabs = SCREENS.map((s) => `<label for="screen-${s.id}">${s.label}</label>`).join('');
-  const views = SCREENS.map((s, i) => `<figure class="view"><div class="frame"><div class="bar"><i></i></div>${picture([[`${s.id}-desktop-640`, 640], [`${s.id}-desktop-1200`, 1200]], { sizes: '(min-width: 62rem) 58vw, 100vw', w: 1200, h: 750, alt: `${s.label} home screen`, phone: [`${s.id}-mobile-420`, 420, s.id === 'erpsav' ? 840 : 910] })}</div><figcaption>${s.line} <a href="${s.url}" rel="noopener" target="_blank">Open it<span class="sr">: ${s.label} (new tab)</span></a></figcaption></figure>`).join('');
-  return `<fieldset class="stage"><legend class="sr">Pick a product to see its screen</legend>${inputs}<div class="tabs">${tabs}</div>${views}</fieldset>`;
+  const views = SCREENS.map((s, i) => `<figure class="view"><div class="frame"><div class="bar"><i></i></div>${picture([[`${s.id}-desktop-640`, 640], [`${s.id}-desktop-1200`, 1200]], { sizes: '(min-width: 62rem) 58vw, 100vw', w: 1200, h: 750, alt: `${s.label} home screen`, phone: [`${s.id}-mobile-420`, 420, 910] })}</div><figcaption>${s.line} <a href="${s.url}" rel="noopener" target="_blank">Open it<span class="sr">: ${s.label} (new tab)</span></a></figcaption></figure>`).join('');
+  return `<fieldset class="stage"><legend class="sr">Pick a product to see its screen</legend>${inputs}<p class="stage-h">Products I built and run</p><div class="tabs">${tabs}</div>${views}</fieldset>`;
 }
 
 // Lucide icons (ISC licence), inline so the strict CSP needs nothing extra.

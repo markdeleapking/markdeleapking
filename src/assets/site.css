@@ -125,7 +125,8 @@ main{display:block;padding-bottom:3rem;overflow-x:clip}
 .tier-note{margin:1.5rem 0 0;font-weight:700}
 .tier-note a{display:inline-flex;align-items:center;min-height:2.25rem}
 .biz{list-style:none;margin:0;padding:0;display:grid;gap:1.1rem}
-@media (min-width:48rem){.biz{grid-template-columns:1fr 1fr}}
+@media (min-width:48rem){.biz{grid-template-columns:1fr 1fr}.biz>:first-child:nth-last-child(odd){grid-column:1/-1}}
+@media (min-width:62rem){.biz{grid-template-columns:repeat(6,1fr)}.biz>*,.biz>:first-child:nth-last-child(odd){grid-column:span 2}.biz>:nth-child(n+4){grid-column:span 3}}
 .biz .gcard .gb p{font-size:1.02rem}
 .grp{font-size:clamp(1.3rem,3.5vw,1.8rem);margin:2.25rem 0 1rem;letter-spacing:-.03em}
 .grp:first-child{margin-top:0}
@@ -649,8 +650,10 @@ picture{display:block}
 .stage .view img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:left top}
 .stage figcaption{padding:.5rem 0 0;font-size:.95rem;color:var(--muted)}
 .stage .frame{border-radius:14px}
-#screen-erpsav:checked~.view:nth-of-type(1),#screen-helpbless:checked~.view:nth-of-type(2),#screen-suddengone:checked~.view:nth-of-type(3),#screen-ai-senatus:checked~.view:nth-of-type(4){display:block}
-#screen-erpsav:checked~.tabs [for=screen-erpsav],#screen-helpbless:checked~.tabs [for=screen-helpbless],#screen-suddengone:checked~.tabs [for=screen-suddengone],#screen-ai-senatus:checked~.tabs [for=screen-ai-senatus]{background:var(--copper);border-color:var(--copper);color:#fff}
+#screen-onelifevibe:checked~.view:nth-of-type(1),#screen-vergone:checked~.view:nth-of-type(2),#screen-vergsuite:checked~.view:nth-of-type(3),#screen-nearandwide:checked~.view:nth-of-type(4),#screen-proovlo:checked~.view:nth-of-type(5),#screen-breviax:checked~.view:nth-of-type(6),#screen-soclasica:checked~.view:nth-of-type(7){display:block}
+#screen-onelifevibe:checked~.tabs [for=screen-onelifevibe],#screen-vergone:checked~.tabs [for=screen-vergone],#screen-vergsuite:checked~.tabs [for=screen-vergsuite],#screen-nearandwide:checked~.tabs [for=screen-nearandwide],#screen-proovlo:checked~.tabs [for=screen-proovlo],#screen-breviax:checked~.tabs [for=screen-breviax],#screen-soclasica:checked~.tabs [for=screen-soclasica]{background:var(--copper);border-color:var(--copper);color:#fff}
+.stage-h{margin:0;font-weight:700}
+@media (min-width:62rem){.stage .tabs{flex-wrap:wrap;overflow:visible}}
 .stage input:focus-visible~.tabs{outline:3px solid var(--focus)}
 .band-photo{margin:0 0 1.5rem;border-radius:22px;overflow:hidden;box-shadow:0 26px 60px -30px var(--glow)}
 .band-photo img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
