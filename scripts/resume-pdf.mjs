@@ -2,7 +2,7 @@
 // Run after the build: nice node build.mjs && nice node scripts/resume-pdf.mjs
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
-import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
+import { copyFileSync, readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, extname } from 'node:path';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -29,7 +29,7 @@ const browser = await chromium.launch({ channel: process.env.MDK_PW_CHANNEL || '
 const JOBS = [
   { path: '/resume/', file: 'Mark-DeLeap-King-Resume.pdf', pages: 2 },
   { path: '/brief/', file: 'Mark-DeLeap-King-Executive-Brief.pdf', pages: 1 },
-  { path: '/reference/', file: 'Mark-King-Reference-Sheet.pdf', pages: 1 },
+  { path: '/reference/', file: 'Mark-DeLeap-King-Reference-Sheet.pdf', pages: 1, old: 'Mark-King-Reference-Sheet.pdf' },
   { path: '/program-review/sample-report/', file: 'Mark-DeLeap-King-Sample-Program-Review.pdf', pages: 3 },
 ];
 try {
@@ -46,6 +46,7 @@ try {
       path: out, format: 'Letter', printBackground: false, preferCSSPageSize: true, displayHeaderFooter: false,
       tagged: true, outline: false,
     });
+    if (job.old) copyFileSync(out, join(DIST, job.old)); // links shared before 2026-12-27 keep opening
     // Optional review aid: SHOT_DIR=.shots also writes page 2 of the resume alone so it can be rendered to an image.
     if (process.env.SHOT_DIR && job.path === '/resume/') await page.pdf({ path: join(process.env.SHOT_DIR, 'pdf-p2.pdf'), format: 'Letter', preferCSSPageSize: true, pageRanges: '2' });
     const pages = (readFileSync(out, 'latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;

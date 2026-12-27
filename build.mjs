@@ -276,7 +276,7 @@ ${SITE.email ? `\n## Contact\n\n- Email: ${SITE.email}\n` : ''}
 - [Proof of work (Atom)](${SITE.url}/work/feed.xml): the same record as an Atom feed
 - [Full text (llms-full.txt)](${SITE.url}/llms-full.txt): every public page as plain Markdown in one file
 - [Executive brief (PDF)](${SITE.url}/Mark-DeLeap-King-Executive-Brief.pdf): the one-page brief for search firms and boards
-- [Reference sheet (PDF)](${SITE.url}/Mark-King-Reference-Sheet.pdf): the one-page reference sheet
+- [Reference sheet (PDF)](${SITE.url}/Mark-DeLeap-King-Reference-Sheet.pdf): the one-page reference sheet
 - [Contact card (vCard)](${SITE.url}/mark-deleap-king.vcf)
 - [The record as data (JSON Resume)](${SITE.url}/resume.json)
 `;

@@ -817,8 +817,8 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
     if (!faq || faq.mainEntity.length !== secs.length) bad('interview: FAQPage JSON-LD missing or not matching the questions');
     if (!lds(iv).some((o) => o['@type'] === 'BreadcrumbList') || !/<aside class="authorbox"/.test(iv)) bad('interview: breadcrumb or author box missing');
     if (/\b(gap|weakness|salary|why did you leave|laid off)\b/i.test(iv.replace(/<script[\s\S]*?<\/script>/g, ''))) bad('interview: off-limits topic word found');
-    if (!existsSync(join(DIST, 'Mark-King-Reference-Sheet.pdf'))) bad('reference PDF missing (run scripts/resume-pdf.mjs)');
-    else if (pdfPages('Mark-King-Reference-Sheet.pdf') !== 1) bad(`reference PDF has ${pdfPages('Mark-King-Reference-Sheet.pdf')} pages, want exactly 1`);
+    if (!existsSync(join(DIST, 'Mark-DeLeap-King-Reference-Sheet.pdf'))) bad('reference PDF missing (run scripts/resume-pdf.mjs)');
+    else if (pdfPages('Mark-DeLeap-King-Reference-Sheet.pdf') !== 1) bad(`reference PDF has ${pdfPages('Mark-DeLeap-King-Reference-Sheet.pdf')} pages, want exactly 1`);
     if ((rf.match(/class="rf-v"/g) || []).length !== 6 || (rf.match(/class="rf-role"/g) || []).length !== 6) bad('reference: want 6 results and 6 roles');
     if (!/@page reference\{size:Letter/.test(css)) bad('css: reference print rules missing');
     for (const pg of ['brief/index.html', 'reference/index.html']) if (rd(pg).includes('{mail}') || rd(pg).includes('{phone}') || !rd(pg).includes('{contact}')) bad(`${pg}: its PDF must point at the contact form, not print the address or the number`);

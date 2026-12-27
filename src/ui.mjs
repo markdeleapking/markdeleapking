@@ -15,4 +15,4 @@ export const longDate = (iso) => `${MONTHS[+iso.slice(5, 7) - 1]} ${+iso.slice(8
 /** The one-page executive brief, printed from /brief/ by scripts/resume-pdf.mjs. */
 export const BRIEF_PDF = '/Mark-DeLeap-King-Executive-Brief.pdf';
 /** The one-page reference sheet, printed from /reference/ by scripts/resume-pdf.mjs. */
-export const REFERENCE_PDF = '/Mark-King-Reference-Sheet.pdf';
+export const REFERENCE_PDF = '/Mark-DeLeap-King-Reference-Sheet.pdf';
