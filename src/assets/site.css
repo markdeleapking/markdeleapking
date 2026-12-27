@@ -450,7 +450,7 @@ a{text-decoration-thickness:2px}
 .facts div{padding:.7rem .9rem;border:1px solid var(--line);border-radius:12px;background:var(--surf)}
 .facts dt{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
 .facts dd{margin:.15rem 0 0;font-weight:700}
-.book .prose{margin-top:1rem}
+.book-page .prose{margin-top:1rem}
 
 @media print{
 @page{size:Letter;margin:.5in .6in}

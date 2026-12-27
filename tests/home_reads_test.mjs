@@ -24,3 +24,10 @@ test('rows that slide on phones hold their hidden words inside', () => {
   const css = readFileSync(new URL('../src/assets/site.css', import.meta.url), 'utf8');
   assert.match(css, /\.is-home :is\(\.verg,\.gallery,\.range,\.cards\)\{position:relative;[^}]*overflow-x:auto/);
 });
+
+test('the book page keeps its own name, so the dark booking panel never turns its text white', () => {
+  const read = (f) => readFileSync(new URL(f, import.meta.url), 'utf8');
+  assert.match(read('../src/pages-career.mjs'), /<article class="wrap book-page">/);
+  assert.doesNotMatch(read('../src/pages-career.mjs'), /class="(?:[^"]* )?book(?: [^"]*)?"/);
+  assert.match(read('../src/assets/site.css'), /^\.book-page \.prose\{/m);
+});

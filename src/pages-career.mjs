@@ -191,7 +191,7 @@ export const BOOK = { title: 'Perceptions & Realities', date: '2025-08-27', page
 export function bookPage() {
   const url = `${SITE.url}/book/`;
   const desc = 'Perceptions & Realities (2025) by Mark DeLeap King: how the beliefs we carry shape what we see, with exercises to try yourself.';
-  const body = `<article class="wrap book">
+  const body = `<article class="wrap book-page">
 ${crumbs(['Book'])}
 ${head('Book, 2025', 'Perceptions & Realities', 'A book about how the beliefs we carry shape what we see, and what we can do about it.', `<p class="actions">${btn(SITE.book, 'Get the book on Amazon')}${btn('/writing/', 'Read the writing', 'secondary')}</p>`)}
 <div class="prose">
