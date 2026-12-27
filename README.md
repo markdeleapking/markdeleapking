@@ -6,6 +6,25 @@ I still build. Everything below is live, in production, and designed, shipped an
 
 [markdeleapking.com](https://markdeleapking.com) · [For recruiters](https://markdeleapking.com/hire/) · [LinkedIn](https://www.linkedin.com/in/markdeleap/) · [Introworth](https://introworth.com/u/markdeleapking) · [cloudverg.com](https://cloudverg.com/)
 
+### Seven products you can use today
+
+Three for a business.
+
+<table><tr>
+<td width="33%" valign="top"><a href="https://vergone.com"><img src="img/vergone.webp" alt="VergOne home page" width="100%"></a><br><b><a href="https://vergone.com">VergOne</a></b><br>Domain names and what a business puts on them: a page, mail records and a free health check. A .com is $11.80 the first year and $11.16 each year after.</td>
+<td width="33%" valign="top"><a href="https://vergsuite.com"><img src="img/vergsuite.webp" alt="VergSuite home page" width="100%"></a><br><b><a href="https://vergsuite.com">VergSuite</a></b><br>Eleven work apps that know the same clients: tasks, chat, docs, forms, signatures, invoices and more. $34.99 a month for a team of up to 5.</td>
+<td width="33%" valign="top"><a href="https://proovlo.com"><img src="img/proovlo.webp" alt="Proovlo home page" width="100%"></a><br><b><a href="https://proovlo.com">Proovlo</a></b><br>Collect a product review once and show it in every store you own: WooCommerce, Shopify and custom websites. From $19 a month.</td>
+</tr></table>
+
+Four for the rest of the day.
+
+<table><tr>
+<td width="25%" valign="top"><a href="https://onelifevibe.com"><img src="img/onelifevibe.webp" alt="OneLifeVibe home page" width="100%"></a><br><b><a href="https://onelifevibe.com">OneLifeVibe</a></b><br>One account for a family of sites, with something new every day. <a href="https://github.com/markdeleapking/onelifevibe-platform">Case study</a></td>
+<td width="25%" valign="top"><a href="https://nearandwide.com"><img src="img/nearandwide.webp" alt="Near and Wide home page" width="100%"></a><br><b><a href="https://nearandwide.com">Near and Wide</a></b><br>World news from official data, in five languages, with a source under every figure.</td>
+<td width="25%" valign="top"><a href="https://breviax.com"><img src="img/breviax.webp" alt="Breviax home page" width="100%"></a><br><b><a href="https://breviax.com">Breviax</a></b><br>Documentary films, each with its sources and a full transcript.</td>
+<td width="25%" valign="top"><a href="https://soclasica.com"><img src="img/soclasica.webp" alt="Soclasica home page" width="100%"></a><br><b><a href="https://soclasica.com">Soclasica</a></b><br>Women’s fashion, shoes, bags, jewelry and beauty, with tracked delivery.</td>
+</tr></table>
+
 ### CloudVerg Console
 
 [CloudVerg Console](https://cloudverg.com/products/console/) is one console for running servers, people, AI agents and client work. It runs a real, live setup across several regions. Take one product, a package for the job, or everything.
@@ -15,7 +34,7 @@ I still build. Everything below is live, in production, and designed, shipped an
 | [Verg Servers](https://cloudverg.com/products/verg-servers/) | A team that runs its own servers | VergMesh, VergMind, VergDomains, VergKeep, VergShip | $39 |
 | [Verg People](https://cloudverg.com/products/verg-people/) | A company that hires and faces an audit | VergCrew, VergSafe, VergProof | $39 |
 | [Verg Agents](https://cloudverg.com/products/verg-agents/) | A team that lets AI agents work | VergGate, VergSafe, VergAI | $39 |
-| [Verg Work](https://cloudverg.com/productivity/) | An agency or a service firm | Eleven apps for client work | $39 |
+| [Verg Work](https://cloudverg.com/productivity/) | An agency or a service firm | Eleven apps for client work | $34.99 |
 
 | Product | What it does |
 |---|---|
@@ -31,12 +50,13 @@ I still build. Everything below is live, in production, and designed, shipped an
 | [VergAI](https://cloudverg.com/products/vergai/) | Explains incidents and fixes what a tested playbook can fix. |
 | [Verg Work](https://cloudverg.com/productivity/) | Eleven apps for client work, one price: forms, deals, contracts, tasks, time, invoices, files, tables, whiteboards, chat and a wiki. |
 
-**Pricing.** Three prices, in US dollars a month for the whole workspace. A year costs ten months. The private network comes with anything you buy.
+**Pricing.** Four prices, in US dollars a month for the whole workspace. A year costs ten months. The private network comes with anything you buy.
 
 | Per month | Starter | Team | Business |
 |---|---|---|---|
 | Any one product | $19 | $59 | $179 |
 | Any package | $39 | $129 | $379 |
+| Verg Work, all eleven apps | $34.99 | $98.99 | $198.99 |
 | Everything, VergAI included | $99 | $349 | $999 |
 
 [All prices](https://cloudverg.com/pricing/console/) · [For AI agents](https://cloudverg.com/agents.md) · [stack.json](https://cloudverg.com/stack.json)
@@ -61,7 +81,7 @@ Case study: [verg-console-case-study](https://github.com/markdeleapking/verg-con
 
 ### Platforms and AI
 
-- [OneLifeVibe](https://onelifevibe.com): one account across a network of independent websites, with single sign-on, an MCP gateway for AI assistants and signed events between apps. [Case study](https://github.com/markdeleapking/onelifevibe-platform)
+- [OneLifeVibe](https://onelifevibe.com/network/), the platform behind the network: one account across a network of independent websites, with single sign-on, an MCP gateway for AI assistants and signed events between apps. [Case study](https://github.com/markdeleapking/onelifevibe-platform)
 - [DoneVibes](https://personalagent.onelifevibe.com): an AI agent with its own computer. Each task runs in a fresh sandboxed browser that a person can watch and take over. [Case study](https://github.com/markdeleapking/personalagent-case-study)
 - [Aisenatus](https://aisenatus.com): a public chamber where simulated senators debate real measures, cite live sources and vote on the record. [Case study](https://github.com/markdeleapking/ai-senatus-case-study)
 
@@ -75,10 +95,8 @@ Case study: [verg-console-case-study](https://github.com/markdeleapking/verg-con
 [StoryChoose](https://storychoose.com) ·
 [Introworth](https://introworth.com) ·
 [AstroDIOS](https://astrodios.com) ·
-[Soclasica](https://soclasica.com) ·
 [SupportOLD](https://supportold.com) ·
 [BuzzANY](https://buzzany.com) ·
-[Breviax](https://breviax.com) ·
 [HopSMS](https://hopsms.com) ·
 [6on7](https://6on7.com) ·
 [America Glitters](https://americaglitters.com)
