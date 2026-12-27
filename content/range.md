@@ -59,6 +59,8 @@ One card per product. A part is named as a part of its product (VergShield is pa
 - Near and Wide, https://nearandwide.com, A daily world news edition in five languages, made from official data, that takes five minutes and then ends. (fresh screenshot)
 - Breviax, https://breviax.com, Long documentaries on money, technology and science, each with its sources and a full transcript. (fresh screenshot)
 - Soclasica, https://soclasica.com, Women's fashion, shoes, bags, jewellery and beauty with tracked delivery. (fresh screenshot)
+- OneLifeVibe Kids, https://kids.onelifevibe.com, Kids learn AI, code, science, math and business, then build their own apps with 23 tools. (fresh screenshot)
+- OneLifeVibe Apps, https://apps.onelifevibe.com, A real store for games, apps and code made by kids; the family gets 70% of what is left after the payment fee. (fresh screenshot)
 - DoneVibes, https://personalagent.onelifevibe.com, An AI agent with its own sandboxed browser. (github-showcase/personalagent-case-study/screenshots)
 - HelpBLESS, https://helpbless.com, Mutual aid for anyone, anywhere. (github-showcase/helpbless-case-study/screenshots)
 - WUUUH, https://wuuuh.com, Tools and community for people who lost their income. (fresh screenshot, prices hidden)
