@@ -178,7 +178,8 @@ ${showFootPartners ? partners('footer') : ''}
 ${page.script ? `<script src="${asset(page.script)}" defer></script>
 ` : ''}${useOlv ? `<script src="${asset('ads.js')}" defer></script>
 ` : ''}${adsOn ? `<script src="${asset('adsense.js')}" defer></script>
-` : ''}</body>
+` : ''}<details class="cvf"><summary aria-label="All our sites"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 1h4v4H1zM7 1h4v4H7zM13 1h4v4h-4zM1 7h4v4H1zM7 7h4v4H7zM13 7h4v4h-4zM1 13h4v4H1zM7 13h4v4H7zM13 13h4v4h-4z"/></svg><span>All sites</span></summary><div><b>For business</b><a href="https://cloudverg.com/">CloudVerg</a><a href="https://vergone.com/">VergOne</a><a href="https://vergsuite.com/">VergSuite</a><b>For you</b><a href="https://onelifevibe.com/">OneLifeVibe</a><a href="https://nearandwide.com/">Near and Wide</a><a href="https://soclasica.com/">Soclasica</a><a class="cvf-all" href="https://cloudverg.com/sites/">See all sites</a></div></details>
+</body>
 </html>
 `;
 }

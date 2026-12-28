@@ -809,3 +809,23 @@ picture{display:block}
 .is-home .results a{height:100%}
 }
 .is-home #contact .num{color:#fff;background:none;-webkit-text-fill-color:#fff}
+
+/* The All sites button: a few sites of the family, and the page with all of them (cloudverg.com/sites/). Plain HTML, no script. */
+.cvf{position:fixed;left:14px;bottom:14px;z-index:30;font-size:15px;font-weight:500;line-height:1.3;text-align:left}
+.cvf summary{display:flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;margin:0;padding:0 14px;border:0;border-radius:22px;background:#111827;color:#fff;cursor:pointer;list-style:none;font-size:15px;font-weight:600;box-shadow:0 4px 16px rgba(17,24,39,.28)}
+.cvf summary::-webkit-details-marker{display:none}
+.cvf summary::before,.cvf summary::after{content:none}
+.cvf summary:focus-visible,.cvf a:focus-visible{outline:3px solid #7cb0ff;outline-offset:2px}
+.cvf svg{display:block;width:18px;height:18px;flex:none;fill:#fff;stroke:none}
+.cvf>div{position:absolute;left:0;bottom:54px;width:min(300px,calc(100vw - 28px));max-height:calc(100vh - 160px);overflow:auto;box-sizing:border-box;padding:10px;border:1px solid #e1e5ea;border-radius:14px;background:#fff;box-shadow:0 14px 40px rgba(17,24,39,.24)}
+.cvf>div b{display:block;padding:8px 10px 4px;font-size:13px;color:#5f6b7a}
+.cvf>div a{display:flex;align-items:center;min-height:40px;padding:0 10px;border-radius:8px;color:#111827;text-decoration:none}
+.cvf>div a:hover{background:#f4f6f9;color:#111827}
+.cvf>div a.cvf-all{justify-content:center;margin-top:8px;min-height:44px;background:#0b5fce;color:#fff;font-weight:600}
+.cvf>div a.cvf-all:hover{background:#0a4ea9;color:#fff}
+@media (max-width:700px){.cvf{bottom:14px}.cvf summary{padding:0 13px}.cvf summary span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media print{.cvf{display:none}}
+/* This site's own details look stays off the button. */
+details.cvf,details.cvf:hover{border:0;background:none;margin:0;border-radius:0}
+details.cvf[open]>summary{border:0;border-radius:22px}
+details.cvf[open]>summary::after{content:none}
