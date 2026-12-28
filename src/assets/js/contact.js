@@ -82,6 +82,18 @@
       if (to === '/contact/sent/' || to === '/contact/error/') location.assign(to); else unsent();
     }).catch(function () { clearTimeout(timer); unsent(); });
   }
+  // Cloudflare's check cannot run (an ad blocker, a VPN, an odd browser). Without it the server refuses the note, so the
+  // page says what to do instead of sending. Error 200100 means the device clock is wrong.
+  var trouble = '';
+  function fail(code) {
+    code = String(code);
+    trouble = code === '200100' ? 'The security check needs the right date and time on your device. Set both to automatic in its settings, then reload this page. Your text is kept.'
+      : code === 'blocked' ? 'The security check could not load, so your message was not sent. Switch off any ad blocker or VPN for this page, then press the button again. Your text is still here.'
+      : 'The security check has trouble in this browser and keeps trying by itself. If it does not finish, switch off any ad blocker or VPN, or use another browser. Your text is still here.';
+    if (held) say(trouble);
+    if (code === 'blocked' && held) { clearTimeout(held); held = null; }
+    return true;
+  }
   function release() { var h = held; held = null; if (h) { clearTimeout(h); send(); } }
   function start() {
     if (state !== 'idle' || !slot) return;
@@ -94,10 +106,11 @@
       s.onload = function () {
         widget = window.turnstile.render(slot, {
           sitekey: c.siteKey, action: 'contact', appearance: 'interaction-only', size: 'flexible',
-          callback: function () { state = 'ready'; release(); }
+          callback: function () { state = 'ready'; if (trouble) { trouble = ''; say(''); } release(); },
+          'error-callback': fail
         });
       };
-      s.onerror = function () { state = 'off'; release(); };
+      s.onerror = function () { s.remove(); state = 'idle'; fail('blocked'); };
       document.head.appendChild(s);
     }).catch(function () { state = 'off'; release(); });
   }
@@ -108,7 +121,8 @@
     e.preventDefault();
     if (state === 'off' || token()) { send(); return; }
     // No token yet: hold the send, let the check finish, then send it for real.
+    if (!held) held = setTimeout(function () { if (trouble) { held = null; return; } state = 'off'; release(); }, 20000);
+    if (trouble && state !== 'idle') say(trouble);
     start();
-    if (!held) held = setTimeout(function () { state = 'off'; release(); }, 20000);
   });
 })();
