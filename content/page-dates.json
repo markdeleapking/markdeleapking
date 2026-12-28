@@ -1,15 +1,15 @@
 {
  "/": {
-  "hash": "5103ad2977f8a058",
-  "modified": "2026-12-27"
+  "hash": "d60d80e42c4872a9",
+  "modified": "2026-12-28"
  },
  "/work/": {
-  "hash": "85a3926a1e108594",
-  "modified": "2026-12-26"
+  "hash": "f902bdf786e2841f",
+  "modified": "2026-12-28"
  },
  "/range/": {
-  "hash": "297bbb8cd80f1326",
-  "modified": "2026-12-24"
+  "hash": "6247e29886400004",
+  "modified": "2026-12-28"
  },
  "/work/ai-native-engineering/": {
   "hash": "9357a10b4e8ac48c",
@@ -24,20 +24,20 @@
   "modified": "2026-12-27"
  },
  "/work/onelifevibe-platform/": {
-  "hash": "d3493e7999df179f",
-  "modified": "2026-12-24"
+  "hash": "5be77167878de667",
+  "modified": "2026-12-28"
  },
  "/work/personalagent/": {
-  "hash": "f061435971ea80a4",
-  "modified": "2026-12-24"
+  "hash": "1ac2a666ba683847",
+  "modified": "2026-12-28"
  },
  "/work/erpsav/": {
   "hash": "8119eb0790ebf649",
   "modified": "2026-12-24"
  },
  "/work/ai-senatus/": {
-  "hash": "659173bf91158f85",
-  "modified": "2026-12-24"
+  "hash": "a5ef6e62f9b6b4f0",
+  "modified": "2026-12-28"
  },
  "/work/helpbless/": {
   "hash": "86075afa985051b6",
@@ -48,20 +48,20 @@
   "modified": "2026-12-25"
  },
  "/resume/": {
-  "hash": "1fb40bd091edc2e2",
-  "modified": "2026-12-26"
+  "hash": "5e5303a541fcc6d9",
+  "modified": "2026-12-28"
  },
  "/about/": {
-  "hash": "680e940e95991abb",
-  "modified": "2026-12-26"
+  "hash": "e232993fad9d22fe",
+  "modified": "2026-12-28"
  },
  "/contact/": {
   "hash": "fe3ec9a7bf5cee14",
   "modified": "2026-12-26"
  },
  "/experience/": {
-  "hash": "11128519b06d2842",
-  "modified": "2026-12-26"
+  "hash": "2a00065addc43424",
+  "modified": "2026-12-28"
  },
  "/leadership/": {
   "hash": "ddaaf576d5807540",
@@ -72,8 +72,8 @@
   "modified": "2026-12-26"
  },
  "/writing/leading-ai-agents/": {
-  "hash": "2dd9b5952496be83",
-  "modified": "2026-12-26"
+  "hash": "1b656262d0a888ef",
+  "modified": "2026-12-28"
  },
  "/writing/first-90-days/": {
   "hash": "26567a59fe77ab5d",
@@ -88,8 +88,8 @@
   "modified": "2026-12-26"
  },
  "/writing/ai-spend-ceiling/": {
-  "hash": "d47d68634c6bee69",
-  "modified": "2026-12-26"
+  "hash": "a7bd30360f1ead45",
+  "modified": "2026-12-28"
  },
  "/writing/small-releases/": {
   "hash": "6323e5ca52ef4732",
@@ -112,8 +112,8 @@
   "modified": "2026-12-26"
  },
  "/now/": {
-  "hash": "b571b7f1cbf212d9",
-  "modified": "2026-12-24"
+  "hash": "8f886b21fcdac79f",
+  "modified": "2026-12-28"
  },
  "/book/": {
   "hash": "75b69f5fd880eacd",
@@ -132,8 +132,8 @@
   "modified": "2026-12-26"
  },
  "/topics/ai/": {
-  "hash": "912fc186a769094f",
-  "modified": "2026-12-26"
+  "hash": "f8a38883a030602b",
+  "modified": "2026-12-28"
  },
  "/topics/security/": {
   "hash": "5a61d7267e432106",
@@ -192,8 +192,8 @@
   "modified": "2026-12-24"
  },
  "/faq/": {
-  "hash": "516c877f37a1c2b0",
-  "modified": "2026-12-26"
+  "hash": "6980915eba8158e0",
+  "modified": "2026-12-28"
  },
  "/privacy/": {
   "hash": "d18fafea53259ab6",
