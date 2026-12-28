@@ -190,7 +190,7 @@ export const STUDIES = [
     kicker: 'It browses, fills in forms, researches, writes and handles email in a sandbox you can watch and take over.',
     desc: 'An AI agent that works in its own sandboxed browser, with live view, handover to a person, tenant isolation enforced by tests and exact metering.',
     tag: 'AI product',
-    live: ['personalagent.onelifevibe.com', 'https://personalagent.onelifevibe.com'],
+    live: ['dumbo.onelifevibe.com', 'https://dumbo.onelifevibe.com'],
     img: 'personalagent',
     imgAlt: 'DUMBO home page',
     mobileAlt: 'DUMBO on a phone',
