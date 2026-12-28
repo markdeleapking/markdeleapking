@@ -18,6 +18,7 @@ import { teardownPage } from './teardown.mjs';
 import { boardWorkshopPage } from './board-workshop.mjs';
 import { hirePage, forBossPage } from './forward.mjs';
 import { programReviewPage, sampleReportPage, financeReviewPage } from './program-review.mjs';
+import { servicesPage, SERVICES } from './services.mjs';
 import { intlGuidePages } from './guides-intl.mjs';
 import { essaysForCase, casesForEssay, applySeo, closingHeading } from './links.mjs';
 import { PROOF } from './content/proof.mjs';
@@ -93,6 +94,11 @@ export function firstReads() {
 }
 const readsBand = () => `<section class="wrap reads" aria-labelledby="reads-h"><h2 id="reads-h">From my writing and work</h2><ul>${firstReads().map((r) => `<li><a href="${r.path}" data-cv-click="home_read" data-cv-place="${r.place}"><span class="tag">${r.label}</span><strong>${esc(r.title)}</strong><span class="rd-line">${esc(r.line)}</span><time datetime="${r.date}">${longDate(r.date)}</time></a></li>`).join('')}</ul><p class="more-link"><a href="/writing/">All writing</a><span class="sep" aria-hidden="true">/</span><a href="/feed.xml">Writing feed</a></p></section>`;
 
+const OFFER_ICONS = ['clock', 'shield', 'compass', 'users'];
+const offersBand = () => {
+  const cards = SERVICES.map(([id, name, , , , get, how, href], i) => `<li class="card"><a href="${href}">${icon(OFFER_ICONS[i % 4])}<h3>${esc(name)}</h3><p>${esc(how)} ${esc(get.split('. ')[0])}.</p><span class="more">Read more<span class="sr"> about ${esc(name)}</span></span></a></li>`).join('');
+  return `<section class="wrap offband" id="services" aria-labelledby="services-h"><header class="sec-h"><h2 id="services-h">Ways to start, and what each costs</h2></header><p class="sec-lead">Four fixed-price offers. Each starts with a message or a 15-minute call. Prices are on <a href="/services/">the services page</a> and on each offer.</p><ul class="cards cards-3 ways">${cards}</ul><p class="more-link"><a href="/services/">All services and prices</a></p></section>`;
+};
 export function home() {
   const timeline = ROLES.map((r) => `<li><p class="when">${esc(r.dates)}</p><div class="tl-b"><h3>${esc(r.role)}</h3><p class="org">${esc(r.org)}</p><p>${esc(r.summary)}</p><p class="tl-more"><a href="/experience/#${esc(r.id)}">Read about this role<span class="sr"> at ${esc(r.org)}</span></a></p></div></li>`).join('');
   const yrs = (d) => { const y = d.match(/\d{4}/g) || []; return /present/i.test(d) ? `${y[0]} to present` : y.length > 1 && y[0] !== y.at(-1) ? `${y[0]} to ${y.at(-1)}` : d; };
@@ -132,6 +138,7 @@ ${readsBand()}
 </div>
 ${stage()}
 </section>
+${offersBand()}
 ${olvHome().ad}
 <section class="wrap glance" aria-labelledby="glance-h"><h2 id="glance-h" class="mono-l">Career at a glance</h2><ul>${glance}</ul><p class="more-link"><a href="/experience/">Full experience</a></p></section>
 ${olvHome().partners}
@@ -428,4 +435,4 @@ export function notFound() {
   };
 }
 
-export const allPages = () => [home(), experience(), leadership(), writingIndex(), ...essayPages(), guidesIndex(), ...guidePages(), ...intlGuidePages(), ...topicPages(), faqPage(), rolesPage(), advisory(), teardownPage(), boardWorkshopPage(), programReviewPage(), financeReviewPage(), sampleReportPage(), forBossPage(), hirePage(), now(), briefPage(), interviewPage(), referencePage(), speakingPage(), readinessPage(), workIndex(), rangePage(), proofPage(), ...casePages(), bookPage(), resume(), about(), contact(), privacy(), contactSent(), contactError(), notFound()].map(applySeo);
+export const allPages = () => [home(), experience(), leadership(), writingIndex(), ...essayPages(), guidesIndex(), ...guidePages(), ...intlGuidePages(), ...topicPages(), faqPage(), rolesPage(), advisory(), teardownPage(), boardWorkshopPage(), programReviewPage(), financeReviewPage(), servicesPage(), sampleReportPage(), forBossPage(), hirePage(), now(), briefPage(), interviewPage(), referencePage(), speakingPage(), readinessPage(), workIndex(), rangePage(), proofPage(), ...casePages(), bookPage(), resume(), about(), contact(), privacy(), contactSent(), contactError(), notFound()].map(applySeo);

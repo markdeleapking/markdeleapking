@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "72e2c39b541ba786",
+  "hash": "b9b73cb0dbdfcfff",
   "modified": "2026-12-28"
  },
  "/work/": {
@@ -322,5 +322,9 @@
  "/hire/": {
   "hash": "d8ae6f6ec513e990",
   "modified": "2026-12-26"
+ },
+ "/services/": {
+  "hash": "131730334ae026bf",
+  "modified": "2026-12-28"
  }
 }
