@@ -226,7 +226,7 @@ ${timeline}
 }
 
 // ---------- Work ----------
-const WORK_GROUPS = [['Large programs', ['ge-digital-cloud-migration', 'agennix-audited-systems', 'google-privacy-engineering-productivity']], ['CloudVerg and business software', ['verg-console', 'erpsav']], ['How I run it', ['ai-native-engineering', 'running-the-fleet', ...APPROVED.filter((a) => a.kind === 'case').map((a) => a.slug)]], ['Community platforms', ['onelifevibe-platform', 'personalagent', 'ai-senatus', 'helpbless', 'suddengone']]];
+const WORK_GROUPS = [['Large programs', ['ge-digital-cloud-migration', 'agennix-audited-systems', 'google-privacy-engineering-productivity']], ['CloudVerg and business software', ['verg-console', 'erpsav']], ['How I run it', ['ai-native-engineering', 'running-the-fleet', ...APPROVED.filter((a) => a.kind === 'case').map((a) => a.slug)]], ['Community platforms', ['onelifevibe-platform', 'dumbo', 'ai-senatus', 'helpbless', 'suddengone']]];
 export function workIndex() {
   const body = `<div class="wrap page-head hero-band"><p class="eyebrow">Case studies</p><h1>Work</h1><span class="rule" aria-hidden="true"></span><p class="lede">Case studies of large programs I led, the products I designed and built, and the way I run them. Each one covers the problem, what I did and what it shows about how I lead.</p></div>
 <div class="wrap block">${WORK_GROUPS.map(([h, slugs]) => `<h2 class="grp">${h}</h2><ul class="cards cards-wide">${slugs.map((x) => card(study(x))).join('')}</ul>`).join('')}</div>`;

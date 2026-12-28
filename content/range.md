@@ -61,7 +61,7 @@ One card per product. A part is named as a part of its product (VergShield is pa
 - Soclasica, https://soclasica.com, Women's fashion, shoes, bags, jewellery and beauty with tracked delivery. (fresh screenshot)
 - OneLifeVibe Kids, https://kids.onelifevibe.com, Kids learn AI, code, science, math and business, then build their own apps with 23 tools. (fresh screenshot)
 - OneLifeVibe Apps, https://apps.onelifevibe.com, A real store for games, apps and code made by kids; the family gets 70% of what is left after the payment fee. (fresh screenshot)
-- DUMBO, https://dumbo.onelifevibe.com, An AI agent with its own sandboxed browser. (github-showcase/personalagent-case-study/screenshots)
+- DUMBO, https://dumbo.onelifevibe.com, An AI agent with its own sandboxed browser. (github-showcase/dumbo-case-study/screenshots)
 - HelpBLESS, https://helpbless.com, Mutual aid for anyone, anywhere. (github-showcase/helpbless-case-study/screenshots)
 - WUUUH, https://wuuuh.com, Tools and community for people who lost their income. (fresh screenshot, prices hidden)
 - SupportMeet, https://supportmeet.com, Support for whatever you are going through. (designed tile)

@@ -185,13 +185,13 @@ export const STUDIES = [
     stack: 'Cloudflare Workers, D1 and KV · Keycloak (OIDC, dynamic client registration with a trusted host list) · Model Context Protocol · OAuth 2.0 token exchange (RFC 8693) · TypeScript, JavaScript and PHP · Node test runner and Playwright',
   },
   {
-    slug: 'personalagent',
+    slug: 'dumbo',
     title: 'DUMBO: an AI agent with its own computer',
     kicker: 'It browses, fills in forms, researches, writes and handles email in a sandbox you can watch and take over.',
     desc: 'An AI agent that works in its own sandboxed browser, with live view, handover to a person, tenant isolation enforced by tests and exact metering.',
     tag: 'AI product',
     live: ['dumbo.onelifevibe.com', 'https://dumbo.onelifevibe.com'],
-    img: 'personalagent',
+    img: 'dumbo',
     imgAlt: 'DUMBO home page',
     mobileAlt: 'DUMBO on a phone',
     problem: [
@@ -587,8 +587,8 @@ export const STUDIES = [
 ];
 
 // Display order on the work index and in llms.txt.
-export const ORDER = ['ge-digital-cloud-migration', 'agennix-audited-systems', 'google-privacy-engineering-productivity', 'verg-console', 'erpsav', 'ai-native-engineering', 'running-the-fleet', 'onelifevibe-platform', 'personalagent', 'ai-senatus', 'helpbless', 'suddengone'];
-export const FEATURED = ['ai-native-engineering', 'running-the-fleet', 'onelifevibe-platform', 'verg-console', 'personalagent', 'erpsav'];
+export const ORDER = ['ge-digital-cloud-migration', 'agennix-audited-systems', 'google-privacy-engineering-productivity', 'verg-console', 'erpsav', 'ai-native-engineering', 'running-the-fleet', 'onelifevibe-platform', 'dumbo', 'ai-senatus', 'helpbless', 'suddengone'];
+export const FEATURED = ['ai-native-engineering', 'running-the-fleet', 'onelifevibe-platform', 'verg-console', 'dumbo', 'erpsav'];
 
 // Approved case studies from content/approved-writing/ join the hand-written ones.
 for (const a of APPROVED) if (a.kind === 'case') {
