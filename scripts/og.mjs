@@ -29,7 +29,7 @@ const jobs = [
   ['range', card('Range', 'Every discipline, with proof', 'Executive leadership, product, programs, IT, security, AI, SRE, budgets and capital, and more. Mark DeLeap King.', 92)],
   ['resume', card('Resume', 'Mark DeLeap King', 'Executive across business, product, technology, programs, security and AI. Previously Google and GE Digital.')],
   ['about', card('About', 'Mark DeLeap King', 'More than 30 years leading technology. Executive and advisor, previously Google and GE Digital.')],
-  ['work', card('Case studies', 'Products I designed, built and run', 'The Verg platform, ERPSav, Coprsetr, OneLifeVibe, DUMBO and how I run engineering with AI agents.', 84)],
+  ['work', card('Case studies', 'Products I designed, built and run', 'The Verg platform, ERPSav, Coprsetr, OneLifeVibe, GENIE and how I run engineering with AI agents.', 84)],
   ['contact', card('Contact', 'Send me a message', 'Executive roles, advisory work, board conversations or an introduction. Mark DeLeap King, executive and advisor.', 96)],
   ['experience', card('Experience', 'Every role, in depth', 'The context, the mandate, what I did and what it taught me. Mark DeLeap King, executive and advisor, previously Google and GE Digital.', 96)],
   ['leadership', card('Operating manual', 'How I lead', 'The principles I hold to in every product and team. Mark DeLeap King, executive and advisor.', 120)],

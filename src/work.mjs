@@ -154,7 +154,7 @@ export const STUDIES = [
     built: [
       ['Single sign-on for every site.', 'One OpenID Connect identity provider (Keycloak) with a shared "Sign in with OneLifeVibe" module that every site embeds. Sites keep their own users table and link it to the shared identity.'],
       ['An MCP gateway for AI assistants.', 'A single Model Context Protocol endpoint exposes tools from every site. Assistants connect with OAuth, and before calling a site the gateway swaps their token for a site-scoped one using the standard OAuth token exchange.'],
-      ['OneLifeVibe Connect.', 'A connector for each site, installable in DUMBO and other apps, with two-way events. Sites publish events such as "a gift was received", and subscribers get signed deliveries with retries.'],
+      ['OneLifeVibe Connect.', 'A connector for each site, installable in GENIE and other apps, with two-way events. Sites publish events such as "a gift was received", and subscribers get signed deliveries with retries.'],
       ['Discovery for agents.', 'llms.txt, an MCP server card, Agent Skills discovery files and read-only WebMCP tools on the hub pages, so assistants can find what is available without scraping.'],
       ['MCP Apps.', 'Tools can return an interactive panel that renders inside the assistant. It\'s built as one self-contained view with no network access of its own.'],
       ['Connected apps page.', 'People can see every app that has access to their account and revoke any of them. The gateway enforces the revoke.'],
@@ -167,7 +167,7 @@ export const STUDIES = [
         { boxes: ['Gateway on Cloudflare Workers'], via: 'site-scoped token' , accent: 0 },
         { boxes: ['Site A', 'Site B', 'Site C'], via: 'signed events' },
         { boxes: ['Connect event fabric'], via: 'signed deliveries' },
-        { boxes: ['DUMBO and other apps'] },
+        { boxes: ['GENIE and other apps'] },
       ],
     },
     archNote: 'People sign in to each site through the identity provider over OpenID Connect. The gateway uses the same provider to exchange the assistant\'s token before it calls a site.',
@@ -185,28 +185,28 @@ export const STUDIES = [
     stack: 'Cloudflare Workers, D1 and KV · Keycloak (OIDC, dynamic client registration with a trusted host list) · Model Context Protocol · OAuth 2.0 token exchange (RFC 8693) · TypeScript, JavaScript and PHP · Node test runner and Playwright',
   },
   {
-    slug: 'dumbo',
-    title: 'DUMBO: an AI agent with its own computer',
+    slug: 'genie',
+    title: 'GENIE: an AI agent with her own computer',
     kicker: 'It browses, fills in forms, researches, writes and handles email in a sandbox you can watch and take over.',
-    desc: 'An AI agent that works in its own sandboxed browser, with live view, handover to a person, tenant isolation enforced by tests and exact metering.',
+    desc: 'An AI agent that works in her own sandboxed browser, with live view, handover to a person, tenant isolation enforced by tests and exact metering.',
     tag: 'AI product',
-    live: ['dumbo.onelifevibe.com', 'https://dumbo.onelifevibe.com'],
-    img: 'dumbo',
-    imgAlt: 'DUMBO home page',
-    mobileAlt: 'DUMBO on a phone',
+    live: ['genie.onelifevibe.com', 'https://genie.onelifevibe.com'],
+    img: 'genie',
+    imgAlt: 'GENIE home page',
+    mobileAlt: 'GENIE on a phone',
     problem: [
       'Chat assistants can tell you how to do something, but they rarely do it. An agent that clicks buttons on the open web needs more than most prototypes show. Customers have to be isolated from each other, a person needs a clear point to take over, and the bill has to match what was used.',
     ],
     built: [
       ['A fresh computer for every task.', 'Each browser task runs in its own short-lived container. Its network can reach the public internet but not the host, other containers or private address ranges.'],
-      ['Live view and handover.', 'People watch the agent work step by step. When a site asks for a sign-in, a texted code, a password or a captcha, the agent stops and hands the screen to the person. If nobody takes over, it saves its place and parks the task.'],
-      ['Runs on its own clock.', 'Scheduled tasks in the person\'s local time, email-triggered tasks, page watches, reminders and a morning brief.'],
+      ['Live view and handover.', 'People watch the agent work step by step. When a site asks for a sign-in, a texted code, a password or a captcha, the agent stops and hands the screen to the person. If nobody takes over, she saves her place and parks the task.'],
+      ['Runs on her own clock.', 'Scheduled tasks in the person\'s local time, email-triggered tasks, page watches, reminders and a morning brief.'],
       ['Works where people already are.', 'Web app, installable PWA, Telegram with action buttons, web push and voice in and out.'],
       ['Connectors.', 'MCP connectors (Streamable HTTP) plus one-click access to every OneLifeVibe site through OneLifeVibe Connect.'],
-      ['Memory and documents.', 'A nightly memory of people and preferences, compaction of long conversations and a library of documents that print to PDF. It reads PDFs, Word files and spreadsheets.'],
+      ['Memory and documents.', 'A nightly memory of people and preferences, compaction of long conversations and a library of documents that print to PDF. She reads PDFs, Word files and spreadsheets.'],
     ],
     diagram: {
-      title: 'DUMBO architecture',
+      title: 'GENIE architecture',
       desc: 'A person uses the web app, PWA, Telegram or voice. The app server runs the agent loop, which calls tools and queues browser tasks. A browser runner starts a sandbox container per task, and the person can watch and take over.',
       layers: [
         { boxes: ['Person: web, PWA, Telegram, voice'], via: '' },
@@ -587,8 +587,8 @@ export const STUDIES = [
 ];
 
 // Display order on the work index and in llms.txt.
-export const ORDER = ['ge-digital-cloud-migration', 'agennix-audited-systems', 'google-privacy-engineering-productivity', 'verg-console', 'erpsav', 'ai-native-engineering', 'running-the-fleet', 'onelifevibe-platform', 'dumbo', 'ai-senatus', 'helpbless', 'suddengone'];
-export const FEATURED = ['ai-native-engineering', 'running-the-fleet', 'onelifevibe-platform', 'verg-console', 'dumbo', 'erpsav'];
+export const ORDER = ['ge-digital-cloud-migration', 'agennix-audited-systems', 'google-privacy-engineering-productivity', 'verg-console', 'erpsav', 'ai-native-engineering', 'running-the-fleet', 'onelifevibe-platform', 'genie', 'ai-senatus', 'helpbless', 'suddengone'];
+export const FEATURED = ['ai-native-engineering', 'running-the-fleet', 'onelifevibe-platform', 'verg-console', 'genie', 'erpsav'];
 
 // Approved case studies from content/approved-writing/ join the hand-written ones.
 for (const a of APPROVED) if (a.kind === 'case') {

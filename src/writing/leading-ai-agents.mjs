@@ -80,7 +80,7 @@ export default {
           `Deleting data without a backup or a way back.`,
         ] },
         { p: `Inside written approvals, agents can carry work all the way to a verified deploy. Outside them, the work waits.` },
-        { p: `The same idea shows up in CloudVerg's product design. DUMBO, an AI agent that works in its own sandboxed browser, stops when a site asks for a sign-in, a texted code or a captcha and hands the screen to the person watching. If nobody takes over, it saves its place and parks the task.` },
+        { p: `The same idea shows up in CloudVerg's product design. GENIE, an AI agent that works in her own sandboxed browser, stops when a site asks for a sign-in, a texted code or a captcha and hands the screen to the person watching. If nobody takes over, she saves her place and parks the task.` },
       ],
     },
     {

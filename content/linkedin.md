@@ -49,7 +49,7 @@ I founded CloudVerg in 2014 and returned to it full time in 2023. There I take p
 • Verg: networking, security, monitoring and compliance evidence in one console
 • ERPSav: cost recovery software for finance teams
 • Coprsetr: a free map through compliance, privacy, security and trust
-• OneLifeVibe and DUMBO: one sign-on across a network of community sites, and an AI agent you can watch work
+• OneLifeVibe and GENIE: one sign-on across a network of community sites, and an AI agent you can watch work
 
 CloudVerg is founder-led, with AI agents as the engineering team: written briefs, review, tests, small releases and a hard spending cap on every model.
 
@@ -77,7 +77,7 @@ About, replace the "Live today" bullets with:
 • Verg-GOD: Claude asks, you approve, the admin work is done, $12 a computer a month
 • ERPSav: cost recovery software for finance teams
 • Coprsetr: a free map through compliance, privacy, security and trust
-• OneLifeVibe and DUMBO: one sign-on across a network of community sites, and an AI agent you can watch work
+• OneLifeVibe and GENIE: one sign-on across a network of community sites, and an AI agent you can watch work
 • Community sites: HelpBLESS, SupportOLD, SupportMeet, SuddenGone, WUUUH, TaskFamily, StoryChoose, BuzzANY, Breviax, HopSMS, 6on7, America Glitters and more at https://cloudverg.com/work/
 
 Featured, in this order: markdeleapking.com, https://cloudverg.com/products/console/, https://cloudverg.com/pricing/console/, https://cloudverg.com/work/

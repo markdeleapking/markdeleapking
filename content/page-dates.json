@@ -1,14 +1,14 @@
 {
  "/": {
-  "hash": "d60d80e42c4872a9",
+  "hash": "72e2c39b541ba786",
   "modified": "2026-12-28"
  },
  "/work/": {
-  "hash": "f902bdf786e2841f",
+  "hash": "b9861640a4168f37",
   "modified": "2026-12-28"
  },
  "/range/": {
-  "hash": "6247e29886400004",
+  "hash": "69b1ad016a1aacfa",
   "modified": "2026-12-28"
  },
  "/work/ai-native-engineering/": {
@@ -24,11 +24,11 @@
   "modified": "2026-12-27"
  },
  "/work/onelifevibe-platform/": {
-  "hash": "5be77167878de667",
+  "hash": "c38ef2efa2d80565",
   "modified": "2026-12-28"
  },
- "/work/dumbo/": {
-  "hash": "3227c91528718c26",
+ "/work/genie/": {
+  "hash": "360eb0672aafc268",
   "modified": "2026-12-28"
  },
  "/work/erpsav/": {
@@ -36,7 +36,7 @@
   "modified": "2026-12-24"
  },
  "/work/ai-senatus/": {
-  "hash": "a5ef6e62f9b6b4f0",
+  "hash": "cc90fa7f3577ef2a",
   "modified": "2026-12-28"
  },
  "/work/helpbless/": {
@@ -48,11 +48,11 @@
   "modified": "2026-12-25"
  },
  "/resume/": {
-  "hash": "5e5303a541fcc6d9",
+  "hash": "54b115305381ff80",
   "modified": "2026-12-28"
  },
  "/about/": {
-  "hash": "e232993fad9d22fe",
+  "hash": "e8330f7c5ae4743c",
   "modified": "2026-12-28"
  },
  "/contact/": {
@@ -60,7 +60,7 @@
   "modified": "2026-12-26"
  },
  "/experience/": {
-  "hash": "2a00065addc43424",
+  "hash": "3b7af65d5279efb4",
   "modified": "2026-12-28"
  },
  "/leadership/": {
@@ -72,7 +72,7 @@
   "modified": "2026-12-26"
  },
  "/writing/leading-ai-agents/": {
-  "hash": "1b656262d0a888ef",
+  "hash": "c7106b6996641bbe",
   "modified": "2026-12-28"
  },
  "/writing/first-90-days/": {
@@ -88,7 +88,7 @@
   "modified": "2026-12-26"
  },
  "/writing/ai-spend-ceiling/": {
-  "hash": "a7bd30360f1ead45",
+  "hash": "12b7d8aa0fa8032c",
   "modified": "2026-12-28"
  },
  "/writing/small-releases/": {
@@ -112,7 +112,7 @@
   "modified": "2026-12-26"
  },
  "/now/": {
-  "hash": "8f886b21fcdac79f",
+  "hash": "75a1cd6ebf75339d",
   "modified": "2026-12-28"
  },
  "/book/": {
@@ -132,7 +132,7 @@
   "modified": "2026-12-26"
  },
  "/topics/ai/": {
-  "hash": "f8a38883a030602b",
+  "hash": "a8df3d2f86a352cf",
   "modified": "2026-12-28"
  },
  "/topics/security/": {
@@ -192,7 +192,7 @@
   "modified": "2026-12-24"
  },
  "/faq/": {
-  "hash": "6980915eba8158e0",
+  "hash": "9ef1ee53209133d2",
   "modified": "2026-12-28"
  },
  "/privacy/": {

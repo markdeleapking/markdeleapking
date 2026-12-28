@@ -17,7 +17,7 @@ export const FAQ = {
     ], [['/experience/', 'Every role in detail'], ['/resume/', 'Resume']]],
     ['What has he built?', [
       'Two companies. Sceptre, a software consultancy that delivered custom enterprise systems and ran profitably for seven years, and CloudVerg, founded in 2014. CloudVerg is founder-led.',
-      'At CloudVerg I run more than a dozen live products, including ERPSav, Coprsetr, OneLifeVibe and DUMBO, with AI agents as the engineering team. Underneath them is Verg, a platform for teams that run their own machines: a private WireGuard mesh, access policy, monitoring and on-call, backups with restore tests and a deploy path with an evidence gate. One AI gateway with a cap per product cut AI spend by more than 70 percent without switching a feature off.',
+      'At CloudVerg I run more than a dozen live products, including ERPSav, Coprsetr, OneLifeVibe and GENIE, with AI agents as the engineering team. Underneath them is Verg, a platform for teams that run their own machines: a private WireGuard mesh, access policy, monitoring and on-call, backups with restore tests and a deploy path with an evidence gate. One AI gateway with a cap per product cut AI spend by more than 70 percent without switching a feature off.',
     ], [['/work/', 'Case studies'], ['/guides/', 'Guides from the work']]],
     ['Does he still work hands-on?', [
       'Yes. I review code and architecture every day and I build with AI agents, which keeps my judgement current on what AI can and cannot do safely. In an executive role I spend my time where it helps the team most, which usually means clarity, standards and decisions.',
