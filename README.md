@@ -82,7 +82,7 @@ Case study: [verg-console-case-study](https://github.com/markdeleapking/verg-con
 ### Platforms and AI
 
 - [OneLifeVibe](https://onelifevibe.com/network/), the platform behind the network: one account across a network of independent websites, with single sign-on, an MCP gateway for AI assistants and signed events between apps. [Case study](https://github.com/markdeleapking/onelifevibe-platform)
-- [DUMBO](https://dumbo.onelifevibe.com): an AI agent with its own computer. Each task runs in a fresh sandboxed browser that a person can watch and take over. [Case study](https://github.com/markdeleapking/dumbo-case-study)
+- [GENIE](https://genie.onelifevibe.com): an AI agent with her own computer. Each task runs in a fresh sandboxed browser that a person can watch and take over. [Case study](https://github.com/markdeleapking/genie-case-study)
 - [OneLifeVibe Kids](https://kids.onelifevibe.com): children learn AI, code, science, math and business, then build their own games, apps and websites with 23 free tools. [OneLifeVibe Apps](https://apps.onelifevibe.com) is the store where people can use and buy what the kids made.
 - [Aisenatus](https://aisenatus.com): a public chamber where simulated senators debate real measures, cite live sources and vote on the record. [Case study](https://github.com/markdeleapking/ai-senatus-case-study)
 
