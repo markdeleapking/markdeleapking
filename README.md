@@ -12,7 +12,7 @@ Three for a business.
 
 <table><tr>
 <td width="33%" valign="top"><a href="https://vergone.com"><img src="img/vergone.webp" alt="VergOne home page" width="100%"></a><br><b><a href="https://vergone.com">VergOne</a></b><br>Hosting from $15 a month, domain names, and what a business puts on them: a page, mail records and a free health check. A .com is $13.49 a year, and a renewal costs the same.</td>
-<td width="33%" valign="top"><a href="https://vergsuite.com"><img src="img/vergsuite.webp" alt="VergSuite home page" width="100%"></a><br><b><a href="https://vergsuite.com">VergSuite</a></b><br>Thirteen work apps that know the same clients: tasks, chat, docs, forms, signatures, invoices and more. $34.99 a month for a team of up to 5.</td>
+<td width="33%" valign="top"><a href="https://vergsuite.com"><img src="img/vergsuite.webp" alt="VergSuite home page" width="100%"></a><br><b><a href="https://vergsuite.com">VergSuite</a></b><br>Fourteen work apps that know the same clients: tasks, chat, video meetings, docs, forms, signatures, invoices and more. $34.99 a month for a team of up to 5.</td>
 <td width="33%" valign="top"><a href="https://proovlo.com"><img src="img/proovlo.webp" alt="Proovlo home page" width="100%"></a><br><b><a href="https://proovlo.com">Proovlo</a></b><br>Collect a product review once and show it in every store you own: WooCommerce, Shopify and custom websites. From $19 a month.</td>
 </tr></table>
 
@@ -34,7 +34,7 @@ Four for the rest of the day.
 | [Verg Servers](https://cloudverg.com/products/verg-servers/) | A team that runs its own servers | VergMesh, VergMind, VergDomains, VergKeep, VergShip | $39 |
 | [Verg People](https://cloudverg.com/products/verg-people/) | A company that hires and faces an audit | VergCrew, VergSafe, VergProof | $39 |
 | [Verg Agents](https://cloudverg.com/products/verg-agents/) | A team that lets AI agents work | VergGate, VergSafe, VergAI | $39 |
-| [Verg Work](https://cloudverg.com/productivity/) | An agency or a service firm | Thirteen apps for client work | $34.99 |
+| [Verg Work](https://cloudverg.com/productivity/) | An agency or a service firm | Fourteen apps for client work, with VergVideo meetings | $34.99 |
 
 | Product | What it does |
 |---|---|
@@ -48,7 +48,8 @@ Four for the rest of the day.
 | [VergProof](https://cloudverg.com/products/vergproof/) | Audit evidence, questionnaires and a trust center. |
 | [VergGate](https://cloudverg.com/products/verggate/) | What AI agents may touch, and what they may spend. |
 | [VergAI](https://cloudverg.com/products/vergai/) | Explains incidents and fixes what a tested playbook can fix. |
-| [Verg Work](https://cloudverg.com/productivity/) | Thirteen apps for client work, one price: forms, deals, contracts, tasks, time, invoices, files, tables, whiteboards, chat, a wiki and one inbox for all mailboxes. |
+| [Verg Work](https://cloudverg.com/productivity/) | Fourteen apps for client work, one price: forms, deals, contracts, tasks, time, invoices, files, tables, whiteboards, chat, video meetings, a wiki and one inbox for all mailboxes. |
+| [VergVideo](https://cloudverg.com/productivity/vergvideo/) | Meetings in the browser: no download, a room on every VergCalendar booking, captions, notes and action items that become tasks. Comes with Verg Work. |
 
 **Pricing.** Four prices, in US dollars a month for the whole workspace. A year costs ten months. The private network comes with anything you buy.
 
@@ -56,7 +57,7 @@ Four for the rest of the day.
 |---|---|---|---|
 | Any one product | $19 | $59 | $179 |
 | Any package | $39 | $129 | $379 |
-| Verg Work, all thirteen apps | $34.99 | $98.99 | $198.99 |
+| Verg Work, all fourteen apps | $34.99 | $98.99 | $198.99 |
 | Everything, VergAI included | $99 | $349 | $999 |
 
 [All prices](https://cloudverg.com/pricing/console/) · [For AI agents](https://cloudverg.com/agents.md) · [stack.json](https://cloudverg.com/stack.json)
@@ -69,7 +70,8 @@ Four for the rest of the day.
 ### Beside the console
 
 - [Verg-GOD](https://cloudverg.com/products/verg-god/) does admin work on your own computer when Claude or a script asks: commands, sudo, SSH, browsers, files and APIs. Your rules decide what runs, what asks you first and what never runs. From $12 a month.
-- [Verg Calendar](https://cloudverg.com/productivity/verg-calendar/) is a booking page that knows when you are free. It reads times pasted from an email or chat and lets assistants book for you. From $12 a month.
+- [VergCalendar](https://cloudverg.com/productivity/verg-calendar/) is a booking page that knows when you are free. It reads times pasted from an email or chat and lets assistants book for you. From $12 a month.
+- [VergVideo](https://cloudverg.com/productivity/vergvideo/) is a meeting room in the browser. Guests join from a link with no account, every VergCalendar booking opens a room, and notes and action items become tasks. Comes with Verg Work.
 - [VergStandby](https://cloudverg.com/products/vergstandby/) keeps a running copy of your sites on a second server and switches to it by itself when most of its witnesses agree that the first one is down. From $29 a month.
 
 Case study: [verg-console-case-study](https://github.com/markdeleapking/verg-console-case-study)
