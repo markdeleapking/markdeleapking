@@ -308,7 +308,7 @@ export function speakingPage() {
   const body = `${head('Speaking', 'Speaking and briefings', SPEAKING.intro[0], `<p class="intro-p">${esc(SPEAKING.intro[1])}</p><p class="actions">${btn('/contact/?topic=speaking', 'Start a conversation')}${btn('/advisory/', 'Working with me', 'secondary')}</p>`)}
 <section class="wrap block" aria-labelledby="sp-topics-h"><h2 id="sp-topics-h">Topics</h2><ul class="cards cards-3 topics">${topics}</ul></section>
 <section class="wrap block" aria-labelledby="sp-formats-h"><h2 id="sp-formats-h">Formats</h2>${points(SPEAKING.formats)}</section>
-<section class="wrap block" aria-labelledby="sp-ask-h"><h2 id="sp-ask-h">Ask me to speak</h2><p>Tell me about the audience and the date, and I will suggest a topic and a format. The contact form has a Speaking or writing option.</p><p class="actions">${btn('/contact/?topic=speaking', 'Start a conversation')}${btn('/advisory/', 'Working with me', 'secondary')}${btn('/writing/', 'Read the writing', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</section>`;
+<section class="wrap block" aria-labelledby="sp-ask-h"><h2 id="sp-ask-h">Ask me to speak</h2><p>Tell me about the audience and the date, and I will suggest a topic and a format. The contact form has a Speaking or writing option.</p><p class="actions">${btn('/contact/?topic=speaking', 'Start a conversation')}${btn('/press/', 'Press and media kit', 'secondary')}${btn('/advisory/', 'Working with me', 'secondary')}${btn('/writing/', 'Read the writing', 'secondary')}</p>${SITE.email ? `<p>Email: ${mail()}</p>` : ''}</section>`;
   return {
     path: '/speaking/', title: 'Speaking and briefings | Mark DeLeap King', description: desc,
     current: '/advisory/', og: 'og/speaking.png', body,

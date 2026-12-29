@@ -15,7 +15,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/contact-copies.php';
 
-const MDK_TOPICS = ['role' => 'A role', 'contract' => 'A contract or part-time role', 'advisory' => 'A board or advisory role', 'teardown' => 'A Ten Minute Teardown', 'introduction' => 'An introduction', 'speaking' => 'Speaking or writing', 'other' => 'Something else'];
+const MDK_TOPICS = ['role' => 'A role', 'contract' => 'A contract or part-time role', 'advisory' => 'A board or advisory role', 'teardown' => 'A Ten Minute Teardown', 'introduction' => 'An introduction', 'speaking' => 'Speaking or writing', 'press' => 'Press or expert comment', 'other' => 'Something else'];
 const MDK_SENT = '/contact/sent/';
 const MDK_ERROR = '/contact/error/';
 const MDK_ENV_FILE = '/etc/markdeleapking/contact.env';

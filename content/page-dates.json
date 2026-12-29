@@ -52,12 +52,12 @@
   "modified": "2026-12-28"
  },
  "/about/": {
-  "hash": "e8330f7c5ae4743c",
-  "modified": "2026-12-28"
+  "hash": "2873732ecd0e8ca9",
+  "modified": "2026-12-29"
  },
  "/contact/": {
-  "hash": "fe3ec9a7bf5cee14",
-  "modified": "2026-12-26"
+  "hash": "d7609c6baebb7651",
+  "modified": "2026-12-29"
  },
  "/experience/": {
   "hash": "3b7af65d5279efb4",
@@ -124,8 +124,8 @@
   "modified": "2026-12-26"
  },
  "/speaking/": {
-  "hash": "e74fd100c5f49a0f",
-  "modified": "2026-12-26"
+  "hash": "60a7e38a053f98cc",
+  "modified": "2026-12-29"
  },
  "/topics/": {
   "hash": "ee68b02c85309c00",
@@ -326,5 +326,9 @@
  "/services/": {
   "hash": "131730334ae026bf",
   "modified": "2026-12-28"
+ },
+ "/press/": {
+  "hash": "fcdb3002871a1560",
+  "modified": "2026-12-29"
  }
 }

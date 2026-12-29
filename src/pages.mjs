@@ -19,6 +19,7 @@ import { boardWorkshopPage } from './board-workshop.mjs';
 import { hirePage, forBossPage } from './forward.mjs';
 import { programReviewPage, sampleReportPage, financeReviewPage } from './program-review.mjs';
 import { servicesPage, SERVICES } from './services.mjs';
+import { pressPage } from './press.mjs';
 import { intlGuidePages } from './guides-intl.mjs';
 import { essaysForCase, casesForEssay, applySeo, closingHeading } from './links.mjs';
 import { PROOF } from './content/proof.mjs';
@@ -338,7 +339,7 @@ export function about() {
 <figure class="portrait"><img src="${asset('img/mark-480.webp')}" srcset="${asset('img/mark-240.webp')} 240w, ${asset('img/mark-480.webp')} 480w" sizes="(min-width: 48rem) 15rem, 12rem" width="480" height="480" alt="Mark DeLeap King" decoding="async"></figure>
 <div class="about-text">${ABOUT_STORY.map((p) => `<p>${esc(p)}</p>`).join('')}
 <p class="muted">I use my full name, ${esc(SITE.name)}, here and on my book.</p>
-<p class="actions">${btn('/resume/', 'View resume')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/contact/', 'Send a message', 'secondary')}</p></div>
+<p class="actions">${btn('/resume/', 'View resume')}${btn('/press/', 'Press and media kit', 'secondary')}${btn(SITE.linkedin, 'LinkedIn', 'secondary')}${btn('/contact/', 'Send a message', 'secondary')}</p></div>
 </div>
 <section class="wrap block"><h2>What I bring</h2><ul class="bring">${BRING.map(([h, t]) => `<li><strong>${esc(h)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></section>
 <section class="wrap block" aria-labelledby="wt-h"><h2 id="wt-h">Working together</h2><p>I work with companies as an executive, as an advisor and on boards. If you are filling a role, <a href="/roles/">roles I fit</a> lists each kind with the work that matches. What each way of working looks like, and how to start, is on the <a href="/advisory/">working with me</a> page. I also speak with boards and leadership teams; see <a href="/speaking/">speaking and briefings</a>. If you would rather just talk, <a href="/contact/">start a conversation</a>.</p><p class="actions">${btn('/roles/', 'Roles I fit')}${btn('/advisory/', 'Working with me', 'secondary')}${btn('/interview/', 'Questions I am asked', 'secondary')}${btn('/contact/', 'Start a conversation', 'secondary')}</p></section>
@@ -368,7 +369,7 @@ export function contact() {
 ${f('c-name', 'Name <span class="req">(required)</span>', '<input id="c-name" name="name" type="text" required maxlength="120" autocomplete="name" autocapitalize="words" enterkeyhint="next" aria-describedby="c-name-h">', 'Your full name.')}
 ${f('c-email', 'Email <span class="req">(required)</span>', '<input id="c-email" name="email" type="email" required maxlength="200" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-describedby="c-email-h">', 'I use it only to reply.')}
 ${f('c-company', 'Company <span class="opt">(optional)</span>', '<input id="c-company" name="company" type="text" maxlength="160" autocomplete="organization" autocapitalize="words" enterkeyhint="next">')}
-${f('c-topic', 'What is this about?', '<select id="c-topic" name="topic"><option value="role">An executive role</option><option value="contract">A contract or part-time role</option><option value="advisory">A board or advisory role</option><option value="teardown">A Ten Minute Teardown</option><option value="introduction">An introduction</option><option value="speaking">Speaking or writing</option><option value="other">Something else</option></select>')}
+${f('c-topic', 'What is this about?', '<select id="c-topic" name="topic"><option value="role">An executive role</option><option value="contract">A contract or part-time role</option><option value="advisory">A board or advisory role</option><option value="teardown">A Ten Minute Teardown</option><option value="introduction">An introduction</option><option value="speaking">Speaking or writing</option><option value="press">Press or expert comment</option><option value="other">Something else</option></select>')}
 <input type="hidden" name="ref" id="c-ref" value=""><p class="from-note" id="c-ref-note" hidden></p>
 ${f('c-message', 'Message <span class="req">(required)</span>', '<textarea id="c-message" name="message" required rows="7" maxlength="4000" autocapitalize="sentences" aria-describedby="c-message-h" placeholder="The role, who it reports to, and what has to be true in the first year."></textarea>', 'Up to 4000 characters.')}
 <div data-ts></div>
@@ -435,4 +436,4 @@ export function notFound() {
   };
 }
 
-export const allPages = () => [home(), experience(), leadership(), writingIndex(), ...essayPages(), guidesIndex(), ...guidePages(), ...intlGuidePages(), ...topicPages(), faqPage(), rolesPage(), advisory(), teardownPage(), boardWorkshopPage(), programReviewPage(), financeReviewPage(), servicesPage(), sampleReportPage(), forBossPage(), hirePage(), now(), briefPage(), interviewPage(), referencePage(), speakingPage(), readinessPage(), workIndex(), rangePage(), proofPage(), ...casePages(), bookPage(), resume(), about(), contact(), privacy(), contactSent(), contactError(), notFound()].map(applySeo);
+export const allPages = () => [home(), experience(), leadership(), writingIndex(), ...essayPages(), guidesIndex(), ...guidePages(), ...intlGuidePages(), ...topicPages(), faqPage(), rolesPage(), advisory(), teardownPage(), boardWorkshopPage(), programReviewPage(), financeReviewPage(), servicesPage(), pressPage(), sampleReportPage(), forBossPage(), hirePage(), now(), briefPage(), interviewPage(), referencePage(), speakingPage(), readinessPage(), workIndex(), rangePage(), proofPage(), ...casePages(), bookPage(), resume(), about(), contact(), privacy(), contactSent(), contactError(), notFound()].map(applySeo);

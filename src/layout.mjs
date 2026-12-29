@@ -157,6 +157,7 @@ ${showFootPartners ? partners('footer') : ''}
 <li><a href="/resume/">Resume</a></li>
 <li><a href="/brief/">Executive brief</a></li>
 <li><a href="/reference/">Reference sheet</a></li>
+<li><a href="/press/">Press and media kit</a></li>
 <li><a href="/interview/">Questions I am asked</a></li>
 <li><a href="/roles/">Roles I fit</a></li>
 <li><a href="/faq/">FAQ</a></li>
