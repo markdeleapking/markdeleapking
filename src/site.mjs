@@ -11,7 +11,7 @@ export const SITE = {
   githubShort: 'github.com/markdeleapking',
   x: 'https://x.com/markdeleapking',
   medium: 'https://medium.com/@markdeleapking',
-  introworth: 'https://introworth.com/u/markdeleapking',
+  introworth: 'https://introworth.com/',
   theorg: 'https://theorg.com/org/cloudverg/person/mark-king',
   company: 'https://cloudverg.com',
   companyContact: 'https://cloudverg.com/contact/',
