@@ -1,6 +1,34 @@
 ## Mark DeLeap King
 
-Executive and advisor with more than 30 years across business, product, technology, programs, process, security, AI and operations. Previously Google, GE Digital and Senior Vice President, Technology at a publicly listed company. Board and advisory. Most recently building live products hands-on at [CloudVerg](https://cloudverg.com/).
+**Product Technology | Leadership, Business & Operations | Product, Program & Process Management | IT, Software Engineering, AI, Cloud & Security | Formerly Google & GE Digital**
+
+I am a senior product, business and technology leader with experience spanning leadership, product management, program management, process improvement, software engineering, IT and operations.
+
+My previous roles include Senior Vice President, Technology; Senior Director at GE Digital; and Senior Leader at Google.
+
+I am currently open to full-time leadership and management positions, contracting engagements and consulting opportunities across the United States.
+
+**Areas of expertise**
+
+- Business strategy and operations
+- Product strategy and management
+- Program delivery and recovery
+- Business process improvement and operational excellence
+- Engineering leadership and software delivery
+- IT strategy and enterprise systems
+- AI adoption and transformation
+- Cloud infrastructure and architecture
+- Security, reliability and governance
+
+**Current work**
+
+At CloudVerg, I work on enterprise technology and productivity products, bringing together product, software engineering, infrastructure, automation, AI and business operations. My current work keeps me close to the practical challenges of designing, building, operating and improving technology products.
+
+I welcome conversations about leadership, management, technology, product, program and business transformation opportunities, as well as consulting and enterprise technology engagements.
+
+Explore my professional experience, writing and case studies at [markdeleapking.com](https://markdeleapking.com).
+
+I help businesses assess, improve and modernize their technology, products, programs, processes and operations. My focus includes technology strategy, AI adoption, cloud architecture, software delivery, business transformation, program recovery and operational improvement. Available for consulting, advisory and project-based engagements.
 
 I still build. Everything below is live, in production, and designed, shipped and operated by me with AI agents as the engineering team.
 
