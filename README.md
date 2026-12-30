@@ -34,6 +34,69 @@ I still build. Everything below is live, in production, and designed, shipped an
 
 [markdeleapking.com](https://markdeleapking.com) · [For recruiters](https://markdeleapking.com/hire/) · [LinkedIn](https://www.linkedin.com/in/markdeleap/) · [Introworth](https://introworth.com/u/markdeleapking) · [cloudverg.com](https://cloudverg.com/)
 
+### Experience
+
+**Senior Leader** · CloudVerg · Jul 2023 - Present
+
+Building live software products hands-on, with AI agents as the engineering team: product, platform, security, operations and support.
+
+- Built a portfolio of more than a dozen live products, including the Verg console (products for networking, security, monitoring, infrastructure as code and compliance evidence), ERPSav (cost recovery), Coprsetr (compliance and trust), OneLifeVibe (single sign-on and an MCP gateway for AI assistants) and DoneVibes (an AI agent in a sandboxed browser that a person can watch and take over).
+- Run engineering with AI agents: a planning model writes a brief for every task and reviews what cheaper worker models produce. Every change is tested, shipped in small batches and verified in production.
+- Put one AI gateway in front of every model with a limit for each product. AI spend fell by more than 70 percent with no feature switched off.
+- Run the platform and carry the pager: Linux servers on a private WireGuard mesh, PostgreSQL, Redis, Kafka and Cloudflare, uptime monitors, a public status page, guarded deploys with one-command rollback, and backups through a separate offline process.
+- Security and payments: OpenID Connect and OAuth 2.0, passkeys, tenant isolation tests on every deploy, zero-trust admin access, and Stripe with every amount worked out by tested rules.
+
+Writing, case studies and an executive brief: https://markdeleapking.com
+
+**Senior Leader (L7), Engineering Productivity for Privacy, Safety and Security** · Google · Dec 2022 - Jun 2023
+
+Led product engineering productivity for privacy, safety and security teams, whose code handles sensitive user data in products used by billions of people.
+
+- Raised the standard for tooling, build health and release discipline.
+- Owned reliability and incident readiness for critical internal platforms behind privacy and safety work.
+- Built automation that collects compliance evidence across a large and varied production environment with thousands of services.
+- Drove standards for logging, retention and access control on production systems that handle sensitive information.
+- Introduced AI-assisted engineering, including code review and test generation with language models, under strict data governance.
+- Partnered with product and policy leaders on launches with regulatory exposure in several jurisdictions, and mentored senior engineers and managers to build succession depth.
+- By the numbers: change failure rates down 35 percent, repeat incidents down 44 percent, high-severity incidents down 28 percent, critical cloud misconfigurations down 47 percent, repeat vulnerability classes down 36 percent, and adoption of protective features up 27 percent.
+
+**Senior Director, GE Digital** · GE · Jan 2019 - Dec 2022
+
+Led a global product/engineering organization delivering digital platforms for enterprise customers, with delivery centers in North America, Europe and Asia.
+
+- Directed the migration of legacy applications to centrally operated cloud platform services, sequencing cutovers around customer operations and agreed change windows.
+- Built the SRE and platform engineering functions: shared CI/CD, observability and incident management across product teams.
+- Modernized the data platform for data-heavy workloads: streaming ingestion, time-series storage and analytics services.
+- Managed one of the division's larger operating budgets across hosting, cloud and platform operations, and retired overlapping services and tooling.
+- Set delivery governance for customers with strict audit needs: test evidence, traceability and formal change control built into the pipeline.
+- Represented engineering in executive forums on privacy and security posture, risk and investment priorities, and worked closely with product and commercial teams on strategy, roadmap commitments and strategic customer escalations.
+- Developed product managers, engineering managers and principal engineers through planned rotation and succession.
+- By the numbers: repeat incidents of the same class down 45 percent, customer-impacting outages down 38 percent, production defects down 34 percent, lead time for changes down 52 percent, release predictability at 92 percent, overdue critical and high vulnerabilities down 51 percent, and ready-now successors for 85 percent of critical positions.
+
+**Senior Leader** · CloudVerg · Apr 2014 - Dec 2018
+
+Led CloudVerg, a self-funded technology advisory practice, advising enterprise leaders on architecture, delivery and the recovery of troubled programs, until I joined GE Digital in January 2019.
+
+**Senior Vice President** · AGENNIX AG · Jan 2003 - Jan 2014
+
+Headed product, technology and enterprise systems for an international company with offices in Germany and the United States, publicly listed from 2009.
+
+- Member of the senior leadership team: technology strategy, budgets, risk and compliance, answering to the board, the auditors and the regulators.
+- Ran business applications, data platforms, infrastructure and corporate systems in a controlled, audited environment, with quality programs run by business, quality and technology together.
+- Led enterprise applications, infrastructure and data systems for business teams with competing timelines and risk profiles.
+- Made operational readiness a gate: no core system went live without tested recovery, support procedures and monitoring.
+- Built IT governance, architecture review and vendor management from an early stage.
+- By the numbers: 100 percent audit readiness across inspections while data volume grew threefold, release predictability up 36 percent, post-release issues down 24 percent, data retrieval for users 34 percent faster, operating costs down 19 percent, and 92 percent of milestones met on time in a multi-year ERP transformation.
+
+**Founder and Principal** · Sceptre Pvt. Ltd · Jan 1996 - Jan 2003
+
+My first company: a software consultancy delivering custom enterprise systems. I ran it profitably for seven years.
+
+- Hired, trained and developed the engineering team, and set the technical and delivery standards I carried into every later role.
+- Earned repeat business on long engagements, where the next contract depended on how satisfied the client was with the last one.
+- Built the firm's name on rescuing stalled programs and delivering on fixed commitments with tight budgets.
+- By the numbers: more than 40 clients served, repeat business above 85 percent, 98 percent of committed milestones delivered on schedule, post-launch defects down 30 percent, and delivery effort on comparable projects down 30 percent through reuse.
+
 ### Seven products you can use today
 
 Three for a business.
