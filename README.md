@@ -34,6 +34,14 @@ I still build. Everything below is live, in production, and designed, shipped an
 
 [markdeleapking.com](https://markdeleapking.com) · [For recruiters](https://markdeleapking.com/hire/) · [LinkedIn](https://www.linkedin.com/in/markdeleap/) · [Introworth](https://introworth.com/u/markdeleapking) · [cloudverg.com](https://cloudverg.com/)
 
+### 2027 deadlines, and the fixed-price way to meet them
+
+<table><tr>
+<td width="33%" valign="top"><b>Lemon Squeezy stops payments March 31, 2027</b><br>A move takes up to 8 weeks, and sellers are told to start by mid-January. CloudVerg moves products, customers and card subscriptions, and rebuilds license keys, file delivery, webhooks and checkout buttons. A real test purchase and renewal before anything switches.<br><b>From $750</b><br><a href="https://cloudverg.com/lemon-squeezy-migration/">See the Lemon Squeezy migration</a></td>
+<td width="33%" valign="top"><b>Software shutting down in 2027</b><br>Google Custom Search, Windows Server 2016, Microsoft 365 password sending, Firebase Extensions, WorkMail, Zendesk API tokens, Heroku-22 and AWS Lambda runtimes, each with its date and the fixed price to check or fix your account.<br><b>Fixed prices, published</b><br><a href="https://cloudverg.com/software-shutting-down-2027/">See every date and what breaks</a></td>
+<td width="33%" valign="top"><b>Stuck on a cloud, AI or security decision?</b><br>Book 90 minutes with a CloudVerg architect. We read your material first, work through it with you and send a written plan. Book a larger project within 30 days and the $450 comes off its price.<br><b>$450, paid once</b><br><a href="https://cloudverg.com/services/architecture-session/">Book 90 minutes</a></td>
+</tr></table>
+
 ### Experience
 
 **Senior Leader** · CloudVerg · Jul 2023 - Present
