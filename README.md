@@ -37,6 +37,7 @@ Based in the United States. On-site, hybrid or remote.
 
 ### Research and open data
 
+- [State and city websites before the April 2027 accessibility deadline](https://markdeleapking.com/research/government-website-accessibility/) Automated WCAG 2.1 A and AA checks of 151 state and large city home pages, 88 measured, with every result as CSV.
 - [Which AI is better?](https://cloudverg.com/which-ai-is-better/) AI models from OpenAI, Google, Anthropic and DeepSeek argued in one room for 32 hours over which of them should run my products. The paper has the timeline, the key findings, the sources and my decision.
 - [Cloud server prices and real deploy times](https://github.com/markdeleapking/cloud-server-prices) Monthly prices of 67 cloud server plans with source and read date, and how long 400 deploys took. CSV and JSON.
 - [All research](https://markdeleapking.com/research/)
