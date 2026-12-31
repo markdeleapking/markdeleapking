@@ -2,6 +2,8 @@
 
 **Product & Technology Executive | Formerly Google, GE Digital & SVP Technology at a listed company | Software Engineering, Program & Process Management, Business Operations, IT, AI, Cloud & Security**
 
+Also known as [Mark King](https://markdeleapking.com/mark-king/).
+
 I help companies ship software faster, with fewer failures and lower costs.
 
 I have led technology for more than 30 years: as a founder, as Senior Vice President, Technology at a publicly listed company, and at GE Digital and Google. Today I run CloudVerg, where AI agents are the engineering team. I review their work and hold the budget.
@@ -33,11 +35,17 @@ I have led technology for more than 30 years: as a founder, as Senior Vice Presi
 
 Based in the United States. On-site, hybrid or remote.
 
-Message me on [LinkedIn](https://www.linkedin.com/in/markdeleap/), or book 15 minutes at [markdeleapking.com](https://markdeleapking.com). My experience, case studies and writing are there too.
+### Research and open data
+
+- [Which AI is better?](https://cloudverg.com/which-ai-is-better/) AI models from OpenAI, Google, Anthropic and DeepSeek argued in one room for 32 hours over which of them should run my products. The paper has the timeline, the key findings, the sources and my decision.
+- [Cloud server prices and real deploy times](https://github.com/markdeleapking/cloud-server-prices) Monthly prices of 67 cloud server plans with source and read date, and how long 400 deploys took. CSV and JSON.
+- [All research](https://markdeleapking.com/research/)
+
+### Live products
 
 I still build. Everything below is live, in production, and designed, shipped and operated by me with AI agents as the engineering team.
 
-[markdeleapking.com](https://markdeleapking.com) · [For recruiters](https://markdeleapking.com/hire/) · [LinkedIn](https://www.linkedin.com/in/markdeleap/) · [Introworth](https://introworth.com/u/markdeleapking) · [cloudverg.com](https://cloudverg.com/)
+[markdeleapking.com](https://markdeleapking.com) · [Research](https://markdeleapking.com/research/) · [For recruiters](https://markdeleapking.com/hire/) · [LinkedIn](https://www.linkedin.com/in/markdeleap/) · [Introworth](https://introworth.com/) · [cloudverg.com](https://cloudverg.com/)
 
 ### 2027 deadlines, and the fixed-price way to meet them
 
