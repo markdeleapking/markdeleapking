@@ -1,14 +1,19 @@
 ## Mark DeLeap King
 
-**Product Technology | Leadership, Business & Operations | Product, Program & Process Management | IT, Software Engineering, AI, Cloud & Security | Formerly Google & GE Digital**
+**Product & Technology Executive | Formerly Google, GE Digital & SVP Technology at a listed company | Software Engineering, Program & Process Management, Business Operations, IT, AI, Cloud & Security**
 
-I am a senior product, business and technology leader with experience spanning leadership, product management, program management, process improvement, software engineering, IT and operations.
+I help companies ship software faster, with fewer failures and lower costs.
 
-My previous roles include Senior Vice President, Technology; Senior Director at GE Digital; and Senior Leader at Google.
+I have led technology for more than 30 years: as a founder, as Senior Vice President, Technology at a publicly listed company, and at GE Digital and Google. Today I run CloudVerg, where AI agents are the engineering team. I review their work and hold the budget.
 
-I am currently open to full-time leadership and management positions, contracting engagements and consulting opportunities across the United States.
+**Results**
 
-**Areas of expertise**
+- GE Digital: lead time for changes down 52%, customer-impacting outages down 38%, with teams in North America, Europe and Asia
+- Google: change failure rates down 35%, critical cloud misconfigurations down 47%, for the privacy, safety and security teams
+- Agennix: 100% audit readiness while data grew threefold, operating costs down 19%
+- CloudVerg: more than a dozen live products, AI spend down more than 70% with no feature switched off
+
+**What I lead**
 
 - Business strategy and operations
 - Product strategy and management
@@ -20,15 +25,15 @@ I am currently open to full-time leadership and management positions, contractin
 - Cloud infrastructure and architecture
 - Security, reliability and governance
 
-**Current work**
+**I am open to**
 
-At CloudVerg, I work on enterprise technology and productivity products, bringing together product, software engineering, infrastructure, automation, AI and business operations. My current work keeps me close to the practical challenges of designing, building, operating and improving technology products.
+- Full-time roles: CTO, CIO, head of technology, head of AI, or senior leadership in product, engineering, IT, programs or operations
+- Contract, interim or part-time leadership
+- Consulting: technology program reviews, board workshops on AI and security, AI cost reviews
 
-I welcome conversations about leadership, management, technology, product, program and business transformation opportunities, as well as consulting and enterprise technology engagements.
+Based in the United States. On-site, hybrid or remote.
 
-Explore my professional experience, writing and case studies at [markdeleapking.com](https://markdeleapking.com).
-
-I help businesses assess, improve and modernize their technology, products, programs, processes and operations. My focus includes technology strategy, AI adoption, cloud architecture, software delivery, business transformation, program recovery and operational improvement. Available for consulting, advisory and project-based engagements.
+Message me on [LinkedIn](https://www.linkedin.com/in/markdeleap/), or book 15 minutes at [markdeleapking.com](https://markdeleapking.com). My experience, case studies and writing are there too.
 
 I still build. Everything below is live, in production, and designed, shipped and operated by me with AI agents as the engineering team.
 
@@ -48,7 +53,7 @@ I still build. Everything below is live, in production, and designed, shipped an
 
 Building live software products hands-on, with AI agents as the engineering team: product, platform, security, operations and support.
 
-- Built a portfolio of more than a dozen live products, including the Verg console (products for networking, security, monitoring, infrastructure as code and compliance evidence), ERPSav (cost recovery), Coprsetr (compliance and trust), OneLifeVibe (single sign-on and an MCP gateway for AI assistants) and DoneVibes (an AI agent in a sandboxed browser that a person can watch and take over).
+- Built a portfolio of more than a dozen live products, including the CloudVerg platform (private network, monitoring, backups, deploys, limits on AI spend and compliance evidence), VergSuite (work apps with video meetings), VergOne (domain names), Proovlo (product reviews), ERPSav (cost recovery), Coprsetr (compliance and trust) and OneLifeVibe (one account for a family of sites).
 - Run engineering with AI agents: a planning model writes a brief for every task and reviews what cheaper worker models produce. Every change is tested, shipped in small batches and verified in production.
 - Put one AI gateway in front of every model with a limit for each product. AI spend fell by more than 70 percent with no feature switched off.
 - Run the platform and carry the pager: Linux servers on a private WireGuard mesh, PostgreSQL, Redis, Kafka and Cloudflare, uptime monitors, a public status page, guarded deploys with one-command rollback, and backups through a separate offline process.
@@ -85,7 +90,11 @@ Led a global product/engineering organization delivering digital platforms for e
 
 Led CloudVerg, a self-funded technology advisory practice, advising enterprise leaders on architecture, delivery and the recovery of troubled programs, until I joined GE Digital in January 2019.
 
-**Senior Vice President** · AGENNIX AG · Jan 2003 - Jan 2014
+- Architecture advice: reviews of how the systems fit together and where they were likely to break, written for the people who had to make the call.
+- Delivery leadership: clear ownership, a plan that matched reality and reporting that told the truth.
+- Program recovery: an independent assessment of programs that had drifted, then a new plan that both the sponsors and the teams could commit to.
+
+**Senior Vice President, Technology** · AGENNIX AG · Jan 2003 - Jan 2014
 
 Headed product, technology and enterprise systems for an international company with offices in Germany and the United States, publicly listed from 2009.
 
