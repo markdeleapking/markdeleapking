@@ -1,14 +1,21 @@
 ## Mark DeLeap King
 
-**Product Technology | Leadership, Business & Operations | Product, Program & Process Management | IT, Software Engineering, AI, Cloud & Security | Formerly Google & GE Digital**
+**Product & Technology Executive | Formerly Google, GE Digital & SVP Technology at a listed company | Software Engineering, Program & Process Management, Business Operations, IT, AI, Cloud & Security**
 
-I am a senior product, business and technology leader with experience spanning leadership, product management, program management, process improvement, software engineering, IT and operations.
+Also known as [Mark King](https://markdeleapking.com/mark-king/).
 
-My previous roles include Senior Vice President, Technology; Senior Director at GE Digital; and Senior Leader at Google.
+I help companies ship software faster, with fewer failures and lower costs.
 
-I am currently open to full-time leadership and management positions, contracting engagements and consulting opportunities across the United States.
+I have led technology for more than 30 years: as a founder, as Senior Vice President, Technology at a publicly listed company, and at GE Digital and Google. Today I run CloudVerg, where AI agents are the engineering team. I review their work and hold the budget.
 
-**Areas of expertise**
+**Results**
+
+- GE Digital: lead time for changes down 52%, customer-impacting outages down 38%, with teams in North America, Europe and Asia
+- Google: change failure rates down 35%, critical cloud misconfigurations down 47%, for the privacy, safety and security teams
+- Agennix: 100% audit readiness while data grew threefold, operating costs down 19%
+- CloudVerg: more than a dozen live products, AI spend down more than 70% with no feature switched off
+
+**What I lead**
 
 - Business strategy and operations
 - Product strategy and management
@@ -20,19 +27,25 @@ I am currently open to full-time leadership and management positions, contractin
 - Cloud infrastructure and architecture
 - Security, reliability and governance
 
-**Current work**
+**I am open to**
 
-At CloudVerg, I work on enterprise technology and productivity products, bringing together product, software engineering, infrastructure, automation, AI and business operations. My current work keeps me close to the practical challenges of designing, building, operating and improving technology products.
+- Full-time roles: CTO, CIO, head of technology, head of AI, or senior leadership in product, engineering, IT, programs or operations
+- Contract, interim or part-time leadership
+- Consulting: technology program reviews, board workshops on AI and security, AI cost reviews
 
-I welcome conversations about leadership, management, technology, product, program and business transformation opportunities, as well as consulting and enterprise technology engagements.
+Based in the United States. On-site, hybrid or remote.
 
-Explore my professional experience, writing and case studies at [markdeleapking.com](https://markdeleapking.com).
+### Research and open data
 
-I help businesses assess, improve and modernize their technology, products, programs, processes and operations. My focus includes technology strategy, AI adoption, cloud architecture, software delivery, business transformation, program recovery and operational improvement. Available for consulting, advisory and project-based engagements.
+- [Which AI is better?](https://cloudverg.com/which-ai-is-better/) AI models from OpenAI, Google, Anthropic and DeepSeek argued in one room for 32 hours over which of them should run my products. The paper has the timeline, the key findings, the sources and my decision.
+- [Cloud server prices and real deploy times](https://github.com/markdeleapking/cloud-server-prices) Monthly prices of 67 cloud server plans with source and read date, and how long 400 deploys took. CSV and JSON.
+- [All research](https://markdeleapking.com/research/)
+
+### Live products
 
 I still build. Everything below is live, in production, and designed, shipped and operated by me with AI agents as the engineering team.
 
-[markdeleapking.com](https://markdeleapking.com) · [For recruiters](https://markdeleapking.com/hire/) · [LinkedIn](https://www.linkedin.com/in/markdeleap/) · [Introworth](https://introworth.com/u/markdeleapking) · [cloudverg.com](https://cloudverg.com/)
+[markdeleapking.com](https://markdeleapking.com) · [Research](https://markdeleapking.com/research/) · [For recruiters](https://markdeleapking.com/hire/) · [LinkedIn](https://www.linkedin.com/in/markdeleap/) · [Introworth](https://introworth.com/) · [cloudverg.com](https://cloudverg.com/)
 
 ### 2027 deadlines, and the fixed-price way to meet them
 
