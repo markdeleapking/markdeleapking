@@ -194,18 +194,29 @@ Four for the rest of the day.
 - [VergRoyalties](https://cloudverg.com/products/vergroyalties/) licenses our original guides, research and data to AI companies: a fixed price before each text, payment before delivery and a signed receipt. From $0.25 a retrieval.
 - [VergMail Hosting](https://vergone.com/software/email/) gives you mailboxes on your own domain or a CloudVerg address, with sending and receiving in one inbox. From $4.99 a month for one mailbox, $19.99 for five and $59.99 for twenty.
 
+- [FLUID](https://fluid.cloudverg.com) answers one question across the systems a company already runs, such as Salesforce, ServiceNow, SAP and Workday, and shows the records behind the answer. It is free for one person. A company gets a quote.
+- [VergSuite Drive](https://drive.vergsuite.com) keeps files and sends up to 10 GB by link, with earlier versions for 30 days. 5 GB is free, 200 GB is $3.99 a month.
+- [CloudVerg Platform](https://platform.cloudverg.com) gives developers one key for AI models, with a hard cap for each app and 0% added to token prices. 14 days free, no card.
+- [VergCaptcha](https://security.cloudverg.com/captcha/) stops bots on forms with no picture puzzles and no cookies. Free for CloudVerg customers.
+- [VergStorage](https://cloudverg.com/products/vergstorage/) is file storage for sites and apps, in every console plan. [VergLaunch](https://cloudverg.com/products/verglaunch/) is the first day of IT for a new company as one checklist, and [VergKeys](https://cloudverg.com/products/vergkeys/) runs the API keys a product gives to its own customers. Both are free with every workspace.
+- [Partner programme](https://partners.cloudverg.com): introduce a client, they pay the normal price, and you get a share out of ours.
+
 Case study: [verg-console-case-study](https://github.com/markdeleapking/verg-console-case-study)
 
 ### Business software
 
 - [ERPSav](https://erpsav.com) finds money a business already overpaid on supplier invoices, leases, utilities, card fees and warranty claims, and helps get it back. Every amount comes from tested rules, never from a model. [Case study](https://github.com/markdeleapking/erpsav-case-study)
 - [Coprsetr](https://coprsetr.com) gives roadmaps, templates and live data for SOC 2, ISO 27001, GDPR, HIPAA, FedRAMP and other compliance programs, plus a trust center that shows buyers where a company stands. [Case study](https://github.com/markdeleapking/coprsetr-case-study)
+- [ExitCollective](https://exitcollective.cloudverg.com) shows which software is shutting down and brings its customers together for the move. Buyers pay nothing.
+- [JobPilot](https://jobpilot.cloudverg.com) finds jobs, writes a résumé and answers for each one, and fills the form in Chrome. You review every application and press Submit yourself. Free to start.
+- [Handspare](https://apps.cloudverg.com/handspare/) is a Chrome extension that does the clicking and typing on websites. Free to install.
 
 ### Platforms and AI
 
 - [OneLifeVibe](https://onelifevibe.com/network/), the platform behind the network: one account across a network of independent websites, with single sign-on, an MCP gateway for AI assistants and signed events between apps. [Case study](https://github.com/markdeleapking/onelifevibe-platform)
 - [GENIE](https://genie.onelifevibe.com): an AI agent with her own computer. Each task runs in a fresh sandboxed browser that a person can watch and take over. [Case study](https://github.com/markdeleapking/genie-case-study)
-- [OneLifeVibe Kids](https://kids.onelifevibe.com): children learn AI, code, science, math and business, then build their own games, apps and websites with 23 free tools. [OneLifeVibe Apps](https://apps.onelifevibe.com) is the store where people can use and buy what the kids made.
+- [OneLifeVibe Studio](https://studio.onelifevibe.com): make games, apps and websites at any age, in the browser. [OneLifeVibe Apps](https://apps.onelifevibe.com) is the store where people use and buy what was made.
+- [OneLifeVibe Platform](https://platform.onelifevibe.com): 38 tools for benefits, layoffs, bedtime, care costs and more, behind one API.
 - [Aisenatus](https://aisenatus.com): a public chamber where simulated senators debate real measures, cite live sources and vote on the record. [Case study](https://github.com/markdeleapking/ai-senatus-case-study)
 
 ### Community sites
@@ -222,7 +233,10 @@ Case study: [verg-console-case-study](https://github.com/markdeleapking/verg-con
 [BuzzANY](https://buzzany.com) ·
 [HopSMS](https://hopsms.com) ·
 [6on7](https://6on7.com) ·
-[America Glitters](https://americaglitters.com)
+[America Glitters](https://americaglitters.com) ·
+[Twangly](https://twangly.onelifevibe.com) ·
+[Near and Wide](https://nearandwide.com) ·
+[LearnTeachOwn](https://learnteachown.com)
 
 ### How I run engineering
 
