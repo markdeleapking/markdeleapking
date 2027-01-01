@@ -190,6 +190,7 @@ Four for the rest of the day.
 - [VergCalendar](https://cloudverg.com/productivity/verg-calendar/) is a booking page that knows when you are free. It reads times pasted from an email or chat and lets assistants book for you. From $12 a month.
 - [VergVideo](https://cloudverg.com/productivity/vergvideo/) is a meeting room in the browser. Guests join from a link with no account, every VergCalendar booking opens a room, and notes and action items become tasks. Comes with Verg Work.
 - [VergStandby](https://cloudverg.com/products/vergstandby/) keeps a running copy of your sites on a second server and switches to it by itself when most of its witnesses agree that the first one is down. From $29 a month.
+- [VergRoyalties](https://cloudverg.com/products/vergroyalties/) licenses our original guides, research and data to AI companies: a fixed price before each text, payment before delivery and a signed receipt. From $0.25 a retrieval.
 - [VergMail Hosting](https://vergone.com/software/email/) gives you mailboxes on your own domain or a CloudVerg address, with sending and receiving in one inbox. From $4.99 a month for one mailbox, $19.99 for five and $59.99 for twenty.
 
 Case study: [verg-console-case-study](https://github.com/markdeleapking/verg-console-case-study)
