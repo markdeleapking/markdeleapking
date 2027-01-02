@@ -4,6 +4,8 @@
 
 Also known as [Mark King](https://markdeleapking.com/mark-king/).
 
+Author of [*Perceptions & Realities* (2025)](https://books.google.com/books/about/Perceptions_Realities.html?hl=en&id=xfWV0QEACAAJ), published under the full name Mark DeLeap King (ISBN 9798262353415).
+
 I help companies ship software faster, with fewer failures and lower costs.
 
 I have led technology for more than 30 years: as a founder, as Senior Vice President, Technology at a publicly listed company, and at GE Digital and Google. Today I run CloudVerg, where AI agents are the engineering team. I review their work and hold the budget.
