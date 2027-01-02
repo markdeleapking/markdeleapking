@@ -39,6 +39,7 @@ Based in the United States. On-site, hybrid or remote.
 
 ### Research and open data
 
+- [An accessibility dashboard needs a coverage metric, not just a failure rate](field-notes/accessibility-coverage-and-unknowns.md) Stratified coverage and logical missing-observation bounds for 151 government home pages (AI-assisted).
 - [Put a number on the value of a cloud region](field-notes/region-premium-break-even.md) Matched region prices, annual cost premiums and a break-even worksheet (AI-assisted).
 
 - [What does one accepted AI result cost?](field-notes/cost-per-accepted-ai-result.md) A worked example for comparing AI workflow costs, including retries, fallbacks and reviewer time (AI-assisted).
