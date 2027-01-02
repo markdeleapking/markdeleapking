@@ -37,6 +37,7 @@ Based in the United States. On-site, hybrid or remote.
 
 ### Research and open data
 
+- [Two digital-control snapshots: accessibility and domain authentication](field-notes/government-digital-controls-overlap.md) Reproducible secondary analysis joining two public datasets across 151 state and large-city entities (AI-assisted).
 - [Before AI writes the executive report, reconcile the numbers](field-notes/ai-report-reconciliation-gate.md) An executable reconciliation example and release evidence worksheet (AI-assisted field note).
 - [A corrective action needs an acceptance test](field-notes/incident-corrective-action-verification.md) Testable incident-review controls, a worked example and a reusable verification worksheet (AI-assisted field note).
 - [Test the exit before signing the renewal](field-notes/vendor-exit-rehearsal.md) Practical vendor portability rehearsal and renewal worksheet (AI-assisted field note).
