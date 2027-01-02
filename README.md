@@ -39,6 +39,8 @@ Based in the United States. On-site, hybrid or remote.
 
 ### Research and open data
 
+- [Zero defects in a sample is not zero defects in production](field-notes/zero-defects-in-a-sample.md) A reproducible finite-batch detection-probability example and release worksheet (AI-assisted).
+
 - [An accessibility dashboard needs a coverage metric, not just a failure rate](field-notes/accessibility-coverage-and-unknowns.md) Stratified coverage and logical missing-observation bounds for 151 government home pages (AI-assisted).
 - [Put a number on the value of a cloud region](field-notes/region-premium-break-even.md) Matched region prices, annual cost premiums and a break-even worksheet (AI-assisted).
 
