@@ -39,6 +39,8 @@ Based in the United States. On-site, hybrid or remote.
 
 ### Research and open data
 
+- [Recovery capacity is not steady-state capacity](field-notes/queue-recovery-capacity.md) Tested queue catch-up capacity calculator and recovery review worksheet (AI-assisted).
+
 - [Count retries at the boundary where the bill arrives](field-notes/retry-amplification-budget.md) Tested static attempt-amplification calculator and request-budget release worksheet (AI-assisted).
 - [A DMARC dashboard needs two policy denominators](field-notes/dmarc-policy-coverage-denominators.md) Stratified secondary analysis and policy-scope worksheet (AI-assisted).
 
