@@ -37,6 +37,7 @@ Based in the United States. On-site, hybrid or remote.
 
 ### Research and open data
 
+- [A portfolio p90 cannot be calculated from the p90 of each application](field-notes/deployment-percentile-aggregation.md) Executable counterexample and deployment-metric reporting contract (AI-assisted).
 - [A cheap server that misses the workload is not a cheap server](field-notes/cloud-capacity-envelope.md) Reproducible comparison of advertised CPU, RAM and disk capacity constraints across four provider snapshots (AI-assisted).
 - [Two digital-control snapshots: accessibility and domain authentication](field-notes/government-digital-controls-overlap.md) Reproducible secondary analysis joining two public datasets across 151 state and large-city entities (AI-assisted).
 - [Before AI writes the executive report, reconcile the numbers](field-notes/ai-report-reconciliation-gate.md) An executable reconciliation example and release evidence worksheet (AI-assisted field note).
