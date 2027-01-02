@@ -39,6 +39,7 @@ Based in the United States. On-site, hybrid or remote.
 
 ### Research and open data
 
+- [Count retries at the boundary where the bill arrives](field-notes/retry-amplification-budget.md) Tested static attempt-amplification calculator and request-budget release worksheet (AI-assisted).
 - [A DMARC dashboard needs two policy denominators](field-notes/dmarc-policy-coverage-denominators.md) Stratified secondary analysis and policy-scope worksheet (AI-assisted).
 
 - [Zero defects in a sample is not zero defects in production](field-notes/zero-defects-in-a-sample.md) A reproducible finite-batch detection-probability example and release worksheet (AI-assisted).
