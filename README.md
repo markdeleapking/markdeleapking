@@ -39,6 +39,8 @@ Based in the United States. On-site, hybrid or remote.
 
 ### Research and open data
 
+- [Put a number on the value of a cloud region](field-notes/region-premium-break-even.md) Matched region prices, annual cost premiums and a break-even worksheet (AI-assisted).
+
 - [What does one accepted AI result cost?](field-notes/cost-per-accepted-ai-result.md) A worked example for comparing AI workflow costs, including retries, fallbacks and reviewer time (AI-assisted).
 - [A portfolio p90 cannot be calculated from the p90 of each application](field-notes/deployment-percentile-aggregation.md) Executable counterexample and deployment-metric reporting contract (AI-assisted).
 - [A cheap server that misses the workload is not a cheap server](field-notes/cloud-capacity-envelope.md) Reproducible comparison of advertised CPU, RAM and disk capacity constraints across four provider snapshots (AI-assisted).
