@@ -37,6 +37,7 @@ Based in the United States. On-site, hybrid or remote.
 
 ### Research and open data
 
+- [Before AI writes the executive report, reconcile the numbers](field-notes/ai-report-reconciliation-gate.md) An executable reconciliation example and release evidence worksheet (AI-assisted field note).
 - [A corrective action needs an acceptance test](field-notes/incident-corrective-action-verification.md) Testable incident-review controls, a worked example and a reusable verification worksheet (AI-assisted field note).
 - [Test the exit before signing the renewal](field-notes/vendor-exit-rehearsal.md) Practical vendor portability rehearsal and renewal worksheet (AI-assisted field note).
 - [State and city websites before the April 2027 accessibility deadline](https://markdeleapking.com/research/government-website-accessibility/) Automated WCAG 2.1 A and AA checks of 151 state and large city home pages, 88 measured, with what to fix first. [Data and script](https://github.com/markdeleapking/government-website-accessibility).
