@@ -37,6 +37,7 @@ Based in the United States. On-site, hybrid or remote.
 
 ### Research and open data
 
+- [A cheap server that misses the workload is not a cheap server](field-notes/cloud-capacity-envelope.md) Reproducible comparison of advertised CPU, RAM and disk capacity constraints across four provider snapshots (AI-assisted).
 - [Two digital-control snapshots: accessibility and domain authentication](field-notes/government-digital-controls-overlap.md) Reproducible secondary analysis joining two public datasets across 151 state and large-city entities (AI-assisted).
 - [Before AI writes the executive report, reconcile the numbers](field-notes/ai-report-reconciliation-gate.md) An executable reconciliation example and release evidence worksheet (AI-assisted field note).
 - [A corrective action needs an acceptance test](field-notes/incident-corrective-action-verification.md) Testable incident-review controls, a worked example and a reusable verification worksheet (AI-assisted field note).
