@@ -37,6 +37,7 @@ Based in the United States. On-site, hybrid or remote.
 
 ### Research and open data
 
+- [Test the exit before signing the renewal](field-notes/vendor-exit-rehearsal.md) Practical vendor portability rehearsal and renewal worksheet (AI-assisted field note).
 - [State and city websites before the April 2027 accessibility deadline](https://markdeleapking.com/research/government-website-accessibility/) Automated WCAG 2.1 A and AA checks of 151 state and large city home pages, 88 measured, with what to fix first. [Data and script](https://github.com/markdeleapking/government-website-accessibility).
 - [Can someone send email as your state or city?](https://markdeleapking.com/research/government-email-spoofing/) What the domains of the 50 states, Washington, D.C., and the 100 largest other cities ask mail systems to do with forged email. 95 of 151 ask to stop it. [Data and script](https://github.com/markdeleapking/government-email-spoofing).
 - [Which AI is better?](https://cloudverg.com/which-ai-is-better/) AI models from OpenAI, Google, Anthropic and DeepSeek argued in one room for 32 hours over which of them should run my products. The paper has the timeline, the key findings, the sources and my decision.
